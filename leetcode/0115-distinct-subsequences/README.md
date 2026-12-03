@@ -38,3 +38,21 @@ The answer is `dp[len(s)][len(t)]`.
 **Time complexity:** O(m * n) where m = len(s), n = len(t).
 
 **Space complexity:** O(m * n) for the table (rollable to O(n) with a 1D array iterated right-to-left, since each row only reads from the row above).
+
+## Walkthrough
+
+Count ways to form `t = "aa"` from `s = "aaa"`. The target prefixes are `""`, `"a"`, and `"aa"`.
+
+```text
+source prefix    ""    "a"    "aa"
+""                1      0       0
+"a"               1      1       0
+"aa"              1      2       1
+"aaa"             1      3       3
+```
+
+The last cell adds one way that skips the third `a` and two ways that use it. With zero-based indices, the choices are `(0,1)`, `(0,2)`, and `(1,2)`.
+
+## Pitfall
+
+If you compress the table to one row, update the target indices from right to left. Updating left to right can count the same source character twice by reading a value already updated on the current row.
