@@ -37,3 +37,21 @@ Running this histogram computation and rectangle-scan for every row (updating th
 **Time complexity:** O(rows * cols) — building each row's histogram is O(cols), and the monotonic-stack scan per row is also O(cols) amortized.
 
 **Space complexity:** O(cols) for the running heights array and the stack used per row.
+
+## Walkthrough
+
+Use the rows `"101"`, `"111"`, and `"110"`. Each row extends the consecutive runs of ones above it or resets them to zero.
+
+```text
+row    heights      best area ending at this row
+101    [1, 0, 1]    1
+111    [2, 1, 2]    3
+110    [3, 2, 0]    4
+```
+
+On the last row, processing the zero at index 2 pops the bar of height 2. There is no smaller bar left in the stack, so it spans columns 0 and 1. The rectangle covers the final two rows and has area `2 * 2 = 4`.
+
+## Common mistakes
+
+- Reset a column's height on a zero. Keeping the old count can build rectangles across gaps.
+- Flush the stack at the end of each row. A trailing zero sentinel gives bars whose right boundary is the end of the row a chance to contribute.
