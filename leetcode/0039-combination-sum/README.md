@@ -33,3 +33,22 @@ Whenever `remaining` hits exactly 0, the current path is a valid combination —
 **Time complexity:** O(2^target) in the worst case — the branching factor and depth both depend on how small the candidates are relative to the target, but it's bounded by the number of ways to partition the target using the candidates.
 
 **Space complexity:** O(target / min(candidates)) for the recursion depth and current path, plus the space needed to store all the output combinations.
+
+## Walkthrough
+
+`candidates = [2,3,6,7]`, `target = 7`
+
+```
+2, 2, 2        remaining 1, nothing fits
+2, 2, 3        remaining 0 -> record
+7              remaining 0 -> record
+```
+
+## Pitfalls
+
+- Recurse with `i` to allow reuse. Using `i + 1` forbids it, and restarting at `0` produces permutations of the same set.
+
+## Follow-ups
+
+- *Prune earlier:* sort the candidates and stop the loop once one exceeds `remaining`.
+- *Each number used once* (LeetCode 40): recurse with `i + 1` and skip duplicates at the same depth.
