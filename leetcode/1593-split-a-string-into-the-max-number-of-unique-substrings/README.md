@@ -40,3 +40,21 @@ One pruning trick keeps this fast: if the number of pieces already chosen plus t
 **Time complexity:** O(2^n * n) in the worst case — there are roughly 2^(n-1) ways to place cut points in a string of length n, and each candidate split costs O(n) to build and hash its substrings, though the pruning meaningfully cuts down the explored branches in practice.
 
 **Space complexity:** O(n) for the recursion depth and the set of pieces along the current path.
+
+## Walkthrough
+
+`s = "ababccc"`
+
+```
+one optimal split   a, b, ab, c, cc     -> 5
+```
+
+A branch stops when even one piece per remaining character cannot beat `best`.
+
+## Pitfalls
+
+- Remove each piece from the set when backtracking.
+
+## Follow-ups
+
+- *Is there a greedy answer?* No: taking the shortest unused piece first can strand a repeated tail. The length limit of 16 is a hint to search.
