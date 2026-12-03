@@ -35,3 +35,22 @@ Keep a running path of letters chosen so far. At each recursive step, look at th
 **Time complexity:** O(4^n * n) where n is the number of digits — at most 4 letters per digit (7 and 9 map to 4 letters each), and building/copying each string of length n takes O(n).
 
 **Space complexity:** O(n) for the recursion depth and the current path, not counting the output.
+
+## Walkthrough
+
+`"23"`
+
+```
+a -> ad ae af
+b -> bd be bf
+c -> cd ce cf
+```
+
+## Pitfalls
+
+- Empty input must return `[]`, not `[""]`.
+- `7` and `9` have four letters.
+
+## Follow-ups
+
+- *Output size:* up to 4^n, so no algorithm can be faster than that.
