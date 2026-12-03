@@ -43,3 +43,23 @@ Repeat until you find the target or walk off the matrix (row goes past the botto
 **Time complexity:** O(m + n) — each step eliminates a full row or column, so there are at most m + n steps.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+Target 5, first row `1 4 7 11 15`
+
+```
+15 > 5   left
+11 > 5   left
+ 7 > 5   left
+ 4 < 5   down
+ 5       found
+```
+
+## Pitfalls
+
+- Start at the top right or bottom left. From the top left, both directions increase.
+
+## Follow-ups
+
+- *Rows continue one another* (LeetCode 74): a single binary search works in O(log mn).
