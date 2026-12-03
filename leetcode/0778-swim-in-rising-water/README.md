@@ -50,3 +50,20 @@ Mark cells visited when pushed (not when popped) to avoid enqueuing the same cel
 ## Alternative: binary search + BFS/DFS reachability
 
 Since the answer is bounded by the range of grid values (0 to n^2 - 1), binary search on a candidate time `t`: for each candidate, run a BFS/DFS from `(0, 0)` only stepping onto cells with elevation `<= t`, and check whether `(n-1, n-1)` is reachable. The smallest `t` for which it's reachable is the answer. This runs in O(n^2 log(n^2)) as well, since each of the O(log(n^2)) binary search steps does an O(n^2) reachability check — asymptotically similar to the priority-queue approach, just structured differently (and it doesn't reuse work between binary search iterations the way the single Dijkstra pass does).
+
+## Walkthrough
+
+Use this grid. The goal is the cell of elevation 3 in the bottom-right corner.
+
+```text
+0  7  8
+1  6  5
+2  4  3
+```
+
+The heap takes the route through elevations `0 -> 1 -> 2 -> 4 -> 3`. Its time grows to 4 at the bottom-middle cell, then remains 4 when entering the goal. At time 3 the start can only reach the first column, so a smaller answer is impossible.
+
+## Common mistakes
+
+- Carry the largest elevation along the route when pushing a neighbor. Entering a lower cell later does not undo the wait required by an earlier high cell.
+- Include the starting cell's elevation in the initial time. Even a one-cell grid requires its only cell to become passable.
