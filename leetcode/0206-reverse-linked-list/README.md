@@ -28,3 +28,25 @@ The real way to do it in place: walk through the list once, and for each node, f
 **Time complexity:** O(n) — one pass through the list, each node's pointer flipped exactly once.
 
 **Space complexity:** O(1) — just three pointer variables, no matter how long the list is.
+
+## Walkthrough
+
+`1 -> 2 -> 3`
+
+```
+start     prev = None   curr = 1
+step 1    None <- 1     2 -> 3
+step 2    None <- 1 <- 2     3
+step 3    None <- 1 <- 2 <- 3
+return prev (3)
+```
+
+## Pitfalls
+
+- Save `curr.next` before overwriting it, or the rest of the list is gone.
+- Return `prev`, not `curr`. `curr` is `None` when the loop ends.
+
+## Follow-ups
+
+- *Do it recursively.* It is neat, but uses O(n) call stack and can overflow on long lists.
+- *Reverse only a range* (LeetCode 92) or *in groups of k* (LeetCode 25).
