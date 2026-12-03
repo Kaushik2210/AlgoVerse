@@ -34,3 +34,20 @@ So `f(n) = 1 + min(n % 2 + f(n // 2), n % 3 + f(n // 3))`. Memoize `f` (a hash m
 **Time complexity:** O((log n)^2) — the recursion only ever touches O((log n)^2) distinct values because each call roughly halves or thirds `n`.
 
 **Space complexity:** O((log n)^2) for the memo table and recursion stack.
+
+## Walkthrough
+
+Start with 10 oranges. Compare the two useful divisions, including any single-orange days needed to make the division legal.
+
+```text
+first division    preparation    after dividing    days from there    total
+by 2              0 days         5 oranges         4                  5
+by 3              1 day          3 oranges         2                  4
+```
+
+The best path is `10 -> 9 -> 3 -> 1 -> 0`. The move from 9 to 3 eats six oranges, and the move from 3 to 1 eats two. The immediate division by 2 is legal but takes an extra day overall.
+
+## Common mistakes
+
+- Add the remainder as preparation cost before dividing. Using floor division alone would treat the move from 10 directly to 3 as legal.
+- Memoize by the remaining orange count. Both division branches can revisit the same smaller count.
