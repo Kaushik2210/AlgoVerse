@@ -33,3 +33,22 @@ This works because you never need to consider buying on a day after a lower pric
 **Time complexity:** O(n) — one pass through the prices array.
 
 **Space complexity:** O(1) — just two running variables (minimum price and best profit).
+
+## Walkthrough
+
+`prices = [7,1,5,3,6,4]`
+
+```
+price     7  1  5  3  6  4
+min       7  1  1  1  1  1
+best      0  0  4  4  5  5
+```
+
+## Pitfalls
+
+- `max(prices) - min(prices)` is wrong: the maximum may come before the minimum.
+
+## Follow-ups
+
+- *Unlimited transactions* (LeetCode 122): add every positive day-to-day rise.
+- *Cooldown, fee, or at most k trades:* switch to a state machine DP over "holding" and "not holding".
