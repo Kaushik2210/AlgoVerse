@@ -32,3 +32,24 @@ So: keep a running sum. At each element, set running sum = max(current element a
 **Time complexity:** O(n) — single pass through the array.
 
 **Space complexity:** O(1) — just two running variables (current sum and best sum so far).
+
+## Walkthrough
+
+`nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]`
+
+```
+x        -2   1  -3   4  -1   2   1  -5   4
+current  -2   1  -2   4   3   5   6   1   5
+best     -2   1   1   4   4   5   6   6   6
+```
+
+`current` restarts at `1` and at `4`, exactly where the sum carried in was negative.
+
+## Pitfalls
+
+- Do not initialise `best` or `current` to `0`. An all-negative array such as `[-3, -1]` must return `-1`.
+
+## Follow-ups
+
+- *Return the subarray itself.* Record the index every time you restart, and save the pair whenever `best` improves.
+- *The array is circular.* Take the larger of the normal Kadane result and `total - minimum subarray` (LeetCode 918), handling the all-negative case separately.
