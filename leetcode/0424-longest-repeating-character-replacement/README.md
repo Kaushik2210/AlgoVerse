@@ -34,3 +34,24 @@ One subtlety: `max_freq` is only ever updated upward as `right` moves, never rec
 **Time complexity:** O(n) — each index enters and leaves the window at most once.
 
 **Space complexity:** O(1) — the frequency counter has at most 26 entries (uppercase letters).
+
+## Walkthrough
+
+`s = "AABABBA"`, `k = 1`
+
+```
+window    length  maxFreq  to replace
+"AAB"     3       2        1   ok
+"AABA"    4       3        1   ok, best = 4
+"AABAB"   5       3        2   too many, slide
+"ABABB"   5       3        2   too many, slide
+"BABBA"   5       3        2   too many, slide
+```
+
+## Pitfalls
+
+- The final window need not be valid. Only its **length** is meaningful, because it never exceeds the best valid length.
+
+## Follow-ups
+
+- *Binary array, flip at most k zeros* (LeetCode 1004): the same window with "count of zeros <= k".
