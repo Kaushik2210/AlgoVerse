@@ -32,3 +32,22 @@ Run one multi-source BFS/DFS starting from all Pacific-adjacent cells (the entir
 **Time complexity:** O(m*n) — each of the two searches visits each cell a constant number of times, since a visited-marker array prevents revisiting.
 
 **Space complexity:** O(m*n) for the two visited-marker grids and the BFS/DFS queue or stack.
+
+## Walkthrough
+
+`heights = [[1,2],[4,3]]`
+
+```
+Pacific search starts on the top and left edges      reaches all 4 cells
+Atlantic search starts on the bottom and right edges reaches 2, 4, 3
+answer: cells with heights 2, 4, 3
+```
+
+## Pitfalls
+
+- Searching from the ocean means moving to **equal or higher** neighbours. The comparison is the reverse of real water flow.
+- Use a separate visited grid for each ocean.
+
+## Follow-ups
+
+- *Why not search from each cell?* That costs O((mn)^2). Two searches from the borders cost O(mn).
