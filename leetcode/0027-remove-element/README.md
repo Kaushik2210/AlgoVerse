@@ -29,3 +29,22 @@ Since we're overwriting in place and `k` never runs ahead of the read pointer, t
 **Time complexity:** O(n) — one pass through the array.
 
 **Space complexity:** O(1) — everything happens in place with a single extra index.
+
+## Walkthrough
+
+`nums = [3,2,2,3]`, `val = 3`
+
+```
+read 3   skip
+read 2   write at 0
+read 2   write at 1
+read 3   skip          k = 2
+```
+
+## Pitfalls
+
+- Only the first `k` slots matter; whatever follows is ignored.
+
+## Follow-ups
+
+- *Removals are rare:* swap the unwanted item with the last one and shrink the length. Order is not kept, but there are fewer writes.
