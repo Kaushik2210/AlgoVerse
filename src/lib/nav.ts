@@ -344,6 +344,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Union-Find merges groups as connections arrive and answers whether two items are linked",
   },
   {
+    slug: "prefix-search",
+    title: "Prefix Search",
+    href: "/patterns/prefix-search",
+    category: "pattern",
+    description: "A trie shares prefixes so word lookups and autocomplete cost only the word's length",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",

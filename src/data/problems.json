@@ -696,5 +696,43 @@
       "url": "https://leetcode.com/problems/swim-in-rising-water/",
       "note": "Open cells by height until the corners connect."
     }
+  ],
+  "prefix-search": [
+    {
+      "title": "Longest Common Prefix",
+      "difficulty": "Easy",
+      "url": "https://leetcode.com/problems/longest-common-prefix/",
+      "note": "Walk down while there is exactly one child."
+    },
+    {
+      "title": "Implement Trie (Prefix Tree)",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+      "note": "Build the structure itself."
+    },
+    {
+      "title": "Design Add and Search Words Data Structure",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+      "note": "A wildcard branches into every child."
+    },
+    {
+      "title": "Replace Words",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/replace-words/",
+      "note": "Stop at the first complete root."
+    },
+    {
+      "title": "Search Suggestions System",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/search-suggestions-system/",
+      "note": "Autocomplete after each typed letter."
+    },
+    {
+      "title": "Word Search II",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/word-search-ii/",
+      "note": "The trie prunes a grid search."
+    }
   ]
 }
