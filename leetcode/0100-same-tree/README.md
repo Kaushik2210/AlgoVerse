@@ -41,3 +41,23 @@ If one is `null` and the other isn't, or the values differ, they can't be equal 
 **Time complexity:** O(min(n, m)) where n and m are the node counts — the walk stops as soon as it finds a structural or value mismatch, and in the matching case it visits every node of the smaller (here, equal-sized) tree once.
 
 **Space complexity:** O(h) for the recursion stack, where h is the height of the tree (O(n) worst case for a skewed tree, O(log n) for a balanced one).
+
+## Walkthrough
+
+`p = [1,2]`, `q = [1,null,2]`
+
+```
+roots      1 == 1
+left pair  2 vs None  -> false
+```
+
+Both trees hold the same values, but their shapes differ.
+
+## Pitfalls
+
+- Handle "both empty" before "one empty", or two matching leaves report `false`.
+- Comparing in-order value lists is not enough, because different shapes can produce the same list.
+
+## Follow-ups
+
+- *Is one tree a subtree of another?* (LeetCode 572) Run this check from every node, or compare serialisations.
