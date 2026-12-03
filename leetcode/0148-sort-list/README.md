@@ -42,3 +42,21 @@ Because splitting keeps halving the list (log n levels) and merging at each leve
 **Time complexity:** O(n log n) — log n levels of splitting, O(n) merge work per level.
 
 **Space complexity:** O(log n) for the recursion stack (O(1) if done iteratively bottom-up); the array-based baseline is O(n).
+
+## Walkthrough
+
+```
+4,2,1,3
+split    4,2        1,3
+sort     2,4        1,3
+merge    1,2,3,4
+```
+
+## Pitfalls
+
+- Cut the list at the middle, or the recursion never shrinks.
+- With two nodes, `slow` must land on the second one.
+
+## Follow-ups
+
+- *Constant space:* merge bottom-up in runs of 1, 2, 4 and so on. The recursive version uses O(log n) stack.
