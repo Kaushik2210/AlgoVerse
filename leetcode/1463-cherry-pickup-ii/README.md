@@ -32,3 +32,20 @@ The answer is `dp(0, 0, cols - 1)`, since that's exactly where the two robots be
 **Time complexity:** O(rows * cols^2) — that many states, each doing constant work (9 transitions).
 
 **Space complexity:** O(rows * cols^2) for the memo table.
+
+## Walkthrough
+
+Consider this grid. The robots start at opposite ends of the first row.
+
+```text
+1  0  1
+0  5  0
+4  0  4
+```
+
+Start in columns `(0,2)` and collect 2. Both robots can move to column 1 on the second row, where their shared cell adds 5. On the last row, they can split back to `(0,2)` and collect 8. The total is `2 + 5 + 8 = 15`, which also reaches the upper bound from the three row sums.
+
+## Common mistakes
+
+- When both columns are equal, add the cell value once.
+- Allow the robots to separate after sharing a cell. A shared position affects the current score and both robots still get an independent move on the next row.
