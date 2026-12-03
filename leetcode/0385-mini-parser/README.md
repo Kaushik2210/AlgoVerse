@@ -39,3 +39,25 @@ By the end, `current` holds the fully assembled top-level `NestedInteger`.
 **Time complexity:** O(n) where n is the length of `s` — each character is processed once.
 
 **Space complexity:** O(d) for the stack, where d is the maximum nesting depth, plus O(n) for the constructed output structure itself.
+
+## Walkthrough
+
+`s = "[123,[456]]"`
+
+```
+[      current = outer list
+123,   add 123 to outer
+[      push outer, current = inner list
+456]   add 456, then attach inner to outer
+]      done
+```
+
+## Pitfalls
+
+- Flush the pending number on both `,` and `]`.
+- Keep the minus sign as part of the number text.
+- A bare integer has no brackets and needs its own path.
+
+## Follow-ups
+
+- *Recursive version:* one function per list, advancing a shared index.
