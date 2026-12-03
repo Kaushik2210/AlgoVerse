@@ -33,3 +33,21 @@ Start with `"1"`. For each of the remaining `n - 1` steps, scan the current stri
 **Time complexity:** O(n * L) where L is the length of the longest term produced — each of the n terms is built by a single linear scan over the previous one, and terms only grow.
 
 **Space complexity:** O(L) to hold the current and next term.
+
+## Walkthrough
+
+```
+1        "one 1"                  -> 11
+11       "two 1s"                 -> 21
+21       "one 2, one 1"           -> 1211
+1211     "one 1, one 2, two 1s"   -> 111221
+```
+
+## Pitfalls
+
+- Count a whole run before appending, so the last run is not missed.
+- Collect pieces in a list or builder instead of concatenating strings in the loop.
+
+## Follow-ups
+
+- *Can a digit above 3 ever appear?* No: four equal digits in a row would mean the previous term was not grouped correctly.
