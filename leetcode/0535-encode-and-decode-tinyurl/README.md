@@ -38,3 +38,21 @@ An alternative that avoids randomness entirely is to use a monotonically increas
 **Time complexity:** O(1) average for both `encode` and `decode` — the retry loop for code generation has astronomically low expected iterations given the code space size relative to realistic call volumes.
 
 **Space complexity:** O(n) where n is the number of distinct URLs encoded, across the two hashmaps and the used-codes set.
+
+## Walkthrough
+
+```
+encode(long)    new random 6-character code, stored both ways
+encode(long)    same long URL -> same short URL
+decode(short)   dictionary lookup
+```
+
+## Pitfalls
+
+- Check the code is unused before assigning it.
+
+## Follow-ups
+
+- *How many codes exist?* 62^6, about 5.7 * 10^10.
+- *Counter instead of random:* base-62 encode an id. No collisions, but the URLs become guessable.
+- *Across many servers:* hand each one its own id range.
