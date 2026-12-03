@@ -42,3 +42,24 @@ The loop ends when `left == right`, which lands on the index of the minimum. Com
 **Time complexity:** O(log n) — binary search halves the search space each step.
 
 **Space complexity:** O(1) — just a couple of index variables.
+
+## Walkthrough
+
+`[4,5,6,7,0,1,2]`
+
+```
+left right mid  nums[mid] vs nums[right]
+0    6     3    7 > 2   -> left = 4
+4    6     5    1 <= 2  -> right = 5
+4    5     4    0 <= 1  -> right = 4
+answer nums[4] = 0
+```
+
+## Pitfalls
+
+- Compare with `nums[right]`. Comparing with `nums[left]` gives the wrong direction on an array that was not rotated.
+- Use `right = mid`, not `mid - 1`: `mid` may be the minimum.
+
+## Follow-ups
+
+- *Duplicates allowed* (LeetCode 154): when `nums[mid] == nums[right]`, drop `right` by one. The worst case becomes O(n).
