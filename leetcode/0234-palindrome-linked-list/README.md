@@ -31,3 +31,20 @@ Optionally reverse the second half back afterward to restore the original list, 
 **Time complexity:** O(n) — finding the middle, reversing half the list, and comparing are each a linear pass.
 
 **Space complexity:** O(1) — only a constant number of pointers, no extra data structure.
+
+## Walkthrough
+
+```
+1,2,2,1
+middle              second 2
+reverse from there  1,2
+compare             1=1, 2=2   -> true
+```
+
+## Pitfalls
+
+- Loop while the reversed half has nodes; it is never the longer side.
+
+## Follow-ups
+
+- *Leave the input unchanged:* reverse the second half again before returning.
