@@ -42,3 +42,21 @@ If `endWord` is never reached during the BFS, return an empty list immediately (
 **Time complexity:** O(N * L^2 * 26) for the BFS (N words, L word length, each word tries L positions × 26 letters, each candidate hashed/compared in O(L)), plus the cost of the backtracking DFS which is bounded by the total size of all output paths — this can be large in the worst case since the number of shortest paths can itself be exponential, but is bounded by what the problem's constraints allow in practice.
 
 **Space complexity:** O(N * L) for the word set and parent map, plus the space for the output paths.
+
+## Walkthrough
+
+From `hit`, use the dictionary `[hot, dot, dog, lot, log, cog]` and aim for `cog`.
+
+```text
+layer 0    hit
+layer 1    hot
+layer 2    dot, lot
+layer 3    dog, log
+layer 4    cog
+```
+
+While expanding layer 3, both `dog` and `log` reach `cog`. Record both parents before removing `cog` from the candidates. Backtracking then yields `hit -> hot -> dot -> dog -> cog` and `hit -> hot -> lot -> log -> cog`.
+
+## Pitfall
+
+Finishing as soon as the first edge reaches the target loses shortest paths. Finish expanding the current layer, then stop the BFS.
