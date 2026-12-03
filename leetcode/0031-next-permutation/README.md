@@ -40,3 +40,22 @@ Think about how you'd count up in permutations by hand. To get the *next* arrang
 **Time complexity:** O(n) — each step is a single linear scan or reversal over the array.
 
 **Space complexity:** O(1) — everything is done in place with a few index variables.
+
+## Walkthrough
+
+`[1,3,5,4,2]`
+
+```
+pivot: first drop from the right     3
+swap with smallest larger suffix     [1,4,5,3,2]
+reverse the suffix                   [1,4,2,3,5]
+```
+
+## Pitfalls
+
+- Use `>=` and `<=` in the two scans, or duplicates give a wrong pivot.
+- With no pivot the array is the last permutation, and reversing everything is correct.
+
+## Follow-ups
+
+- *Previous permutation:* mirror both comparisons.
