@@ -46,3 +46,21 @@ If either topological sort can't process every node (a cycle at the group level 
 **Time complexity:** O(n + e), where n is the number of items and e is the total number of dependency pairs across all of `beforeItems` — building the graphs, both topological sorts, and the merge are all linear in the graph size.
 
 **Space complexity:** O(n + e + m) for the item graph, group graph, in-degree arrays, and the group buckets.
+
+## Walkthrough
+
+Take `group = [0,1,0,1,-1]` and `beforeItems = [[],[0],[0],[1,2],[3]]`. Item 4 gets its own group, numbered 2.
+
+```text
+one valid item order     [0,1,2,3,4]
+group dependencies       0 -> 1 -> 2
+items within groups      0: [0,2]   1: [1,3]   2: [4]
+combined result          [0,2,1,3,4]
+```
+
+The item order respects prerequisites but splits groups 0 and 1. Bucketing keeps each group's internal order, and appending the buckets in group order restores contiguity.
+
+## Common mistakes
+
+- Check both graphs for cycles. With `group = [0,0,1]` and `beforeItems = [[],[2],[0]]`, the item order is forced to `[0,2,1]`. The group graph has a cycle, so no contiguous grouping works.
+- Give each ungrouped item its own group. Sharing a single replacement group would impose a contiguity constraint absent from the problem.
