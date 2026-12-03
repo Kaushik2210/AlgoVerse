@@ -34,3 +34,28 @@ Then do a standard BFS starting from `target`, expanding level by level through 
 **Time complexity:** O(n) — building the parent map visits every node once, and the BFS also visits at most every node once.
 
 **Space complexity:** O(n) for the parent map, visited set, and BFS queue.
+
+## Walkthrough
+
+Use the tree below with target 4 and `k = 2`. Each level of BFS crosses one tree edge.
+
+```text
+       1
+      / \
+     2   3
+    / \
+   4   5
+  /
+ 6
+
+distance 0    [4]
+distance 1    [6,2]
+distance 2    [5,1]
+```
+
+From 4, the parent link reaches 2. From 2, the search can go sideways to sibling 5 or up to root 1. The answer contains 5 and 1 in any order.
+
+## Common mistakes
+
+- Build the parent links before searching. Walking only through children misses nodes outside the target's subtree.
+- Mark nodes as visited when adding them to the queue. Once parent links are available, a search can otherwise walk back along the edge it just crossed.
