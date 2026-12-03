@@ -31,3 +31,23 @@ Once you've popped `level_size` nodes, that whole level is complete — append `
 **Time complexity:** O(n) — every node is enqueued and dequeued exactly once.
 
 **Space complexity:** O(n) — the queue holds up to one full level at a time, which in the worst case (widest level of a balanced tree) is O(n); the output also stores every node's value once.
+
+## Walkthrough
+
+`[3,9,20,null,null,15,7]`
+
+```
+queue [3]       level [3]
+queue [9, 20]   level [9, 20]
+queue [15, 7]   level [15, 7]
+```
+
+## Pitfalls
+
+- Read the queue length **before** the inner loop. It grows while you add children.
+- Use a real queue. Removing from the front of a Python list is O(n).
+
+## Follow-ups
+
+- *Zigzag order* (LeetCode 103): reverse every other level.
+- *Right side view* (LeetCode 199): keep the last value of each level.
