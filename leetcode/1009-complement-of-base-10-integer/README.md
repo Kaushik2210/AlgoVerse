@@ -39,3 +39,22 @@ Special case: n = 0. Its binary representation is a single bit `0`, so the compl
 **Time complexity:** O(log n) to build the mask by doubling.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+`n = 5`
+
+```
+n       101
+mask    111
+xor     010  -> 2
+```
+
+## Pitfalls
+
+- `n = 0` is one bit wide and its complement is `1`.
+- A plain `~n` flips the leading zeros too.
+
+## Follow-ups
+
+- *Using the bit length:* `((1 << n.bit_length()) - 1) ^ n` for positive `n`.
