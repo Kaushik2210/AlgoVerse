@@ -39,3 +39,22 @@ An equally clean alternative avoids any risk of integer overflow on very large i
 **Time complexity:** O(n) — a single pass to compute the sum (or XOR).
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+`[3,0,1]`
+
+```
+expected 0+1+2+3 = 6
+actual   3+0+1   = 4
+missing  2
+```
+
+## Pitfalls
+
+- In fixed-width languages the sum can overflow for large `n`.
+
+## Follow-ups
+
+- *XOR instead:* combine every index, every value and `n`. Pairs cancel and the missing number remains.
+- *The range is `1..n+1` and unsorted with extras* (LeetCode 41): place each value at its own index.
