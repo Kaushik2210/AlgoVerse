@@ -35,3 +35,18 @@ A more "iterator-like" approach uses a stack to flatten lazily, one step at a ti
 **Time complexity:** `next()` and `hasNext()` are amortized O(1) — each nested list is unwrapped at most once across the whole life of the iterator, so the total unwrapping work over n calls is bounded by the total number of nodes (integers + nested lists) in the structure.
 
 **Space complexity:** O(n) for the stack in the worst case (e.g. a list nested n levels deep, or n elements pushed at once).
+
+## Walkthrough
+
+```
+stack top is a list      replace it with its items, reversed
+stack top is a number    ready to return
+```
+
+## Pitfalls
+
+- Do the expansion in `hasNext`: an empty nested list holds no values.
+
+## Follow-ups
+
+- *Flatten everything up front:* simpler, but it does work that may never be consumed.
