@@ -31,3 +31,25 @@ The standard trick is length-prefixing: before writing each string, write its le
 **Time complexity:** O(n) for both encode and decode, where n is the total number of characters across all strings.
 
 **Space complexity:** O(n) for the encoded string / decoded list.
+
+## Walkthrough
+
+`["a#b", "", "12"]`
+
+```
+encode  "3#a#b" + "0#" + "2#12"  =  "3#a#b0#2#12"
+decode  read 3, take "a#b"
+        read 0, take ""
+        read 2, take "12"
+```
+
+The `#` inside `a#b` is never mistaken for a delimiter, because the decoder jumps over it by length.
+
+## Pitfalls
+
+- Search for `#` only from the current position, never with a global split.
+- An empty list encodes to `""`, while `[""]` encodes to `"0#"`. The two stay distinct.
+
+## Follow-ups
+
+- *Fixed-width headers.* Writing each length as 4 bytes removes the delimiter search, and is how many binary protocols frame messages.
