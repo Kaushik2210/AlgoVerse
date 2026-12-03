@@ -32,3 +32,20 @@ Since the tree is perfect, there's a trick: once you've fully linked level `i` w
 **Time complexity:** O(n) — every node is visited a constant number of times.
 
 **Space complexity:** O(1) — no queue, just a couple of pointers (the recursion stack of a recursive version would be O(log n), but this iterative version needs no extra structure at all).
+
+## Walkthrough
+
+```
+same parent         head.left.next  = head.right
+different parents   head.right.next = head.next.left
+```
+
+The level above is already linked, so it serves as the list to walk.
+
+## Pitfalls
+
+- This shortcut needs a perfect tree.
+
+## Follow-ups
+
+- *Any binary tree* (LeetCode 117): build each level's list behind a dummy node.
