@@ -30,3 +30,21 @@ Every part gets `n // k` nodes at minimum, and since `n // k` leaves a remainder
 **Time complexity:** O(n) — one pass to measure the length, one pass to cut the list into parts.
 
 **Space complexity:** O(k) for the output array, O(1) extra beyond that — the parts reuse the original nodes.
+
+## Walkthrough
+
+10 nodes, `k = 3`
+
+```
+divmod(10, 3) = (3, 1)
+part sizes      4, 3, 3
+```
+
+## Pitfalls
+
+- Cut each part with `curr.next = None`, after saving the next head.
+- When `k` exceeds the length, the trailing parts are empty, not missing.
+
+## Follow-ups
+
+- *Why the larger parts first?* The problem requires it: the first `extra` parts each take one more node.
