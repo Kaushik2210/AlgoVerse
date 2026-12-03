@@ -33,3 +33,21 @@ So build this up from the start: track `rob1` (best total ending two houses back
 **Time complexity:** O(n) — single pass through the houses.
 
 **Space complexity:** O(1) — only two running totals are kept, regardless of the number of houses.
+
+## Walkthrough
+
+`[2,7,9,3,1]`
+
+```
+house   2  7  9   3   1
+best    2  7  11  11  12
+```
+
+## Pitfalls
+
+- Taking all even or all odd positions is not enough: `[2,1,1,2]` needs the two ends, for 4.
+
+## Follow-ups
+
+- *Which houses were robbed?* Keep the whole table and walk it backwards.
+- *Houses form a tree* (LeetCode 337): return a (rob, skip) pair from each node.
