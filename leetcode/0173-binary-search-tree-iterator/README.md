@@ -33,3 +33,23 @@ Each node is pushed and popped from the stack exactly once over the iterator's w
 **Time complexity:** O(1) amortized per `next()`/`hasNext()` call; O(h) worst case for a single call that walks down a long spine, but O(n) total across all n calls.
 
 **Space complexity:** O(h) for the stack, where h is the tree height.
+
+## Walkthrough
+
+Tree `[7,3,15,null,null,9,20]`
+
+```
+start      stack: 7 3
+next -> 3  stack: 7
+next -> 7  stack: 15 9
+next -> 9  stack: 15
+```
+
+## Pitfalls
+
+- After popping a node, push the left spine of its **right** child.
+
+## Follow-ups
+
+- *Cost per call:* each node is pushed once, so `next` is O(1) amortised.
+- *Also support `prev`* (LeetCode 1586): cache the visited values.
