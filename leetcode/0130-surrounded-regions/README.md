@@ -36,3 +36,20 @@ This is the same insight as "count islands not touching the edge" — it's cheap
 **Time complexity:** O(m*n) — each cell is visited a constant number of times: once during border-seeded flood fill (at most) and once during the final cleanup pass.
 
 **Space complexity:** O(m*n) worst case for the DFS recursion stack (or BFS queue) if the entire board is one connected region of `'O'`s.
+
+## Walkthrough
+
+```
+1. flood every O touching the border, marking it #
+2. remaining O cells are enclosed -> X
+3. turn # back into O
+```
+
+## Pitfalls
+
+- An `O` connected to the border through other `O`s is safe, even far inside.
+- Do the relabelling only after all floods finish.
+
+## Follow-ups
+
+- *Union-Find:* join border cells to a virtual node and keep whatever shares its set.
