@@ -38,3 +38,19 @@ For an interview follow-up ("do it in-place with O(1) extra space in a language 
 **Time complexity:** O(n) — splitting, reversing, and joining are all linear in the length of the string.
 
 **Space complexity:** O(n) — for the list of words and the resulting string.
+
+## Walkthrough
+
+```
+"  hello   world  "
+split()    ["hello", "world"]
+result     "world hello"
+```
+
+## Pitfalls
+
+- `split(" ")` keeps empty strings; `split()` with no argument does not.
+
+## Follow-ups
+
+- *In place on a character array:* reverse everything, then reverse each word (LeetCode 186).
