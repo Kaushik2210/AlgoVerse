@@ -44,3 +44,16 @@ A small but real efficiency bonus: once a trie leaf's word has been found and it
 **Time complexity:** O(m*n*4*3^(L-1)) worst case for the DFS itself (an outer loop over all m*n starting cells, each exploring up to 4 directions initially, then 3 directions thereafter since one direction is where it came from, to depth L = max word length), plus O(sum of word lengths) to build the trie up front — but the trie pruning in practice cuts the search space far below the naive per-word bound.
 
 **Space complexity:** O(sum of word lengths) for the trie, plus O(L) for the recursion stack.
+
+## Walkthrough
+
+For `words = ["oath", "oat"]`, one path `o -> a -> t -> h` finds both: `oat` is recorded at the third letter and the search simply continues to `h`.
+
+## Pitfalls
+
+- Clear `child.word` after recording it, or the same word is reported once per path.
+- Restore the board cell on the way out.
+
+## Follow-ups
+
+- *Why not run Word Search once per word?* That repeats the same prefix walks. The trie searches all words together and drops branches that no longer lead anywhere.
