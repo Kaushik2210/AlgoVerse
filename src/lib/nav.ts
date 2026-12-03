@@ -337,6 +337,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Order tasks so every prerequisite comes first, and detect cycles",
   },
   {
+    slug: "connected-components",
+    title: "Connected Components",
+    href: "/patterns/connected-components",
+    category: "pattern",
+    description: "Union-Find merges groups as connections arrive and answers whether two items are linked",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",

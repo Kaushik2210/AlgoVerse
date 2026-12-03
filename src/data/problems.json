@@ -658,5 +658,43 @@
       "url": "https://leetcode.com/problems/alien-dictionary/",
       "note": "Derive the edges from sorted words, then order them."
     }
+  ],
+  "connected-components": [
+    {
+      "title": "Find if Path Exists in Graph",
+      "difficulty": "Easy",
+      "url": "https://leetcode.com/problems/find-if-path-exists-in-graph/",
+      "note": "The basic connectivity query."
+    },
+    {
+      "title": "Number of Provinces",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/number-of-provinces/",
+      "note": "Count the roots left over."
+    },
+    {
+      "title": "Redundant Connection",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/redundant-connection/",
+      "note": "The first edge whose ends already share a root."
+    },
+    {
+      "title": "Accounts Merge",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/accounts-merge/",
+      "note": "Union accounts that share an email."
+    },
+    {
+      "title": "Most Stones Removed with Same Row or Column",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/",
+      "note": "Answer is stones minus components."
+    },
+    {
+      "title": "Swim in Rising Water",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/swim-in-rising-water/",
+      "note": "Open cells by height until the corners connect."
+    }
   ]
 }
