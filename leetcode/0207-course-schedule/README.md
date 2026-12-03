@@ -34,3 +34,22 @@ Run this DFS from every course that hasn't been visited yet. If any of those sea
 **Time complexity:** O(V + E) — every course and every prerequisite edge is visited once, thanks to the "visited" state short-circuiting repeat work.
 
 **Space complexity:** O(V + E) — the adjacency list plus the recursion stack and state array.
+
+## Walkthrough
+
+`numCourses = 2`, `prerequisites = [[1,0],[0,1]]`
+
+```
+visit 0   state[0] = visiting
+visit 1   state[1] = visiting
+back to 0, still visiting -> cycle -> false
+```
+
+## Pitfalls
+
+- Two states are not enough. Reaching a **finished** node is normal; only a node still on the current path means a cycle.
+- Very long prerequisite chains can exceed Python's recursion limit.
+
+## Follow-ups
+
+- *Return a valid order* (LeetCode 210): append each node when it finishes, or use Kahn's algorithm.
