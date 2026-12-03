@@ -31,3 +31,20 @@ Both steps work entirely in place: the transpose only swaps pairs of cells, and 
 **Time complexity:** O(n^2) — every cell is touched a constant number of times.
 
 **Space complexity:** O(1) — everything happens in place on the input matrix.
+
+## Walkthrough
+
+```
+1 2 3              1 4 7                7 4 1
+4 5 6  transpose   2 5 8  reverse rows  8 5 2
+7 8 9              3 6 9                9 6 3
+```
+
+## Pitfalls
+
+- In the transpose, start `j` at `i + 1`. Looping over the whole matrix swaps everything twice.
+
+## Follow-ups
+
+- *Counter-clockwise:* transpose, then reverse the order of the rows.
+- *180 degrees:* reverse the rows' order, then reverse each row.
