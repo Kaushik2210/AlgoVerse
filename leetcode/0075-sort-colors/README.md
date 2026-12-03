@@ -32,3 +32,22 @@ The loop stops once `mid` passes `high`, at which point everything from `low` to
 **Time complexity:** O(n) — a single pass, `mid` only moves forward (or the window shrinks from the `high` side), so the total number of comparisons is bounded by n.
 
 **Space complexity:** O(1) — sorted in place with three pointers, no extra storage.
+
+## Walkthrough
+
+```
+[2,0,2,1,1,0]
+swap 2 to the end      [0,0,2,1,1,2]
+two zeros settle
+swap 2 to the end      [0,0,1,1,2,2]
+two ones pass          done
+```
+
+## Pitfalls
+
+- After swapping with `high`, do not advance `mid`: the incoming value is unchecked.
+- Loop while `mid <= high`.
+
+## Follow-ups
+
+- *Two passes:* count each colour and overwrite. Simpler, but it does not work when items carry other data.
