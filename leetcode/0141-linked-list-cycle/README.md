@@ -31,7 +31,7 @@ So: move both pointers each iteration (checking that `fast` and `fast.next` aren
 
 **Space complexity:** O(1) — just two pointers, regardless of list length.
 
-## Walkthrough notes: why they meet
+## Why they meet
 
 Once both pointers are inside the cycle, the gap between them shrinks by exactly one node per step (`fast` gains 2, `slow` gains 1). A gap that drops by one cannot skip past zero, so they land on the same node within one lap.
 
