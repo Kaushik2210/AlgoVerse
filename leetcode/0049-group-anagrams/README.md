@@ -32,3 +32,23 @@ The better move is to give every string a "canonical signature" that's identical
 **Time complexity:** O(n * k log k) — n strings, each of average length k, and sorting each one costs O(k log k).
 
 **Space complexity:** O(n * k) — storing all the strings (and their keys) in the hash map.
+
+## Walkthrough
+
+`["eat", "tea", "tan", "ate", "nat", "bat"]`
+
+```
+key "aet" -> ["eat", "tea", "ate"]
+key "ant" -> ["tan", "nat"]
+key "abt" -> ["bat"]
+```
+
+## Pitfalls
+
+- A list cannot be a dictionary key in Python. Join the sorted characters or use a tuple.
+- With a count-based key, keep the counts separated (a tuple, not concatenated digits), or `1,11` and `11,1` collide.
+
+## Follow-ups
+
+- *Strings are very long.* The 26-count key drops the cost to O(n * k).
+- *The input does not fit in memory.* Emit `(key, word)` pairs and group them by key, which is a standard MapReduce job.
