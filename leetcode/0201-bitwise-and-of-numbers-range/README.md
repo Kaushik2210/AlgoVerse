@@ -37,3 +37,21 @@ So the problem reduces to: find the common binary prefix of `left` and `right`, 
 **Time complexity:** O(log(right)) — at most 31 shifts since the numbers fit in a 32-bit signed int.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+`left = 5`, `right = 7`
+
+```
+101, 111    differ -> shift, count 1
+10,  11     differ -> shift, count 2
+1,   1      equal  -> 1 << 2 = 4
+```
+
+## Pitfalls
+
+- ANDing every number in the range is far too slow for wide ranges.
+
+## Follow-ups
+
+- *Another way:* repeat `right &= right - 1` while `right > left`.
