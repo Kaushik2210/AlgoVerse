@@ -45,3 +45,22 @@ This computes each row in O(k) instead of O(k * i), for O(n * k) overall. Roll t
 **Time complexity:** O(n * k).
 
 **Space complexity:** O(k), keeping only the current and previous row.
+
+## Walkthrough
+
+```
+pairs   0  1  2  3
+n = 1   1
+n = 2   1  1
+n = 3   1  2  2  1
+```
+
+Inserting the new largest value adds between `0` and `n - 1` inversions, so each entry is a sliding-window sum of the row above.
+
+## Pitfalls
+
+- Subtraction can go negative before the modulus in C++ or Java. Add the modulus back.
+
+## Follow-ups
+
+- *Maximum possible inversions:* `n(n-1)/2`. A larger `k` has no arrays.
