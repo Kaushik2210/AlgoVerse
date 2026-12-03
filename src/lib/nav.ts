@@ -302,6 +302,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Size-k min-heap merges k sorted lists in O(N log k)",
   },
   {
+    slug: "prefix-sum",
+    title: "Prefix Sum",
+    href: "/patterns/prefix-sum",
+    category: "pattern",
+    description: "Running totals plus a hash map count subarrays by sum in one pass",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",

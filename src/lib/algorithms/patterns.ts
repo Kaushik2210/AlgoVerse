@@ -887,6 +887,52 @@ export function kWayMergeSteps(lists: number[][]): StepSequence<KWayMergeVizStat
   return steps;
 }
 
+// ---------------------------------------------------------------------------
+// Prefix Sum
+// ---------------------------------------------------------------------------
+export function prefixSumSteps(nums: number[], k: number): StepSequence<ArrayVizState> {
+  const arr = [...nums];
+  const steps: StepSequence<ArrayVizState> = [];
+  const totals = [0];
+  let sum = 0;
+  let count = 0;
+
+  steps.push({
+    state: snapshotArr({ array: arr }),
+    narration: `Count subarrays summing to ${k}. The empty prefix (total 0) has been seen once.`,
+    highlightedLine: 2,
+    stats: { sum, count },
+  });
+
+  for (let i = 0; i < arr.length; i++) {
+    sum += arr[i];
+    // every earlier prefix equal to sum - k starts a matching subarray
+    const starts = totals.flatMap((t, start) => (t === sum - k ? [start] : []));
+    count += starts.length;
+    steps.push({
+      state: snapshotArr({
+        array: arr,
+        comparing: [i],
+        range: starts.length ? [starts[starts.length - 1], i] : [0, i],
+      }),
+      narration: starts.length
+        ? `Total is ${sum}. A prefix of ${sum - k} was seen, so indices ${starts[starts.length - 1]}..${i} sum to ${k}.`
+        : `Total is ${sum}. No earlier prefix equals ${sum - k}.`,
+      highlightedLine: 6,
+      stats: { sum, count },
+    });
+    totals.push(sum);
+  }
+
+  steps.push({
+    state: snapshotArr({ array: arr }),
+    narration: `Done: ${count} subarrays sum to ${k}, found in one pass.`,
+    highlightedLine: 9,
+    stats: { count },
+  });
+  return steps;
+}
+
 export const PATTERN_CODE = {
   twoPointers: `function maxArea(heights) {
   let left = 0, right = heights.length - 1;
@@ -1068,5 +1114,15 @@ export const PATTERN_CODE = {
     }
   }
   return merged;
+}`,
+  prefixSum: `function countSubarrays(nums, k) {
+  const seen = new Map([[0, 1]]);
+  let sum = 0, count = 0;
+  for (const x of nums) {
+    sum += x;
+    count += seen.get(sum - k) ?? 0;
+    seen.set(sum, (seen.get(sum) ?? 0) + 1);
+  }
+  return count;
 }`,
 };

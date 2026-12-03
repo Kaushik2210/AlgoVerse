@@ -582,4 +582,38 @@ def merge_k_lists(lists: list[list[int]]) -> list[int]:
     return merged;
 }`,
   },
+  prefixSum: {
+    js: PATTERN_CODE.prefixSum,
+    python: `def count_subarrays(nums: list[int], k: int) -> int:
+    seen = {0: 1}
+    total = count = 0
+    for x in nums:
+        total += x
+        count += seen.get(total - k, 0)
+        seen[total] = seen.get(total, 0) + 1
+    return count`,
+    java: `public class Solution {
+    public static int countSubarrays(int[] nums, int k) {
+        Map<Integer, Integer> seen = new HashMap<>();
+        seen.put(0, 1);
+        int sum = 0, count = 0;
+        for (int x : nums) {
+            sum += x;
+            count += seen.getOrDefault(sum - k, 0);
+            seen.merge(sum, 1, Integer::sum);
+        }
+        return count;
+    }
+}`,
+    cpp: `int countSubarrays(vector<int>& nums, int k) {
+    unordered_map<int, int> seen{{0, 1}};
+    int sum = 0, count = 0;
+    for (int x : nums) {
+        sum += x;
+        if (seen.count(sum - k)) count += seen[sum - k];
+        seen[sum]++;
+    }
+    return count;
+}`,
+  },
 };

@@ -468,5 +468,43 @@
       "url": "https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/",
       "note": "K-way merge with a twist — track the current max alongside the heap's min to shrink the covering range as you go."
     }
+  ],
+  "prefix-sum": [
+    {
+      "title": "Range Sum Query - Immutable",
+      "difficulty": "Easy",
+      "url": "https://leetcode.com/problems/range-sum-query-immutable/",
+      "note": "The plain form: build totals once, answer each query by subtraction."
+    },
+    {
+      "title": "Subarray Sum Equals K",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+      "note": "Prefix totals plus a frequency map, exactly the demo above."
+    },
+    {
+      "title": "Contiguous Array",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/contiguous-array/",
+      "note": "Treat 0 as -1 and look for a repeated total."
+    },
+    {
+      "title": "Product of Array Except Self",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/product-of-array-except-self/",
+      "note": "The same idea with products from both sides."
+    },
+    {
+      "title": "Continuous Subarray Sum",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/continuous-subarray-sum/",
+      "note": "Store totals modulo k instead of the totals themselves."
+    },
+    {
+      "title": "Count of Range Sum",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/count-of-range-sum/",
+      "note": "Prefix totals combined with merge sort or a Fenwick tree."
+    }
   ]
 }
