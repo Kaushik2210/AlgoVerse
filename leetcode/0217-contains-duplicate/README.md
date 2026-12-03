@@ -29,3 +29,23 @@ The fastest approach just needs a way to ask "have I seen this value before?" in
 **Time complexity:** O(n) — one pass, O(1) average-case set lookups and insertions.
 
 **Space complexity:** O(n) — worst case (no duplicates at all) the set ends up holding every element.
+
+## Walkthrough
+
+`nums = [1, 2, 3, 1]`
+
+```
+x=1  not seen  -> {1}
+x=2  not seen  -> {1, 2}
+x=3  not seen  -> {1, 2, 3}
+x=1  seen      -> return true
+```
+
+## Pitfalls
+
+- `len(set(nums)) != len(nums)` is correct and short, but it always processes the whole array. The loop can stop at the first repeat.
+
+## Follow-ups
+
+- *No extra memory allowed.* Sort in place and compare neighbours: O(n log n) time.
+- *Duplicates must be at most `k` indices apart.* Keep only the last `k` values in the set (LeetCode 219).
