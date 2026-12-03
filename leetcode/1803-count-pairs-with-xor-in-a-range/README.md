@@ -37,3 +37,22 @@ Verified against `nums=[1,4,2,7], low=2, high=6` -> 6 and `nums=[9,8,4,2,1], low
 **Time complexity:** O(n * B) where B = 15 is the bit width — each of the n numbers does one O(B) query walk and one O(B) insert walk.
 
 **Space complexity:** O(n * B) for the trie in the worst case (up to one new node per bit per number).
+
+## Walkthrough
+
+Let `nums = [1,1,2,3]` and use the inclusive range `[1,2]`. Query before inserting each number so it only pairs with earlier indices.
+
+```text
+new value    XORs with earlier values    new pairs in range
+1            []                          0
+1            [0]                         0
+2            [3,3]                       0
+3            [2,2,1]                     3
+```
+
+The strict count below 3 is 4, and the strict count below 1 is 1. Their difference is 3. On the final query, both copies of 1 contribute because they are at different indices.
+
+## Common mistakes
+
+- Use `lessThan(high + 1) - lessThan(low)`. Using `lessThan(high)` drops pairs equal to the upper bound.
+- Keep a count at each trie node. Storing only whether a branch exists loses duplicate values and prevents counting a whole subtree at once.
