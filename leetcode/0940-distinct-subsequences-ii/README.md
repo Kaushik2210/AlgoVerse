@@ -50,3 +50,21 @@ After processing every character, `total` holds the count of all distinct non-em
 **Time complexity:** O(n), a single pass over the string with O(1) work (26-letter alphabet) per character.
 
 **Space complexity:** O(1) extra space beyond the input, since `end_with` holds at most 26 entries.
+
+## Walkthrough
+
+Process `s = "aba"`. Track distinct nonempty subsequences by their final character.
+
+```text
+prefix    ending in a            ending in b    total
+a         a                      -              1
+ab        a                      b, ab          3
+aba       a, aa, ba, aba         b, ab          6
+```
+
+The last `a` extends each of `a`, `b`, and `ab`, and also contributes the singleton `a`. That new bucket already contains the old singleton, so replace the old bucket instead of adding to it. The final count is 6.
+
+## Common mistakes
+
+- Replace the old bucket for the current character. Adding the two buckets would count repeated strings more than once.
+- Include one for the singleton when building the new bucket. The running total counts only nonempty subsequences.
