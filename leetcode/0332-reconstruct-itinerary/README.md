@@ -33,3 +33,20 @@ Why post-order works: if a node gets stuck in a dead end that doesn't use every 
 **Time complexity:** O(E log E) — E tickets are pushed onto heaps once, and each pop/push is O(log E).
 
 **Space complexity:** O(E) for the adjacency heaps and the result path.
+
+## Walkthrough
+
+Use tickets `JFK -> KUL`, `JFK -> NRT`, and `NRT -> JFK`. Taking the smallest destination first reaches `KUL` immediately and leaves two unused tickets. The DFS can still start with that edge because it records airports on return.
+
+```text
+First DFS walk      JFK -> KUL
+Remaining walk      JFK -> NRT -> JFK
+Postorder list      KUL, JFK, NRT, JFK
+Reversed result     JFK, NRT, JFK, KUL
+```
+
+The complete itinerary starts with the round trip through `NRT` and takes the dead-end ticket last.
+
+## Pitfall
+
+Two tickets with identical endpoints are still two edges. Keep both in the heap so each can be consumed separately.
