@@ -29,3 +29,20 @@ A faster way: anagram just means "same multiset of characters." So count how man
 **Time complexity:** O(n) — one pass to count, one pass to decrement, both linear in string length.
 
 **Space complexity:** O(1) — the count table has at most 26 entries (lowercase English letters), which is constant regardless of input size.
+
+## Walkthrough
+
+`s = "rat"`, `t = "car"`
+
+```
+count s        r:1  a:1  t:1
+consume 'c'    c was never counted -> not an anagram
+```
+
+## Pitfalls
+
+- Compare lengths first. It is the cheapest rejection, and a hand-rolled decrement loop depends on it.
+
+## Follow-ups
+
+- *Inputs contain Unicode.* Use a hash map instead of a 26-slot array. Space becomes O(k) for k distinct characters, and you may need to normalise combining characters first.
