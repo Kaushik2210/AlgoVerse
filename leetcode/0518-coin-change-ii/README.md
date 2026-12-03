@@ -43,3 +43,21 @@ The answer at the end is `dp[amount]`.
 **Time complexity:** O(len(coins) * amount) — a nested loop over coins and amounts.
 
 **Space complexity:** O(amount) for the 1D DP array.
+
+## Walkthrough
+
+For `amount = 4` and `coins = [1,2]`, each row counts combinations using only the coin types processed so far.
+
+```text
+coin types    amount 0    amount 1    amount 2    amount 3    amount 4
+none                 1           0           0           0           0
+1                    1           1           1           1           1
+1,2                  1           1           2           2           3
+```
+
+While processing coin 2, `dp[4] += dp[2]` adds two combinations. Appending 2 to the two ways to make amount 2 gives `1+1+2` and `2+2`. The existing way `1+1+1+1` makes the final count 3.
+
+## Common mistakes
+
+- Put the coin loop on the outside. Processing amounts first allows different orders of the same coins to count separately.
+- Scan amounts upward within a coin's pass. The updated smaller amount allows the same denomination to be used again.
