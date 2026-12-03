@@ -33,3 +33,20 @@ After sorting, walk through consecutive pairs: if the current meeting's start ti
 **Time complexity:** O(n log n) for the sort; the scan afterward is O(n).
 
 **Space complexity:** O(n) or O(log n) depending on the sort implementation's auxiliary space (O(1) extra if sorting in place with an in-place algorithm).
+
+## Walkthrough
+
+`[[0,30],[5,10],[15,20]]`
+
+```
+sorted by start
+5 < 30  -> overlap -> false
+```
+
+## Pitfalls
+
+- A meeting that starts exactly when another ends is allowed.
+
+## Follow-ups
+
+- *How many rooms are needed?* That is Meeting Rooms II.
