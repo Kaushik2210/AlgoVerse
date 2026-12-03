@@ -30,3 +30,22 @@ An equivalent iterative version does a level-by-level breadth-first traversal, c
 **Time complexity:** O(n) — every node is visited exactly once.
 
 **Space complexity:** O(h) — the recursion stack grows with the tree's height h; O(log n) for a balanced tree, up to O(n) for a completely skewed one.
+
+## Walkthrough
+
+`[3,9,20,null,null,15,7]`
+
+```
+9, 15, 7 are leaves   -> 1 each
+node 20               -> 1 + max(1, 1) = 2
+node 3                -> 1 + max(1, 2) = 3
+```
+
+## Pitfalls
+
+- Depth counts **nodes**, not edges, so a single node has depth 1.
+
+## Follow-ups
+
+- *Minimum depth* (LeetCode 111) is not just `min`: a missing child is not a leaf.
+- *The tree is a very long chain.* Use level-order traversal to avoid overflowing the call stack.
