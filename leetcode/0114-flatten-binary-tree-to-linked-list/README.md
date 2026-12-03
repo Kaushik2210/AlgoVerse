@@ -58,3 +58,21 @@ anything explicitly.
   Morris traversal trick).
 - **Space:** O(1) extra — no recursion stack, no auxiliary list, just pointer
   rewiring.
+
+## Walkthrough
+
+```
+1 has children 2 and 5
+rightmost of the left subtree gets 5 attached
+left subtree moves to the right
+step down and repeat
+```
+
+## Pitfalls
+
+- Set `node.left = None`, or the result is not a list.
+- Attach the old right subtree before overwriting `node.right`.
+
+## Follow-ups
+
+- *Reverse preorder:* recurse right, then left, then link each node to the previously handled one.
