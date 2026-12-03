@@ -30,3 +30,20 @@ The trap is language-specific. In Java and C++, integers are fixed-width (32-bit
 **Time complexity:** O(1) — always exactly 32 iterations, independent of the input value.
 
 **Space complexity:** O(1) — a constant number of integer variables.
+
+## Walkthrough
+
+Shown with 8 bits for readability
+
+```
+input    0000 1011
+output   1101 0000
+```
+
+## Pitfalls
+
+- Always run all 32 rounds. Stopping when `n` becomes zero loses the trailing zeros of the result.
+
+## Follow-ups
+
+- *Called repeatedly:* cache reversed bytes, or swap halves, then bytes, nibbles, pairs and single bits.
