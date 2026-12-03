@@ -37,3 +37,22 @@ Because one direction always guarantees a peak exists in the kept half, this con
 **Time complexity:** O(log n) — binary search halves the search space each step.
 
 **Space complexity:** O(1) — just a few pointers.
+
+## Walkthrough
+
+`[1,2,1,3,5,6,4]`
+
+```
+mid 3    3 < 5   -> left = 4
+mid 5    6 > 4   -> right = 5
+mid 4    5 < 6   -> left = 5     answer 5
+```
+
+## Pitfalls
+
+- Any peak is accepted, not necessarily the highest.
+- `mid + 1` is always valid because `mid < right`.
+
+## Follow-ups
+
+- *2-D peak* (LeetCode 1901): binary search the columns and take each column's maximum.
