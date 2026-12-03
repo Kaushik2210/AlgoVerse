@@ -33,3 +33,22 @@ Since `ways[i]` only ever depends on the two values right before it, there's no 
 **Time complexity:** O(n) — one pass through the string, constant work per position.
 
 **Space complexity:** O(1) — only the last two counts are kept at any time.
+
+## Walkthrough
+
+`s = "226"`
+
+```
+"2"     1 way
+"22"    2 ways   (2 2, 22)
+"226"   3 ways   (2 2 6, 22 6, 2 26)
+```
+
+## Pitfalls
+
+- `0` cannot stand alone: `"10"` has one reading and `"30"` has none.
+- `"06"` is not a valid code for 6.
+
+## Follow-ups
+
+- *`*` matches any digit 1 to 9* (LeetCode 639): the same recurrence with multipliers, taken modulo 10^9 + 7.
