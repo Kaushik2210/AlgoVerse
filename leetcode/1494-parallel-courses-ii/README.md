@@ -47,3 +47,20 @@ The answer is `dp[(1 << n) - 1]`, the minimum semesters to reach the state where
 **Time complexity:** O(2^n * n) to identify available courses per mask, plus O(3^n) in the worst case for the submask enumeration across all masks (each element independently is in a mask, out of it and in the submask being enumerated, or out of the submask — a standard bound for total submask-of-submask work) — well within reach for n <= 15.
 
 **Space complexity:** O(2^n) for the dp array.
+
+## Walkthrough
+
+There are five courses, a semester limit of 2, and prerequisites `3 -> 4 -> 5`. At the start, courses 1, 2, and 3 are all available.
+
+```text
+first choice    semester 1    semester 2    semester 3    semester 4
+delay chain     1,2           3             4             5
+start chain     1,3           2,4           5             -
+```
+
+The DP tries each eligible semester subset from the empty completed mask. Taking 3 immediately opens the next course in the chain a semester earlier. Three semesters are optimal because the chain requires three separate terms.
+
+## Common mistakes
+
+- Determine availability using the mask at the start of the semester. A prerequisite completed this term unlocks its dependent course next term.
+- Explore the choice of available courses when their count exceeds the limit. Taking the first `k` by number can waste a semester.
