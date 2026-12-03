@@ -35,3 +35,21 @@ Doing gravity first and rotation second (rather than trying to rotate and then h
 **Time complexity:** O(m * n) — one pass to settle stones, one pass to remap every cell into the rotated grid.
 
 **Space complexity:** O(m * n) for the settled copy and the rotated output.
+
+## Walkthrough
+
+```
+row            #  .  *  .
+after falling  .  #  *  .
+```
+
+Apply gravity along each row first, then rotate 90 degrees clockwise.
+
+## Pitfalls
+
+- An obstacle resets the landing position to the cell on its left.
+- The rotated box is `n x m`.
+
+## Follow-ups
+
+- *Rotate first:* then let stones fall down each column. The result is the same.
