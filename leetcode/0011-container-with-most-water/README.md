@@ -34,3 +34,25 @@ So: compute the area for the current pair, record the best seen so far, then mov
 **Time complexity:** O(n) — the two pointers together traverse the array once.
 
 **Space complexity:** O(1) — just a couple of pointers and a running maximum.
+
+## Walkthrough
+
+`height = [1,8,6,2,5,4,8,3,7]`
+
+```
+left  right  heights  area  move
+0     8      1, 7       8   left (shorter)
+1     8      8, 7      49   right
+1     7      8, 3      18   right
+1     6      8, 8      40   either
+...                          best stays 49
+```
+
+## Pitfalls
+
+- Area uses the **shorter** line. Using the taller one overstates every pair.
+- Moving the taller pointer can skip the optimal pair, because the width shrinks while the limit cannot rise.
+
+## Follow-ups
+
+- *How is this different from Trapping Rain Water?* Here you pick two walls and ignore the bars between them. There, every bar in between takes up space and holds its own water.
