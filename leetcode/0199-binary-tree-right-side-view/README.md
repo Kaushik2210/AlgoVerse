@@ -37,3 +37,21 @@ Equivalently, this can be done with a right-first DFS: recurse into the right ch
 **Time complexity:** O(n) — every node is visited exactly once.
 
 **Space complexity:** O(n) for the BFS queue in the worst case (a wide tree, e.g. a complete tree's last level holds about n/2 nodes).
+
+## Walkthrough
+
+`[1,2,3,null,5,null,4]`
+
+```
+level [1]      see 1
+level [2,3]    see 3
+level [5,4]    see 4
+```
+
+## Pitfalls
+
+- Following only right children fails when the left subtree is deeper.
+
+## Follow-ups
+
+- *Depth-first:* visit right before left and record the first node at each new depth.
