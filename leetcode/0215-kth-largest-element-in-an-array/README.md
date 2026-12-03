@@ -35,3 +35,24 @@ This is more efficient than a full sort because the heap never grows past size `
 **Time complexity:** O(n log k) — n pushes/pops, each O(log k) since the heap is capped at size k.
 
 **Space complexity:** O(k) — the heap never holds more than k elements.
+
+## Walkthrough
+
+`[3,2,1,5,6,4]`, `k = 2`
+
+```
+read 3, 2   heap {2,3}
+read 1      push then drop 1   {2,3}
+read 5      drop 2             {3,5}
+read 6      drop 3             {5,6}
+read 4      drop 4             {5,6}  -> answer 5
+```
+
+## Pitfalls
+
+- Duplicates count separately: this is the k-th largest element, not the k-th distinct value.
+
+## Follow-ups
+
+- *Faster on average:* quickselect with a random pivot is O(n), with an O(n^2) worst case.
+- *Streaming input* (LeetCode 703): keep this same heap between calls.
