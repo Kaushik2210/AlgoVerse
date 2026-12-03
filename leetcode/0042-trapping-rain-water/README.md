@@ -36,3 +36,23 @@ The key realization: how much water sits *above* any single bar depends only on 
 **Time complexity:** O(n) — a single pass with two pointers.
 
 **Space complexity:** O(1) — just a few running variables, no auxiliary arrays.
+
+## Walkthrough
+
+`height = [4,2,0,3,2,5]`. The left wall (4) stays lower than the right wall (5), so the left pointer does all the work.
+
+```
+bar      2   0   3   2   5
+leftMax  4   4   4   4   5
+water    2   4   1   2   0   -> total 9
+```
+
+## Pitfalls
+
+- Update the running max **before** adding water, so the amount can never be negative.
+- Always advance the side with the smaller max. Only that side's water level is already certain.
+
+## Follow-ups
+
+- *Solve it with a stack.* A decreasing stack fills water one horizontal layer at a time.
+- *The map is 2-D* (LeetCode 407): flood inward from the border with a min-heap.
