@@ -31,3 +31,21 @@ The construction rule is already a direct recursive definition — find the maxi
 **Time complexity:** O(n^2) in the worst case — a strictly increasing or decreasing array makes every recursive call scan a range that's only one shorter than the last, giving the same skewed-recursion pattern as an unbalanced binary search tree build.
 
 **Space complexity:** O(n) for the recursion stack in the worst (skewed) case, plus O(n) for the output tree itself.
+
+## Walkthrough
+
+`[3,2,1,6,0,5]`
+
+```
+root 6      left [3,2,1]    right [0,5]
+left        root 3, then 2, then 1 down the right
+right       root 5 with left child 0
+```
+
+## Pitfalls
+
+- A sorted input produces a chain and O(n^2) time.
+
+## Follow-ups
+
+- *O(n):* keep a decreasing stack. Smaller values popped become the new node's left child, and the new node becomes the right child of whatever remains.
