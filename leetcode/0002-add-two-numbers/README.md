@@ -37,3 +37,22 @@ So just simulate grade-school addition. Walk both lists at the same time, adding
 **Time complexity:** O(max(n, m)) — where n and m are the lengths of the two lists; every digit position is visited once.
 
 **Space complexity:** O(max(n, m)) — for the output list (not counting the output, this is O(1) extra space).
+
+## Walkthrough
+
+`2,4,3` + `5,6,4` (342 + 465)
+
+```
+2 + 5       = 7    carry 0
+4 + 6       = 10   write 0, carry 1
+3 + 4 + 1   = 8    result 7,0,8
+```
+
+## Pitfalls
+
+- Keep looping while a carry remains: `5 + 5` needs a second node.
+- Converting to integers fails for very long lists in fixed-width languages.
+
+## Follow-ups
+
+- *Digits stored most significant first* (LeetCode 445): use stacks, or reverse the lists.
