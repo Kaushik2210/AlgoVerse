@@ -39,3 +39,20 @@ Popping the globally lowest boundary cell first guarantees that by the time any 
 **Time complexity:** O(m * n * log(m * n)), since every cell is pushed and popped from the heap exactly once.
 
 **Space complexity:** O(m * n) for the visited grid and the heap.
+
+## Walkthrough
+
+The two interior cells have heights 0 and 1. Most of the border is 5, with an outlet of height 3.
+
+```text
+5  3  5  5
+5  0  1  5
+5  5  5  5
+```
+
+The heap first expands the border cell of height 3 at `(0,1)`. Its neighbor `(1,1)` holds `3 - 0 = 3` units and goes into the heap with effective height 3. Expanding that entry reaches `(1,2)`, which holds `3 - 1 = 2` units. The total is 5.
+
+## Common mistakes
+
+- Push a filled cell with its effective height. Pushing the original height 0 would incorrectly give the second interior cell an outlet at height 0.
+- Seed all four borders. A low outlet on any side can determine the water level well inside the grid.
