@@ -31,3 +31,24 @@ The one trap is division: Python's `//` floors toward negative infinity, but the
 **Time complexity:** O(n) — each token is processed once with O(1) stack operations.
 
 **Space complexity:** O(n) — the stack holds up to roughly n/2 operands in the worst case.
+
+## Walkthrough
+
+`["4","13","5","/","+"]`
+
+```
+4    stack: 4
+13   stack: 4 13
+5    stack: 4 13 5
+/    13 / 5 = 2    stack: 4 2
++    4 + 2 = 6     stack: 6
+```
+
+## Pitfalls
+
+- The **first** pop is the right-hand operand. Swapping them breaks `-` and `/`.
+- Python's `//` rounds down, so `6 // -132` is `-1`. The problem wants truncation toward zero, which gives `0`.
+
+## Follow-ups
+
+- *Convert normal infix notation to this form.* That is the shunting-yard algorithm: one stack for operators, ordered by precedence.
