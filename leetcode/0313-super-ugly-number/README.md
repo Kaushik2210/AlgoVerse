@@ -34,3 +34,22 @@ Repeat until `n` numbers have been generated. With `k` primes, each step scans a
 **Time complexity:** O(n * k) — n numbers generated, each requiring an O(k) scan over all primes' pointers.
 
 **Space complexity:** O(n + k) for the generated list and the pointer array.
+
+## Walkthrough
+
+`primes = [2,7,13,19]`
+
+```
+sequence    candidates                 next
+[1]         2, 7, 13, 19               2
+[1,2]       4, 7, 13, 19               4
+[1,2,4]     8, 7, 13, 19               7
+```
+
+## Pitfalls
+
+- Advance **all** pointers that produced the minimum. `14 = 2 * 7` would otherwise appear twice.
+
+## Follow-ups
+
+- *Many primes:* keep candidates in a min-heap to replace the O(k) scan with O(log k).
