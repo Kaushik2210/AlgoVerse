@@ -41,3 +41,23 @@ An alternative with the same complexity is divide-and-conquer pairwise merging (
 **Time complexity:** O(N log k) — where N is the total number of nodes across all lists and k is the number of lists; every node is pushed/popped from a heap of size at most k.
 
 **Space complexity:** O(k) — for the heap (not counting the output list).
+
+## Walkthrough
+
+`[[1,4,5],[1,3,4],[2,6]]` (heap shown as values)
+
+```
+heap {1,1,2}   pop 1, push 4
+heap {1,2,4}   pop 1, push 3
+heap {2,3,4}   pop 2, push 6
+heap {3,4,6}   pop 3, push 4   ... and so on
+```
+
+## Pitfalls
+
+- In Python, equal values would force a comparison between nodes and raise `TypeError`. The counter breaks the tie.
+- Skip empty lists when seeding the heap.
+
+## Follow-ups
+
+- *No heap.* Merge pairs of lists in rounds for the same O(N log k) time with O(1) extra space.
