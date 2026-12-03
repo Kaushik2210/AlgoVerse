@@ -32,3 +32,23 @@ This works because by the time you reach the second half of a valid pair, the fi
 **Time complexity:** O(n) — each element is visited once, and hash map lookups/inserts are O(1) on average.
 
 **Space complexity:** O(n) — in the worst case you store almost every element in the map before finding the match.
+
+## Walkthrough
+
+`nums = [3, 2, 4]`, `target = 6`
+
+```
+i=0  x=3  need 3  seen={}           miss, store 3 -> 0
+i=1  x=2  need 4  seen={3:0}        miss, store 2 -> 1
+i=2  x=4  need 2  seen={3:0, 2:1}   hit -> [1, 2]
+```
+
+## Pitfalls
+
+- Check the map **before** inserting `x`. Insert first and `3` pairs with itself, returning `[0, 0]` here.
+- Duplicates are fine: in `[3, 3]` the second `3` finds the first one before overwriting anything.
+
+## Follow-ups
+
+- *The array is already sorted.* Use two pointers from both ends for O(1) extra space (LeetCode 167).
+- *Return every unique pair, not just one.* Sort, then use two pointers and skip repeated values.
