@@ -31,3 +31,24 @@ Unlike Combination Sum, there's no target to check against and no reuse of eleme
 **Time complexity:** O(n * 2^n) — there are 2^n subsets, and copying each one into the result costs up to O(n).
 
 **Space complexity:** O(n) for the recursion depth and the `path` buffer, not counting the space needed for the output itself.
+
+## Walkthrough
+
+`[1,2,3]`, in the order results are recorded
+
+```
+[]
+├─ [1] ─ [1,2] ─ [1,2,3]
+│      └ [1,3]
+├─ [2] ─ [2,3]
+└─ [3]
+```
+
+## Pitfalls
+
+- Append a **copy** (`path[:]`). Appending `path` itself leaves a list of references that all end up empty.
+
+## Follow-ups
+
+- *Input has duplicates* (LeetCode 90): sort, then skip a value equal to its left neighbour at the same depth.
+- *Use bits:* every number from `0` to `2^n - 1` describes one subset.
