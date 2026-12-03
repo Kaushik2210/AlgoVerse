@@ -44,3 +44,22 @@ For `findMedian`: if the max-heap has one more element, return its top. Otherwis
 **Time complexity:** O(log n) per `addNum` (heap push/pop), O(1) per `findMedian`.
 
 **Space complexity:** O(n) to store every number seen across the two heaps.
+
+## Walkthrough
+
+```
+add   small (max-heap)  large (min-heap)  median
+5     {5}               {}                5
+2     {2}               {5}               3.5
+8     {5, 2}            {8}               5
+```
+
+## Pitfalls
+
+- Push through one heap into the other before rebalancing. That keeps every value in `small` no larger than every value in `large`.
+- Python only has a min-heap, so negate values on the way in **and** out.
+
+## Follow-ups
+
+- *All numbers are between 0 and 100.* A count array gives O(1) inserts.
+- *Median of a sliding window* (LeetCode 480): add lazy deletion to the same two heaps.
