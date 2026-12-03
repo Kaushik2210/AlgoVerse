@@ -37,3 +37,22 @@ A one-pass trick does it with two pointers kept `n` apart. Start a `dummy` node 
 **Time complexity:** O(L) — a single pass over the list, where L is its length.
 
 **Space complexity:** O(1) — only a couple of pointers, no extra structures.
+
+## Walkthrough
+
+`1,2,3,4,5`, `n = 2`, with `D` as the dummy
+
+```
+advance fast n + 1 = 3 steps   slow = D, fast = 3
+move both until fast is None   slow = 3
+slow.next = slow.next.next     1,2,3,5
+```
+
+## Pitfalls
+
+- Start both pointers at the dummy. Removing the head (`n` equals the length) then needs no special case.
+- The gap is `n + 1`, so that `slow` stops **before** the node to delete.
+
+## Follow-ups
+
+- *`n` may be larger than the list.* Check for `None` while advancing `fast`.
