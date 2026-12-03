@@ -37,3 +37,21 @@ Because this only needs one direction at each step, it can be done iteratively w
 **Time complexity:** O(h) where h is the tree height — O(log n) for a balanced BST, O(n) worst case for a completely skewed one.
 
 **Space complexity:** O(1) — the iterative walk uses no extra data structures.
+
+## Walkthrough
+
+Root 6 with `p = 2`, `q = 8`
+
+```
+2 < 6 < 8   the values split here -> answer 6
+```
+
+For `p = 2`, `q = 4`: go left to 2, which is `p` itself.
+
+## Pitfalls
+
+- A node can be its own ancestor.
+
+## Follow-ups
+
+- *Not a BST* (LeetCode 236): search both subtrees.
