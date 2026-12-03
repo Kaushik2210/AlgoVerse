@@ -37,3 +37,24 @@ Walk through the sorted array with an index `i` for the first number. For each `
 **Time complexity:** O(n^2) — sorting costs O(n log n), then for each of the n choices of `i`, the two-pointer scan is O(n), and n^2 dominates.
 
 **Space complexity:** O(log n) to O(n) for the sort itself (depends on the language's sort implementation); output space aside, no extra data structures are needed for the search.
+
+## Walkthrough
+
+`[-1,0,1,2,-1,-4]` sorts to `[-4,-1,-1,0,1,2]`
+
+```
+fix -4   no pair sums to 4
+fix -1   (-1, 2) hit, then (0, 1) hit
+fix -1   same value as before -> skip
+fix  0   1 + 2 > 0, no hit
+```
+
+## Pitfalls
+
+- Skip a repeated first value with `nums[i] == nums[i-1]`, not `nums[i+1]`. Looking forward would lose `[-1,-1,2]`.
+- After a hit, move **both** pointers before skipping duplicates.
+
+## Follow-ups
+
+- *Closest sum to a target* (LeetCode 16): same loop, track the smallest difference.
+- *4Sum or kSum:* fix one more value per level and recurse down to the two-pointer base case, giving O(n^(k-1)).
