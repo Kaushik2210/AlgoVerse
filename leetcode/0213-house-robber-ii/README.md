@@ -38,3 +38,21 @@ Any valid robbery plan either excludes house 0 or excludes the last house (it ca
 **Time complexity:** O(n) — two linear passes over sub-arrays of size roughly n, each O(n).
 
 **Space complexity:** O(1) — the linear House Robber DP only needs two running variables, no arrays.
+
+## Walkthrough
+
+`[2,3,2]`
+
+```
+drop the last house    [2,3]  -> 3
+drop the first house   [3,2]  -> 3
+answer 3 (not 4: the two 2s are neighbours)
+```
+
+## Pitfalls
+
+- Handle a single house first, since both slices would be empty.
+
+## Follow-ups
+
+- *Why two runs are enough:* no valid plan uses both the first and last house, so every plan fits inside one of the two slices.
