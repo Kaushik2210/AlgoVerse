@@ -33,3 +33,20 @@ This greedy approach works because we don't care *how* we reach a farther index,
 **Time complexity:** O(n) — a single left-to-right pass.
 
 **Space complexity:** O(1) — just one running variable.
+
+## Walkthrough
+
+`[3,2,1,0,4]`
+
+```
+index      0  1  2  3  4
+farthest   3  3  3  3  stop: index 4 > 3
+```
+
+## Pitfalls
+
+- Check `i > farthest` **before** extending the reach.
+
+## Follow-ups
+
+- *Fewest jumps* (LeetCode 45): treat each jump's reach as one level, like a breadth-first search.
