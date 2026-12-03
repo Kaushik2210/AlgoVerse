@@ -32,3 +32,21 @@ Then it's three pointer assignments: point `before.next` at the head of `list2`,
 **Time complexity:** O(a + len(list2)) — walking to the splice points in `list1` plus walking to the end of `list2`; independent of `list1`'s total length beyond that.
 
 **Space complexity:** O(1) — everything is done in place by relinking existing nodes.
+
+## Walkthrough
+
+`list1 = 0..5`, `a = 3`, `b = 4`, `list2 = x, y, z`
+
+```
+before = node 2      after = node 5
+result   0 1 2 x y z 5
+```
+
+## Pitfalls
+
+- `before` takes `a - 1` steps and `after` takes a further `b - a + 2`. Check both with a one-node removal (`a == b`).
+- Find the tail of `list2` before linking it to `after`.
+
+## Follow-ups
+
+- *Removed nodes in C++:* free them if the caller no longer owns them.
