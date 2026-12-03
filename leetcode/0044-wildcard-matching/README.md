@@ -51,3 +51,21 @@ The key insight distinguishing this from problem 10 (Regular Expression Matching
 **Time complexity:** O(m * n) where m = len(s), n = len(p).
 
 **Space complexity:** O(m * n) for the table (rollable to O(n) with a 1D array, updated left to right, since each cell only depends on the row above and the current row's previous column).
+
+## Walkthrough
+
+Match `s = "abc"` against `p = "a*c"`. Rows are text prefixes and columns are pattern prefixes.
+
+```text
+       ""    a    a*   a*c
+""      T    F     F     F
+"a"     F    T     T     F
+"ab"    F    F     T     F
+"abc"   F    F     T     T
+```
+
+At `("a", "a*")`, the star can consume zero characters, so copy the cell to the left. At `("ab", "a*")`, copy the cell above because the same star now consumes the `b`. The final `c` consumes exactly one character, so the bottom-right cell reads diagonally from `("ab", "a*")`.
+
+## Pitfall
+
+An empty text can match `"*"` or `"**"`, but it cannot match `"a*"`. The leading literal still needs a character.
