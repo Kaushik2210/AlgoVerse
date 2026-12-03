@@ -28,3 +28,21 @@ Every node gets visited and cloned exactly once because the map lookup short-cir
 **Time complexity:** O(V + E) — each node is visited once and each edge is traversed once (from each endpoint).
 
 **Space complexity:** O(V) for the hashmap and the recursion stack.
+
+## Walkthrough
+
+Two nodes joined to each other, `1 <-> 2`
+
+```
+clone 1, store it
+  clone 2, store it
+    neighbour 1 is already stored -> reuse that copy
+```
+
+## Pitfalls
+
+- Store the copy **before** visiting its neighbours, or a cycle recurses forever.
+
+## Follow-ups
+
+- *Copy a linked list with random pointers* (LeetCode 138) uses the same old-to-new map.
