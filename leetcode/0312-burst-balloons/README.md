@@ -34,3 +34,20 @@ So pad `nums` with a 1 on each end (to represent the implicit boundary value whe
 **Time complexity:** O(n^3) — O(n^2) intervals, each trying O(n) choices of last-burst balloon.
 
 **Space complexity:** O(n^2) for the dp table.
+
+## Walkthrough
+
+For `nums = [2, 3, 4]`, pad with virtual boundaries to get `[1, 2, 3, 4, 1]`. Compare the three possibilities for the final burst in the full interval.
+
+```text
+last balloon    best coins before it    final burst    total
+2               32                     1*2*1           34
+3               18                     1*3*1           21
+4               32                     1*4*1           36
+```
+
+The best order is `3, 2, 4`. Bursting 3 earns `2*3*4 = 24`. Then 2 earns `1*2*4 = 8`, and 4 earns `1*4*1 = 4`. In the subproblem that removes 2 and 3, balloon 4 is still present and serves as the right boundary.
+
+## Pitfall
+
+The interval boundaries stay in place while you solve the interior. If you include a boundary among the burst candidates, the two subproblems no longer have fixed neighbors.
