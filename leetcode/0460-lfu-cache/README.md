@@ -52,3 +52,23 @@ Both operations only ever touch a constant number of hashmap/ordered-dict entrie
 **Time complexity:** O(1) for both `get` and `put`.
 
 **Space complexity:** O(capacity) for the three maps combined.
+
+## Walkthrough
+
+Start with capacity 2. Each bucket below lists keys from least recently used to most recently used.
+
+```text
+operation     returned    frequency 1    frequency 2    min_freq
+put(1, 10)                [1]            []              1
+put(2, 20)                [1, 2]         []              1
+get(1)        10          [2]            [1]             1
+get(2)        20          []             [1, 2]          2
+put(3, 30)                [3]            [2]             1
+```
+
+Keys 1 and 2 are tied at frequency 2 when the cache needs space. Key 1 reached that bucket first and is its least recently used member. The insertion evicts key 1, so `get(1)` now returns `-1`.
+
+## Common mistakes
+
+- Apply recency within the lowest-frequency bucket. A more recent key with fewer accesses can still be evicted first.
+- Treat `put` on an existing key as an access. Update the value and bump its frequency without evicting another key.
