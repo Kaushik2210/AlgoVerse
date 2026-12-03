@@ -39,3 +39,21 @@ Always binary searching over the smaller array keeps `O(log(min(m, n)))`, which 
 **Time complexity:** O(log(min(m, n))) — binary search over the smaller array's partition point.
 
 **Space complexity:** O(1) — no merged array is ever built.
+
+## Walkthrough
+
+`[1,3]` and `[2]`; the shorter array `[2]` is searched, and the left half needs 2 items
+
+```
+take 0 from [2], 2 from [1,3]   3 > 2  -> take more from [2]
+take 1 from [2], 1 from [1,3]   valid  -> median = max(2, 1) = 2
+```
+
+## Pitfalls
+
+- Binary search the **shorter** array, so the other cut never goes out of range.
+- Use infinities for cuts at either end.
+
+## Follow-ups
+
+- *K-th smallest of two sorted arrays:* the same partition with the left size set to `k`.
