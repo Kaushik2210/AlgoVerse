@@ -644,4 +644,78 @@ def merge_k_lists(lists: list[list[int]]) -> list[int]:
     return true;
 }`,
   },
+  gridTraversal: {
+    js: PATTERN_CODE.gridTraversal,
+    python: `def count_islands(grid: list[list[int]]) -> int:
+    rows, cols = len(grid), len(grid[0])
+    seen = set()
+    islands = 0
+    for r in range(rows):
+        for c in range(cols):
+            if not grid[r][c] or (r, c) in seen:
+                continue
+            islands += 1
+            stack = [(r, c)]
+            seen.add((r, c))
+            while stack:
+                y, x = stack.pop()
+                for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                    if 0 <= ny < rows and 0 <= nx < cols and grid[ny][nx] and (ny, nx) not in seen:
+                        seen.add((ny, nx))
+                        stack.append((ny, nx))
+    return islands`,
+    java: `public class Solution {
+    public static int countIslands(int[][] grid) {
+        int rows = grid.length, cols = grid[0].length, islands = 0;
+        boolean[][] seen = new boolean[rows][cols];
+        int[][] moves = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                if (grid[r][c] == 0 || seen[r][c]) continue;
+                islands++;
+                Deque<int[]> stack = new ArrayDeque<>();
+                stack.push(new int[]{r, c});
+                seen[r][c] = true;
+                while (!stack.isEmpty()) {
+                    int[] cell = stack.pop();
+                    for (int[] m : moves) {
+                        int y = cell[0] + m[0], x = cell[1] + m[1];
+                        if (y >= 0 && y < rows && x >= 0 && x < cols && grid[y][x] == 1 && !seen[y][x]) {
+                            seen[y][x] = true;
+                            stack.push(new int[]{y, x});
+                        }
+                    }
+                }
+            }
+        }
+        return islands;
+    }
+}`,
+    cpp: `int countIslands(vector<vector<int>>& grid) {
+    int rows = grid.size(), cols = grid[0].size(), islands = 0;
+    vector<vector<bool>> seen(rows, vector<bool>(cols, false));
+    int moves[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+    for (int r = 0; r < rows; r++) {
+        for (int c = 0; c < cols; c++) {
+            if (!grid[r][c] || seen[r][c]) continue;
+            islands++;
+            stack<pair<int, int>> cells;
+            cells.push({r, c});
+            seen[r][c] = true;
+            while (!cells.empty()) {
+                auto [y, x] = cells.top();
+                cells.pop();
+                for (auto& m : moves) {
+                    int ny = y + m[0], nx = x + m[1];
+                    if (ny >= 0 && ny < rows && nx >= 0 && nx < cols && grid[ny][nx] && !seen[ny][nx]) {
+                        seen[ny][nx] = true;
+                        cells.push({ny, nx});
+                    }
+                }
+            }
+        }
+    }
+    return islands;
+}`,
+  },
 };

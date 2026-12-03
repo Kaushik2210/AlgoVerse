@@ -316,6 +316,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Take the locally best choice when an exchange argument proves it is safe",
   },
   {
+    slug: "grid-traversal",
+    title: "Grid Traversal",
+    href: "/patterns/grid-traversal",
+    category: "pattern",
+    description: "Treat a matrix as a graph and flood fill connected regions",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",

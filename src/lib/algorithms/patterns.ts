@@ -5,6 +5,13 @@ import type { LinkedListVizState, LinkedListNode } from "./linkedList";
 import type { StackVizState } from "./stack";
 import type { HeapVizState } from "./heap";
 
+export interface GridVizState {
+  grid: number[][];
+  /** island number per cell, 0 while unvisited */
+  labels: number[][];
+  active?: [number, number];
+}
+
 function snapshotArr(state: ArrayVizState): ArrayVizState {
   return { ...state, array: [...state.array] };
 }
@@ -977,6 +984,50 @@ export function greedySteps(nums: number[]): StepSequence<ArrayVizState> {
   return steps;
 }
 
+// ---------------------------------------------------------------------------
+// Grid Traversal
+// ---------------------------------------------------------------------------
+export function gridTraversalSteps(grid: number[][]): StepSequence<GridVizState> {
+  const rows = grid.length;
+  const cols = grid[0].length;
+  const labels = grid.map((row) => row.map(() => 0));
+  const steps: StepSequence<GridVizState> = [];
+  let islands = 0;
+
+  const push = (narration: string, highlightedLine: number, active?: [number, number]) =>
+    steps.push({
+      state: { grid, labels: labels.map((row) => [...row]), active },
+      narration,
+      highlightedLine,
+      stats: { islands },
+    });
+
+  push("Scan the grid row by row. 1 is land, 0 is water.", 4);
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      if (!grid[r][c] || labels[r][c]) continue;
+      islands++;
+      labels[r][c] = islands;
+      push(`Unvisited land at (${r}, ${c}): island ${islands} starts here.`, 8, [r, c]);
+      const stack: [number, number][] = [[r, c]];
+      while (stack.length) {
+        const [y, x] = stack.pop()!;
+        for (const [ny, nx] of [[y + 1, x], [y - 1, x], [y, x + 1], [y, x - 1]]) {
+          if (grid[ny]?.[nx] && !labels[ny][nx]) {
+            labels[ny][nx] = islands;
+            stack.push([ny, nx]);
+            push(`(${ny}, ${nx}) touches (${y}, ${x}), so it joins island ${islands}.`, 15, [ny, nx]);
+          }
+        }
+      }
+    }
+  }
+
+  push(`Scan complete: ${islands} islands.`, 22);
+  return steps;
+}
+
 export const PATTERN_CODE = {
   twoPointers: `function maxArea(heights) {
   let left = 0, right = heights.length - 1;
@@ -1176,5 +1227,28 @@ export const PATTERN_CODE = {
     farthest = Math.max(farthest, i + nums[i]);
   }
   return true;
+}`,
+  gridTraversal: `function countIslands(grid) {
+  const rows = grid.length, cols = grid[0].length;
+  const seen = new Set();
+  let islands = 0;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      if (!grid[r][c] || seen.has(r * cols + c)) continue;
+      islands++;
+      const stack = [[r, c]];
+      seen.add(r * cols + c);
+      while (stack.length) {
+        const [y, x] = stack.pop();
+        for (const [ny, nx] of [[y + 1, x], [y - 1, x], [y, x + 1], [y, x - 1]]) {
+          if (grid[ny]?.[nx] && !seen.has(ny * cols + nx)) {
+            seen.add(ny * cols + nx);
+            stack.push([ny, nx]);
+          }
+        }
+      }
+    }
+  }
+  return islands;
 }`,
 };
