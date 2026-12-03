@@ -39,3 +39,22 @@ The key insight is that both pointers only ever move forward — each character 
 **Time complexity:** O(|s| + |t|) — building the need-count is O(|t|), and each pointer sweeps across `s` at most once.
 
 **Space complexity:** O(|t|) — for the character count maps (bounded by the alphabet size, 52 letters, so effectively O(1) in practice).
+
+## Walkthrough
+
+`s = "ADOBECODEBANC"`, `t = "ABC"`
+
+```
+first valid window   "ADOBEC"   length 6
+next after shrink    "CODEBA"   length 6
+next after shrink    "BANC"     length 4  -> answer
+```
+
+## Pitfalls
+
+- Count duplicates: `t = "aa"` needs two `a`s, so a set of required letters is not enough.
+- Increase `formed` only when a count **reaches** the requirement, not every time it goes past it.
+
+## Follow-ups
+
+- *`s` is huge and mostly irrelevant characters.* First filter it to `(index, char)` pairs for characters in `t`, then slide over those.
