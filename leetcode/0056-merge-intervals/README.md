@@ -34,3 +34,22 @@ Because everything is sorted by start, once you've moved past an interval you'll
 **Time complexity:** O(n log n) — dominated by the sort; the single pass after that is O(n).
 
 **Space complexity:** O(n) for the output (or O(log n) extra if you don't count the output and just consider the sort's space).
+
+## Walkthrough
+
+`[[1,3],[2,6],[8,10],[15,18]]`
+
+```
+start with [1,3]
+[2,6]    2 <= 3   extend to [1,6]
+[8,10]   8 > 6    new interval
+[15,18]  15 > 10  new interval
+```
+
+## Pitfalls
+
+- Extend with `max(last_end, end)`. A nested interval such as `[2,3]` inside `[1,6]` must not shrink it.
+
+## Follow-ups
+
+- *Intersect two sorted interval lists* (LeetCode 986): two pointers, advancing whichever ends first.
