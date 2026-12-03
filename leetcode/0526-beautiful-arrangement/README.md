@@ -29,3 +29,21 @@ Fill positions 1, 2, ..., n one at a time. At position `pos`, try every unused n
 **Time complexity:** Bounded above by O(n!) in the absolute worst case, but the divisibility pruning makes the actual explored search tree far smaller in practice — well within range for n <= 15.
 
 **Space complexity:** O(n) for the recursion depth and the `used` array.
+
+## Walkthrough
+
+`n = 3`
+
+```
+valid     [1,2,3]  [2,1,3]  [3,2,1]
+count 3
+```
+
+## Pitfalls
+
+- Positions start at 1, not 0.
+- Check divisibility before recursing, so dead branches are never explored.
+
+## Follow-ups
+
+- *Memoise:* the position is implied by how many numbers are used, so a bitmask is the whole state: O(n * 2^n).
