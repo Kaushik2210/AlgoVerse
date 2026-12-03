@@ -330,6 +330,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Binary search the range of possible answers using a yes/no feasibility check",
   },
   {
+    slug: "dependency-ordering",
+    title: "Topological Ordering",
+    href: "/patterns/dependency-ordering",
+    category: "pattern",
+    description: "Order tasks so every prerequisite comes first, and detect cycles",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",

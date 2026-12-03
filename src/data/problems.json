@@ -620,5 +620,43 @@
       "url": "https://leetcode.com/problems/find-k-th-smallest-pair-distance/",
       "note": "Count pairs within a distance to test each guess."
     }
+  ],
+  "dependency-ordering": [
+    {
+      "title": "Course Schedule",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/course-schedule/",
+      "note": "Can everything be finished? Look for a cycle."
+    },
+    {
+      "title": "Course Schedule II",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/course-schedule-ii/",
+      "note": "Return one valid order."
+    },
+    {
+      "title": "Minimum Height Trees",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/minimum-height-trees/",
+      "note": "Peel leaves layer by layer, the same queue idea on a tree."
+    },
+    {
+      "title": "Find All Possible Recipes from Given Supplies",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/",
+      "note": "Ingredients are prerequisites."
+    },
+    {
+      "title": "Parallel Courses III",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/parallel-courses-iii/",
+      "note": "Carry the longest finishing time along the order."
+    },
+    {
+      "title": "Alien Dictionary",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/alien-dictionary/",
+      "note": "Derive the edges from sorted words, then order them."
+    }
   ]
 }
