@@ -41,3 +41,23 @@ Because every cell is only ever flood-filled once (once visited, it's excluded f
 **Time complexity:** O(rows * cols) — every cell is visited by the outer scan once and by a flood fill at most once.
 
 **Space complexity:** O(rows * cols) — worst case (the whole grid is one island), the recursion stack for the flood fill can grow that large.
+
+## Walkthrough
+
+```
+1 1 0      scan (0,0): land -> island 1, sink all connected cells
+0 1 0      scan (2,2): land -> island 2
+0 0 1      total 2
+```
+
+`(2,2)` touches `(1,1)` only diagonally, so it is a separate island.
+
+## Pitfalls
+
+- Mark a cell when you **push** it, not when you pop it, or it can be queued twice.
+- The grid holds strings, so compare with `'1'`, not `1`.
+
+## Follow-ups
+
+- *The input must not change.* Keep a separate visited set.
+- *Land is added one cell at a time* (LeetCode 305): use Union-Find.
