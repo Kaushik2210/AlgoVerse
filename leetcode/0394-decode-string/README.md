@@ -44,3 +44,22 @@ At the end, `current_string` holds the fully decoded result (the stack is empty 
 **Time complexity:** O(n * k) where n is the length of the decoded output in the worst case — building the final string necessarily costs time proportional to its length, which can be exponential in nesting depth per the constraints.
 
 **Space complexity:** O(n) for the stack and the strings being built, bounded by the same output-size consideration.
+
+## Walkthrough
+
+`"3[a2[c]]"`
+
+```
+3[       save ("", 3)
+a2[      save ("a", 2)
+c]       "a" + "c" * 2 = "acc"
+]        "" + "acc" * 3 = "accaccacc"
+```
+
+## Pitfalls
+
+- Counts can have several digits.
+
+## Follow-ups
+
+- *Only the k-th character* (LeetCode 880): track the decoded length and work backwards without building the string.
