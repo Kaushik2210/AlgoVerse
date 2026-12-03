@@ -51,3 +51,24 @@ Because both stacks move together, every operation is just a peek/push/pop, all 
 **Time complexity:** O(1) for every operation (push, pop, top, getMin).
 
 **Space complexity:** O(n) — the min-stack holds one entry per element of the main stack.
+
+## Walkthrough
+
+```
+operation   stack        minimums
+push -2     [-2]         [-2]
+push 0      [-2, 0]      [-2, -2]
+push -3     [-2, 0, -3]  [-2, -2, -3]
+getMin      -> -3
+pop         [-2, 0]      [-2, -2]
+getMin      -> -2
+```
+
+## Pitfalls
+
+- A single `current_min` variable fails after popping the minimum, because the previous minimum is lost.
+
+## Follow-ups
+
+- *Save space.* Push onto the minimum stack only when `val <= current minimum`, and pop it only when the popped value equals it. The `<=` keeps duplicates correct.
+- *Also support `popMax`* (LeetCode 716): use a linked list plus an ordered map.
