@@ -32,3 +32,24 @@ At each node, first check it satisfies `low < node.val < high` (strict, since du
 **Time complexity:** O(n) — every node is visited exactly once.
 
 **Space complexity:** O(h) — the recursion stack depth matches the tree's height, worst case O(n) for a completely skewed tree.
+
+## Walkthrough
+
+```
+      5
+    /   \
+   4     6
+        / \
+       3   7
+```
+
+Every child looks fine next to its parent, but `3` sits in the right subtree of `5`. It is checked against the range `(5, 6)` and rejected.
+
+## Pitfalls
+
+- Bounds are strict: duplicate values are not allowed.
+- Node values can equal the 32-bit limits, so use infinity (or `None`) as the starting bounds.
+
+## Follow-ups
+
+- *Use in-order traversal.* A valid tree visits values in strictly increasing order, so you only track the previous one.
