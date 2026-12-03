@@ -47,3 +47,20 @@ After processing all characters in `key`, the answer is the minimum value remain
 **Time complexity:** O(m * k^2) where `m = len(key)` and `k` is the max number of occurrences of any character in `ring` (bounded by `n = len(ring)`), since each stage compares every occurrence of the current character against every occurrence of the previous one.
 
 **Space complexity:** O(n) for the positions map and O(k) for each dp layer.
+
+## Walkthrough
+
+Let `ring = "xayzbaq"` and `key = "ab"`. The pointer starts at index 0. The two copies of `a` are at indices 1 and 5, and `b` is at index 4.
+
+```text
+a index    rotate and press a    rotate and press b    total
+1          1 + 1                 3 + 1                  6
+5          2 + 1                 1 + 1                  5
+```
+
+The cheaper overall route uses the copy of `a` at index 5. Reaching it takes two rotations across the wraparound, even though the copy at index 1 is closer to the start.
+
+## Common mistakes
+
+- Keep a cost for every possible ending index. The nearest occurrence of the current letter can leave the pointer farther from the next one.
+- Charge a button press for every letter, including a letter already aligned with the pointer.
