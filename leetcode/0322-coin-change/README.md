@@ -41,3 +41,23 @@ By the time you reach `dp[amount]`, you've built up the optimal answer for every
 **Time complexity:** O(amount * len(coins)) — for every amount from 1 to the target, try every coin once.
 
 **Space complexity:** O(amount) — the dp array.
+
+## Walkthrough
+
+`coins = [1,3,4]`, `amount = 6`
+
+```
+amount   0  1  2  3  4  5  6
+coins    0  1  2  1  1  2  2
+```
+
+Greedy takes `4 + 1 + 1` (three coins). The table finds `3 + 3`.
+
+## Pitfalls
+
+- Return `-1` when the amount stays unreachable.
+- Amount `0` needs `0` coins.
+
+## Follow-ups
+
+- *Count the combinations* (LeetCode 518): loop over coins on the **outside**, so each set is counted once.
