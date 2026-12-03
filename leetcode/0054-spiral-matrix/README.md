@@ -31,3 +31,21 @@ The subtlety is the last two walks of each layer need guards: if the rectangle h
 **Time complexity:** O(m * n) — every cell is visited and appended exactly once.
 
 **Space complexity:** O(1) extra space, not counting the output array.
+
+## Walkthrough
+
+```
+1 2 3     top row       1 2 3
+4 5 6     right column  6 9
+7 8 9     bottom row    8 7
+          left column   4
+          centre        5
+```
+
+## Pitfalls
+
+- Re-check `top <= bottom` and `left <= right` before the last two passes, or a single row or column is visited twice.
+
+## Follow-ups
+
+- *Fill a matrix in spiral order* (LeetCode 59): the same four loops, writing a counter.
