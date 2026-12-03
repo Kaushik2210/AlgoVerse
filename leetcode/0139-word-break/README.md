@@ -41,3 +41,23 @@ Build this up left to right: for each `i` from 1 to `n`, scan every possible sta
 **Time complexity:** O(n^2) for the double loop over cut points, times O(n) for slicing/hashing each substring, so O(n^3) worst case (n up to 300, so this is fine in practice).
 
 **Space complexity:** O(n) for the dp array, plus O(sum of word lengths) for the word set.
+
+## Walkthrough
+
+`s = "applepenapple"`, words `apple`, `pen`
+
+```
+prefix length 0    reachable
+length 5           "apple"
+length 8           + "pen"
+length 13          + "apple" -> true
+```
+
+## Pitfalls
+
+- Matching the longest word greedily fails. Words may also be reused.
+
+## Follow-ups
+
+- *Skip hopeless splits:* only try `j` within the longest word length of `i`.
+- *Return every sentence* (LeetCode 140): memoised backtracking, with possibly exponential output.
