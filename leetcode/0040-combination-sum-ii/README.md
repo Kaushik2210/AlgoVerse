@@ -42,3 +42,21 @@ The duplicate-avoidance trick: within a single level of the recursion (i.e. whil
 **Time complexity:** O(2^n) in the worst case — the search still explores an exponential number of subsets before pruning, though the sort + skip-duplicates + negative-sum pruning cut this down substantially in practice.
 
 **Space complexity:** O(n) for the recursion depth and the current path, plus the space for the output.
+
+## Walkthrough
+
+Sorted `[1,1,2,5,6,7,10]`, target 8
+
+```
+first pick 1 (index 0)   finds [1,1,6] [1,2,5] [1,7]
+first pick 1 (index 1)   skipped: same value at the same depth
+first pick 2             finds [2,6]
+```
+
+## Pitfalls
+
+- Skip only when `i > start`. Skipping whenever values match would lose `[1,1,6]`.
+
+## Follow-ups
+
+- *Reuse allowed* (LeetCode 39): recurse with `i` instead of `i + 1`.
