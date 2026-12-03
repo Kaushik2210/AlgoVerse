@@ -37,3 +37,21 @@ The key insight is that because the input is sorted, once an interval fails the 
 **Time complexity:** O(n) — one pass through the intervals.
 
 **Space complexity:** O(n) for the result list (excluding the space to store the output itself, this is O(1) extra).
+
+## Walkthrough
+
+`[[1,3],[6,9]]`, insert `[2,5]`
+
+```
+ends before 2      none
+overlaps           [1,3] -> merged [1,5]
+everything after   [6,9]
+```
+
+## Pitfalls
+
+- Touching intervals merge, so the overlap test uses `<=`.
+
+## Follow-ups
+
+- *Many inserts:* keep the intervals in a balanced tree or sorted container and merge with neighbours.
