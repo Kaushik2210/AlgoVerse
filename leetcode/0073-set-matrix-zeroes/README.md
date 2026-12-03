@@ -37,3 +37,20 @@ Finally, use the two booleans saved at the start to decide whether to zero out t
 **Time complexity:** O(m * n) — a constant number of passes over the matrix.
 
 **Space complexity:** O(1) — the matrix itself is reused as marker storage.
+
+## Walkthrough
+
+```
+1 1 1        1 0 1        1 0 1
+1 0 1  mark  0 0 1  fill  0 0 0
+1 1 1        1 1 1        1 0 1
+```
+
+## Pitfalls
+
+- Record whether the first row and column had zeros **before** using them as markers, and clear them last.
+- Zeroing as you scan spreads new zeros across the whole matrix.
+
+## Follow-ups
+
+- *Simpler version:* two sets of row and column indices, using O(m + n) space.
