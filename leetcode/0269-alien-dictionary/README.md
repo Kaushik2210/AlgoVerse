@@ -41,3 +41,25 @@ Once the graph is built (with every letter that appears anywhere as a node, even
 **Time complexity:** O(C) where C is the total number of characters across all words — building the graph is proportional to the total input size, and the topological sort itself is O(V + E) where V is at most 26 letters.
 
 **Space complexity:** O(1) effectively, since the alphabet is bounded at 26 letters, though technically O(V + E) for the graph.
+
+## Walkthrough
+
+`["wrt","wrf","er","ett","rftt"]`
+
+```
+wrt / wrf    t before f
+wrf / er     w before e
+er  / ett    r before t
+ett / rftt   e before r
+order        wertf
+```
+
+## Pitfalls
+
+- Only the **first** differing letter of two neighbours tells you anything.
+- `["abc","ab"]` is impossible: a longer word cannot come before its own prefix.
+- Letters with no edges still belong in the output.
+
+## Follow-ups
+
+- *Is the order unique?* Only if the queue never holds more than one letter.
