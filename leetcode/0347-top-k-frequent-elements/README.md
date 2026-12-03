@@ -31,3 +31,22 @@ This sidesteps the log factor entirely — no comparison-based sort is needed si
 **Time complexity:** O(n) — counting is linear, bucketing is linear, and scanning at most n+1 buckets is linear.
 
 **Space complexity:** O(n) — the frequency map and the buckets both scale with the number of distinct elements/array length.
+
+## Walkthrough
+
+`nums = [1, 1, 1, 2, 2, 3]`, `k = 2`
+
+```
+counts    {1: 3, 2: 2, 3: 1}
+buckets   1:[3]  2:[2]  3:[1]
+scan from high to low: take 1, then 2 -> [1, 2]
+```
+
+## Pitfalls
+
+- Make `n + 1` buckets. A value can appear `n` times, so index `n` has to exist.
+
+## Follow-ups
+
+- *Data is streaming or `k` is tiny.* A min-heap of size `k` over the counts costs O(n log k) and needs no array sized to `n`.
+- *Ties need a fixed order.* Sort inside each bucket, or push `(count, value)` pairs into the heap.
