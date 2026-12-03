@@ -38,3 +38,22 @@ Placing every stick successfully means every side landed exactly on `side`, sinc
 **Time complexity:** Exponential in the worst case (roughly O(4^n)), but the descending sort and empty-side pruning keep it practical for the given constraints (n <= 15).
 
 **Space complexity:** O(n) for recursion depth plus O(1) for the four side sums.
+
+## Walkthrough
+
+For `[5,4,4,3,3,2,2,1]`, the total is 24 and each side must have length 6. Keep four running side lengths and process the sticks from largest to smallest.
+
+```text
+sticks placed     side lengths
+5,4,4             [5,4,4,0]
+3,3               [5,4,4,6]
+2,2               [5,6,6,6]
+1                 [6,6,6,6]
+```
+
+The first 3 cannot fit on any of the first three sides, so it starts the fourth. After that side fills, the two sides of length 4 are interchangeable at the next decision. Trying either for the next 2 covers the same possibilities.
+
+## Common mistakes
+
+- Check the longest stick against the side length. A divisible total does not guarantee every stick fits.
+- Undo a placement when its recursive branch fails. Leaving the side length changed corrupts subsequent branches.
