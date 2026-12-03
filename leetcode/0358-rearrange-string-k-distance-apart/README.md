@@ -50,3 +50,20 @@ After `n` steps, the result contains every character correctly spaced at least `
 **Time complexity:** O(n log m) where `m` is the number of distinct characters (at most 26), since each of the `n` placements does O(log m) heap work.
 
 **Space complexity:** O(m) for the heap and O(m) for the cooldown queue (bounded by the number of distinct characters), plus O(n) for the output.
+
+## Walkthrough
+
+`s = "aaabc"`
+
+```
+k = 2    a b a c a     works
+k = 3    a b c a, then nothing is ready -> ""
+```
+
+## Pitfalls
+
+- A used letter must wait in the queue before returning to the heap.
+
+## Follow-ups
+
+- *Idle slots allowed* (LeetCode 621): only the total length is needed, and it has a counting formula.
