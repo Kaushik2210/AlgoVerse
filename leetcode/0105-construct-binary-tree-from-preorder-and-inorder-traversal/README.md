@@ -32,3 +32,22 @@ To avoid the overhead of literally slicing arrays at every call, use index range
 **Time complexity:** O(n) — each node is created once, and the hash map turns each root lookup in `inorder` into O(1).
 
 **Space complexity:** O(n) — O(n) for the hash map, plus O(h) recursion depth (worst case O(n) for a skewed tree).
+
+## Walkthrough
+
+`preorder = [3,9,20,15,7]`, `inorder = [9,3,15,20,7]`
+
+```
+root 3     left: [9]        right: [15,20,7]
+next 9     leaf
+next 20    left: 15         right: 7
+```
+
+## Pitfalls
+
+- Build the left subtree first, since preorder lists it first.
+- Values must be unique for the index map to work.
+
+## Follow-ups
+
+- *Inorder and postorder* (LeetCode 106): read roots from the end and build the right side first.
