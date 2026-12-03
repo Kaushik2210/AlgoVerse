@@ -32,3 +32,20 @@ Accumulate a running product (`unique_count`) that carries the length-`(k-1)` co
 **Time complexity:** O(min(n, 10)) — effectively O(1) given the tiny fixed bound on `n`.
 
 **Space complexity:** O(1) — just a few running counters.
+
+## Walkthrough
+
+```
+1 digit    10                 total 10
+2 digits   9 * 9     = 81     total 91
+3 digits   9 * 9 * 8 = 648    total 739
+```
+
+## Pitfalls
+
+- The first digit has 9 choices, not 10, because it cannot be zero.
+- There are only 10 digits, so lengths above 10 add nothing.
+
+## Follow-ups
+
+- *Count up to an arbitrary limit:* use digit DP with a bitmask of used digits.
