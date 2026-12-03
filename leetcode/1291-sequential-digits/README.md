@@ -28,3 +28,21 @@ Take the fixed string `"123456789"`. For every possible length `k` from 1 to 9, 
 **Time complexity:** O(1) — at most a small constant number of candidates (well under 50) are ever generated and checked, independent of how large `low`/`high` are.
 
 **Space complexity:** O(1) beyond the output list itself.
+
+## Walkthrough
+
+`low = 100`, `high = 300`
+
+```
+length 3 windows of "123456789":  123, 234, 345, ...
+inside the range:                 123, 234
+```
+
+## Pitfalls
+
+- Generating by length and then start position already gives sorted output.
+- Do not scan every number in the range.
+
+## Follow-ups
+
+- *How many such numbers exist?* Only 36 with two or more digits.
