@@ -48,3 +48,23 @@ The stack push/pop around `(`/`)` is what correctly propagates a leading minus s
 **Time complexity:** O(n) — one pass over the string.
 
 **Space complexity:** O(n) for the stack in the worst case (deeply nested parentheses).
+
+## Walkthrough
+
+`"2-(5-6)"`
+
+```
+2           result 2
+- (         save (2, -1), reset
+5 - 6       result -1
+)           2 + (-1)(-1) = 3
+```
+
+## Pitfalls
+
+- Read all digits of a number before applying the sign.
+- A leading minus works because the result starts at 0.
+
+## Follow-ups
+
+- *With `*` and `/`* (LeetCode 227, 772): keep the last term separately so precedence can be applied.
