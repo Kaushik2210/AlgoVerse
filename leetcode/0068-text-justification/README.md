@@ -48,3 +48,20 @@ Build each line by placing words with their computed gap sizes in between.
 **Time complexity:** O(total characters across all words + maxWidth * number of lines) — every word and every output character is touched a constant number of times.
 
 **Space complexity:** O(maxWidth * number of lines) for the output, not counting input.
+
+## Walkthrough
+
+```
+line "This is an"        8 letters, 8 spaces, 2 gaps  -> 4 and 4
+line "example of text"  13 letters, 3 spaces, 2 gaps  -> 2 and 1
+last line               left aligned, padded on the right
+```
+
+## Pitfalls
+
+- A line with one word has no gaps, so handle it before dividing.
+- Extra spaces go to the leftmost gaps.
+
+## Follow-ups
+
+- *Minimise raggedness instead:* that needs dynamic programming over line breaks, not greedy filling.
