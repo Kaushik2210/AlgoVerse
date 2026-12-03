@@ -31,3 +31,21 @@ To do it in O(1) extra space, restructure the list itself. First, find the middl
 **Time complexity:** O(n) — finding the middle, reversing the second half, and pairing values are each a single linear pass.
 
 **Space complexity:** O(1) — the reversal is done in place with just a few pointers, no extra data structure.
+
+## Walkthrough
+
+`4, 2, 2, 3`
+
+```
+first half     4, 2
+reversed back  3, 2
+twin sums      7, 4     -> 7
+```
+
+## Pitfalls
+
+- The method relies on an even length, which the problem guarantees.
+
+## Follow-ups
+
+- *Do not modify the list:* copy the values to an array, using O(n) space.
