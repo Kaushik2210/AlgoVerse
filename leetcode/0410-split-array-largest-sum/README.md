@@ -35,3 +35,21 @@ The search range is bounded naturally: the capacity can never be smaller than `m
 **Time complexity:** O(n log(sum(nums) - max(nums))) — each binary search step does an O(n) feasibility scan, and the range roughly halves each time.
 
 **Space complexity:** O(1) extra space.
+
+## Walkthrough
+
+Search for the smallest capacity for `nums = [7, 2, 5, 10, 8]` with `m = 2`. Start with the inclusive range `[10, 32]`.
+
+```text
+cap    greedy pieces                 next range
+21     [7,2,5] [10,8]                [10,21]
+15     [7,2,5] [10] [8]              [16,21]
+18     [7,2,5] [10,8]                [16,18]
+17     [7,2,5] [10] [8]              [18,18]
+```
+
+Capacity 18 is the first feasible value. Its largest piece is `[10,8]`, with sum 18.
+
+## Pitfall
+
+The check uses **at most** `m` pieces. With nonnegative values, you can split existing pieces until there are exactly `m` without increasing any sum, provided `m <= nums.length`. Requiring the greedy pass itself to produce exactly `m` could reject a feasible cap.
