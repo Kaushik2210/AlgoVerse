@@ -616,4 +616,32 @@ def merge_k_lists(lists: list[list[int]]) -> list[int]:
     return count;
 }`,
   },
+  greedy: {
+    js: PATTERN_CODE.greedy,
+    python: `def can_jump(nums: list[int]) -> bool:
+    farthest = 0
+    for i, step in enumerate(nums):
+        if i > farthest:
+            return False
+        farthest = max(farthest, i + step)
+    return True`,
+    java: `public class Solution {
+    public static boolean canJump(int[] nums) {
+        int farthest = 0;
+        for (int i = 0; i < nums.length; i++) {
+            if (i > farthest) return false;
+            farthest = Math.max(farthest, i + nums[i]);
+        }
+        return true;
+    }
+}`,
+    cpp: `bool canJump(vector<int>& nums) {
+    int farthest = 0;
+    for (int i = 0; i < (int)nums.size(); i++) {
+        if (i > farthest) return false;
+        farthest = max(farthest, i + nums[i]);
+    }
+    return true;
+}`,
+  },
 };

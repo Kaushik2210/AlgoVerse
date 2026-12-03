@@ -309,6 +309,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Running totals plus a hash map count subarrays by sum in one pass",
   },
   {
+    slug: "greedy",
+    title: "Greedy",
+    href: "/patterns/greedy",
+    category: "pattern",
+    description: "Take the locally best choice when an exchange argument proves it is safe",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",

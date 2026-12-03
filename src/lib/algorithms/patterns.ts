@@ -933,6 +933,50 @@ export function prefixSumSteps(nums: number[], k: number): StepSequence<ArrayViz
   return steps;
 }
 
+// ---------------------------------------------------------------------------
+// Greedy
+// ---------------------------------------------------------------------------
+export function greedySteps(nums: number[]): StepSequence<ArrayVizState> {
+  const arr = [...nums];
+  const last = arr.length - 1;
+  const steps: StepSequence<ArrayVizState> = [];
+  let farthest = 0;
+
+  steps.push({
+    state: snapshotArr({ array: arr, range: [0, 0] }),
+    narration: "Each value is the longest jump from that index. Track only the farthest index reachable so far.",
+    highlightedLine: 2,
+    stats: { farthest },
+  });
+
+  for (let i = 0; i <= last; i++) {
+    if (i > farthest) {
+      steps.push({
+        state: snapshotArr({ array: arr, comparing: [i], range: [0, farthest] }),
+        narration: `Index ${i} lies beyond the farthest reach (${farthest}). The end is unreachable.`,
+        highlightedLine: 4,
+        stats: { i, farthest },
+      });
+      return steps;
+    }
+    farthest = Math.max(farthest, i + arr[i]);
+    steps.push({
+      state: snapshotArr({ array: arr, comparing: [i], range: [0, Math.min(farthest, last)] }),
+      narration: `From index ${i} you can reach ${i + arr[i]}. Farthest reach is now ${farthest}.`,
+      highlightedLine: 5,
+      stats: { i, farthest },
+    });
+  }
+
+  steps.push({
+    state: snapshotArr({ array: arr, sorted: arr.map((_, idx) => idx) }),
+    narration: "The scan never passed the farthest reach, so the last index is reachable.",
+    highlightedLine: 7,
+    stats: { farthest },
+  });
+  return steps;
+}
+
 export const PATTERN_CODE = {
   twoPointers: `function maxArea(heights) {
   let left = 0, right = heights.length - 1;
@@ -1124,5 +1168,13 @@ export const PATTERN_CODE = {
     seen.set(sum, (seen.get(sum) ?? 0) + 1);
   }
   return count;
+}`,
+  greedy: `function canJump(nums) {
+  let farthest = 0;
+  for (let i = 0; i < nums.length; i++) {
+    if (i > farthest) return false;
+    farthest = Math.max(farthest, i + nums[i]);
+  }
+  return true;
 }`,
 };
