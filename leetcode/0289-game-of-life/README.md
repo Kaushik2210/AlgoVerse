@@ -34,3 +34,19 @@ So each cell ends the first pass holding `oldState | (newState << 1)`, meaning v
 **Time complexity:** O(m*n) — two passes over the board.
 
 **Space complexity:** O(1) — extra state is packed into the existing cells instead of a separate copy.
+
+## Walkthrough
+
+```
+bit 0   current state, read while counting neighbours
+bit 1   next state, written during the first pass
+shift right once to publish every next state together
+```
+
+## Pitfalls
+
+- Count with `& 1`, or already updated cells corrupt their neighbours.
+
+## Follow-ups
+
+- *Infinite board:* store only live cells in a set and count neighbours from them.
