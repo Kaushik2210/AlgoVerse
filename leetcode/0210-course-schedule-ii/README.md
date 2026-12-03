@@ -37,3 +37,22 @@ If this process produces an order covering all `numCourses` courses, that's the 
 **Time complexity:** O(V + E) — every course and every prerequisite edge is processed once.
 
 **Space complexity:** O(V + E) — the adjacency list, in-degree array, and queue.
+
+## Walkthrough
+
+Edges `0->1, 0->2, 1->3, 2->3`
+
+```
+ready 0       order [0]        frees 1 and 2
+ready 1, 2    order [0,1,2]    frees 3
+ready 3       order [0,1,2,3]
+```
+
+## Pitfalls
+
+- A pair `[course, prereq]` is an edge from the prerequisite to the course.
+- A short order means there is a cycle.
+
+## Follow-ups
+
+- *Fewest semesters:* process the queue level by level.
