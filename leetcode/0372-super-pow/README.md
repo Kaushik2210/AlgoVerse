@@ -41,3 +41,23 @@ A small helper computes `base^exp mod mod` using fast exponentiation (also usefu
 **Time complexity:** O(len(b) * log(10)) since each digit does a constant number of fast-exponentiation steps for small fixed exponents (10 and at most 9).
 
 **Space complexity:** O(1) beyond the input.
+
+## Walkthrough
+
+`a = 2`, `b = [1,0]`
+
+```
+digit 1   result = 1^10 * 2^1  = 2
+digit 0   result = 2^10 * 2^0  = 1024
+```
+
+It relies on `a^(10x + d) = (a^x)^10 * a^d`.
+
+## Pitfalls
+
+- Reduce `a` modulo the modulus first, since it can be large.
+- In fixed-width languages, take the remainder after every multiplication.
+
+## Follow-ups
+
+- *Why not build the exponent as an integer?* It has up to 2000 digits, which most languages cannot hold natively.
