@@ -44,3 +44,23 @@ Since each row only depends on the row above and the current row so far, this ca
 **Time complexity:** O(m * n) where m, n are the lengths of `word1` and `word2` — one entry computed per cell.
 
 **Space complexity:** O(m * n) for the table (O(min(m, n)) if rolled down to one row).
+
+## Walkthrough
+
+```
+      r  o  s
+  h   1  2  3
+  o   2  1  2
+  r   2  2  2
+  s   3  3  2
+  e   4  4  3
+```
+
+## Pitfalls
+
+- The first row and column are not zero: turning an empty string into `k` letters costs `k`.
+
+## Follow-ups
+
+- *Save memory:* keep one row and the previous diagonal value.
+- *Different operation costs:* weight each of the three choices.
