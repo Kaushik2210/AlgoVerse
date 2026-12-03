@@ -34,3 +34,21 @@ Concretely: keep a `tail` pointer that starts at a fresh dummy node for the leve
 **Time complexity:** O(n) — every node is visited a constant number of times.
 
 **Space complexity:** O(1) — a dummy node and a couple of pointers per level, no queue (the recursion stack, if this were written recursively, would add up to O(n) in the worst skewed case, but this iterative version needs no extra structure that scales with the tree).
+
+## Walkthrough
+
+`[1,2,3,4,5,null,7]`
+
+```
+walking level 1    link 2 -> 3
+walking level 2    link 4 -> 5 -> 7
+```
+
+## Pitfalls
+
+- Create a fresh dummy for each level.
+- The missing child between `5` and `7` needs no special case.
+
+## Follow-ups
+
+- *Using a queue* is simpler but takes O(n) space.
