@@ -56,3 +56,22 @@ Tested carefully against tricky cases: `s="aa", p="a*"` (repeat expansion), `s="
 **Time complexity:** O(m * n) where m = len(s), n = len(p).
 
 **Space complexity:** O(m * n) for the table (rollable to O(n) with two 1D arrays, since each row only depends on the row above and the current row).
+
+## Walkthrough
+
+`s = "aab"`, `p = "c*a*b"`
+
+```
+c*   used zero times
+a*   used twice
+b    matches b            -> true
+```
+
+## Pitfalls
+
+- `*` applies to the character before it, not to anything on its own.
+- Initialise row 0, because patterns such as `a*b*` match the empty string.
+
+## Follow-ups
+
+- *Wildcard matching* (LeetCode 44): there `*` stands alone for any sequence, so the recurrence differs.
