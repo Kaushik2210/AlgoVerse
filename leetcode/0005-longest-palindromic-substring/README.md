@@ -32,3 +32,22 @@ There are only `2n - 1` possible centers, and each expansion is O(n) in the wors
 **Time complexity:** O(n^2) — n centers, each expansion can walk up to n steps.
 
 **Space complexity:** O(1) — just a few pointers, no extra data structures.
+
+## Walkthrough
+
+`s = "babad"`
+
+```
+centre on 'a' (index 1)    expands to "bab"
+centre on 'b' (index 2)    finds "aba", same length, not replaced
+```
+
+## Pitfalls
+
+- Try both odd and even centres, or `"abba"` is missed.
+- The expand helper overshoots by one on each side before returning.
+
+## Follow-ups
+
+- *Linear time:* Manacher's algorithm reuses mirrored radii.
+- *Count all palindromic substrings* (LeetCode 647): the same expansion, counting each step.
