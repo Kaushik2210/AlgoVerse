@@ -34,3 +34,22 @@ This is the coordinate-compression-free version of the problem — with `positio
 **Time complexity:** O(n^2) — for each of the n squares, scanning all previously placed squares to find overlaps is O(n), and there are n squares.
 
 **Space complexity:** O(n) for the list of placed squares and the output array.
+
+## Walkthrough
+
+Drop `positions = [[1,2], [3,3], [2,2], [9,1]]`. The second square touches the first at coordinate 3 and lands on the ground.
+
+```text
+interval    base height    top height    tallest so far
+[1,3)       0              2             2
+[3,6)       0              3             3
+[2,4)       3              5             5
+[9,10)      0              1             5
+```
+
+The third square overlaps both earlier squares, so the taller top at height 3 sets its base. The last square lands separately. The reported heights are `[2,3,5,5]`.
+
+## Common mistakes
+
+- Use strict overlap for half-open intervals. Sharing an endpoint gives a square no support.
+- Append the running maximum after each drop. The last square's own top can be lower than a tower already on the board.
