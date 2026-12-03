@@ -39,3 +39,20 @@ Two visited sets are needed: visited routes (so the BFS doesn't re-expand a bus 
 **Time complexity:** O(sum of routes[i].length) — every stop across every route is processed a bounded number of times thanks to the visited sets.
 
 **Space complexity:** O(sum of routes[i].length) for the stop-to-routes map and the visited sets.
+
+## Walkthrough
+
+Use routes `[[1,2,3], [3,8], [2,4], [4,8]]` with source 1 and target 8. The first route is the only bus that stops at 1, so it starts at BFS distance 1.
+
+```text
+buses boarded    route indices    useful stops
+1                0                2 and 3 allow transfers
+2                2 and 1          route 1 reaches 8
+```
+
+Board route 0, transfer at stop 3, and take route 1 to stop 8. Transferring at stop 2 would eventually work through route 3, but would require three buses.
+
+## Common mistakes
+
+- Count a boarded bus as one BFS step. Visiting a new stop on the current bus does not increase the count.
+- Mark routes when enqueuing them. Several stops may discover the same route, and the first discovery already has the fewest boardings.
