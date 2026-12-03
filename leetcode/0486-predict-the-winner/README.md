@@ -33,3 +33,23 @@ The answer is `dp[0][n-1] >= 0` — note the `>=` rather than strictly `>`, sinc
 **Time complexity:** O(n^2) — the dp table has O(n^2) cells, each filled in O(1).
 
 **Space complexity:** O(n^2) for the dp table (reducible to O(n) with rolling arrays).
+
+## Walkthrough
+
+`[1,5,2]`, where each entry is "current player's score minus the opponent's"
+
+```
+[1] = 1    [5] = 5    [2] = 2
+[1,5]      max(1 - 5, 5 - 1) = 4
+[5,2]      max(5 - 2, 2 - 5) = 3
+[1,5,2]    max(1 - 3, 2 - 4) = -2  -> player 1 loses
+```
+
+## Pitfalls
+
+- Subtract the sub-result: it belongs to the opponent.
+- A tie counts as a win for player 1, so the test is `>= 0`.
+
+## Follow-ups
+
+- *Save memory:* fill by increasing length in a single one-dimensional array.
