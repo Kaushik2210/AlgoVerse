@@ -43,3 +43,20 @@ This separates "create all the nodes" from "wire up all the pointers," which sid
 **Time complexity:** O(n) — two linear passes over the list.
 
 **Space complexity:** O(n) — for the hashmap mapping original nodes to clones (not counting the O(n) output list itself).
+
+## Walkthrough
+
+```
+pass 1   create a copy of every node, mapped from the original
+pass 2   copy.next   = map[original.next]
+         copy.random = map[original.random]
+```
+
+## Pitfalls
+
+- One pass fails when `random` points at a node that has not been copied yet.
+- `clones.get(None)` gives `None`, which handles the ends.
+
+## Follow-ups
+
+- *O(1) extra space:* weave each copy after its original, set the random pointers, then separate the lists.
