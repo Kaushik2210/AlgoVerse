@@ -41,3 +41,21 @@ This count is monotonic in `d` — a larger `d` only ever admits more pairs. Tha
 **Time complexity:** O(n log n) to sort, plus O(n log(max - min)) for the binary search, each step doing an O(n) sliding-window count.
 
 **Space complexity:** O(log n) for the sort, O(1) extra otherwise.
+
+## Walkthrough
+
+For `nums = [4,1,6,1]` and `k = 4`, sort to `[1,1,4,6]`. The six distances in order are `[0,2,3,3,5,5]`. Binary search the smallest threshold with at least four pairs.
+
+```text
+threshold    pairs at or below it    next range
+2            2                       [3,5]
+4            4                       [3,4]
+3            4                       [3,3]
+```
+
+At threshold 3, the contributions for right indices 0 through 3 are `0,1,2,1`. When the right value is 6, the left pointer skips both 1s and only the pair with 4 qualifies.
+
+## Common mistakes
+
+- Count pairs by index. Both copies of 1 form a separate pair with 4.
+- Accept thresholds with `count >= k`. Tied distances can make the count jump past the desired rank.
