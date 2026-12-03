@@ -38,3 +38,20 @@ The second pass has to go in the original left-to-right order (not, say, iterate
 **Time complexity:** O(n) — two linear passes over the string; building the frequency table is O(n) and so is the second scan.
 
 **Space complexity:** O(1) — the frequency table has a fixed size of 26 (bounded by the lowercase alphabet), independent of the input length.
+
+## Walkthrough
+
+`"loveleetcode"`
+
+```
+count first
+scan: l appears twice, o twice, v once -> index 2
+```
+
+## Pitfalls
+
+- Scan the **string** the second time so the order is preserved.
+
+## Follow-ups
+
+- *Characters arrive as a stream:* keep a queue of candidates and drop repeated ones from the front.
