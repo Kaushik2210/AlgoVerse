@@ -37,3 +37,21 @@ The order of those three pointer updates matters — reassigning `first.next` be
 **Time complexity:** O(n) — every node is visited once.
 
 **Space complexity:** O(1) — only a few pointers, no new nodes are allocated (the existing nodes are just rewired).
+
+## Walkthrough
+
+`1,2,3,4`
+
+```
+swap first pair     2,1,3,4     prev moves to 1
+swap second pair    2,1,4,3
+```
+
+## Pitfalls
+
+- Relink in order: `first.next`, then `second.next`, then `prev.next`.
+- A trailing single node stays where it is.
+
+## Follow-ups
+
+- *Groups of k* (LeetCode 25): check that k nodes remain, then reverse that segment.
