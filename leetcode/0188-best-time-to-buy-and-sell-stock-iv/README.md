@@ -36,3 +36,24 @@ One important edge case: when `k` is very large (at least half the number of day
 **Time complexity:** O(n * k) for the general case (O(n) for the unlimited-transactions shortcut when k is large).
 
 **Space complexity:** O(k) for the two rolling arrays of size k+1.
+
+## Walkthrough
+
+Use `prices = [3, 2, 6, 5, 0, 3]` and `k = 2`. The holding balances include the cost of buying. Only the cash states represent realized profit.
+
+```text
+price    hold[1]    cash[1]    hold[2]    cash[2]
+3            -3          0         -3          0
+2            -2          0         -2          0
+6            -2          4         -2          4
+5            -2          4         -1          4
+0             0          4          4          4
+3             0          4          4          7
+```
+
+At price 0, `hold[2]` becomes 4 because you can use the profit from buying at 2 and selling at 6 to fund the second buy. Selling at 3 brings the total to 7.
+
+## Common mistakes
+
+- Fund the next buy from `cash[t - 1]`. Using `cash[t]` lets a state spend proceeds from the very transaction it is supposed to be opening.
+- Return the cash balance. A holding state still has an open position.
