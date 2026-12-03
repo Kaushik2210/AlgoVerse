@@ -47,3 +47,23 @@ The `is_end` flag is what makes `search("app")` correctly return `false` when on
 **Time complexity:** O(L) for each operation, where L is the length of the word/prefix being inserted or looked up.
 
 **Space complexity:** O(N * L) in the worst case, where N is the number of inserted words and L is their average length — each unique character path takes up a node, though shared prefixes get reused.
+
+## Walkthrough
+
+After inserting `app`, `apple` and `ape` (`*` marks a complete word):
+
+```
+a ─ p ─ p* ─ l ─ e*
+      └ e*
+```
+
+`search("ap")` is false, `startsWith("ap")` is true.
+
+## Pitfalls
+
+- Reaching the last node is not enough for `search`; it must also be marked as a word end.
+
+## Follow-ups
+
+- *Support deletion.* Unmark the end, then prune nodes with no children on the way back up.
+- *Only lowercase letters.* A 26-slot array is faster than a map but uses more memory in sparse tries.
