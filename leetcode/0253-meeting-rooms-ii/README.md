@@ -35,3 +35,23 @@ An equivalent alternative is a min-heap of end times: sort meetings by start tim
 **Time complexity:** O(n log n) — dominated by sorting the start and end times (or building/maintaining the heap).
 
 **Space complexity:** O(n) — for the separated start/end arrays (or the heap).
+
+## Walkthrough
+
+`[[0,30],[5,10],[15,20]]`
+
+```
+starts 0 5 15      ends 10 20 30
+start 0    rooms 1
+start 5    rooms 2
+end 10     rooms 1
+start 15   rooms 2      peak = 2
+```
+
+## Pitfalls
+
+- On a tie, process the end first so the room is reused.
+
+## Follow-ups
+
+- *Say which room each meeting gets:* keep a min-heap of `(end time, room)`.
