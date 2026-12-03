@@ -47,3 +47,22 @@ Sanity-checked against the well-known result `n = 10 -> 16`, plus `n = 1 -> 0`, 
 **Time complexity:** O(n^3) — O(n^2) subranges `[i, j]`, each trying up to O(n) possible first guesses.
 
 **Space complexity:** O(n^2) for the DP table.
+
+## Walkthrough
+
+For `n = 4`, the smaller ranges are already solved. For example, guessing 3 in `[2,4]` costs at most 3 because either wrong answer leaves a single known number.
+
+```text
+first guess    worst remaining cost    guaranteed budget
+1               3                       1 + 3 = 4
+2               3                       2 + 3 = 5
+3               1                       3 + 1 = 4
+4               2                       4 + 2 = 6
+```
+
+Guess 3 first for a budget of 4. If the secret is lower, you have spent 3 and can guess 1 next to distinguish 1 from 2. If the secret is higher, you already know it is 4.
+
+## Common mistakes
+
+- Use the larger remaining cost to choose the budget for a guess. Averaging the two branches gives no worst-case guarantee.
+- Set the cost of a one-number interval to zero. The only possible guess there is correct and costs nothing.
