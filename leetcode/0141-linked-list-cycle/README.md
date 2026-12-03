@@ -30,3 +30,26 @@ So: move both pointers each iteration (checking that `fast` and `fast.next` aren
 **Time complexity:** O(n) — in the worst case the fast pointer covers the list (and any cycle) a small constant number of times before meeting `slow` or hitting the end.
 
 **Space complexity:** O(1) — just two pointers, regardless of list length.
+
+## Walkthrough notes: why they meet
+
+Once both pointers are inside the cycle, the gap between them shrinks by exactly one node per step (`fast` gains 2, `slow` gains 1). A gap that drops by one cannot skip past zero, so they land on the same node within one lap.
+
+## Walkthrough
+
+`3 -> 2 -> 0 -> -4 -> back to 2`
+
+```
+step   slow  fast
+1      2     0
+2      0     2
+3      -4    -4   met -> true
+```
+
+## Pitfalls
+
+- Compare node identity (`is`), not values. Different nodes can hold the same value.
+
+## Follow-ups
+
+- *Where does the cycle start?* (LeetCode 142) After they meet, restart one pointer at the head and move both one step at a time.
