@@ -34,3 +34,21 @@ Subtracting `at_most(k-1)` from `at_most(k)` leaves exactly the subarrays with p
 **Time complexity:** O(n) — two linear passes.
 
 **Space complexity:** O(1) — a running odd-count and pointers.
+
+## Walkthrough
+
+`[1,1,2,1,1]`, `k = 3`
+
+```
+subarrays with at most 3 odd numbers   14
+subarrays with at most 2 odd numbers   12
+exactly 3                               2
+```
+
+## Pitfalls
+
+- A plain shrinking window cannot count "exactly k" directly, because even numbers allow several valid left ends.
+
+## Follow-ups
+
+- *Prefix counts:* record how often each odd-count prefix has appeared and add `seen[odds - k]`.
