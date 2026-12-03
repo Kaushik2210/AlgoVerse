@@ -30,3 +30,23 @@ Build a new output matrix rather than modifying in place, since computing cell `
 **Time complexity:** O(m * n) — each cell does a constant amount of work (at most 9 neighbor checks).
 
 **Space complexity:** O(m * n) for the output matrix.
+
+## Walkthrough
+
+```
+cell      neighbours counted
+corner    4
+edge      6
+inside    9
+```
+
+For a 3x3 grid of ones with a zero in the middle, a corner is `3 // 4 = 0`.
+
+## Pitfalls
+
+- Divide by the number of cells that exist, not always 9.
+- Write into a new grid, or later cells average already smoothed values.
+
+## Follow-ups
+
+- *Large radius:* a 2-D prefix sum gives each window in O(1).
