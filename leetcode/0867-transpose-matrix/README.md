@@ -30,3 +30,19 @@ Allocate a new `n x m` matrix, then walk every cell `(r, c)` of the input and co
 **Time complexity:** O(m * n) — every cell is visited and copied exactly once.
 
 **Space complexity:** O(m * n) for the output matrix.
+
+## Walkthrough
+
+```
+1 2 3        1 4
+4 5 6   ->   2 5
+             3 6
+```
+
+## Pitfalls
+
+- The result is `cols x rows`. Building it as `rows x cols` fails on non-square input.
+
+## Follow-ups
+
+- *In place:* possible by swapping across the diagonal only when the matrix is square.
