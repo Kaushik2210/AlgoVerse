@@ -32,3 +32,21 @@ Sort the array first so equal values sit next to each other. Then, at each recur
 **Time complexity:** O(n! * n) in the worst case (bounded by the number of permutations of distinct elements, less when duplicates prune branches) — each of the up to n! permutations takes O(n) to copy into the result.
 
 **Space complexity:** O(n) for the recursion depth, the path, and the used array, on top of the O(n! * n) space for the output itself.
+
+## Walkthrough
+
+`[1a,1b,2]`
+
+```
+start with 1a    [1a,1b,2]  [1a,2,1b]
+start with 1b    skipped, 1a is unused
+start with 2     [2,1a,1b]
+```
+
+## Pitfalls
+
+- Equal values must be used in left-to-right order. Without sorting, the neighbour test does not work.
+
+## Follow-ups
+
+- *Count them without listing:* n! divided by the factorial of each value's frequency.
