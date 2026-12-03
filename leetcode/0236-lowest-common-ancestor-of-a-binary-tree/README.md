@@ -37,3 +37,23 @@ Since the problem guarantees `p` and `q` are both present, the very first node w
 **Time complexity:** O(n) — in the worst case the whole tree is visited once.
 
 **Space complexity:** O(h) for the recursion stack, where h is the tree height (O(n) worst case, O(log n) balanced).
+
+## Walkthrough
+
+`p = 5`, `q = 4`, where `4` sits somewhere below `5`
+
+```
+search reaches 5      it is p, so return 5 without going deeper
+other side of root    returns None
+root passes up 5      -> answer 5
+```
+
+## Pitfalls
+
+- Compare nodes, not values.
+- Returning early at `p` is only safe because both nodes are guaranteed to exist.
+
+## Follow-ups
+
+- *The tree is a BST* (LeetCode 235): walk down until the values of `p` and `q` fall on different sides.
+- *Nodes have parent pointers:* this becomes finding where two linked lists intersect.
