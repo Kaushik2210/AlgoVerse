@@ -37,3 +37,20 @@ This way, each node is visited exactly once no matter what, and a single travers
 **Time complexity:** O(n) — every node is visited once, and the short-circuit still bounds each node's work to O(1) beyond its own recursive calls.
 
 **Space complexity:** O(h) for the recursion stack, where h is the tree's height (O(log n) balanced, O(n) worst case skewed).
+
+## Walkthrough
+
+```
+leaves return 1
+a node returns 1 + the taller child
+a gap above 1 returns -1, which passes straight up
+```
+
+## Pitfalls
+
+- Checking heights separately at every node costs O(n^2) on skewed trees.
+- Every node must be balanced, not only the root.
+
+## Follow-ups
+
+- *Make a BST balanced* (LeetCode 1382): take the inorder list and build from the middle.
