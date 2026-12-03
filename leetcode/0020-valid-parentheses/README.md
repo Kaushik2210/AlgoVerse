@@ -38,3 +38,23 @@ At the very end, the string is valid only if the stack is completely empty — o
 **Time complexity:** O(n) — one pass through the string, each character pushed/popped at most once.
 
 **Space complexity:** O(n) — worst case (all openers) the stack holds every character.
+
+## Walkthrough
+
+`s = "([)]"`
+
+```
+(   push          stack: (
+[   push          stack: ( [
+)   pop gives [   expected ( -> false
+```
+
+## Pitfalls
+
+- Check for an empty stack before popping: `")"` alone must return `false`.
+- End with `not stack`: `"(("` never mismatches but is still invalid.
+
+## Follow-ups
+
+- *Only one bracket type.* A counter replaces the stack, as long as it never goes negative and ends at zero.
+- *`*` can be a bracket or nothing* (LeetCode 678): track the lowest and highest possible open count.
