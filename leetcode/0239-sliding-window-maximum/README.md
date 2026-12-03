@@ -46,3 +46,27 @@ Because each index is pushed and popped from the deque at most once total, the w
 **Time complexity:** O(n) — every index enters and leaves the deque at most once.
 
 **Space complexity:** O(k) — the deque holds at most k indices at a time.
+
+## Walkthrough
+
+`nums = [1,3,-1,-3,5,3,6,7]`, `k = 3` (deque shown as values)
+
+```
+read   deque          output
+1      [1]
+3      [3]
+-1     [3, -1]        3
+-3     [3, -1, -3]    3
+5      [5]            5
+3      [5, 3]         5
+6      [6]            6
+7      [7]            7
+```
+
+## Pitfalls
+
+- Store indices, not values, or you cannot tell when the front has left the window.
+
+## Follow-ups
+
+- *Use a heap instead.* A max-heap with lazy deletion works in O(n log n) and is easier to adapt to "k-th largest" variants.
