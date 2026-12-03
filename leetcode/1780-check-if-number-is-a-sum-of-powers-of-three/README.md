@@ -40,3 +40,18 @@ Verified against `n = 12` -> true (ternary 110), `n = 91` -> true (ternary 10101
 **Time complexity:** O(log n) — the number of ternary digits in `n`.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+```
+12 in base 3 = 110    only 0s and 1s -> true
+21 in base 3 = 210    contains a 2   -> false
+```
+
+## Pitfalls
+
+- Each power may be used once, which is why a digit of 2 fails.
+
+## Follow-ups
+
+- *Powers may repeat up to k times:* check that every digit in base 3 is at most `k`.
