@@ -41,3 +41,23 @@ Each index is pushed once and popped at most once, so the total work across the 
 **Time complexity:** O(n) — each index is pushed and popped from the stack at most once.
 
 **Space complexity:** O(n) for the stack and the answer array.
+
+## Walkthrough
+
+`[73,74,75,71,69,72,76,73]`, middle section (stack shown as temperatures)
+
+```
+read 71   stack: 75 71
+read 69   stack: 75 71 69
+read 72   pops 69 (waited 1), pops 71 (waited 2)   stack: 75 72
+read 76   pops 72 (waited 1), pops 75 (waited 4)   stack: 76
+```
+
+## Pitfalls
+
+- Compare with `>`, not `>=`. An equal temperature is not a warmer day.
+- Indices left on the stack keep their default `0`.
+
+## Follow-ups
+
+- *The array is circular* (LeetCode 503): loop over it twice, using `i % n`.
