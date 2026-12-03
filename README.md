@@ -192,12 +192,12 @@ src/
 - Sixteen pattern pages: **Two Pointers**, **Sliding Window**, **Tree BFS**,
   **Fast & Slow Pointers**, **Monotonic Stack**, **Merge Intervals**, **Top K
   Elements**, **Modified Binary Search**, **Subsets (Backtracking)**, **Bit
-  Manipulation**, **Two Heaps**, **Cyclic Sort**, **K-way Merge** —
+  Manipulation**, **Two Heaps**, **Cyclic Sort**, **K-way Merge**, **Prefix Sum**, **Greedy**, **Grid Traversal** —
   recognition signals, a visual blueprint, an annotated code template, and
   curated LeetCode problems.
 - **635+ LeetCode solutions** — full approach write-ups plus Python, Java & C++
   code for every problem, searchable by number or title, with per-problem
-  solved tracking synced to your account. 536 of them are tagged with real,
+  solved tracking synced to your account. 627 of them are tagged with real,
   conservatively-verified "commonly asked at" company data (Amazon, Google,
   Meta, Microsoft, and 11 others) — filterable and badge-displayed right on
   the browse page.
