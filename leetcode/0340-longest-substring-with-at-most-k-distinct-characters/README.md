@@ -35,3 +35,21 @@ At every point where the window is valid (at most `k` distinct characters), its 
 **Time complexity:** O(n) — both `left` and `right` traverse the string at most once each, so the total work across all shrink operations is bounded by n.
 
 **Space complexity:** O(k) — the hash map holds at most k+1 distinct characters at any point (k plus the one that just triggered a shrink).
+
+## Walkthrough
+
+`s = "eceba"`, `k = 2`
+
+```
+"ece"    2 distinct, length 3
+add b    3 distinct -> drop from the left until "eb"
+add a    drop e -> "ba"        best 3
+```
+
+## Pitfalls
+
+- Delete a key when its count reaches zero, or the distinct count stays too high.
+
+## Follow-ups
+
+- *Exactly k distinct* (LeetCode 992): `atMost(k) - atMost(k - 1)`.
