@@ -50,3 +50,26 @@ Because a doubly linked list lets you unlink and relink any node in O(1) given a
 **Time complexity:** O(1) average for both `get` and `put`.
 
 **Space complexity:** O(capacity) — the hashmap and linked list each hold at most `capacity` entries.
+
+## Walkthrough
+
+Capacity 2, order shown from most to least recently used
+
+```
+put(1,1)   [1]
+put(2,2)   [2, 1]
+get(1)     [1, 2]    returns 1
+put(3,3)   [3, 1]    evicts 2
+get(2)     -1
+```
+
+## Pitfalls
+
+- A `get` is a use. Forgetting to move the node to the front evicts the wrong key.
+- Store the key inside the node, or you cannot delete the map entry on eviction.
+- Updating an existing key must not evict anything.
+
+## Follow-ups
+
+- *Use the standard library:* `OrderedDict` with `move_to_end` and `popitem(last=False)`.
+- *Evict the least frequently used instead* (LeetCode 460): keep one list per frequency.
