@@ -42,3 +42,20 @@ This works because using the largest available fuel amount whenever forced to re
 **Time complexity:** O(n log n) — each station is pushed and popped from the heap at most once.
 
 **Space complexity:** O(n) for the heap.
+
+## Walkthrough
+
+Let `target = 60`, `startFuel = 20`, and `stations = [[10,20], [20,30], [30,10]]`. Track the farthest position reachable with the fuel chosen so far.
+
+```text
+reach    available fuel amounts    chosen fuel    new reach
+20       30,20                     30             50
+50       20,10                     20             70
+```
+
+The second choice uses the fuel from the station at position 10. The heap defers the decision to stop there until it is needed. The equivalent chronological trip stops at positions 10 and 20, then reaches the target with two stops.
+
+## Common mistakes
+
+- Add every station at or before the current reach. Requiring its position to be strictly smaller would miss a station you can reach with an empty tank.
+- Recheck the heap after adding reachable stations. If it is empty and the destination is still beyond reach, return `-1`.
