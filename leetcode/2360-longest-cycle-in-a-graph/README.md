@@ -37,3 +37,21 @@ Track the maximum cycle length found across all starting walks, defaulting to -1
 **Time complexity:** O(n) — every node is stamped exactly once across all walks combined, so the total work across every walk is linear.
 
 **Space complexity:** O(n) for the visit-time array.
+
+## Walkthrough
+
+`edges = [3,3,4,2,3]`
+
+```
+walk from 0    node  0  3  2  4
+               time  0  1  2  3
+next is 3, seen at time 1 in this walk -> length 4 - 1 = 3
+```
+
+## Pitfalls
+
+- A node seen in an **earlier** walk does not form a new cycle. Compare with the walk's start time.
+
+## Follow-ups
+
+- *Why is this linear?* Each node has at most one outgoing edge and is stamped once.
