@@ -30,3 +30,20 @@ Verified against both example ranges, plus `left = 10, right = 10` (10 has a 0 d
 **Time complexity:** O((right - left) * d) — d is the number of digits in each number (bounded by 5 here), so effectively linear in the range size.
 
 **Space complexity:** O(1) extra, not counting the output list.
+
+## Walkthrough
+
+```
+128   128 % 8, % 2, % 1 are all 0   -> keep
+102   contains 0                    -> reject
+26    26 % 6 = 2                    -> reject
+```
+
+## Pitfalls
+
+- Test for a zero digit before taking the remainder.
+- Divide the **original** number, not the shrinking copy.
+
+## Follow-ups
+
+- *Many queries:* precompute the list once and binary search the bounds.
