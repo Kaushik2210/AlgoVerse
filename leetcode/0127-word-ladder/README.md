@@ -35,3 +35,23 @@ Put `wordList` into a set first (also handles the "endWord must be in wordList" 
 **Time complexity:** O(N * L^2) — for each of up to N words processed, generating variants is O(L * 26) to build and each candidate string reconstruction/hash costs O(L), and 26 is a constant.
 
 **Space complexity:** O(N * L) for the word set and the BFS queue.
+
+## Walkthrough
+
+```
+level 1   hit
+level 2   hot
+level 3   dot  lot
+level 4   dog  log
+level 5   cog      -> 5
+```
+
+## Pitfalls
+
+- The answer counts words, not changes.
+- Remove a word when it is queued, so it is not added twice.
+
+## Follow-ups
+
+- *Search from both ends* and always expand the smaller frontier.
+- *Return all shortest paths* (LeetCode 126): record each word's parents by level.
