@@ -38,3 +38,26 @@ Since node values can be as low as -1000, the initial global max must start at n
 **Time complexity:** O(n) — each node visited once in the post-order traversal.
 
 **Space complexity:** O(h) for the recursion stack, where h is the tree height (O(n) worst case for a skewed tree, O(log n) for a balanced one).
+
+## Walkthrough
+
+`[-10,9,20,null,null,15,7]`
+
+```
+node   best path bending here   gain sent to parent
+9      9                        9
+15     15                       15
+7      7                        7
+20     15 + 20 + 7 = 42         35
+-10    9 - 10 + 35 = 34         25
+answer 42
+```
+
+## Pitfalls
+
+- A parent can extend only **one** side. Returning both children would make a path that forks.
+- Start `best` at negative infinity, since every value may be negative.
+
+## Follow-ups
+
+- *Longest path in edges* (LeetCode 543): the same shape, adding heights where this adds sums.
