@@ -34,3 +34,22 @@ DP: `dp[s]` = number of subsets summing to `s`. Start with `dp[0] = 1` (one way 
 **Time complexity:** O(n * P) where P is the computed target subset sum, bounded by total sum (<=1000).
 
 **Space complexity:** O(P) for the DP array.
+
+## Walkthrough
+
+Take `nums = [0,1,2]` and `target = 1`. The total is 3, so the numbers assigned a plus sign must sum to `(3 + 1) / 2 = 2`. Use a table of subset counts from sum 0 to sum 2.
+
+```text
+processed    sum 0    sum 1    sum 2
+none             1        0        0
+0                2        0        0
+0,1              2        2        0
+0,1,2            2        2        2
+```
+
+Both `+0 - 1 + 2` and `-0 - 1 + 2` reach 1. Processing zero doubles the counts because its two sign choices have the same numerical effect.
+
+## Common mistakes
+
+- Keep zeroes in the DP. Dropping them loses distinct sign assignments.
+- Iterate sums downward for each number. An upward scan could reuse the current array element more than once.
