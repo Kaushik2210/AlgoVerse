@@ -28,3 +28,22 @@ In a language with fixed-width integers this loop terminates naturally at the wo
 **Time complexity:** O(1) — at most 32 iterations since the carry always eventually clears within a fixed bit width.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+`2 + 3`
+
+```
+a = 010, b = 011   sum without carry 001, carry 100
+a = 001, b = 100   sum without carry 101, carry 000
+result 101 = 5
+```
+
+## Pitfalls
+
+- Python integers have no fixed width. Without the mask, a negative operand can loop forever.
+- Convert back to signed when bit 31 is set.
+
+## Follow-ups
+
+- *Subtraction:* add the two's complement, using the same adder for `~b` plus one.
