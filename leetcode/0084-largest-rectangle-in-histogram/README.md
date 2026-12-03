@@ -32,3 +32,23 @@ To flush out bars still sitting on the stack at the end (ones that extend all th
 **Time complexity:** O(n) — each index is pushed onto and popped off the stack exactly once.
 
 **Space complexity:** O(n) — for the stack, in the worst case (strictly increasing heights).
+
+## Walkthrough
+
+`[2,1,5,6,2,3]`
+
+```
+at height 2 (index 4)
+  pop 6    width 1    area 6
+  pop 5    width 2    area 10
+sentinel 0 empties the stack; best stays 10
+```
+
+## Pitfalls
+
+- The width runs back to the element **below** the popped one, not to the popped index.
+- The trailing zero forces every bar to be measured.
+
+## Follow-ups
+
+- *Largest rectangle in a binary matrix* (LeetCode 85): treat each row as the base of a histogram.
