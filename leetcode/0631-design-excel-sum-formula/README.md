@@ -61,3 +61,21 @@ Because the problem guarantees no circular references, the recursive `get` alway
 **Time complexity:** O(1) for `set`. O(R) for `sum`, where R is the total number of cells the range tokens expand to (bounded by height * width, since ranges never exceed the sheet). `get` is O(d) where d is the total size of the dependency chain being walked — in the worst case a long chain of formulas each referencing many cells, but bounded by the sheet size since there's no cycling.
 
 **Space complexity:** O(height * width) for the sheet matrix, plus O(sum of formula sizes) for the stored dependency lists — at most one list per cell, each of size at most height * width.
+
+## Walkthrough
+
+```
+set A1 = 2
+sum C3 over [A1, A1:B2]   -> 4   (A1 counted twice)
+set B2 = 2
+get C3                    -> 6
+```
+
+## Pitfalls
+
+- `set` must delete any formula on that cell.
+- Repeated references count every time, so keep a list, not a set.
+
+## Follow-ups
+
+- *Reads are frequent:* cache values and push changes to dependent cells instead of recomputing on each `get`.
