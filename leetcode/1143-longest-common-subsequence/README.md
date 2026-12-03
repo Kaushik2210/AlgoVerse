@@ -42,3 +42,26 @@ The base case is that an empty prefix of either string gives an LCS of 0, which 
 **Time complexity:** O(m*n) — one pass filling an m+1 by n+1 table.
 
 **Space complexity:** O(m*n) for the table (can be reduced to O(min(m, n)) by keeping only two rows, but the full table is simpler to read).
+
+## Walkthrough
+
+`"abcde"` and `"ace"`
+
+```
+      a  c  e
+  a   1  1  1
+  b   1  1  1
+  c   1  2  2
+  d   1  2  2
+  e   1  2  3
+```
+
+## Pitfalls
+
+- A subsequence may skip characters. A substring may not, and needs a different recurrence.
+
+## Follow-ups
+
+- *Save memory:* only the previous row is needed.
+- *Return the string:* walk back from the bottom-right corner.
+- *Edit distance* (LeetCode 72) uses the same grid.
