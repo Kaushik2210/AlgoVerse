@@ -46,3 +46,21 @@ Iterate by increasing range length so smaller sub-ranges are always ready before
 **Time complexity:** O(n^3 / k) — O(n^2) sub-ranges, each trying O(n/k) split points.
 
 **Space complexity:** O(n^2) for the DP table (plus O(n) for prefix sums).
+
+## Walkthrough
+
+For `stones = [3,5,1,2,6]` and `k = 3`, each merge removes two piles from the count. Five piles can therefore become one in two moves.
+
+```text
+first merge    first cost    remaining piles    final cost    total
+[3,5,1]        9             [9,2,6]            17            26
+[5,1,2]        8             [3,8,6]            17            25
+[1,2,6]        9             [3,5,9]            17            26
+```
+
+The middle triple gives cost 25. A window of length two has no legal move when `k = 3`, so its reduction cost is zero and both piles remain.
+
+## Common mistakes
+
+- Check `(n - 1) % (k - 1)` before building the table. Four piles cannot become one when each move lowers the count by two.
+- Charge the interval sum only for a legal merge into one pile. Charging it for a two-pile window would count a move that never happens.
