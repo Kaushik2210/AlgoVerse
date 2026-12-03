@@ -35,3 +35,23 @@ Since both lists are already sorted, you can merge them the same way you'd merge
 **Time complexity:** O(n + m) — where n and m are the lengths of the two lists; each node is visited exactly once.
 
 **Space complexity:** O(1) — we're just relinking existing nodes, not allocating new ones (aside from the throwaway dummy node).
+
+## Walkthrough
+
+`list1 = 1,2,4` and `list2 = 1,3,4`
+
+```
+take 1 (list1, ties go first)
+take 1 (list2)
+take 2, 3, 4 (list1)
+list1 empty -> attach the remaining 4
+```
+
+## Pitfalls
+
+- Without a dummy node you need a special case to pick the head.
+- Attach the leftover list once. Looping over it node by node is wasted work.
+
+## Follow-ups
+
+- *Merge k lists* (LeetCode 23): merge in pairs, or keep the k heads in a heap.
