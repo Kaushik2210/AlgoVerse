@@ -31,3 +31,23 @@ Whenever the path's length reaches `n`, that's a complete permutation — copy i
 **Time complexity:** O(n * n!) — there are n! permutations, and building/copying each one costs O(n).
 
 **Space complexity:** O(n) for the recursion depth, the `path`, and the `used` array, not counting the O(n * n!) needed to store all the output permutations.
+
+## Walkthrough
+
+`[1,2,3]`
+
+```
+pick 1 -> pick 2 -> pick 3   [1,2,3]
+          pick 3 -> pick 2   [1,3,2]
+pick 2 -> ...                [2,1,3] [2,3,1]
+pick 3 -> ...                [3,1,2] [3,2,1]
+```
+
+## Pitfalls
+
+- Undo both changes after recursing: pop the path and reset the flag.
+
+## Follow-ups
+
+- *Duplicate values* (LeetCode 47): sort, and skip a value if its identical left neighbour is currently unused.
+- *Only the next permutation* (LeetCode 31) can be found in place in O(n).
