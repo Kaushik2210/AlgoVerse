@@ -39,3 +39,22 @@ At the end, join the stack into the final string.
 **Time complexity:** O(n) — each character is pushed and popped at most once.
 
 **Space complexity:** O(n) for the stack.
+
+## Walkthrough
+
+`s = "abBAcC"`
+
+```
+a, b      stack ab
+B         cancels b   stack a
+A         cancels a   stack empty
+c, C      cancel      result ""
+```
+
+## Pitfalls
+
+- The pair must be the same letter in **different** cases. `"aa"` stays.
+
+## Follow-ups
+
+- *Remove runs of k equal characters* (LeetCode 1209): store a count with each stack entry.
