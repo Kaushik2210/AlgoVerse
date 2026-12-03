@@ -40,3 +40,20 @@ Compute `dp` from `i = n-1` down to `0`, accumulating the running sum of the 1/2
 **Time complexity:** O(n) — n states, each with at most 3 transitions.
 
 **Space complexity:** O(n) for the `dp` array (can be reduced to O(1) with a small sliding window of the last 3 values, though the array form is clearer).
+
+## Walkthrough
+
+`[1,2,3,7]`, computed from the right
+
+```
+index   3   2   1   0
+best    7  10  12  -1     negative -> Bob
+```
+
+## Pitfalls
+
+- Values can be negative, so taking more is not always better, and `best` must start at negative infinity.
+
+## Follow-ups
+
+- *Save memory:* only the next three entries are ever read.
