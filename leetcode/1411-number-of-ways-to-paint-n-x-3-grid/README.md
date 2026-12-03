@@ -41,3 +41,21 @@ Start both counters at 6 (for the first row), iterate `n - 1` more times, then s
 **Time complexity:** O(n) — one constant-work update per row.
 
 **Space complexity:** O(1) — only two running counters are kept.
+
+## Walkthrough
+
+```
+rows   ABA   ABC   total
+1       6     6     12
+2      30    24     54
+```
+
+`ABA` rows reuse the outer colour; `ABC` rows use all three.
+
+## Pitfalls
+
+- Compute both new values from the old pair before overwriting either.
+
+## Follow-ups
+
+- *Wider grids:* encode each valid row as a state and count transitions between compatible rows.
