@@ -33,3 +33,23 @@ The only fiddly part is getting the split point exactly right when the list leng
 **Time complexity:** O(n) — finding the middle, reversing, and merging are each a single linear pass.
 
 **Space complexity:** O(1) — everything is done via pointer rewiring, no extra data structures.
+
+## Walkthrough
+
+`1,2,3,4,5`
+
+```
+find middle      slow stops at 3
+split            1,2,3     4,5
+reverse second   1,2,3     5,4
+weave            1,5,2,4,3
+```
+
+## Pitfalls
+
+- Cut the list with `slow.next = None`. Leaving the link creates a cycle during the weave.
+- The first half is the longer one for odd lengths, so loop while `second` exists.
+
+## Follow-ups
+
+- *Is the list a palindrome?* (LeetCode 234) uses the same middle and reverse steps, then compares instead of weaving.
