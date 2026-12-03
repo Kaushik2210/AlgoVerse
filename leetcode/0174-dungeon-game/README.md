@@ -35,3 +35,19 @@ So define `dp[i][j]` as the minimum health needed right before entering cell `(i
 **Time complexity:** O(m * n) — every cell is visited once in the backward pass.
 
 **Space complexity:** O(m * n) for the dp table (reducible to O(n) with a rolling row, but the straightforward table is clearer).
+
+## Walkthrough
+
+Take this grid with two rows and two columns. The knight moves right or down.
+
+```text
+dungeon           required health on entry
+ -2   -3              4    5
+  0   -1              2    2
+```
+
+The goal requires 2 health on entry because its cell subtracts 1. The cell above it requires `2 - (-3) = 5` health on entry. The cell to its left requires 2. Starting at the top-left, the cheaper neighbor is the one below, so the answer is `2 - (-2) = 4`. Following down, then right leaves health `2, 2, 1` after entering the three cells.
+
+## Pitfall
+
+A healing cell can reduce the computed entry requirement, but the minimum remains 1. The knight must still be alive on arrival.
