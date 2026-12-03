@@ -31,3 +31,19 @@ So convert every number to a string, sort the list using that custom pairwise co
 **Time complexity:** O(n log n · k) where k is the max number of digits, since each comparison during the sort does O(k) string work.
 
 **Space complexity:** O(n · k) to hold the string versions of all the numbers.
+
+## Walkthrough
+
+```
+"3" vs "30"    330 > 303   -> 3 first
+[3,30,34,5,9]  order 9, 5, 34, 3, 30  -> "9534330"
+```
+
+## Pitfalls
+
+- Sorting numerically or lexicographically alone gives the wrong order.
+- All zeros must give `"0"`, not `"000"`.
+
+## Follow-ups
+
+- *Smallest number instead:* flip the comparison, and handle a leading zero if it is not allowed.
