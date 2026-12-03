@@ -31,3 +31,22 @@ Since each row only depends on the row above it, you don't need to keep the whol
 **Time complexity:** O(m * n) — fill in one value per cell.
 
 **Space complexity:** O(n) — only one row is kept at a time, instead of the full m x n table.
+
+## Walkthrough
+
+`m = 3`, `n = 7`
+
+```
+row 0   1 1 1  1  1  1  1
+row 1   1 2 3  4  5  6  7
+row 2   1 3 6 10 15 21 28
+```
+
+## Pitfalls
+
+- The first row and column each have exactly one path.
+
+## Follow-ups
+
+- *Closed form:* choose which moves go down, `C(m+n-2, m-1)`.
+- *Obstacles* (LeetCode 63): set blocked cells to zero. The formula no longer applies.
