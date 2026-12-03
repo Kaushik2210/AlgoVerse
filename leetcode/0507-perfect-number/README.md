@@ -31,3 +31,22 @@ Verified against `num = 28` -> true, `num = 7` -> false, `num = 6` -> true (1+2+
 **Time complexity:** O(sqrt(num)) — only divisors up to the square root are checked directly.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+`num = 28`
+
+```
+start        1
+i = 2        add 2 and 14
+i = 4        add 4 and 7      total 28 -> true
+```
+
+## Pitfalls
+
+- `1` is not perfect: its only divisor is itself, which is excluded.
+- Add a square root divisor once, not twice.
+
+## Follow-ups
+
+- *Only a handful exist in the 32-bit range* (6, 28, 496, 8128, 33550336), so a lookup is also valid. Explain why if you use it.
