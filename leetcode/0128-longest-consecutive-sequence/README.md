@@ -34,3 +34,25 @@ The reason this is O(n) overall rather than O(n^2): every number is only ever th
 **Time complexity:** O(n) — every element triggers at most one hash lookup as a "start" check, and is visited at most once inside exactly one run's forward walk.
 
 **Space complexity:** O(n) for the hash set.
+
+## Walkthrough
+
+`nums = [100, 4, 200, 1, 3, 2]`
+
+```
+100  99 absent   -> start, run length 1
+4    3 present   -> skip
+200  199 absent  -> start, run length 1
+1    0 absent    -> start, walk 2, 3, 4 -> length 4
+3    2 present   -> skip
+2    1 present   -> skip
+```
+
+## Pitfalls
+
+- Iterate over the **set**, not the original list. A run start repeated many times would otherwise be walked many times, which degrades to O(n^2).
+- An empty array must return `0`.
+
+## Follow-ups
+
+- *Numbers arrive as a stream.* Union-Find, or a map from each run's endpoints to its length, merges runs as values arrive.
