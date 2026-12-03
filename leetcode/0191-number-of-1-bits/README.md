@@ -36,3 +36,20 @@ Either approach is correct and runs in effectively constant time for a fixed-wid
 **Time complexity:** O(k) where k is the number of set bits (at most 32) — each iteration clears exactly one set bit.
 
 **Space complexity:** O(1) — a single counter variable.
+
+## Walkthrough
+
+`n = 11`
+
+```
+1011 -> 1010 -> 1000 -> 0000     3 steps, so 3 set bits
+```
+
+## Pitfalls
+
+- In languages with signed shifts, shifting a negative number right never reaches zero. This method avoids shifting.
+
+## Follow-ups
+
+- *Called millions of times:* precompute counts for each byte and add four lookups.
+- *Is `n` a power of two?* `n > 0 and n & (n - 1) == 0`.
