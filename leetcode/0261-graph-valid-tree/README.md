@@ -36,3 +36,23 @@ For the remaining case (exactly n-1 edges), the check reduces to confirming ther
 **Time complexity:** O(n * alpha(n)) — near-constant-time union-find operations, once per edge.
 
 **Space complexity:** O(n) for the union-find parent array.
+
+## Walkthrough
+
+`n = 4`, `edges = [[0,1],[1,2],[2,0]]`
+
+```
+union 0-1   ok
+union 1-2   ok
+union 2-0   same root already -> false
+```
+
+The edge count was right, but one node (3) is left out and there is a cycle.
+
+## Pitfalls
+
+- A tree needs exactly `n - 1` edges **and** no cycle. Either test alone is not enough.
+
+## Follow-ups
+
+- *Count connected components* (LeetCode 323): start at `n` and subtract one per successful union.
