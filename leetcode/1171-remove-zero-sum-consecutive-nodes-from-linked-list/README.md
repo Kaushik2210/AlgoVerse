@@ -38,3 +38,22 @@ Then walk the list again from the dummy node. At each node, recompute its prefix
 **Time complexity:** O(n) — one pass to build the prefix-sum map, one pass to relink.
 
 **Space complexity:** O(n) for the hash map of prefix sums to nodes.
+
+## Walkthrough
+
+`1, 2, -3, 3, 1`
+
+```
+prefix after each node    1  3  0  3  4
+prefix 0 last appears at -3  -> dummy links straight to 3
+result                       3, 1
+```
+
+## Pitfalls
+
+- Put prefix `0` on a dummy node so a run starting at the head can be removed.
+- Record the **last** node for each prefix, which removes nested runs in one go.
+
+## Follow-ups
+
+- *Same idea on arrays:* a repeated prefix sum marks a zero-sum subarray.
