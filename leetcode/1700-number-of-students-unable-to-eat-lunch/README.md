@@ -30,3 +30,21 @@ So instead of a queue, keep a count of how many remaining students prefer 0 and 
 **Time complexity:** O(n) — the sandwich stack is scanned at most once.
 
 **Space complexity:** O(1) — just two counters, regardless of input size.
+
+## Walkthrough
+
+`students = [1,1,1,0,0,1]`, `sandwiches = [1,0,0,0,1,1]`
+
+```
+counts        0: 2, 1: 4
+serve 1, 0, 0     left  0: 0, 1: 3
+top is 0 and nobody wants it -> 3 students stay hungry
+```
+
+## Pitfalls
+
+- Simulating the queue works but hides the point: rotation lets any remaining student reach the front.
+
+## Follow-ups
+
+- *If students left after one refusal,* order would matter and you would need the real queue.
