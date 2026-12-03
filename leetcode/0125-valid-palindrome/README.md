@@ -43,8 +43,8 @@ Start `left` at the beginning and `right` at the end. Before comparing, skip `le
 `s = "ab_a"`
 
 ```
-compare 'a' and 'a'   match, step inward
-right is on '_'?      no, left is 'b', right skips '_' down to 'b'
+compare 'a' and 'a'   match, step inward to 'b' and '_'
+skip '_'              right moves down onto 'b'
 pointers meet         -> true
 ```
 
