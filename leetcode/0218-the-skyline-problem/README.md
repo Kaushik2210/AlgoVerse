@@ -48,3 +48,24 @@ Processing starts (via the pointer sweep) *before* checking expirations at the s
 **Time complexity:** O(n log n) — sorting the events and buildings is O(n log n), and each building is pushed and popped from the heap at most once, each O(log n).
 
 **Space complexity:** O(n) for the heap, the sorted event list, and the output.
+
+## Walkthrough
+
+Buildings `[2,9,10]` and `[3,7,15]`
+
+```
+x = 2   height 10   record [2,10]
+x = 3   height 15   record [3,15]
+x = 7   15 expires  record [7,10]
+x = 9   nothing     record [9,0]
+```
+
+## Pitfalls
+
+- Record a point only when the height changes.
+- Expired buildings are removed lazily, only when they reach the top of the heap.
+- A building ending at `x` no longer counts at `x`.
+
+## Follow-ups
+
+- *Other approaches:* divide and conquer by merging skylines, or a segment tree over compressed coordinates.
