@@ -43,3 +43,25 @@ The final length of `tails` is the answer. It's worth noting `tails` itself isn'
 **Time complexity:** O(n log n) — one binary search per element.
 
 **Space complexity:** O(n) — the tails array, worst case as long as the input.
+
+## Walkthrough
+
+`[10,9,2,5,3,7,101,18]`
+
+```
+10, 9, 2   tails [2]
+5          [2,5]
+3          [2,3]
+7          [2,3,7]
+101        [2,3,7,101]
+18         [2,3,7,18]     length 4
+```
+
+## Pitfalls
+
+- `tails` gives the length, but is not always an actual subsequence of the input.
+- `bisect_left` keeps the sequence **strictly** increasing. `bisect_right` allows equal values.
+
+## Follow-ups
+
+- *Nested envelopes* (LeetCode 354): sort by width ascending, height descending, then run this on the heights.
