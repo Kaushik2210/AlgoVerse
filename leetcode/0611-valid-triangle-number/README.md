@@ -30,3 +30,22 @@ Sort the array, then fix `nums[k]` as the largest side and use two pointers `i` 
 **Time complexity:** O(n^2) — sorting is O(n log n), but the outer loop over `k` combined with the inner two-pointer scan (which does O(n) work per `k`) gives O(n^2) overall.
 
 **Space complexity:** O(1) extra (ignoring the sort's own space).
+
+## Walkthrough
+
+`[2,2,3,4]`
+
+```
+longest 4   2 + 3 > 4 -> every i from here works: +2
+            2 + 2 > 4 fails -> move i
+longest 3   2 + 2 > 3 -> +1                total 3
+```
+
+## Pitfalls
+
+- With sides sorted, only `a + b > c` needs checking.
+- Zeros never form a triangle, and the strict inequality already rejects them.
+
+## Follow-ups
+
+- *Largest perimeter instead* (LeetCode 976): sort and test neighbouring triples from the top.
