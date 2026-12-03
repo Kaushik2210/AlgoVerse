@@ -30,3 +30,24 @@ So do a single linear scan, tracking the largest (`first`) and second-largest (`
 **Time complexity:** O(n) — one pass through the array.
 
 **Space complexity:** O(1) — only two tracking variables needed.
+
+## Walkthrough
+
+`[3,4,5,2]`
+
+```
+read   first  second
+3      3      0
+4      4      3
+5      5      4
+2      5      4     (5-1) * (4-1) = 12
+```
+
+## Pitfalls
+
+- When `first` changes, the old value must move down to `second`.
+- Equal maxima are fine: `[5,5]` gives 16.
+
+## Follow-ups
+
+- *Negative numbers allowed:* also compare the product from the two smallest values.
