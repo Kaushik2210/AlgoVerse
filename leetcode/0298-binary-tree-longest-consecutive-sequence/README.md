@@ -33,3 +33,23 @@ Keep a running global maximum updated at every node with the best length found r
 **Time complexity:** O(n) — every node is visited exactly once by the DFS.
 
 **Space complexity:** O(h) for the recursion stack, where h is the tree height (worst case O(n) for a skewed tree).
+
+## Walkthrough
+
+`[1,null,3,2,4,null,null,null,5]`
+
+```
+node 5   length 1
+node 4   5 = 4 + 1 -> length 2
+node 3   4 = 3 + 1 -> length 3      (2 does not continue the run)
+node 1   3 is not 2 -> length 1
+answer 3
+```
+
+## Pitfalls
+
+- Still recurse into a child that breaks the run: a longer path may start below it.
+
+## Follow-ups
+
+- *Increasing or decreasing, through a parent* (LeetCode 549): return both lengths from every node and join them.
