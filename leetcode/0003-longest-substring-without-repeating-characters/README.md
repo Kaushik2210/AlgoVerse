@@ -39,3 +39,23 @@ The key insight is that `left` only ever moves forward, never backward — so ev
 **Time complexity:** O(n) — both pointers traverse the string once, each character visited a constant number of times.
 
 **Space complexity:** O(min(n, m)) — where m is the size of the character set, since the map holds at most one entry per unique character in the window.
+
+## Walkthrough
+
+`s = "abba"` is the input that catches most bugs.
+
+```
+right  char  left  window  best
+0      a     0     "a"     1
+1      b     0     "ab"    2
+2      b     2     "b"     2
+3      a     2     "ba"    2
+```
+
+## Pitfalls
+
+- The `last_seen[ch] >= left` check matters at index 3. The old `a` is at index 0, outside the window, and jumping to it would move `left` backwards.
+
+## Follow-ups
+
+- *At most two (or k) distinct characters* (LeetCode 159 and 340): keep counts and shrink while there are too many keys.
