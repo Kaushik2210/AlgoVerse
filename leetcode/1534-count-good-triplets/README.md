@@ -31,3 +31,18 @@ For each surviving `(i, j)` pair, scan `k` from `j+1` onward and count it as a g
 **Time complexity:** O(n^3) in the worst case — three nested loops over indices, though the early continue trims some of the inner work in practice.
 
 **Space complexity:** O(1) — just a running counter.
+
+## Walkthrough
+
+```
+choose i, j    if |arr[i] - arr[j]| > a, skip the whole k loop
+choose k       test the b and c conditions
+```
+
+## Pitfalls
+
+- Indices must satisfy `i < j < k`; each triple is counted once.
+
+## Follow-ups
+
+- *Large input:* for each pair, the valid `arr[k]` form a value interval, which a Fenwick tree can count.
