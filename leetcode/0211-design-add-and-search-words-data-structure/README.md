@@ -45,3 +45,22 @@ The base case: once every character of the search word has been consumed, the ma
 **Time complexity:** `addWord` is O(L) where L is the word length. `search` is O(L) in the best case (no dots), but can blow up to O(26^d * L) in the worst case where d is the number of dots, since each dot can branch into up to 26 children — bounded in practice here since the problem caps dots at 2 per search.
 
 **Space complexity:** O(total characters across all added words) for the trie.
+
+## Walkthrough
+
+Words: `bad`, `dad`, `mad`. Searching `.ad`:
+
+```
+'.'  try children b, d, m
+b    follow a, d  -> word end, return true
+```
+
+`any` stops at the first branch that succeeds.
+
+## Pitfalls
+
+- At the end of the pattern return `node.is_end`, not `true`, or prefixes count as words.
+
+## Follow-ups
+
+- *What is the worst case?* A pattern of dots visits every node up to that length. Bucketing words by length can reject impossible searches early.
