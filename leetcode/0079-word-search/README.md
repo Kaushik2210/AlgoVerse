@@ -33,3 +33,20 @@ If any of the four directions leads to a full match, propagate `true` back up. I
 **Time complexity:** O(m * n * 4^L) — where L is the length of the word; from each of the m*n starting cells, the search branches up to 4 ways at each of up to L steps.
 
 **Space complexity:** O(L) for the recursion stack, matching the depth of the search. The board itself is mutated temporarily but restored, so no extra grid is allocated.
+
+## Walkthrough
+
+Board rows `ABCE / SFCS / ADEE`, word `ABCCED`
+
+```
+A(0,0) B(0,1) C(0,2) C(1,2) E(2,2) D(2,1)
+```
+
+## Pitfalls
+
+- Test `i == len(word)` before the bounds check, or a match ending on the board edge can be missed.
+- Restore the cell even when the branch succeeds, so the board is left unchanged.
+
+## Follow-ups
+
+- *Speed it up:* return early if the board lacks enough of some letter, and search the word backwards if its last letter is rarer.
