@@ -36,3 +36,21 @@ If the loop finishes without ever violating the bound, the sequence is a valid B
 **Time complexity:** O(n) — each element is pushed onto the stack once and popped at most once.
 
 **Space complexity:** O(n) for the stack in the worst case (a sequence with no right turns, i.e. a strictly decreasing array).
+
+## Walkthrough
+
+`[5,2,6,1,3]`
+
+```
+5, 2     stack [5,2]
+6        pops 2 and 5, lower bound = 5
+1        1 < 5 -> false
+```
+
+## Pitfalls
+
+- Popping means the walk has moved into a right subtree, so nothing smaller may follow.
+
+## Follow-ups
+
+- *O(1) extra space:* reuse the front of the input array as the stack, if mutation is allowed.
