@@ -33,3 +33,21 @@ Then for every cell in the current row: if its column matches where the previous
 **Time complexity:** O(n^2) — for each row, one pass to find min/second-min, one pass to fill in the row.
 
 **Space complexity:** O(n) for the rolling previous-row array (excluding the O(1) extra tracking variables).
+
+## Walkthrough
+
+`[[1,2,3],[4,5,6],[7,8,9]]`
+
+```
+row 0    1   2   3
+row 1    6   6   7
+row 2   13  14  15     answer 13
+```
+
+## Pitfalls
+
+- Only the column holding the smallest value uses the second smallest.
+
+## Follow-ups
+
+- *Only neighbouring or same columns allowed* (LeetCode 931): take the minimum of up to three cells above instead.
