@@ -718,4 +718,42 @@ def merge_k_lists(lists: list[list[int]]) -> list[int]:
     return islands;
 }`,
   },
+  searchOnAnswer: {
+    js: PATTERN_CODE.searchOnAnswer,
+    python: `def min_eating_speed(piles: list[int], h: int) -> int:
+    lo, hi = 1, max(piles)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        hours = sum((p + mid - 1) // mid for p in piles)
+        if hours <= h:
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo`,
+    java: `public class Solution {
+    public static int minEatingSpeed(int[] piles, int h) {
+        int lo = 1, hi = 0;
+        for (int p : piles) hi = Math.max(hi, p);
+        while (lo < hi) {
+            int mid = lo + (hi - lo) / 2;
+            long hours = 0;
+            for (int p : piles) hours += (p + mid - 1L) / mid;
+            if (hours <= h) hi = mid;
+            else lo = mid + 1;
+        }
+        return lo;
+    }
+}`,
+    cpp: `int minEatingSpeed(vector<int>& piles, int h) {
+    int lo = 1, hi = *max_element(piles.begin(), piles.end());
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        long long hours = 0;
+        for (int p : piles) hours += (p + mid - 1LL) / mid;
+        if (hours <= h) hi = mid;
+        else lo = mid + 1;
+    }
+    return lo;
+}`,
+  },
 };

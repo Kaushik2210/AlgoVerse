@@ -1028,6 +1028,45 @@ export function gridTraversalSteps(grid: number[][]): StepSequence<GridVizState>
   return steps;
 }
 
+// ---------------------------------------------------------------------------
+// Binary Search on the Answer
+// ---------------------------------------------------------------------------
+export function searchOnAnswerSteps(piles: number[], h: number): StepSequence<ArrayVizState> {
+  const arr = [...piles];
+  const steps: StepSequence<ArrayVizState> = [];
+  let lo = 1;
+  let hi = Math.max(...arr);
+
+  steps.push({
+    state: snapshotArr({ array: arr }),
+    narration: `Find the slowest speed that eats every pile within ${h} hours. It lies between ${lo} and ${hi}.`,
+    highlightedLine: 2,
+    stats: { lo, hi },
+  });
+
+  while (lo < hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    const hours = arr.reduce((t, p) => t + Math.ceil(p / mid), 0);
+    const ok = hours <= h;
+    steps.push({
+      state: snapshotArr({ array: arr, comparing: arr.map((_, i) => i) }),
+      narration: `Speed ${mid} needs ${hours} hours: ${ok ? "fast enough, so try slower." : "too slow, so go faster."}`,
+      highlightedLine: ok ? 6 : 7,
+      stats: { lo, hi, speed: mid, hours },
+    });
+    if (ok) hi = mid;
+    else lo = mid + 1;
+  }
+
+  steps.push({
+    state: snapshotArr({ array: arr, sorted: arr.map((_, i) => i) }),
+    narration: `The range has closed: the minimum speed is ${lo}.`,
+    highlightedLine: 9,
+    stats: { speed: lo },
+  });
+  return steps;
+}
+
 export const PATTERN_CODE = {
   twoPointers: `function maxArea(heights) {
   let left = 0, right = heights.length - 1;
@@ -1250,5 +1289,15 @@ export const PATTERN_CODE = {
     }
   }
   return islands;
+}`,
+  searchOnAnswer: `function minEatingSpeed(piles, h) {
+  let lo = 1, hi = Math.max(...piles);
+  while (lo < hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    const hours = piles.reduce((t, p) => t + Math.ceil(p / mid), 0);
+    if (hours <= h) hi = mid;
+    else lo = mid + 1;
+  }
+  return lo;
 }`,
 };

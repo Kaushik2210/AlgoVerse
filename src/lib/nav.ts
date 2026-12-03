@@ -323,6 +323,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Treat a matrix as a graph and flood fill connected regions",
   },
   {
+    slug: "binary-search-on-answer",
+    title: "Binary Search on the Answer",
+    href: "/patterns/binary-search-on-answer",
+    category: "pattern",
+    description: "Binary search the range of possible answers using a yes/no feasibility check",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",
