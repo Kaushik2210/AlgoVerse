@@ -37,3 +37,22 @@ Start `left` at the beginning and `right` at the end. Before comparing, skip `le
 **Time complexity:** O(n) — each character is visited (and skipped, or compared) at most once total across both pointers.
 
 **Space complexity:** O(1) — no new string is built, just two index pointers.
+
+## Walkthrough
+
+`s = "ab_a"`
+
+```
+compare 'a' and 'a'   match, step inward
+right is on '_'?      no, left is 'b', right skips '_' down to 'b'
+pointers meet         -> true
+```
+
+## Pitfalls
+
+- Keep `left < right` inside both skip loops. A string of only punctuation would otherwise run off the end.
+- Digits count. Filtering with `isalpha` makes `"0P"` look like a palindrome.
+
+## Follow-ups
+
+- *You may delete at most one character* (LeetCode 680): at the first mismatch, test both ways of dropping one side.
