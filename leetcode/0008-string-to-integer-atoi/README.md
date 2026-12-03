@@ -50,3 +50,23 @@ The clamp has to happen against the 32-bit bounds, and it should happen incremen
 **Time complexity:** O(n) — a single left-to-right scan of the string.
 
 **Space complexity:** O(1) — only a few scalar variables are kept.
+
+## Walkthrough
+
+`"  -042abc"`
+
+```
+skip spaces       -042abc
+read sign         negative
+read digits       0, 4, 2
+stop at 'a'       result -42
+```
+
+## Pitfalls
+
+- Only one sign is allowed: `"+-12"` gives 0.
+- Clamp **during** the loop in fixed-width languages, before the value overflows.
+
+## Follow-ups
+
+- *Many more rules* such as decimals and exponents (LeetCode 65): write an explicit state machine.
