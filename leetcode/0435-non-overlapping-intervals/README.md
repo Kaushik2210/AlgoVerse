@@ -42,3 +42,22 @@ Sorting by end coordinate is what makes the greedy choice correct: always keepin
 **Time complexity:** O(n log n) for the sort, O(n) for the single greedy pass.
 
 **Space complexity:** O(1) extra space beyond the sort.
+
+## Walkthrough
+
+`[[1,2],[2,3],[3,4],[1,3]]`, sorted by end
+
+```
+[1,2]  keep
+[2,3]  keep
+[1,3]  starts before 3 -> remove
+[3,4]  keep            removed = 1
+```
+
+## Pitfalls
+
+- Intervals that only touch do not overlap here, so the test is `start < prev_end`.
+
+## Follow-ups
+
+- *Why end time?* Keeping the interval that finishes first leaves the most room for the rest. Balloon arrows (LeetCode 452) use the same argument.
