@@ -31,3 +31,26 @@ You can even do the prefix pass directly into the output array and just use a si
 **Time complexity:** O(n) — two linear passes over the array.
 
 **Space complexity:** O(1) extra space (excluding the output array) — one running suffix product variable.
+
+## Walkthrough
+
+`nums = [1, 2, 3, 4]`
+
+```
+left to right  (answer[i] = product before i)   [1, 1, 2, 6]
+right to left  (multiply by product after i)
+  i=3  6 * 1  = 6    suffix becomes 4
+  i=2  2 * 4  = 8    suffix becomes 12
+  i=1  1 * 12 = 12   suffix becomes 24
+  i=0  1 * 24 = 24
+result                                          [24, 12, 8, 6]
+```
+
+## Pitfalls
+
+- Write `answer[i]` before folding `nums[i]` into the running product. The other order includes the element you meant to exclude.
+- Zeros need no special case: one zero leaves a single non-zero slot, two zeros make everything zero.
+
+## Follow-ups
+
+- *Division is allowed.* Count the zeros first, then divide the product of the non-zero values.
