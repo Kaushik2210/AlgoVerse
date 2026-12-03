@@ -32,3 +32,21 @@ Rather than recomputing this recursively (which has the same repeated-work probl
 **Time complexity:** O(n) — one pass building up from the base cases to n.
 
 **Space complexity:** O(1) — only the last two values need to be kept around at any time.
+
+## Walkthrough
+
+```
+n      1  2  3  4  5
+ways   1  2  3  5  8
+```
+
+The last move is one step (from `n-1`) or two (from `n-2`), so the counts add.
+
+## Pitfalls
+
+- Plain recursion recomputes the same values and takes exponential time.
+
+## Follow-ups
+
+- *Steps of any size in a given set:* `ways[i]` is the sum of `ways[i - s]` over each allowed step `s`.
+- *Each stair has a cost* (LeetCode 746): take the minimum where this adds.
