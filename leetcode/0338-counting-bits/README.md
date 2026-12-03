@@ -34,3 +34,21 @@ Either recurrence only depends on an index strictly smaller than `i`, so filling
 **Time complexity:** O(n) — one constant-time lookup and update per index.
 
 **Space complexity:** O(n) for the output array (no extra space beyond that).
+
+## Walkthrough
+
+```
+i        0  1  2   3   4    5
+binary   0  1  10  11  100  101
+bits     0  1  1   2   1    2
+```
+
+`bits[5] = bits[2] + 1`: drop the last bit, then add it back.
+
+## Pitfalls
+
+- The output has `n + 1` entries.
+
+## Follow-ups
+
+- *Another recurrence:* `bits[i] = bits[i & (i - 1)] + 1`.
