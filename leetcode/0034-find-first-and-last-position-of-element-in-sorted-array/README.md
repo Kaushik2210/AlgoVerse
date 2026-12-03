@@ -35,3 +35,22 @@ Both searches are independent O(log n) passes over the same array, so the whole 
 **Time complexity:** O(log n) — two binary searches.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+`[5,7,7,8,8,10]`, `target = 8`
+
+```
+lower_bound(8) = 3
+lower_bound(9) = 5, minus 1 = 4     -> [3,4]
+```
+
+## Pitfalls
+
+- Check that the index is in range and holds the target before using it.
+- `hi` starts at `len(nums)`, one past the end.
+
+## Follow-ups
+
+- *Count occurrences:* `last - first + 1`.
+- *Non-integer keys:* use a separate upper-bound search instead of `target + 1`.
