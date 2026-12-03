@@ -43,3 +43,21 @@ Build this up iteratively from the bottom, taking everything modulo `10^9 + 7` a
 **Time complexity:** O(n) — one pass filling in the recurrence.
 
 **Space complexity:** O(n) for the array (can be trimmed to O(1) by keeping only the last three values).
+
+## Walkthrough
+
+```
+n      0  1  2  3  4   5
+ways   1  1  2  5  11  24
+```
+
+For example, `ways[5] = 2 * 11 + 2 = 24`.
+
+## Pitfalls
+
+- `ways[0] = 1` is needed by the recurrence even though no board has width 0 in the input.
+- Apply the modulus at every step in fixed-width languages.
+
+## Follow-ups
+
+- *Very large n:* the linear recurrence can be raised with a 3x3 matrix in O(log n).
