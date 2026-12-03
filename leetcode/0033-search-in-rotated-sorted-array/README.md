@@ -32,3 +32,23 @@ Each step still eliminates half the search space, exactly like standard binary s
 **Time complexity:** O(log n) — binary search with a constant amount of extra work per step.
 
 **Space complexity:** O(1) — iterative, just a couple of pointers.
+
+## Walkthrough
+
+`[4,5,6,7,0,1,2]`, `target = 0`
+
+```
+lo hi mid  sorted half     target inside?  next
+0  6  3    left  [4..7]    no              lo = 4
+4  6  5    left  [0..1]    yes             hi = 4
+4  4  4    nums[4] == 0    return 4
+```
+
+## Pitfalls
+
+- Use `nums[lo] <= nums[mid]`. With `<`, a two-element window where `lo == mid` is misread.
+- Keep one end of each range check inclusive (`nums[lo] <= target`) and the `mid` end exclusive.
+
+## Follow-ups
+
+- *Find the pivot first, then do an ordinary binary search.* Same complexity, and often easier to explain.
