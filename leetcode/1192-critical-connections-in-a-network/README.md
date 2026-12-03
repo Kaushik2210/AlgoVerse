@@ -41,3 +41,21 @@ Because `n` can be up to 10^5, a plain recursive DFS risks overflowing the call 
 **Time complexity:** O(V + E), where V is the number of servers and E is the number of connections — standard DFS bound, each edge examined a constant number of times.
 
 **Space complexity:** O(V + E) for the adjacency lists, discovery/low arrays, and the explicit DFS stack.
+
+## Walkthrough
+
+Use edges `[[0,1], [1,2], [2,0], [1,3]]`. With DFS starting at 0 and exploring 2 before 3 from node 1, discovery times are `disc = [0,1,2,3]`.
+
+```text
+child returns    low[child]    disc[parent]    bridge?
+2 to 1           0             1               no
+3 to 1           3             1               yes
+1 to 0           0             0               no
+```
+
+The edge from 2 back to 0 gives `low[2] = 0`, which propagates to node 1. Node 3 has no alternate connection, so `[1,3]` is the only bridge.
+
+## Common mistakes
+
+- Use a strict comparison, `low[child] > disc[parent]`. Equality means the subtree can reach the parent through another edge.
+- Skip the DFS edge back to the parent before updating `low`. Counting that same edge as a back edge can hide a real bridge.
