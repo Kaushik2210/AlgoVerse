@@ -31,3 +31,20 @@ Backtrack row by row: for the current row, try every column not already flagged 
 **Time complexity:** O(n!) in the worst case — the first row has n choices, the next row has at most n - 1 valid remaining columns, and so on, though the diagonal/column pruning cuts this down heavily in practice.
 
 **Space complexity:** O(n) for the recursion depth and the three tracking sets, aside from the space used to store the output boards.
+
+## Walkthrough
+
+```
+cells on one diagonal share    row - col
+cells on the other share       row + col
+n = 4: starting in column 0 dead-ends; column 1 gives a solution
+```
+
+## Pitfalls
+
+- Remove all three markers when backtracking.
+- One queen per row means rows need no set.
+
+## Follow-ups
+
+- *Only the count* (LeetCode 52): use three bitmasks and `available & -available` to pick columns.
