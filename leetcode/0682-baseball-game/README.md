@@ -48,3 +48,23 @@ At the end, the sum of everything remaining on the stack is the answer.
 **Time complexity:** O(n) — one pass over ops, O(1) work per operation.
 
 **Space complexity:** O(n) for the stack.
+
+## Walkthrough
+
+`["5","2","C","D","+"]`
+
+```
+5    [5]
+2    [5, 2]
+C    [5]
+D    [5, 10]
++    [5, 10, 15]    sum 30
+```
+
+## Pitfalls
+
+- Scores may be negative, so do not test tokens with `isdigit`. Handle the three operators and treat the rest as numbers.
+
+## Follow-ups
+
+- *Running total after each operation:* adjust a sum on every push and pop.
