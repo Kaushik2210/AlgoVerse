@@ -37,3 +37,23 @@ Since n can reach 10^5, the DFS is done iteratively: first walk the tree from th
 **Time complexity:** O(n) — every node and edge is visited a constant number of times.
 
 **Space complexity:** O(n) for the adjacency list, subtree-size array, and traversal order.
+
+## Walkthrough
+
+`roads = [[3,1],[3,2],[1,0],[0,4],[0,5],[4,6]]`, `seats = 2`
+
+```
+edge from city   2  3  1  6  4  5
+people crossing  1  2  3  1  2  1
+cars needed      1  1  2  1  1  1     total 7
+```
+
+## Pitfalls
+
+- Round up per road: three people with two seats need two cars.
+- The capital has no parent edge.
+- Recursion can overflow on a long chain, which is why this solution is iterative.
+
+## Follow-ups
+
+- *Roads with different lengths:* multiply each road's car count by its length.
