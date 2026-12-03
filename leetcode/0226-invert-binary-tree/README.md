@@ -36,3 +36,21 @@ The order matters a little in how you write it (make sure you're not swapping be
 **Time complexity:** O(n) — every node is visited and swapped exactly once.
 
 **Space complexity:** O(h) — recursion stack proportional to tree height h, same reasoning as any other tree recursion.
+
+## Walkthrough
+
+```
+      4                4
+    /   \            /   \
+   2     7    ->    7     2
+  / \   / \        / \   / \
+ 1   3 6   9      9   6 3   1
+```
+
+## Pitfalls
+
+- Overwriting `root.left` and then reading it again copies one side twice. Hold both results, or swap in one statement.
+
+## Follow-ups
+
+- *Without recursion:* visit nodes with a queue or stack and swap each node's children. Any visiting order works.
