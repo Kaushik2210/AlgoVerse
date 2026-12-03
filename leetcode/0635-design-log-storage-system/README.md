@@ -58,3 +58,20 @@ Given the tiny constraints (<=500 total calls), a full linear scan per `retrieve
 **Time complexity:** O(1) for `put`. O(n) for `retrieve`, where n is the number of logs stored so far — each does a single truncated tuple comparison against both bounds.
 
 **Space complexity:** O(n) to store all logs, where n is the total number of `put` calls.
+
+## Walkthrough
+
+```
+granularity "Day"
+start  2016:01:01:23:59:59  ->  2016:01:01
+log    2016:01:01:00:00:00  ->  2016:01:01   included
+```
+
+## Pitfalls
+
+- Truncate the start, the end and each log to the same precision.
+- Both ends are inclusive.
+
+## Follow-ups
+
+- *Many logs:* keep them sorted by timestamp and binary search the range.
