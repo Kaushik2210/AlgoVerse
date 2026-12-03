@@ -34,3 +34,20 @@ So just count occurrences of each value (a hash map / counter does this in one p
 **Time complexity:** O(n) — one pass to build the frequency counts, one pass over the counts (at most 500 distinct values) to check parity.
 
 **Space complexity:** O(k) where k is the number of distinct values in `nums`, for the frequency counter.
+
+## Walkthrough
+
+`[3,2,3,2,2,2]`
+
+```
+count of 3 = 2    even
+count of 2 = 4    even   -> true
+```
+
+## Pitfalls
+
+- A count of 4 is fine: it forms two pairs.
+
+## Follow-ups
+
+- *Single pass with a set:* toggle each value in and out; the set must end empty.
