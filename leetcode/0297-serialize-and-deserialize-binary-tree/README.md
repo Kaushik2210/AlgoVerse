@@ -34,3 +34,22 @@ Preorder (as opposed to inorder or postorder) is the natural choice here because
 **Time complexity:** O(n) for both serialize and deserialize — every node is visited exactly once.
 
 **Space complexity:** O(n) for the output string / token array, plus O(h) recursion stack depth where h is the tree height.
+
+## Walkthrough
+
+`[1,2,3,null,null,4,5]`
+
+```
+preorder with '#' for empty:  1,2,#,#,3,4,#,#,5,#,#
+```
+
+Decoding reads the tokens in the same order, so each call knows which subtree it is building.
+
+## Pitfalls
+
+- Without the `#` markers, preorder alone cannot recover the shape.
+- Keep the separator: values can be negative or have several digits.
+
+## Follow-ups
+
+- *The tree is a BST* (LeetCode 449): preorder values alone are enough, because the bounds recover the shape.
