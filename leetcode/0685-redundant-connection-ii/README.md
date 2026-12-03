@@ -43,3 +43,20 @@ The algorithm handles all three together:
 **Time complexity:** O(n * alpha(n)) — two passes over the edges, with near-constant union-find operations.
 
 **Space complexity:** O(n) for the parent-tracking array and the union-find structure.
+
+## Walkthrough
+
+Try `[[2,1], [3,1], [4,2], [1,4]]`. Node 1 has two incoming edges. Set aside the later one, `3 -> 1`, and run union-find on the remaining edges.
+
+```text
+2 -> 1    join 2 and 1
+4 -> 2    join 4 to their component
+1 -> 4    endpoints already connected
+```
+
+The cycle `1 -> 4 -> 2 -> 1` survives without `3 -> 1`, so remove the earlier incoming edge `2 -> 1`. The remaining edges form the rooted path `3 -> 1 -> 4 -> 2`.
+
+## Common mistakes
+
+- Check for a cycle after setting aside the later incoming edge. Removing the later edge unconditionally fails on this example.
+- Track incoming edges before using union-find. Union-find detects a cycle without telling you which node has two directed parents.
