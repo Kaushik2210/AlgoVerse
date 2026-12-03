@@ -38,3 +38,20 @@ At each step, compare `nums1[i]` and `nums2[j]`, place the bigger one at `nums1[
 **Time complexity:** O(m + n) — each element from both arrays is placed exactly once.
 
 **Space complexity:** O(1) — merged in place using only pointers, no auxiliary array.
+
+## Walkthrough
+
+```
+[1,2,3,_,_,_] and [2,5,6]
+place 6, then 5, then 3     [1,2,3,3,5,6]
+place 2 from nums2          [1,2,2,3,5,6]
+```
+
+## Pitfalls
+
+- Filling from the front overwrites unread values.
+- Loop on `j`: leftovers in `nums1` are already in place.
+
+## Follow-ups
+
+- *No spare room:* you need O(m) extra space, or a more complex in-place merge.
