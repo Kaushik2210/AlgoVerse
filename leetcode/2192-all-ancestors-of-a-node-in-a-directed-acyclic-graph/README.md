@@ -36,3 +36,21 @@ Using a set (ordered, like a TreeSet/std::set, or a plain hash set sorted at the
 **Time complexity:** O(V + E * V) in the worst case — each of the E edges can trigger merging a set of up to V ancestors, though in practice it's bounded by the total ancestor-set sizes across all nodes, which is manageable given n <= 1000 and edges <= 2000.
 
 **Space complexity:** O(V^2) worst case for storing every node's ancestor set.
+
+## Walkthrough
+
+Edges `0 -> 1`, `1 -> 2`
+
+```
+process 0   ancestors[1] = {0}
+process 1   ancestors[2] = {1} plus {0} = {0, 1}
+```
+
+## Pitfalls
+
+- A node is processed only after all its parents, so its set is complete when passed on.
+- Use sets: two paths can bring the same ancestor.
+
+## Follow-ups
+
+- *Alternative:* run a search from each node and append it to every node it reaches, which yields sorted lists without sorting.
