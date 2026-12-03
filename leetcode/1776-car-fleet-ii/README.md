@@ -39,3 +39,21 @@ Each index is pushed and popped from the stack at most once across the whole run
 **Time complexity:** O(n) — amortized, since each car is pushed once and popped at most once.
 
 **Space complexity:** O(n) for the stack and the answer array.
+
+## Walkthrough
+
+For `cars = [[0,4], [4,3], [5,1]]`, process indices from right to left.
+
+```text
+index 2    no car ahead, answer -1
+index 1    meets car 2 after (5 - 4) / (3 - 1) = 1/2
+index 0    would meet car 1 after (4 - 0) / (4 - 3) = 4
+index 0    discard car 1 as a separate target, then meet the fleet at (5 - 0) / (4 - 1) = 5/3
+```
+
+The first car catches the fleet that is already traveling at speed 1. The answers are `[5/3, 1/2, -1]`.
+
+## Common mistakes
+
+- Compare the catch time with the candidate's first collision time. A candidate that joins a fleet earlier will no longer travel at its original speed.
+- Check that the current car is faster before dividing by the speed difference. Equal speeds never close a positive gap while both speeds stay constant.
