@@ -48,3 +48,22 @@ The answer is `dp[len(s1)][len(s2)]`.
 **Time complexity:** O(m * n) where m = len(s1), n = len(s2) — one boolean computed per cell.
 
 **Space complexity:** O(m * n) for the table (can be rolled down to O(n) with a 1D array since each row only depends on the previous row and itself).
+
+## Walkthrough
+
+Let `s1 = "ab"`, `s2 = "ac"`, and `s3 = "acab"`. After the first `a`, either `(1, 0)` or `(0, 1)` is reachable. The next target character is `c`. Only `(0, 1)` can supply it, because the next unused characters at `(1, 0)` are `b` and `a`.
+
+```text
+target prefix    reachable states (i, j)
+""               (0, 0)
+"a"              (1, 0), (0, 1)
+"ac"             (0, 2)
+"aca"            (1, 2)
+"acab"           (2, 2)
+```
+
+The final state has consumed both sources, so the answer is true.
+
+## Pitfall
+
+A greedy choice to always take from `s1` on a tie fails on this example. Keep both reachable states when the next character matches both sources.
