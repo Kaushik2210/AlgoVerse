@@ -30,3 +30,16 @@ No combinatorics or factorial math is needed even though these are technically b
 **Time complexity:** O(numRows^2) — row `i` has `i + 1` entries, and summing over all rows up to `numRows` gives a total proportional to numRows^2.
 
 **Space complexity:** O(numRows^2) for the output itself (unavoidable, since that's the size of the answer); O(1) extra beyond that.
+
+## Walkthrough
+
+With `numRows = 5`, the fourth row is `[1, 3, 3, 1]`. Start the fifth with `1`, add its interior entries `1 + 3 = 4`, `3 + 3 = 6`, and `3 + 1 = 4`, then append the rightmost `1`.
+
+```text
+[[1], [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1]]
+```
+
+## Common mistakes
+
+- Read both parents from the completed previous row. A left-to-right update of a shared row can overwrite a parent before you use it.
+- Count the initial `[1]` as the first row. At `numRows = 1`, the answer is already complete.
