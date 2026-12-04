@@ -47,3 +47,23 @@ This pushes all the reordering cost onto `push` (O(n) per call) in exchange for 
 **Time complexity:** O(n) for `push` (rotating the queue), O(1) for `pop`, `top`, and `empty`.
 
 **Space complexity:** O(n) to hold all elements in the queue.
+
+## Walkthrough
+
+The queue is shown front to back. After enqueuing a new value, rotate only the older entries.
+
+```text
+operation    queue changes                        returned
+push(1)      [1]                                  -
+push(4)      [1,4] -> [4,1]                       -
+push(8)      [4,1,8] -> [1,8,4] -> [8,4,1]        -
+top()        [8,4,1]                              8
+pop()        [4,1]                                8
+```
+
+The newest value sits at the queue front after every push. After popping 8, the front correctly exposes 4.
+
+## Common mistakes
+
+- Rotate exactly the old queue length. Rotating every item after insertion restores the wrong order.
+- Implement `top()` as a peek at the front. It must leave the next `pop()` unchanged.
