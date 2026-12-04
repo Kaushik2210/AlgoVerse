@@ -33,3 +33,21 @@ Then advance whichever interval ends first: if `firstList[i].end < secondList[j]
 **Time complexity:** O(n + m) where n and m are the lengths of the two lists — each pointer only moves forward.
 
 **Space complexity:** O(1) extra space, not counting the output.
+
+## Walkthrough
+
+Let `firstList = [[1, 4], [6, 9]]` and `secondList = [[2, 6], [8, 10]]`.
+
+| Pair | Intersection | Advance |
+| --- | --- | --- |
+| `[1, 4]` with `[2, 6]` | `[2, 4]` | First list ends at 4 |
+| `[6, 9]` with `[2, 6]` | `[6, 6]` | Second list ends at 6 |
+| `[6, 9]` with `[8, 10]` | `[8, 9]` | First list ends at 9 |
+
+The first list is now exhausted. Return `[[2, 4], [6, 6], [8, 9]]`.
+
+## Common mistakes
+
+- Use `lo <= hi` for closed intervals. The shared endpoint at `6` is a valid result.
+- Advance the interval that ends first. The longer-lived interval may still intersect the next one in the other list.
+- Stop when either list runs out. Every output interval needs one current interval from each list.
