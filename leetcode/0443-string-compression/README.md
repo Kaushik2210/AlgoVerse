@@ -40,3 +40,21 @@ Because `write` never advances faster than `read` (a group's compressed form —
 **Time complexity:** O(n) — each character is visited once by `read`, and digit-writing is bounded by the number of digits in counts that sum to at most n.
 
 **Space complexity:** O(1) extra — everything is written back into the input array; only a handful of scalar variables are used.
+
+## Walkthrough
+
+Compress an array containing twelve `a` characters, one `b`, and two `c` characters. Count each run before writing its compressed form.
+
+```text
+run    count    write to the front of the array
+a      12       a, 1, 2
+b       1       b
+c       2       c, 2
+```
+
+The meaningful prefix is `["a","1","2","b","c","2"]`. Return its length, 6. The remaining physical cells are outside that prefix.
+
+## Common mistakes
+
+- Write each digit of a multi-digit count separately. The count 12 occupies two character slots.
+- Leave out the count for a singleton. The run of one `b` uses just one output slot.
