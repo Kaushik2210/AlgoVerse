@@ -31,3 +31,22 @@ One pass is enough with the classic **slow/fast pointer** technique: `slow` adva
 **Time complexity:** O(n) — a single pass, each pointer visits at most n nodes.
 
 **Space complexity:** O(1) — only two pointers used.
+
+## Walkthrough
+
+For `1 -> 2 -> 3 -> 4 -> 5 -> 6`, start both pointers at node 1. Move the slow pointer one edge and the fast pointer two edges per round.
+
+```text
+round    slow    fast
+0        1       1
+1        2       3
+2        3       5
+3        4       null
+```
+
+The two middle nodes are 3 and 4. The final slow pointer is at 4, as required when there are two choices.
+
+## Common mistakes
+
+- Check both that the fast pointer exists and that it has a successor before advancing it twice.
+- Return the slow node itself, with its original successor links. The task asks for the node at the start of the remaining list.
