@@ -38,3 +38,20 @@ Walk through the array once, maintaining a running balance (add 1 for a 1, subtr
 **Time complexity:** O(n) — one pass, O(1) map operations per element.
 
 **Space complexity:** O(n) — the map can hold up to n+1 distinct balance values in the worst case.
+
+## Walkthrough
+
+Use `nums = [1,1,0,0,1,0]`. Define the balance as ones minus zeroes, with balance 0 first seen at index `-1`.
+
+```text
+index    0  1  2  3  4  5
+balance  1  2  1  0  1  0
+best     0  0  2  4  4  6
+```
+
+The balance at index 4 repeats the one at index 0, so indices 1 through 4 are balanced. The balance at index 5 matches the initial zero, giving a length of `5 - (-1) = 6` for the whole array.
+
+## Common mistakes
+
+- Keep the earliest index for each balance. Overwriting it with a later index can shorten the best interval.
+- Seed balance 0 at index `-1` so intervals that begin at index 0 are counted.
