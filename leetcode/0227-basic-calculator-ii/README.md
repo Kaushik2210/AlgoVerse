@@ -43,3 +43,23 @@ At the very end, the stack contains only values meant to be added together (the 
 **Time complexity:** O(n) — a single pass through the string, with amortized O(1) stack operations per number.
 
 **Space complexity:** O(n) — the stack can hold up to roughly n/2 values in the worst case (all `+`/`-` separated single-digit numbers).
+
+## Walkthrough
+
+Evaluate `"14-7/2*3+5"` by applying each operator as its right operand finishes.
+
+```text
+operand    operator applied    stack
+14         initial +           [14]
+7          -                   [14, -7]
+2          /                   [14, -3]
+3          *                   [14, -9]
+5          +                   [14, -9, 5]
+```
+
+Division truncates `-7 / 2` toward zero, producing `-3`. The multiplication then replaces that top term with `-9`, and the stack sums to 10.
+
+## Common mistakes
+
+- Truncate toward zero when dividing a signed stack entry. Python's `//` rounds `-7 / 2` down to `-4`.
+- Apply the last pending operator at the end of the string, including when the input has trailing spaces.
