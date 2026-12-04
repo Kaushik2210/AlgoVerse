@@ -35,3 +35,20 @@ Count how many of each letter appear in `magazine` into a frequency table (26 lo
 **Time complexity:** O(m + r) where m and r are the lengths of `magazine` and `ransomNote` — one pass to build the counts, one pass to consume them.
 
 **Space complexity:** O(1) — the frequency table has a fixed size of 26.
+
+## Walkthrough
+
+Try to build `"aab"` from `"bca"`. The magazine starts with one copy each of `a`, `b`, and `c`.
+
+```text
+requested letter    remaining copies of that letter
+first a             0
+second a            -1
+```
+
+Return false as soon as the second `a` is requested. The magazine has a `b`, but that does not help once the `a` supply runs out.
+
+## Common mistakes
+
+- Count copies rather than checking whether a letter appears. A repeated request consumes a separate copy.
+- Build the supply from the magazine, then spend it in any note order. The original positions of available letters do not restrict construction.
