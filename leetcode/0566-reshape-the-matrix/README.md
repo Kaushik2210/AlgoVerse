@@ -32,3 +32,21 @@ Otherwise, think of both the original and the target matrix as being "flattened"
 **Time complexity:** O(m * n) — every element is read and written exactly once.
 
 **Space complexity:** O(r * c) (equivalently O(m * n)) for the output matrix.
+
+## Walkthrough
+
+Reshape `[[1,2,3],[4,5,6]]` to three rows and two columns. Its row-major order is `[1,2,3,4,5,6]`.
+
+```text
+linear index    original row,col    new row,col    value
+2               (0,2)               (1,0)          3
+3               (1,0)               (1,1)          4
+4               (1,1)               (2,0)          5
+```
+
+Divide the linear index by the column count to find the row, and take the remainder for the column. The result is `[[1,2],[3,4],[5,6]]`.
+
+## Common mistakes
+
+- Check that both shapes have the same number of cells. An incompatible request returns the original matrix.
+- Use the old column count for reading and the new column count for writing.
