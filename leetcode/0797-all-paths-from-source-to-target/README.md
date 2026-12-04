@@ -35,3 +35,20 @@ Since `n` is capped at 15 and the graph is a DAG, the total number of paths stay
 **Time complexity:** O(2^n * n) in the worst case — up to exponentially many paths can exist in a DAG, and building/copying each path costs O(n).
 
 **Space complexity:** O(n) for the recursion depth and current path, not counting the output.
+
+## Walkthrough
+
+For `graph = [[1,2],[3],[3],[4],[]]`, the searches through 1 and 2 meet again at node 3.
+
+```text
+choose 1    [0,1,3,4]    save a copy
+backtrack   [0]
+choose 2    [0,2,3,4]    save a copy
+```
+
+Both paths are valid. Node 3 must be explored from both prefixes because the problem asks for every path through the directed acyclic graph.
+
+## Common mistakes
+
+- Avoid a global visited set for this DAG. A node visited on one completed path can appear on a later path.
+- Save a copy of the current path at the target. Backtracking mutates the working list after the result is recorded.
