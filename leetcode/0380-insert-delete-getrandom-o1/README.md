@@ -31,3 +31,23 @@ The one edge case worth being careful about: if `val` itself happens to already 
 **Time complexity:** O(1) average for all three operations.
 
 **Space complexity:** O(n) for the array and the map.
+
+## Walkthrough
+
+Insert 4, 7, and 9, then remove 7. The index map places 7 at index 1, so move the last value, 9, into that position and pop the old tail.
+
+```text
+operation    values      indices
+insert(4)    [4]         4:0
+insert(7)    [4,7]       4:0, 7:1
+insert(9)    [4,7,9]     4:0, 7:1, 9:2
+remove(7)    [4,9]       4:0, 9:1
+remove(9)    [4]         4:0
+```
+
+Updating 9's stored position lets the second removal find it. When only 4 remains, `getRandom()` always returns 4.
+
+## Common mistakes
+
+- Update the moved value's map entry before dropping the removed key. Removing the last element means those two keys are the same.
+- Remove by overwriting and popping the tail. Deleting a middle array slot directly shifts all subsequent positions.
