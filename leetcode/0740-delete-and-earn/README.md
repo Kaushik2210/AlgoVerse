@@ -31,3 +31,24 @@ So run House Robber's classic DP over `points`: track `take` (best total includi
 **Time complexity:** O(n + m) where n is the length of `nums` and m is the range of values, since bucketing is linear in n and the House-Robber-style scan is linear in m.
 
 **Space complexity:** O(m) for the bucketed points array (reducible to O(1) extra beyond it since the DP only needs the previous two states).
+
+## Walkthrough
+
+Convert `nums = [2,2,3,3,3,4,7]` into points by value. The values 5 and 6 contribute zero, but they separate 7 from the earlier choices.
+
+```text
+value    points    take    skip
+2        4          4       0
+3        9          9       4
+4        4          8       9
+5        0          9       9
+6        0          9       9
+7        7         16       9
+```
+
+Taking all three 3s gives 9, and taking the 7 adds another 7 for a total of 16.
+
+## Common mistakes
+
+- Sum the points from every occurrence of a value. Multiple copies of 3 contribute 9, and taking a 3 removes its neighbors by value.
+- Preserve gaps if you iterate over sorted distinct values. Values 4 and 7 can both be taken because they are not consecutive integers.
