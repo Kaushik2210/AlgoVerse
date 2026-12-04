@@ -32,3 +32,24 @@ This greedy match is always safe: matching a character of `s` as early as possib
 **Space complexity:** O(1).
 
 **Follow-up note:** if you had to check many strings `s` against the same `t`, it'd be worth precomputing, for each position in `t` and each letter, the next occurrence of that letter at or after that position — turning each subsequence check into O(len(s) * log(len(t))) or O(len(s)) instead of a fresh O(len(t)) scan.
+
+## Walkthrough
+
+Check whether `s = "aba"` is a subsequence of `t = "baacba"`. Scan `t` once, advancing the pointer in `s` only when the current letter is the next one needed.
+
+```text
+index in t    letter    matched prefix of s
+0             b         empty
+1             a         a
+2             a         a
+3             c         a
+4             b         ab
+5             a         aba
+```
+
+The selected indices `1,4,5` are in increasing order, so the answer is true.
+
+## Common mistakes
+
+- Skip unmatched characters of `t` without moving the pointer in `s`. The next required letter may appear later.
+- Accept an empty candidate. It is already fully matched before scanning any characters.
