@@ -33,3 +33,22 @@ The map has to be scoped to the current root-to-node chain, not the whole tree, 
 **Time complexity:** O(n) — one DFS pass, O(1) average hash map operations per node.
 
 **Space complexity:** O(n) — the prefix sum map can hold one entry per node on the current root-to-leaf chain, plus O(h) recursion stack.
+
+## Walkthrough
+
+Count downward paths that sum to 2 in this tree.
+
+```text
+      2
+     / \
+   -2   2
+   /
+  2
+```
+
+The root contributes one path. At the bottom-left 2, the running sum is again 2. Two earlier prefixes are zero: the empty prefix before the root and the prefix through `2 -> -2`. They give the paths `2 -> -2 -> 2` and the bottom-left node by itself. The right child then contributes its singleton path, for a total of 4.
+
+## Common mistakes
+
+- Store a frequency for each prefix sum. Repeated prefixes on one branch represent distinct starting points.
+- Remove the current prefix on return from DFS. Prefixes from the left branch must be gone before exploring the right branch.
