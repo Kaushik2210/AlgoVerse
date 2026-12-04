@@ -38,3 +38,21 @@ Once the map is built for all of `nums2`, answering `nums1` is a simple O(1) loo
 **Time complexity:** O(n + m) where n = len(nums2) (one pass with the stack) and m = len(nums1) (lookups).
 
 **Space complexity:** O(n) for the stack and the hashmap.
+
+## Walkthrough
+
+Take `nums2 = [2,1,4,3,5]`. The stack holds values that still need a larger value to their right.
+
+```text
+new value    values resolved    next-greater value
+4            1,2                4
+5            3,4                5
+end          5                  none
+```
+
+For `nums1 = [3,2,5]`, look up each value in that order and return `[5,4,-1]`. The next greater value for 2 is 4 because it appears earlier than 5.
+
+## Common mistakes
+
+- Pop all smaller stack entries when a greater value arrives. One input value can resolve several pending queries.
+- Return answers in the order given by `nums1`. Its order need not match the scan order in `nums2`.
