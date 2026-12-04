@@ -42,3 +42,19 @@ But if there are enough distinct tasks to fill every gap with no idle time left 
 **Time complexity:** O(m) where m is the number of distinct task types (bounded by 26 letters) plus O(len(tasks)) to build the frequency count.
 
 **Space complexity:** O(1) — the frequency counter holds at most 26 entries.
+
+## Walkthrough
+
+For `tasks = [A,A,A,B,B,B,C]` with cooldown `n = 2`, both `A` and `B` occur three times. Two full blocks need three slots each, and the last block needs two slots.
+
+```text
+slot      1  2  3  4  5  6     7  8
+task      A  B  C  A  B  idle  A  B
+```
+
+The frame bound is `(3 - 1) * (2 + 1) + 2 = 8`. The schedule reaches that bound and shows why the seven tasks need one idle slot.
+
+## Common mistakes
+
+- Include every task tied for the largest frequency in the final block. Counting only one would end the example at seven slots.
+- Take the maximum of the frame bound and the number of tasks. When many other tasks are available, all cooldown gaps can be filled.
