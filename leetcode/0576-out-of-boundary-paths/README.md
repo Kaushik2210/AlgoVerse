@@ -35,3 +35,20 @@ After exhausting all `maxMove` moves, `total_paths` holds the count of every dis
 **Time complexity:** O(maxMove * m * n), since each of the `maxMove` rounds does O(1) work per grid cell.
 
 **Space complexity:** O(m * n) for the current and next dp grids.
+
+## Walkthrough
+
+On a 1-by-2 grid, start at the left cell with two moves available.
+
+```text
+move    position at start    directions that exit    paths still inside
+1       left                 up, down, left          one at right
+2       right                up, down, right         one at left
+```
+
+The first move contributes three completed paths. The one surviving path produces three more on its second move. The answer is 6. The remaining path is still inside after the move limit and contributes zero.
+
+## Common mistakes
+
+- Count exits from every round up to the limit. Paths that leave on the first move are valid even when moves remain.
+- Stop an individual path when it leaves. Only paths still inside belong in the next DP layer.
