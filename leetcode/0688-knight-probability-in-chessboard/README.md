@@ -35,3 +35,19 @@ After k rounds, the answer is the sum of every value left in the table — that'
 **Time complexity:** O(k * n^2) — k rounds, each visiting all n^2 squares and trying 8 fixed moves per square.
 
 **Space complexity:** O(n^2) for the current and next probability tables.
+
+## Walkthrough
+
+Start at corner `(0,0)` on a 3-by-3 board and make two moves.
+
+```text
+after move 1    (1,2): 1/8    (2,1): 1/8
+after move 2    (0,0): 2/64   (2,0): 1/64   (0,2): 1/64
+```
+
+Each first-step square has two legal exits, and both can return to the starting corner. Four of the 64 equally likely two-move sequences stay on the board, so the probability is `4/64 = 1/16`.
+
+## Common mistakes
+
+- Divide probability by eight even at the edge. Illegal directions lose their probability mass.
+- Add contributions when two paths reach the same square. Overwriting the starting corner's second contribution would undercount paths.
