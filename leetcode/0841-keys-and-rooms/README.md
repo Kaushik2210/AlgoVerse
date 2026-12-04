@@ -36,3 +36,13 @@ At the end, check whether the number of visited rooms equals `n`. If any room wa
 **Time complexity:** O(n + k) where k is the total number of keys across all rooms — each room is visited once and each key is looked at once.
 
 **Space complexity:** O(n) for the visited set and recursion/queue.
+
+## Walkthrough
+
+Take `rooms = [[1, 3], [2], [0, 3], [2]]`. Room `0` is open, so mark it visited and push it onto the stack. Popping it discovers `1` and `3`. The stack takes `3` next and discovers `2`. Room `2` points back to already discovered rooms `0` and `3`, and room `1` also points to the already discovered room `2`. The discovery order is `0, 1, 3, 2`, so the answer is `true`.
+
+## Common mistakes
+
+- Mark a room when you put it on the stack. Then a second key to that room can be skipped even if its stack entry is still waiting.
+- Start the traversal at room `0`. A separate cycle of locked rooms cannot unlock itself.
+- Follow keys in the direction they are given. A key to room `2` in room `1` does not grant access to room `1` from room `2`.
