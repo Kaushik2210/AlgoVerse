@@ -39,3 +39,13 @@ Any node that's part of a cycle (or that can reach one) never gets its out-degre
 **Time complexity:** O(V + E), where V is the number of nodes and E is the total number of edges — each edge is examined once when building the reverse graph and once when propagating safety.
 
 **Space complexity:** O(V + E) for the reverse graph and the out-degree/queue bookkeeping.
+
+## Walkthrough
+
+Use `graph = [[1, 2], [3], [2], [], [1]]`. The unresolved outgoing counts start as `[2, 1, 1, 0, 1]`. Start the queue with terminal node `3`. Resolving `3` brings node `1` to zero, and resolving `1` brings node `4` to zero. Node `0` loses its edge to `1` but still has an unresolved edge to `2`, which loops back to itself. Return the safe nodes `[1, 3, 4]` in index order.
+
+## Common mistakes
+
+- Require every outgoing path to terminate. Node `0` can reach a terminal node and still be unsafe because another path reaches a cycle.
+- Follow reverse edges when processing a safe node. Its predecessors are the nodes whose unresolved counts decrease.
+- Return the safe nodes in ascending order. The queue discovers `3` before `1` here.
