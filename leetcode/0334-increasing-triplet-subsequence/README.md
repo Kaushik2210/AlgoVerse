@@ -41,3 +41,22 @@ The subtlety that makes this correct (not just "looks like it works"): even thou
 **Time complexity:** O(n) — one linear pass.
 
 **Space complexity:** O(1) — two variables regardless of input size.
+
+## Walkthrough
+
+Scan `[2,5,1,6]`. Keep the smallest single value and the smallest known ending value of an increasing pair.
+
+```text
+value    first    second    consequence
+2        2        inf       record a single value
+5        2        5         pair (2,5) exists
+1        1        5         improve first, keep the earlier pair
+6        1        5         extend (2,5) to (2,5,6)
+```
+
+The updated first value 1 is to the right of 5. The two variables need not describe the same pair. Returning true is valid because the recorded pair ending at 5 already had its own earlier predecessor, 2.
+
+## Common mistakes
+
+- Do not reset the second value when the first value decreases. The earlier pair is still available to extend.
+- Use non-strict comparisons when updating the two candidates. Equal input values cannot form a strictly increasing triplet.
