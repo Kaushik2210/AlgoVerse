@@ -42,3 +42,21 @@ Either approach is O(n + m) time; the stack version avoids mutating the input li
 **Time complexity:** O(n + m) where n, m are the lengths of the two lists.
 
 **Space complexity:** O(n + m) for the stacks (or O(1) extra if reversing in place, aside from the output list itself).
+
+## Walkthrough
+
+The lists `9 -> 9` and `1` represent 99 and 1. The stacks expose the ones digits first, and each computed digit goes at the front of the result.
+
+```text
+digits plus carry    prepend    next carry    result so far
+9 + 1 + 0            0          1             0
+9 + 0 + 1            0          1             0 -> 0
+0 + 0 + 1            1          0             1 -> 0 -> 0
+```
+
+The final result represents 100.
+
+## Common mistakes
+
+- Keep processing while a carry remains, even after both stacks are empty.
+- Prepend each digit as it is computed. Appending would put the least significant digit first.
