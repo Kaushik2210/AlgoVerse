@@ -36,6 +36,18 @@ Once doubling stops, the target (if present) must lie in `[bound / 2, bound]` �
 
 Verified against a mock `ArrayReader` wrapping a Python list (returning `2**31 - 1` past the end): `target = 9` in `[-1,0,3,5,9,12]` -> index 4, `target = 2` (absent) -> -1, a single-element array `[5]` with `target = 5` -> 0, `target = -1` (the very first element) -> 0, `target` at index 0 of a 10-element array -> 0, and a target near index 9999 of a 10000-element array -> 9999 — all match.
 
-**Time complexity:** O(log p) where p is the index of the target (or the array's length if absent) — O(log p) to find the bound by doubling, plus O(log p) for the binary search within it.
+**Time complexity:** O(log(n + 1)) worst case for an array of length n. Doubling bounds the target or reaches the sentinel, then binary search reduces that bounded range.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+Search for `14` in `[1, 4, 7, 11, 14, 19]`. The bounds `1` and `2` give values below `14`. Bound `4` contains `14`, so the doubling stops and binary search starts in `[2, 4]`. Index `3` contains `11`, so the next search checks index `4` and returns it.
+
+For target `20`, bound `4` is too low, and bound `8` returns the out-of-bounds sentinel. Binary search in `[4, 8]` probes `6`, then `4`, then `5`. It reaches an empty search interval and returns `-1`.
+
+## Common mistakes
+
+- Include the final bound in the binary search. An exact match can land on a power of two, as `14` does here.
+- Use integer division when starting the lower bound at `bound / 2`. If the first probe stops the expansion, the range must include index `0`.
+- Treat the sentinel as greater than any valid target. During binary search, it moves the upper bound left.
