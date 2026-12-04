@@ -50,3 +50,23 @@ The trick is to track candidacy instead of re-deriving it every time. Keep a lis
 **Time complexity:** O(log n) amortized per operation, where n is the number of stacks created — heap push/pop dominate; the lazy trimming and lazy heap-cleanup are each O(1) amortized since every index is added to / removed from the structures a bounded number of times overall.
 
 **Space complexity:** O(n * capacity) for the stacks themselves, plus O(n) for the heap in the worst case (stale entries can pile up before being cleaned).
+
+## Walkthrough
+
+Use stack capacity 2. Push 1 through 5 to get three stacks, then alternate direct and rightmost pops.
+
+```text
+operation                  result    stacks (left to right)
+push 1, 2, 3, 4, 5         -         [1,2] [3,4] [5]
+popAtStack(0)              2         [1] [3,4] [5]
+push(6)                    -         [1,6] [3,4] [5]
+pop()                      5         [1,6] [3,4] []
+pop()                      4         [1,6] [3]
+```
+
+The push fills the newly opened slot at stack 0 even though stack 2 also has room. After removing 5, the next rightmost pop skips the empty final stack.
+
+## Common mistakes
+
+- Push into the leftmost stack with capacity. Appending to the right would leave a usable gap.
+- Discard stale available indices as they reach the heap top. A listed stack may have filled up or been trimmed from the right.
