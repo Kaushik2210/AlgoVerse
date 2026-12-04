@@ -39,3 +39,21 @@ Return `k - 1`.
 **Time complexity:** O(n + e * alpha(n)) where e is the number of connections — near-linear thanks to union-find.
 
 **Space complexity:** O(n) for the union-find parent array.
+
+## Walkthrough
+
+There are six computers and the cables are `[[0,1], [1,2], [2,3], [3,0], [0,2]]`. The first three edges already connect computers 0 through 3.
+
+```text
+initial components    {0,1,2,3}, {4}, {5}
+spare cables          3-0 and 0-2
+move 1                connect computer 4 to the main component
+move 2                connect computer 5 to the main component
+```
+
+There are five cables, enough for a spanning tree on six computers. Each move can reduce the component count by at most one. Starting with three components therefore requires two moves, which the two spare cables make possible.
+
+## Common mistakes
+
+- Check that at least `n - 1` cables exist before using the component count. Rewiring cannot increase the number of cables.
+- Compute moves as components minus one. The goal is to join the components, not to rewire every redundant edge.
