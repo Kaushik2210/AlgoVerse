@@ -41,3 +41,21 @@ With that, the algorithm is: compute all masks and lengths up front (O(total cha
 **Time complexity:** O(n^2 + total characters) — building masks is linear in total input size, and the pairwise comparison is O(n^2) with O(1) work per pair thanks to the bitmask trick.
 
 **Space complexity:** O(n) for the precomputed mask/length arrays.
+
+## Walkthrough
+
+Use `words = ["aabb", "cd", "bce"]`. With bit 0 for `a`, the masks are 3, 12, and 22.
+
+```text
+pair         mask AND    usable length product
+aabb, cd     0           4 * 2 = 8
+aabb, bce    2           -
+cd, bce      4           -
+```
+
+The first pair has no shared letter and yields 8. The mask for `aabb` records just `a` and `b`, but all four letters count toward its length.
+
+## Common mistakes
+
+- Use bitwise OR when building a mask. XOR would clear a letter's bit when the letter appears twice.
+- Multiply the original word lengths. The number of set bits counts distinct letters only.
