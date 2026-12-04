@@ -33,3 +33,13 @@ For a $20 payment, $15 change is needed, which can be made either as one $10 + o
 **Time complexity:** O(n) — one pass through the bills, O(1) work per customer.
 
 **Space complexity:** O(1) — just two counters.
+
+## Walkthrough
+
+With `bills = [5, 5, 5, 5, 10, 20, 10]`, the first four customers leave four fives. The first `10` uses one five as change, leaving three fives and one ten. The `20` uses the ten and one five, leaving two fives. The last `10` uses one of them, so every customer gets change and the answer is `true`.
+
+## Common mistakes
+
+- For a `20` payment, use one ten and one five when available. Spending three fives instead would leave no five for the last customer in this example.
+- Handle customers in arrival order. A bill from a later customer cannot cover an earlier shortage.
+- Count the bills you can actually give as change. A `20` bill cannot help make either `5` or `15` in change.
