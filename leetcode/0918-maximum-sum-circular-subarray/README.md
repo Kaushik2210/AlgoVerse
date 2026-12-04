@@ -47,3 +47,13 @@ There's one trap: if every number in the array is negative, `total - min_sum` wo
 **Time complexity:** O(n) — one pass tracking both the max and min running subarray sums.
 
 **Space complexity:** O(1) — a handful of running variables, no extra data structures.
+
+## Walkthrough
+
+For `nums = [8, -5, 4, -2, 3]`, the total is `8` and the best ordinary subarray sum is also `8`. The minimum subarray is `[-5]`. Removing it leaves the circular run `[4, -2, 3, 8]`, which crosses from the last index back to the first. Its sum is `8 - (-5) = 13`, so return `13`.
+
+## Common mistakes
+
+- Compare the wrapped candidate with the best ordinary sum. For `[-2, 5, -1]`, the single value `5` is optimal.
+- Handle all-negative inputs. For `[-4, -2, -7]`, removing the minimum segment would remove the entire array and give an illegal empty run. Return `-2`.
+- Subtract a single contiguous minimum segment. Removing several disconnected negative pieces can leave a disconnected result.
