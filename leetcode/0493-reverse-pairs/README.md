@@ -32,3 +32,21 @@ This counting has to happen *before* the actual merge step (which interleaves th
 **Time complexity:** O(n log n) — merge sort's usual O(log n) recursion depth, with O(n) work per level for both the counting pass and the merge itself.
 
 **Space complexity:** O(n) for the temporary arrays created during merging (plus O(log n) recursion stack).
+
+## Walkthrough
+
+For `nums = [4,2,-1,-1]`, the last two values form a pair because `-1 > 2 * -1`. The first two do not because `4 > 2 * 2` is false.
+
+```text
+sorted left half      [2,4]
+sorted right half     [-1,-1]
+left value 2          2 qualifying right indices
+left value 4          2 qualifying right indices
+```
+
+The final merge adds four cross-half pairs to the one pair inside the right half, for a total of 5. The right pointer stays at the end once both values qualify for 2 because they also qualify for 4.
+
+## Common mistakes
+
+- Use strict `>` with twice the right value. Ordinary inversion counting gives the wrong answer for both `[4,2]` and `[-1,-1]`.
+- Widen before doubling in fixed-width languages. For example, a signed 32-bit value can overflow when multiplied by 2.
