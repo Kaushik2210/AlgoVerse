@@ -45,3 +45,20 @@ After `n - 1` rounds, the total number of valid dial sequences of length `n` is 
 **Time complexity:** O(n) since each of the `n - 1` rounds does O(1) work (10 digits, each with at most 3 outgoing moves).
 
 **Space complexity:** O(1), just the fixed-size 10-entry counts array and move table.
+
+## Walkthrough
+
+For length 2, start with one sequence per digit. The move to 0 can come from either 4 or 6, so two length-two sequences end at 0.
+
+```text
+last digit    0  1  2  3  4  5  6  7  8  9
+length 1      1  1  1  1  1  1  1  1  1  1
+length 2      2  2  2  2  3  0  3  2  2  2
+```
+
+The second row sums to 20. Digit 5 contributes a one-digit number but has no legal knight move, so no length-two sequence ends there.
+
+## Common mistakes
+
+- Use `n - 1` moves to produce `n` digits. The starting position already counts as a digit.
+- Write each round into a fresh count array. In-place updates can fold more than one move into a single round.
