@@ -32,3 +32,23 @@ The answer is `dp[total // 2]`.
 **Time complexity:** O(n * total) where total is the array sum — for each of n numbers, iterate over sums up to `total/2`.
 
 **Space complexity:** O(total) for the 1D DP boolean array.
+
+## Walkthrough
+
+For `nums = [2,3,4,5]`, half of the total is 7. Track reachable subset sums up to that target.
+
+```text
+processed    reachable sums
+none         0
+2            0,2
+2,3          0,2,3,5
+2,3,4        0,2,3,4,5,6,7
+2,3,4,5      0,2,3,4,5,6,7
+```
+
+The sum 7 first appears by adding 4 to the existing sum 3. The two groups can be `[3,4]` and `[2,5]`.
+
+## Common mistakes
+
+- Scan downward for each input value so it is used at most once. For `[2,6]`, an upward pass could falsely reach target 4 by using the 2 twice.
+- Reject odd totals before searching. Two equal integer sums cannot add to an odd number.
