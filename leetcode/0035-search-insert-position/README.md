@@ -38,3 +38,20 @@ So there's no need for special-case insert logic at all: run the same `lo < hi` 
 **Time complexity:** O(log n) — binary search over a sorted array.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+Search for 10 in `[2,5,8,11]`. Start with bounds `lo = 0` and `hi = 4`, allowing the insertion position to be past the last value.
+
+```text
+lo    hi    mid    value    decision
+0     4     2      8        lo = 3
+3     4     3      11       hi = 3
+```
+
+The bounds meet at index 3. Inserting 10 there puts it between 8 and 11.
+
+## Common mistakes
+
+- Start the upper bound at `len(nums)` with this search convention. A target larger than every value belongs at that index.
+- When the midpoint value is at least the target, keep the midpoint as the upper bound. It may be the first qualifying index.
