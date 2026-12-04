@@ -38,3 +38,13 @@ Duplicate words in the input collapse automatically since they land in the same 
 **Time complexity:** O(sum of L^2) — for each word of length L, checking each of its L-1 proper suffixes costs O(L) to slice and hash, giving O(L^2) per word. Could be sped up to O(sum of L) with a trie built from the *reversed* words (checking whether a word's node is a leaf), but for L <= 7 the simpler set-based approach is plenty fast.
 
 **Space complexity:** O(sum of L) for the word set.
+
+## Walkthrough
+
+For `words = ["bell", "ell", "ll", "cat", "at", "bell"]`, `"bell"` covers `"ell"` and `"ll"`, and `"cat"` covers `"at"`. The surviving words are `"bell"` and `"cat"`. One reference string is `"bell#cat#"`, of length `9`. The indices `[0, 1, 2, 5, 6, 0]` recover the input words in order by reading up to the next `#`.
+
+## Common mistakes
+
+- Remove a word only if it is a proper suffix of another word. For `["car", "ar", "ca"]`, `"ca"` still needs its own delimiter because reading from the start of `"car#"` gives `"car"`.
+- Deduplicate exact repeats. Both copies of `"bell"` can start at the same reference index.
+- Add one character for each retained word's delimiter, including the final one.
