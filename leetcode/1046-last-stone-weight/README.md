@@ -30,3 +30,21 @@ Push every stone's weight onto a max-heap (Python's `heapq` is a min-heap, so ne
 **Time complexity:** O(n log n) — each smash does two pops and at most one push on a heap of size O(n), and there are O(n) smashes.
 
 **Space complexity:** O(n) for the heap.
+
+## Walkthrough
+
+Begin with `[8,8,6,3,2]`. Each round takes the two current heaviest stones.
+
+```text
+stones removed    reinsert    remaining weights
+8,8               none        6,3,2
+6,3               3           3,2
+3,2               1           1
+```
+
+The last stone weighs 1. In the second round, the new 3 goes back into the heap and participates in the next comparison.
+
+## Common mistakes
+
+- Discard both stones when they have equal weight. There is no zero-weight stone to put back.
+- If using a min-heap with negated weights, convert back to positive weights before finding the difference.
