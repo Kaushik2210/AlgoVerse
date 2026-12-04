@@ -35,3 +35,20 @@ Binary search the value range `[matrix[0][0], matrix[n-1][n-1]]`: for a candidat
 **Time complexity:** O(n log(max - min)) — each binary search step does an O(n) count, and the search space (a range of integer values) shrinks logarithmically.
 
 **Space complexity:** O(1) beyond the input.
+
+## Walkthrough
+
+Find the sixth smallest entry in this matrix.
+
+```text
+1  2  4
+2  3  5
+4  5  6
+```
+
+Starting at the bottom-left, count entries at most 4. Column 0 contributes 3 entries. Move right, then up past the 5, so column 1 contributes 2. Move right and up past the next 5, so column 2 contributes 1. The total is 6. At threshold 3 there are only 4 entries, so the sixth entry is 4.
+
+## Common mistakes
+
+- When a cell qualifies, count all cells above it in the same column, then move right. Counting only that cell misses valid entries.
+- Count repeated values as separate cells. Both copies of 4 contribute at threshold 4.
