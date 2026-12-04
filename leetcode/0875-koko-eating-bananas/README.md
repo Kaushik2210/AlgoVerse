@@ -36,3 +36,21 @@ A speed `k` is feasible if that total is <= `h`. Feasibility is monotonic: incre
 **Time complexity:** O(n log(max(piles))) — each binary search step sums ceil-divisions over all piles in O(n).
 
 **Space complexity:** O(1) extra space.
+
+## Walkthrough
+
+For `piles = [4,7,9]` and `h = 6`, search speeds from 1 to 9. Round each pile's required hours up separately.
+
+```text
+speed    hours by pile    total    next range
+5        1,2,2            5        [1,5]
+3        2,3,3            8        [4,5]
+4        1,2,3            6        [4,4]
+```
+
+Speed 4 finishes in exactly six hours. A speed of 3 takes eight, so 4 is the minimum.
+
+## Common mistakes
+
+- Round per pile. Koko cannot use spare time from one hour on another pile.
+- Treat finishing earlier than the limit as feasible too. The search finds the first speed with hours used at most `h`.
