@@ -28,13 +28,31 @@ add(4)  -> 8
 
 Re-sorting the whole stream on every `add` call would work but is wasteful — O(n log n) per insertion when all you actually need is a single number: the `k`th largest so far.
 
-The trick is to only ever keep the `k` largest elements seen so far, in a min-heap of size `k`. The smallest element among those top `k` — the heap's root — is by definition the `k`th largest overall, since everything else in the heap is bigger and everything not in the heap is smaller. So:
+The trick is to only ever keep the `k` largest elements seen so far, in a min-heap of size `k`. The smallest element among those top `k` — the heap's root — is by definition the `k`th largest overall, since each other retained value is at least as large, and each discarded value is at most as large. So:
 
-- On init, push every number from the initial array onto the heap, then pop down to size `k` (only the top `k` matter going forward).
+- On init, Python heapifies a copy of the input and removes the smallest values until at most k remain. Java and C++ feed each initial number through the same capped-heap operation used by add.
 - On `add(val)`, push `val` onto the heap. If the heap now has more than `k` elements, pop the smallest one off — it can't be the answer anymore since there are already `k` values bigger than or equal to it in the heap. Either way, the heap's root after this is the `k`th largest.
 
 This keeps the heap small (size `k`) instead of tracking the entire stream, and each `add` is just a couple of O(log k) heap operations.
 
-**Time complexity:** O(n log k) to build from the initial array (n pushes, each O(log k) once the heap caps at size k), and O(log k) per `add` call afterward.
+**Time complexity:** Python heapifies n values in O(n) and makes at most max(0, n - k) removals at O(log(n + 1)) each. Java and C++ initialize in O(n log(k + 1)). Each subsequent add costs O(log(k + 1)).
 
-**Space complexity:** O(k) — the heap never holds more than k elements.
+**Space complexity:** The retained heap stores at most k entries after each operation. Python uses O(n) space during initialization for the full input copy. Java and C++ maintain O(k) heap space throughout.
+
+## Walkthrough
+
+Start with `k = 2` and `nums = [4, 7, 7, 2]`. Initialization keeps the two copies of `7`. The retained values below are listed in sorted order for readability.
+
+| Call | Values kept | Return value |
+| --- | --- | --- |
+| `add(6)` | `[7, 7]` | `7` |
+| `add(9)` | `[7, 9]` | `7` |
+| `add(10)` | `[9, 10]` | `9` |
+
+When `10` arrives, the smallest retained value becomes `9`. With two retained values, this is the second largest in the full stream.
+
+## Common mistakes
+
+- Keep duplicates. Each occurrence occupies its own rank, so two copies of `7` can both belong in the heap.
+- Return the min-heap root after trimming. It marks the lower boundary of the retained top `k` values.
+- When the initial stream has fewer than `k` values, keep them all. The input guarantee ensures the first `add` has enough values to report a rank.
