@@ -32,3 +32,21 @@ Since the window size never changes, this is just "add one, remove one" at every
 **Time complexity:** O(n) where n = len(s2) — each position enters and leaves the window once, and counter comparisons are O(26).
 
 **Space complexity:** O(1) — the two frequency counters hold at most 26 entries each (lowercase letters).
+
+## Walkthrough
+
+Look for a permutation of `"aab"` in `"bbabaa"`. Every candidate window has length 3 and must contain two copies of `a` and one copy of `b`.
+
+```text
+window    a count    b count    match
+bba       1          2          no
+bab       1          2          no
+aba       2          1          yes
+```
+
+When sliding from `"bab"` to `"aba"`, remove the outgoing `b` and add the incoming `a`. The third window matches all counts, so return true.
+
+## Common mistakes
+
+- Compare frequencies rather than character sets. Every row has the same two distinct letters, but only the third row has the required multiplicities.
+- Check the initial window before sliding. It may already be a match or be the only possible window.
