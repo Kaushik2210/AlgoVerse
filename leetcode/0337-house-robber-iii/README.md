@@ -33,3 +33,27 @@ The final answer is the max of the two values returned for the root.
 **Time complexity:** O(n) — each node is visited exactly once, doing O(1) work per node.
 
 **Space complexity:** O(h) for the recursion stack, where h is the tree's height (O(n) worst case for a skewed tree, O(log n) for a balanced one).
+
+## Walkthrough
+
+For this tree, compute `(rob, skip)` from the leaves up.
+
+```text
+       7
+      / \
+     1   5
+    / \  /
+   2   3 1
+
+node          rob    skip
+left 1         1       5
+right 5        5       1
+root 7        13      10
+```
+
+Taking the root forces both children to be skipped, giving `7 + 5 + 1 = 13`. Skipping the root lets each child choose its better state independently, giving `5 + 5 = 10`.
+
+## Common mistakes
+
+- Track both states for each node. The parent needs the child's skip value when the parent is robbed.
+- When skipping a parent, take the maximum of the child's two states. This can favor skipping a child to rob its descendants.
