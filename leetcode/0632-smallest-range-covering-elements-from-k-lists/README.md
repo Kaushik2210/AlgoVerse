@@ -37,3 +37,22 @@ Stop as soon as any list runs out of elements to advance to, since at that point
 **Time complexity:** O(n log k) where n is the total number of elements across all lists — each element is pushed and popped from the heap once, at O(log k) per heap operation.
 
 **Space complexity:** O(k) for the heap, which always holds exactly one entry per list.
+
+## Walkthrough
+
+Start with the first values of `[[1,5], [2,6], [4,7]]`. At each step, evaluate the interval from the smallest to the largest selected value, then advance the list holding the smallest one.
+
+```text
+values in list order    current range    width
+1,2,4                   [1,4]            3
+5,2,4                   [2,5]            3
+5,6,4                   [4,6]            2
+5,6,7                   [5,7]            2
+```
+
+At the last row, the list holding 5 is exhausted. The result is `[4,6]`, which has the same width as `[5,7]` and a smaller start.
+
+## Common mistakes
+
+- Evaluate the range before checking whether the popped list can advance. The final selection still contains a value from each list.
+- Preserve the smaller start on equal widths. The heap visits left endpoints in nondecreasing order, so only a strictly narrower range should replace the best.
