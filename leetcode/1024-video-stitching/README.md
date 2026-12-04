@@ -34,3 +34,21 @@ This mirrors "jump game": each "jump" is really "extend coverage using the best 
 **Time complexity:** O(n + time) — one pass to build `farthest`, one pass to sweep it.
 
 **Space complexity:** O(time) for the `farthest` array.
+
+## Walkthrough
+
+Let `clips = [[0, 2], [1, 4], [2, 5], [4, 7], [5, 9]]` and `time = 8`.
+
+| Coverage before choosing | Candidates newly considered | Next coverage end |
+| --- | --- | --- |
+| 0 | `[0, 2]` | 2 |
+| 2 | `[1, 4]`, `[2, 5]` | 5 |
+| 5 | `[4, 7]`, `[5, 9]` | 9 |
+
+The third chosen clip reaches past `8`, so it can be cut at `8` and the answer is `3`.
+
+## Common mistakes
+
+- Consider clips starting exactly at the current end. `[2, 5]` can follow `[0, 2]` without a gap.
+- Scan all eligible starts before spending another clip. Taking the first eligible one can end coverage earlier than necessary.
+- Return `-1` if nothing extends coverage. For example, `[[0, 2], [3, 5]]` leaves a gap when the target is `5`.
