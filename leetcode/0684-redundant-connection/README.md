@@ -35,3 +35,21 @@ Path compression and union by rank/size keep this close to O(1) amortized per ed
 **Time complexity:** O(n * alpha(n)) — n union-find operations, each near-constant time with path compression.
 
 **Space complexity:** O(n) for the union-find parent array.
+
+## Walkthrough
+
+Process edges `[[1,2], [2,3], [1,3], [3,4]]` in order.
+
+```text
+edge    result
+1-2     join components {1} and {2}
+2-3     attach 3 to {1,2}
+1-3     both endpoints already in {1,2,3}
+```
+
+Edge `[1,3]` closes the cycle because the path `1 -> 2 -> 3` already exists. Edge `[3,4]` appears later in the input but does not belong to the cycle.
+
+## Common mistakes
+
+- Compare the endpoints' representatives. Immediate parent pointers can differ for nodes in the same component.
+- Keep the input edge order. The task chooses the last edge on the cycle in that order, which is the one that first closes the cycle during the scan.
