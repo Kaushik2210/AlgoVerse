@@ -32,3 +32,24 @@ Concretely, `depth(node)` returns 0 for a null node. Otherwise it recursively co
 **Time complexity:** O(n) — each node is visited exactly once, doing O(1) work per visit.
 
 **Space complexity:** O(h) for the recursion stack, where h is the tree height (O(n) worst case, O(log n) if balanced).
+
+## Walkthrough
+
+Use this tree. The numbers label nodes rather than edge weights.
+
+```text
+      1
+     /
+    2
+   / \
+  3   4
+ /     \
+5       6
+```
+
+Leaves 5 and 6 return a depth of 1, and nodes 3 and 4 return a depth of 2. At node 2, the two branches give a candidate diameter of `2 + 2 = 4` edges through `5 -> 3 -> 2 -> 4 -> 6`. The root's candidate is only 3 edges, so the answer remains 4.
+
+## Common mistakes
+
+- Update the best diameter at every node. The longest path can lie entirely below the root.
+- Return only the deeper branch plus one to the parent. The parent can extend one downward branch through this child, while the sum of both branches is a candidate answer.
