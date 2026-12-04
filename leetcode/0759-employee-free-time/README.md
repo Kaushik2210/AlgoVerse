@@ -40,3 +40,13 @@ Steps:
 **Time complexity:** O(n log n) where n is the total number of intervals across all employees, dominated by the sort.
 
 **Space complexity:** O(n) to hold the flattened and merged interval lists.
+
+## Walkthrough
+
+Consider three schedules, `[[1, 3], [7, 9]]`, `[[2, 4], [10, 12]]`, and `[[4, 5], [8, 10]]`. In order of start time, the first three intervals combine into `[1, 5]`. The next three combine into `[7, 12]`. The only finite gap between busy blocks is `[5, 7]`, so that is the only interval when everyone is free.
+
+## Common mistakes
+
+- Merge intervals that touch. At time `4`, one busy interval ends and another starts, leaving no positive-length gap.
+- When merging, keep the greater end time. A short interval contained inside a larger one cannot shorten the busy block.
+- Report only gaps between busy blocks. Time before the first block or after the last block has an unbounded endpoint.
