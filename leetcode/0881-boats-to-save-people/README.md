@@ -33,3 +33,21 @@ This greedy works because if the heaviest person can be paired with anyone, pair
 **Time complexity:** O(n log n) for the sort, dominating the O(n) two-pointer scan.
 
 **Space complexity:** O(1) extra (ignoring the sort's own space).
+
+## Walkthrough
+
+Use `people = [1,2,3,4,4]` and a limit of 5. Give the heaviest remaining person a boat and check whether the lightest can share it.
+
+```text
+heaviest    lightest    group boarding
+4           1           4 and 1
+4           2           4 alone, because 4 + 2 > 5
+3           2           3 and 2
+```
+
+The answer is 3 boats. On the second trip, even the lightest remaining person is too heavy to share with 4.
+
+## Common mistakes
+
+- Move the light pointer only when that person actually boards. An overweight pair leaves the lighter passenger on shore.
+- Allow a combined weight equal to the limit. A final unpaired passenger also still needs one boat.
