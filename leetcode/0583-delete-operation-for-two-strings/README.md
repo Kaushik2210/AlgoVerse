@@ -32,3 +32,21 @@ Once we have the LCS length, every character in `word1` that isn't part of it mu
 **Time complexity:** O(m*n) for the LCS table, where m and n are the two string lengths.
 
 **Space complexity:** O(m*n) for the DP table.
+
+## Walkthrough
+
+Take `word1 = "cab"` and `word2 = "acb"`. The table stores LCS lengths for each pair of prefixes.
+
+| Prefix of `cab` | Empty | `a` | `ac` | `acb` |
+| --- | --- | --- | --- | --- |
+| Empty | 0 | 0 | 0 | 0 |
+| `c` | 0 | 0 | 1 | 1 |
+| `ca` | 0 | 1 | 1 | 1 |
+| `cab` | 0 | 1 | 1 | 2 |
+
+The bottom-right cell is `2`. Keep `ab` by deleting `c` once from each string, for a total of `2` deletions.
+
+## Common mistakes
+
+- Preserve relative order when deciding which letters to keep. The inputs have identical frequency counts, but keeping all three letters would preserve different orders.
+- Count deletions from both strings. Equal input lengths alone tell you nothing about how many deletions are needed.
