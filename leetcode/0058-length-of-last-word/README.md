@@ -35,4 +35,13 @@ Start a pointer at the end of the string and walk it backward past any trailing 
 
 **Time complexity:** O(n) in the worst case (e.g. a string that's all spaces except for one leading word), though in practice it only scans the trailing portion needed.
 
-**Space complexity:** O(1) — just two index pointers, no extra data structures.
+**Space complexity:** O(1) — one index and one length counter.
+
+## Walkthrough
+
+For `s = "  fly to mars   "`, begin at index 15. Skip the spaces at indices 15, 14, and 13. Count the letters at indices 12 through 9 in reverse order (`s`, `r`, `a`, `m`), then stop at the space at index 8. The result is `4`.
+
+## Common mistakes
+
+- Skip trailing spaces before counting letters. A single loop that stops at the first space returns zero for this example.
+- Check the index before reading the character in both loops. A one-word input such as `"solo"` finishes the second loop at index `-1`.
