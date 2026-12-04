@@ -33,3 +33,22 @@ The search range: `lo = 1`, and `hi = n * min(a, b)` is a safe upper bound since
 **Time complexity:** O(log(n * min(a,b))) for the binary search, each step O(1) after computing `lcm(a,b)` once up front.
 
 **Space complexity:** O(1) extra space.
+
+## Walkthrough
+
+Find the fifth number divisible by 2 or 4. Their least common multiple is 4, so each multiple of 4 would be counted twice without the subtraction.
+
+```text
+threshold    multiples of 2    multiples of 4    overlap    unique count
+5            2                 1                 1          2
+8            4                 2                 2          4
+9            4                 2                 2          4
+10           5                 2                 2          5
+```
+
+Starting from `[1,10]`, the binary search checks 5, 8, and 9. Each is too small, so it converges to 10, the first threshold with five magical numbers.
+
+## Common mistakes
+
+- Subtract multiples of the least common multiple once. This is essential when one divisor is a multiple of the other.
+- Apply the modulus after the search. Reducing candidates early breaks the ordering that binary search needs.
