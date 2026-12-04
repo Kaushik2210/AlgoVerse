@@ -31,3 +31,13 @@ Push every land cell into a queue simultaneously as sources of a multi-source br
 **Time complexity:** O(n^2) — every cell is enqueued and processed at most once.
 
 **Space complexity:** O(n^2) for the queue and the visited/distance tracking.
+
+## Walkthrough
+
+For `grid = [[1, 0, 0], [0, 0, 0], [0, 0, 1]]`, start the queue with both land cells at distance zero. In zero-based coordinates, the first water layer contains `(0,1)`, `(1,0)`, `(1,2)`, and `(2,1)`. The second contains `(0,2)`, `(1,1)`, and `(2,0)`. Every cell is now reached, so the largest distance to the nearest land is `2`.
+
+## Common mistakes
+
+- Start with every land cell. From just the upper-left land cell, water cell `(1,2)` would appear three steps away even though it borders the lower-right land.
+- Mark a water cell visited when enqueuing it. Several directions can reach a cell in the same layer.
+- Return `-1` when the grid has no land or no water. Both types are needed to define the answer.
