@@ -37,3 +37,20 @@ Verified against `arr=[1,2,3,4,5], k=4, x=3` -> `[1,2,3,4]`, the same array with
 **Time complexity:** O(log(n - k) + k) — binary search over the window start, plus O(k) to slice out the result.
 
 **Space complexity:** O(k) for the output (O(1) extra beyond that).
+
+## Walkthrough
+
+For `arr = [1,3,5,7,9]`, `k = 2`, and `x = 6`, search for the starting index of a two-element window.
+
+```text
+candidate start    left edge    next value on right    decision
+1                  3            7                      shift right
+2                  5            9                      keep this start or go left
+```
+
+At start 1, removing 3 and including 7 improves the window. At start 2, replacing 5 with 9 makes it worse. The search converges at start 2 and returns `[5,7]`.
+
+## Common mistakes
+
+- Search only the valid starts from 0 through `len(arr) - k`. Keep the final slice at length `k`.
+- Shift right only when the right candidate is strictly closer. Equal distances favor the smaller value on the left.
