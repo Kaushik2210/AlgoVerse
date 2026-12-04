@@ -43,3 +43,21 @@ Since the same substring can get recomputed many times across different recursiv
 **Time complexity:** Exponential in the number of operators in the worst case (this is a Catalan-number-shaped problem — the number of ways to parenthesize n operators grows combinatorially), though memoization avoids recomputing identical substrings. Given the constraint of at most 20 characters, this stays fast in practice.
 
 **Space complexity:** Proportional to the number of distinct substrings memoized, plus the recursion stack.
+
+## Walkthrough
+
+For `"2*3+4+5"`, choose the outermost operator and recursively compute every result on each side of it.
+
+```text
+outermost split       results from this split
+2 | * | 3+4+5         24,24
+2*3 | + | 4+5         15
+2*3+4 | + | 5         19,15
+```
+
+For the first split, `(3+4)+5` and `3+(4+5)` both yield 12, then multiplying by 2 gives 24 twice. The complete result contains `[15,15,19,24,24]` in any order.
+
+## Common mistakes
+
+- Keep repeated results. Different parenthesizations can produce the same number.
+- Split only at operators. A substring containing just digits is one number, even when it has multiple digits.
