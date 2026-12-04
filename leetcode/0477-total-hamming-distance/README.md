@@ -39,3 +39,19 @@ Do this independently for each of the up to 30 relevant bit positions (since num
 **Time complexity:** O(n * 30) = O(n), where n is the length of nums, since the bit width is a constant.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+For `nums = [1, 1, 2, 3]`, the two-bit representations are `01, 01, 10, 11`.
+
+| Bit | Ones | Zeros | Differing pairs |
+| --- | --- | --- | --- |
+| Low | 3 | 1 | 3 |
+| High | 2 | 2 | 4 |
+
+The total Hamming distance is `3 + 4 = 7`. The two copies of `1` occupy separate positions, so each forms its own pair with `2`.
+
+## Common mistakes
+
+- Keep repeated values. Deduplicating the input removes pairs between different array positions.
+- Count each zero–one pair once. Multiplying by two would count the same pair in both directions.
