@@ -38,3 +38,15 @@ If `left_sum == right_sum` at some index, that's the pivot — return it immedia
 **Time complexity:** O(n) — one pass for the total, one pass for the scan.
 
 **Space complexity:** O(1) — a couple of running sums.
+
+## Walkthrough
+
+For `nums = [2, -1, 1, 2]`, the total is `4`. At index `0`, the left sum is `0` and the right sum is `2`. At index `1`, the left sum is `2` and the right sum is `3`. At index `2`, the left sum is `1` and the right sum is `2`. At index `3`, the left sum is `2` and the right sum is `0`. No sums match, so the result is `-1`.
+
+For `[2, -2, 2, -2, 2]`, all five indices balance. The scan returns `0` at the first match.
+
+## Common mistakes
+
+- Exclude the pivot value from both sides. Compute the right sum and compare before adding the current value to the left sum.
+- Treat the empty side at either endpoint as zero.
+- Return as soon as both sides match. Saving the last match would return `4` in the second example.
