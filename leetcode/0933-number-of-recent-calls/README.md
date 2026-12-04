@@ -27,3 +27,23 @@ Each timestamp is pushed once and popped at most once across the whole run, so t
 **Time complexity:** O(1) amortized per `ping` call, O(n) total across n calls.
 
 **Space complexity:** O(n) for the queue in the worst case (no timestamps ever expire within the 3000ms window).
+
+## Walkthrough
+
+Make calls at times `[1,2,3001,3002,6002]`. At each call, count timestamps in the inclusive interval `[t - 3000, t]`.
+
+```text
+t       earliest allowed    queue                 count
+1       -2999               [1]                   1
+2       -2998               [1,2]                 2
+3001     1                  [1,2,3001]            3
+3002     2                  [2,3001,3002]         3
+6002     3002               [3002,6002]           2
+```
+
+The ping at 3002 is exactly 3000 milliseconds old at time 6002, so it stays.
+
+## Common mistakes
+
+- Remove entries with timestamps strictly below the lower boundary. Using `<=` removes a valid boundary ping.
+- Pop expired entries in a loop. A large jump between pings can expire multiple timestamps at once.
