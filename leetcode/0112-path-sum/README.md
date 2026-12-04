@@ -41,3 +41,21 @@ An empty tree is handled as a base case returning false directly, since the prob
 **Time complexity:** O(n) — every node is visited at most once in the worst case (no matching path exists anywhere).
 
 **Space complexity:** O(h) for the recursion stack, where h is the tree's height.
+
+## Walkthrough
+
+For target 7, use a root 5 with left child -2 and right leaf 3. The -2 has a left leaf 4.
+
+```text
+node    remaining target on arrival    next step
+5       7                              pass 2 to each child
+-2      2                              pass 4 to its child
+4       4                              leaf matches
+```
+
+The path `5 -> -2 -> 4` totals 7, so the answer is true. The right path `5 -> 3` would total 8.
+
+## Common mistakes
+
+- Check for success only at a leaf. A matching internal-node prefix is not a complete path.
+- Allow negative node values to increase the remaining target. A running total above the target does not justify pruning.
