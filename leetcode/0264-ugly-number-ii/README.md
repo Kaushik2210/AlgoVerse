@@ -31,3 +31,21 @@ Repeat until the list holds `n` ugly numbers; the last one is the answer.
 **Time complexity:** O(n) — one O(1) step (three comparisons, appends, and at most three pointer bumps) per ugly number generated.
 
 **Space complexity:** O(n) for the list of generated ugly numbers.
+
+## Walkthrough
+
+The sequence begins with `1,2,3,4,5`. At this point the pointers for factors 2, 3, and 5 refer to values 3, 2, and 2.
+
+```text
+next from 2    next from 3    next from 5    append
+3 * 2 = 6      2 * 3 = 6      2 * 5 = 10    6
+4 * 2 = 8      3 * 3 = 9      2 * 5 = 10    8
+5 * 2 = 10     3 * 3 = 9      2 * 5 = 10    9
+```
+
+Append 6 once and move both pointers that produced it. The first eight values are `[1,2,3,4,5,6,8,9]`, so the eighth is 9.
+
+## Common mistakes
+
+- Advance every pointer that matches the chosen value. Using an `if / else if` chain leaves a duplicate candidate behind.
+- Start the sequence at 1. It is the first ugly number and supplies the initial candidates.
