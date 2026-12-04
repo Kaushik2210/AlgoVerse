@@ -32,3 +32,23 @@ Verified against `num = 16` -> `True`, `num = 14` -> `False`, `num = 1` -> `True
 **Time complexity:** O(log num) — binary search halves the range each step.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+Check 26 with an inclusive binary search on integer roots.
+
+```text
+candidate    square    next interval
+13           169       [1,12]
+6             36       [1,5]
+3              9       [4,5]
+4             16       [5,5]
+5             25       empty
+```
+
+The search never finds equality, so the answer is false. The closest squares, 25 and 36, lie on opposite sides of 26.
+
+## Common mistakes
+
+- Return true only for exact equality. Finding the floor of the root is a different task.
+- Check the last candidate with inclusive bounds. A loop through `lo <= hi` still tests the singleton interval.
