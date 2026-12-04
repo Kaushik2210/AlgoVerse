@@ -37,3 +37,21 @@ Track the maximum `dp` value seen; the answer is that maximum squared (area of a
 **Time complexity:** O(m * n) — one pass filling in the dp table.
 
 **Space complexity:** O(m * n) for the dp table (reducible to O(n) with a rolling row, since each cell only needs the row above and the current row so far).
+
+## Walkthrough
+
+Only the top-left cell is zero in this matrix. Each entry in the DP table is a side length for a square ending at that position.
+
+```text
+matrix         DP side lengths
+0  1  1        0  1  1
+1  1  1        1  1  2
+1  1  1        1  2  2
+```
+
+At the bottom-right cell, the top and left neighbors both have length 2. The diagonal neighbor has length 1, so the new square can only have side length `1 + 1 = 2`. The largest area is 4.
+
+## Common mistakes
+
+- Include the diagonal neighbor in the minimum. Using only top and left would incorrectly allow a 3-by-3 square here.
+- Return the square of the best side length. The table stores side lengths and the problem asks for area.
