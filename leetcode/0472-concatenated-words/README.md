@@ -34,3 +34,21 @@ Memoizing results per word avoids redoing the DP if the same word gets used as a
 **Time complexity:** O(sum of L^2) — for each word of length L, the DP is O(L^2) (an outer loop over end positions, an inner loop over split points, plus O(L) for the substring/hash lookup), summed across all words.
 
 **Space complexity:** O(sum of L) for the hash set of words, plus O(L) for the DP array per word being checked.
+
+## Walkthrough
+
+Use `words = ["a","ab","bc","abc","aba"]`. For each candidate, a reachable prefix can extend only by a dictionary word.
+
+```text
+candidate    useful split    result
+abc          a | bc          true
+aba          ab | a          true
+ab           a | b           false
+```
+
+Both prefixes `a` and `ab` are reachable in `abc`. The cut after `a` succeeds because `bc` is present. The cut after `ab` leaves `c`, which is absent.
+
+## Common mistakes
+
+- Try other reachable cuts when a longer prefix leads nowhere. Greedily choosing `ab` in `abc` misses a valid split.
+- Exclude the whole candidate as its only piece. Every candidate is in the dictionary, so that match would accept it without any concatenation.
