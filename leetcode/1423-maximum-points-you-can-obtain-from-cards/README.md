@@ -40,3 +40,21 @@ If `k == n` there's nothing left over, so the leftover window is empty and the a
 **Time complexity:** O(n) — one pass to compute the total, one pass to slide the window.
 
 **Space complexity:** O(1) — a running window sum and a couple of counters.
+
+## Walkthrough
+
+Take two end cards from `[8,1,1,3,7]`. The untouched cards must form a window of length 3.
+
+```text
+untouched window    sum left behind    points taken
+[8,1,1]             10                10
+[1,1,3]              5                15
+[1,3,7]             11                 9
+```
+
+The smallest untouched sum is 5. Leaving those three cards means taking 8 from the front and 7 from the back, for 15 points.
+
+## Common mistakes
+
+- Search windows of length `n - k`, the number of cards left behind. The cards taken may come from both ends.
+- Return the total directly if `k == n`. In that case there is no nonempty window to scan.
