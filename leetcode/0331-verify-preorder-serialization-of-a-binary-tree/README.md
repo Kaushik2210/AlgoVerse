@@ -37,3 +37,23 @@ At the very end, a valid full binary tree must have used up every slot exactly â
 **Time complexity:** O(n) â€” one pass over the comma-separated tokens.
 
 **Space complexity:** O(n) for splitting the string into tokens (O(1) extra beyond that if streamed).
+
+## Walkthrough
+
+Read `"9,3,#,#,#"` from left to right. Start with one slot for the root.
+
+```text
+token    slots after reading
+9        2
+3        3
+#        2
+#        1
+#        0
+```
+
+Each real node uses one slot and opens two. Each null marker only uses a slot. The last token closes the final slot exactly. Appending another token would be invalid even if it were a null marker.
+
+## Common mistakes
+
+- Check that a slot exists before reading each token. Reaching zero in the middle means the tree is already complete.
+- Require zero remaining slots at the end. A positive count means one or more children are missing.
