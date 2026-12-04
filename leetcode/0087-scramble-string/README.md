@@ -47,3 +47,19 @@ Memoize on the pair `(a, b)` since the same substring pair recurs constantly acr
 **Time complexity:** Roughly O(n^4) — there are O(n^2) possible `(a, b)` substring pairs (bounded by their starting index and shared length), and each one does O(n) work trying every split point (plus the O(n log n) sort check, which is dominated by other factors here).
 
 **Space complexity:** O(n^4) in the worst case for the memoization cache (bounded in practice by the number of distinct substring pairs actually visited), plus O(n) recursion depth.
+
+## Walkthrough
+
+Compare `s1 = "abcde"` and `s2 = "debac"`. At the top level, split the source into `abc | de` and try the swapped case.
+
+```text
+source left   abc  -> bac   target suffix of length 3
+source right  de   -> de    target prefix of length 2
+```
+
+The right pair already matches. On the left, keep the split `ab | c` in order and swap the individual characters in `ab` to get `ba`. Putting the swapped top-level pieces together gives `de + bac`.
+
+## Common mistakes
+
+- In the swapped case, compare the source's left block with a target suffix of the same length. With unequal halves, the target split index changes.
+- Use matching character counts to rule out impossible states. Equal counts alone do not prove that a valid sequence of recursive splits exists.
