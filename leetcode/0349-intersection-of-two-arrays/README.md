@@ -29,3 +29,12 @@ This is really just leaning on the set data structure to do exactly what's being
 **Time complexity:** O(n + m) — building each set is linear in its array's size, and computing the intersection is linear in the size of the smaller set.
 
 **Space complexity:** O(n + m) for the sets built from both arrays.
+
+## Walkthrough
+
+For `nums1 = [4, 4, 9, 5]` and `nums2 = [9, 4, 9, 8]`, the two sets are `{4, 5, 9}` and `{4, 8, 9}`. Only `4` and `9` belong to both, so `[4, 9]` and `[9, 4]` are both valid outputs.
+
+## Common mistakes
+
+- Emit each shared value once, even when it occurs repeatedly in both inputs. Iterating over an original array and appending every match can produce duplicates.
+- Compare the expected and actual values without relying on order. For this example, sorting both outputs gives `[4, 9]`.
