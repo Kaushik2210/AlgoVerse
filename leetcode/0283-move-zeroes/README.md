@@ -30,3 +30,21 @@ Swapping instead of just overwriting is what keeps this correct without extra bo
 **Time complexity:** O(n) — one pass with two pointers.
 
 **Space complexity:** O(1) — done in place with a couple of index variables.
+
+## Walkthrough
+
+Start with `[0,4,0,2,4]`. The write pointer marks the next position for a nonzero value.
+
+```text
+read index    value moved    array after the swap
+1             4              [4,0,0,2,4]
+3             2              [4,2,0,0,4]
+4             4              [4,2,4,0,0]
+```
+
+The read pointer passes zeroes without moving the write pointer. The nonzero order remains 4, 2, 4.
+
+## Common mistakes
+
+- Move the write pointer only after handling a nonzero value. Advancing it for zeroes would leave gaps in the compacted prefix.
+- Scan from left to right while filling the compacted prefix. Swapping zeroes with elements from the end can reorder the nonzero values.
