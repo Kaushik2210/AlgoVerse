@@ -29,3 +29,20 @@ That's doable with a single pass and two running pointers. Keep `odd` pointing a
 **Time complexity:** O(n) — one pass through the list, touching each node a constant number of times.
 
 **Space complexity:** O(1) — no new nodes are allocated, only existing pointers are rewired.
+
+## Walkthrough
+
+Take `8 -> 5 -> 6 -> 7 -> 2`. Positions are counted from one. Save the head of the even-position chain before changing any links.
+
+```text
+position group    selected values
+1,3,5             8 -> 6 -> 2
+2,4               5 -> 7
+```
+
+As the pointers advance, the even chain ends after 7. Attach the tail of the odd chain to the saved even head, giving `8 -> 6 -> 2 -> 5 -> 7`.
+
+## Common mistakes
+
+- Group by position. In this example, the odd-position values happen to be even numbers.
+- Save the original even head. By the end of the scan, the moving even pointer no longer points to the beginning of that chain.
