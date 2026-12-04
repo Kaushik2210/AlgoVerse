@@ -35,3 +35,23 @@ The key insight is that a drop-off at mile `to` frees the seat before a pickup a
 **Time complexity:** O(n + maxLocation) — one pass to build the deltas, one pass to sweep them.
 
 **Space complexity:** O(maxLocation) for the delta array.
+
+## Walkthrough
+
+Use trips `[[3,1,5],[2,5,7],[1,3,6]]` and capacity 4. Each trip adds passengers at its pickup and removes them at its drop-off.
+
+```text
+position    net change    passengers after stop
+1           +3            3
+3           +1            4
+5           -3 + 2        3
+6           -1            2
+7           -2            0
+```
+
+At position 5, three riders leave and two board. The peak occupancy is 4, so all trips fit.
+
+## Common mistakes
+
+- Apply departures at the drop-off position itself. Riders leaving there free space for riders boarding at the same stop.
+- Reject only when the running passenger count exceeds capacity. Riding at exactly capacity is allowed.
