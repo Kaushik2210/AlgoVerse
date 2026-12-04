@@ -35,3 +35,20 @@ Implementation: build the union-find over all `n` indices, union all pairs, then
 **Time complexity:** O(n log n + p * alpha(n)) — sorting characters within each group dominates (bounded by O(n log n) total across all groups), union-find operations are near-constant.
 
 **Space complexity:** O(n) for the union-find structure and the grouped indices/characters.
+
+## Walkthrough
+
+Use `s = "dcab"` and swaps `[[0,3],[3,1]]`. Indices 0 and 1 share a component through index 3.
+
+```text
+component indices    original letters    letters placed in index order
+0,1,3                d,c,b               b,c,d
+2                    a                   a
+```
+
+The first component can put its smallest letter at index 0, then its next smallest at index 1. Index 2 keeps its original letter. Combining the components gives `"bcad"`.
+
+## Common mistakes
+
+- Finish the unions before collecting components. Indirect connections allow characters to move beyond their original pair.
+- Sort and place letters only within the same component. Sorting the whole string could move a letter to an unreachable index.
