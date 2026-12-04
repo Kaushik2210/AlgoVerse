@@ -36,3 +36,20 @@ Marking visited cells can be done either with a separate visited set, or more si
 **Time complexity:** O(m*n) — every cell is visited a constant number of times: once by the outer scan, and once during whichever flood fill claims it.
 
 **Space complexity:** O(m*n) worst case for the DFS recursion stack (or BFS queue) if the entire grid is one connected island.
+
+## Walkthrough
+
+Flood the first land cell in this grid. Coordinates are zero-based.
+
+```text
+1  1  0  0
+0  1  1  0
+1  0  0  1
+```
+
+From `(0,0)`, the flood reaches `(0,1)`, `(1,1)`, and `(1,2)`, for an area of 4. The two cells in the bottom row are isolated. Each touches the large island diagonally, which does not join them to it.
+
+## Common mistakes
+
+- Mark a cell when pushing it onto the stack so different neighbors cannot schedule it twice.
+- Reset the area for every flood and keep the largest result. The goal is the size of one island.
