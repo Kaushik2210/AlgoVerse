@@ -32,3 +32,22 @@ Maintain a heap that never grows past size `k`. Python's `heapq` is a min-heap, 
 **Time complexity:** O(n log k) — each of the n points does one heap push/pop, each O(log k).
 
 **Space complexity:** O(k) for the heap.
+
+## Walkthrough
+
+Keep two points from `[[3,0],[1,1],[-2,0],[0,1]]`. The heap keeps the farthest of the current candidates easy to remove.
+
+```text
+point    squared distance    action after insertion
+[3,0]    9                   keep, heap has one point
+[1,1]    2                   keep, heap has two points
+[-2,0]   4                   remove [3,0] at distance 9
+[0,1]    1                   remove [-2,0] at distance 4
+```
+
+The retained points are `[1,1]` and `[0,1]`, in either order.
+
+## Common mistakes
+
+- Evict the farthest point when the heap exceeds size `k`. With a min-heap implementation, negating the squared distances puts the farthest point at the top.
+- Compare squared distances directly. They give the same ranking as Euclidean distances without a square root.
