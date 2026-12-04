@@ -41,3 +41,23 @@ Guard `k < 0` to return 0 directly — this matters when `goal` is 0, since `at_
 **Time complexity:** O(n) — two linear passes (one per `at_most` call).
 
 **Space complexity:** O(1) — a running sum and pointers.
+
+## Walkthrough
+
+Take `nums = [0, 1, 0, 1, 0]` and `goal = 1`. The table shows how many subarrays ending at each index satisfy each threshold.
+
+| Right index | At most 1 | At most 0 | Exactly 1 |
+| --- | --- | --- | --- |
+| 0 | 1 | 1 | 0 |
+| 1 | 2 | 0 | 2 |
+| 2 | 3 | 1 | 2 |
+| 3 | 2 | 0 | 2 |
+| 4 | 3 | 1 | 2 |
+
+Subtract `3` from `11` to get `8`. At index `2`, the starts at `0` and `1` both yield sum `1`, while starting at `2` yields sum `0`.
+
+## Common mistakes
+
+- Count all valid starts for each right endpoint. Leading zeros allow several starts to give the same sum.
+- Define the count at a negative threshold as zero. This is needed when `goal = 0`.
+- Shrink a threshold window only when its sum is greater than the threshold. Equality is allowed in an at-most count.
