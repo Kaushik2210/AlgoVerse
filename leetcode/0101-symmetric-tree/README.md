@@ -35,3 +35,22 @@ An iterative version does the same comparison with a queue (or stack), pushing p
 **Time complexity:** O(n) — every node is visited once across the two mirrored traversals.
 
 **Space complexity:** O(h) — for the recursion stack (or explicit queue in the iterative version), where h is the tree's height.
+
+## Walkthrough
+
+In this tree, both nodes valued 2 have a single child of value 3.
+
+```text
+       1
+      / \
+     2   2
+    /     \
+   3       3
+```
+
+The two 2s match, and the outer children `left.left` and `right.right` both contain 3. The inner children are both empty, so the tree is symmetric. Moving the right-hand 3 to the left of its parent would break the mirror even though the two levels still contain the same values.
+
+## Common mistakes
+
+- Pair opposite sides of the two subtrees. Comparing left with left checks whether the subtrees are identical rather than mirrored.
+- Reject a pair with just one null node. Matching values without matching shape are insufficient.
