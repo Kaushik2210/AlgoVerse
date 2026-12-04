@@ -33,3 +33,21 @@ The window never resets and both pointers only move forward, so the whole pass i
 **Time complexity:** O(n) — each index is visited by `right` once and by `left` at most once.
 
 **Space complexity:** O(1) — just a couple of counters.
+
+## Walkthrough
+
+Use `nums = [1,0,1,1,0,1]` and `k = 1`. The window may contain at most one zero.
+
+```text
+right index    valid window after shrinking    length
+3              [1,0,1,1]                       4
+4              [1,1,0]                         3
+5              [1,1,0,1]                       4
+```
+
+When index 4 enters, the window holds two zeroes. Drop index 0 and then the zero at index 1 to make it valid again. The best length across all steps is 4.
+
+## Common mistakes
+
+- Shrink until the zero count is back within budget. Removing just one element may remove a 1 and leave too many zeroes.
+- Update the best length after restoring validity. Before shrinking, the two-zero window in this example is too long to qualify.
