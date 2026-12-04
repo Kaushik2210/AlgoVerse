@@ -34,3 +34,23 @@ Otherwise, DFS from the root tracking `current_depth`. When `current_depth == de
 **Time complexity:** O(n) — in the worst case (a `depth` reaching the tree's full height) every node is visited.
 
 **Space complexity:** O(h) for the recursion stack, where h is the tree's height.
+
+## Walkthrough
+
+Insert a row of 9s at depth 2 in this tree. The root is at depth 1.
+
+```text
+before        after
+   4             4
+  / \           / \
+ 2   6         9   9
+              /     \
+             2       6
+```
+
+The original left subtree attaches as the new left node's left child. The original right subtree attaches as the new right node's right child.
+
+## Common mistakes
+
+- Insert at parents on depth `depth - 1`, then stop descending that branch. Continuing into the new row could shift the old subtree again.
+- Handle depth 1 separately. The new row is a new root with the entire old tree as its left child.
