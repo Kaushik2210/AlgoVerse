@@ -34,3 +34,20 @@ Each booking is recorded in O(1). After processing every booking, one prefix-sum
 **Time complexity:** O(n + bookings.length) — O(1) per booking to record, then one linear pass to reconstruct.
 
 **Space complexity:** O(n) for the diff array (result array not counted as extra).
+
+## Walkthrough
+
+With four flights, apply bookings `[[1,2,8],[2,4,3],[3,3,5]]`. Each booking starts adding seats at its first flight and stops adding them after its last flight.
+
+```text
+flight        1    2    3    4    5 (sentinel)
+net change   +8   +3   -3   -5   -3
+total seats   8   11    8    3    -
+```
+
+At flight 3, the first booking ends and the one-flight booking begins, so the net change is `-8 + 5 = -3`. The result is `[8,11,8,3]`.
+
+## Common mistakes
+
+- Subtract after the inclusive end. Subtracting at the last flight would omit seats that still apply there.
+- Leave space for a sentinel after flight `n`. Bookings ending at the final flight can use it without a special case.
