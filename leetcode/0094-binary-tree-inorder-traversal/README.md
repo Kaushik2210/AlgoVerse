@@ -56,3 +56,22 @@ while stack or current:
 **Time complexity:** O(n) — every node is visited exactly once.
 
 **Space complexity:** O(h) for the call stack / explicit stack, where h is the tree's height (O(n) worst case for a skewed tree, O(log n) for a balanced one). Not counting the O(n) output list.
+
+## Walkthrough
+
+Use this tree and visit each node after its left subtree and before its right subtree.
+
+```text
+      4
+     / \
+    2   5
+     \
+      3
+```
+
+Push 4, then 2. Pop and visit 2 when there is no further left child. Its right child 3 is visited before returning to the saved node 4. Finally visit 5. The result is `[2,3,4,5]`.
+
+## Common mistakes
+
+- Resume at the popped node's right subtree before popping another ancestor. Otherwise a right child such as 3 can end up in the wrong place.
+- Continue while the current node exists or the stack has an ancestor to visit. Either can contain pending work.
