@@ -47,3 +47,21 @@ Whatever's left on the stack at the end, in order, is the final state.
 **Time complexity:** O(n) — each asteroid is pushed once and popped at most once.
 
 **Space complexity:** O(n) for the stack.
+
+## Walkthrough
+
+For `[6,2,4,-5,-6,-3]`, the first three asteroids move right and accumulate in the stack.
+
+```text
+incoming    collisions                     survivors
+-5          destroys 4 and 2, loses to 6    [6]
+-6          ties with 6, both disappear     []
+-3          no collision                    [-3]
+```
+
+The incoming -5 must keep checking after each smaller positive asteroid disappears. The final answer is `[-3]`.
+
+## Common mistakes
+
+- Keep checking after a surviving left-moving asteroid destroys the stack top. It may collide with several right-moving asteroids.
+- Trigger a collision only with a positive stack top and a negative incoming asteroid. A negative asteroid already on the left moves away from a later positive one.
