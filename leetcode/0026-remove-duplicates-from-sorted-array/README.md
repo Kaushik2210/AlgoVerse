@@ -31,3 +31,22 @@ By the end, everything from index 0 to `slow` holds each unique value exactly on
 **Time complexity:** O(n) — `fast` sweeps the array exactly once.
 
 **Space complexity:** O(1) — modifies the array in place with two integer pointers, no extra structure.
+
+## Walkthrough
+
+Compact `[-2,-2,0,0,4]` in place. The first entry is already in the unique prefix, so start scanning at index 1.
+
+```text
+read index    value    unique prefix after processing
+1             -2       [-2]
+2              0       [-2,0]
+3              0       [-2,0]
+4              4       [-2,0,4]
+```
+
+When a new value appears, write it just after the unique prefix. Return 3, the length of that prefix.
+
+## Common mistakes
+
+- Compare with the last value kept in the prefix. That value identifies whether the current sorted run is already represented.
+- Return the prefix length, which is one more than its last index. Slots after that prefix can retain old values.
