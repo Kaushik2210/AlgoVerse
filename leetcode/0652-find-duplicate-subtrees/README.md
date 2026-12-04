@@ -38,3 +38,21 @@ Keep a hashmap from serialization string to occurrence count. Every time a node'
 **Time complexity:** O(n^2) worst case in the strictest sense (building each serialization string can take time proportional to the subtree's size, and there are n subtrees), though in practice with hashing of strings it behaves close to O(n) for typical trees; using a hashmap keeps the lookup itself O(1) average per node.
 
 **Space complexity:** O(n^2) worst case for storing all the serialized strings (each up to O(n) long in a skewed tree), O(n) more typically.
+
+## Walkthrough
+
+Consider a root with value 0 and two children with value 2. The left 2 has only a left leaf of value 4. The right 2 has only a right leaf of value 4.
+
+```text
+subtree       signature
+leaf 4        4,#,#
+left 2        2,4,#,#,#
+right 2       2,#,4,#,#
+```
+
+Both leaves have the same signature, so one leaf 4 is returned. The two nodes valued 2 have different shapes and do not form a duplicate pair.
+
+## Common mistakes
+
+- Include markers for missing children and preserve left-right order. Without those markers, the two larger subtrees could appear identical.
+- Add a representative only when its count reaches two. A third occurrence should not add another result.
