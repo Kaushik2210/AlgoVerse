@@ -28,3 +28,22 @@ Counting set bits is a call to a popcount / bit_count operation (or `bin(x).coun
 **Time complexity:** O(12 * 60) = O(1), a fixed small constant regardless of input.
 
 **Space complexity:** O(1) auxiliary beyond the output list, whose size is bounded by the fixed search space.
+
+## Walkthrough
+
+With two LEDs on, consider some ways to distribute them between the hour and minute values.
+
+```text
+time     hour bits on    minute bits on    valid?
+3:00     2               0                 yes
+2:04     1               1                 yes
+0:09     0               2                 yes
+12:00    2               0                 no, hour is out of range
+```
+
+The algorithm enumerates only hours 0 through 11 and minutes 0 through 59. It returns 44 times with two lit LEDs. For instance, `2:04` uses the hour's 2 bit and the minute's 4 bit.
+
+## Common mistakes
+
+- Require valid hour and minute values as well as the right number of set bits.
+- Pad minutes to two digits. The hour is shown without a leading zero.
