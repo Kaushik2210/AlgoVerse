@@ -44,3 +44,22 @@ Verified against `n = 7, blacklist = [2, 3, 5]` over 20000 picks — only `{0, 1
 **Time complexity:** O(b) to build the remap at construction (b = blacklist size), then O(1) per `pick()` call.
 
 **Space complexity:** O(b) for the blacklist set and the remap table.
+
+## Walkthrough
+
+For `n = 7` and `blacklist = [1,3,5]`, sample uniformly from indices 0 through 3. Among higher indices 4, 5, and 6, only 4 and 6 can replace blocked draws.
+
+```text
+draw    returned value
+0       0
+1       4
+2       2
+3       6
+```
+
+Each allowed value has exactly one source draw. The assignment between 1 and 3 and their replacements can differ, as long as it remains one-to-one.
+
+## Common mistakes
+
+- Skip blacklisted numbers when searching for replacements. Sending a draw to 5 would violate the blacklist.
+- Use replacements outside the sampling range. Reusing an allowed lower index as a replacement would bias that value.
