@@ -45,3 +45,25 @@ The key insight for the complexity is **amortized cost**: each element is pushed
 **Time complexity:** O(1) amortized for `push`, `pop`, `peek`, `empty` (a `pop`/`peek` can be O(n) in a single worst-case call, but O(1) amortized across all calls).
 
 **Space complexity:** O(n) to hold all elements across the two stacks.
+
+## Walkthrough
+
+Each stack is shown from bottom to top. The first peek reverses the input stack into the output stack.
+
+```text
+operation    input stack    output stack    returned
+push(4)      [4]            []              -
+push(7)      [4,7]          []              -
+peek()       []             [7,4]           4
+push(9)      [9]            [7,4]           -
+pop()        [9]            [7]             4
+pop()        [9]            []              7
+pop()        []             []              9
+```
+
+The newly pushed 9 waits in the input stack until the older items have left the output stack.
+
+## Common mistakes
+
+- Transfer only when the output stack is empty. Transferring early puts newcomers ahead of older items.
+- Check both stacks in `empty()`. Either stack can hold queued items.
