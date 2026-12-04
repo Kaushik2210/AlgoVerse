@@ -42,3 +42,23 @@ After filling both arrays, find `maxLen = max(length)`, then sum `count[i]` for 
 **Time complexity:** O(n^2) — for each index, scan all earlier indices.
 
 **Space complexity:** O(n) for the two auxiliary arrays.
+
+## Walkthrough
+
+Take `nums = [1,3,2,4,4]`. The DP stores the best length ending at each index and the number of ways to achieve that length.
+
+```text
+index    value    best length    ways
+0        1        1              1
+1        3        2              1
+2        2        2              1
+3        4        3              2
+4        4        3              2
+```
+
+Each 4 can extend `[1,3]` or `[1,2]`. The 4 at index 3 cannot extend to the equal 4 at index 4. Both ending indices reach the global best length, so the answer is `2 + 2 = 4`.
+
+## Common mistakes
+
+- Replace the count when a strictly longer candidate appears. Add counts only when the candidate ties the current best length.
+- Sum over every ending index that reaches the global best length. Equal ending values can still represent distinct index choices.
