@@ -31,3 +31,22 @@ The cleanest way to carry that information down is to pass a flag through the re
 **Time complexity:** O(n) — every node is visited exactly once.
 
 **Space complexity:** O(h) — recursion stack depth, worst case O(n) for a skewed tree.
+
+## Walkthrough
+
+Track whether each node is reached through its parent's left edge.
+
+```text
+      8
+     / \
+    5   6
+     \ / \
+     3 2  4
+```
+
+Node 5 is reached by a left edge but is not a leaf. Nodes 3 and 4 are leaves reached by right edges. Only node 2 is both a leaf and a left child, so the sum is 2.
+
+## Common mistakes
+
+- Require both conditions: the node has no children and the edge from its parent comes from the left.
+- Pass the edge direction for the next child explicitly. Being inside the root's left subtree does not make every leaf there a left leaf.
