@@ -43,3 +43,19 @@ The base case: whenever the DFS lands on the end square (`grid[r][c] == 2`), che
 **Time complexity:** O(4^k) in the worst case, where k is the number of empty squares — bounded tightly in practice since the grid can have at most 20 cells total.
 
 **Space complexity:** O(k) for the recursion stack, using the grid itself in place to mark visited squares instead of a separate visited structure.
+
+## Walkthrough
+
+Use this grid with the start in the top-left and the end immediately to its right.
+
+```text
+1  2  0
+0  0  0
+```
+
+Moving right reaches the end too early and is rejected. The successful route is `down, right, right, up, left`. It visits all four empty cells before reaching the end, so the answer is 1.
+
+## Common mistakes
+
+- Check the remaining-cell count when the path reaches the end. Merely reaching the end does not make a path valid.
+- Restore a cell when backtracking. Marking it permanently blocks alternative paths that should be explored independently.
