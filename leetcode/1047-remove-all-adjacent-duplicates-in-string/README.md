@@ -32,3 +32,19 @@ At the end, the stack holds the final string with all adjacent duplicates fully 
 **Time complexity:** O(n) — each character is pushed and popped at most once.
 
 **Space complexity:** O(n) for the stack.
+
+## Walkthrough
+
+Process `"azxxzy"` using the current reduced prefix as a stack.
+
+```text
+read            a   z   x    x    z   y
+stack afterward a   az  azx  az   a   ay
+```
+
+The second `x` removes the first. That cancellation exposes the two `z` characters to each other, so they cancel too. The result is `"ay"`.
+
+## Common mistakes
+
+- Compare each incoming character with the top of the reduced stack. Comparing only original neighbors misses newly adjacent pairs.
+- When a pair matches, pop the existing character and leave the incoming character off the stack. Both are removed.
