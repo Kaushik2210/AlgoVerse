@@ -46,3 +46,13 @@ The key realization: instead of storing every index's value at every snapshot, o
 **Time complexity:** O(1) for `set` and `snap`; O(log k) for `get`, where k is the number of times that specific index was set — bounded by the total number of `set` calls.
 
 **Space complexity:** O(n + m) where n is the array length (one initial entry per index) and m is the total number of `set` calls across all indices.
+
+## Walkthrough
+
+Create `SnapshotArray(2)`. Set index `0` to `4`, then to `7` before calling `snap()`. The history for that index contains just `[0, 7]`, and the call returns snapshot ID `0`. Take another snapshot without changing index `0`, receiving ID `1`. Set index `0` to `9` and take snapshot `2`. Its history is now `[[0, 7], [2, 9]]`. Reading index `0` at snapshots `0`, `1`, and `2` gives `7`, `7`, and `9`. Reading untouched index `1` at snapshot `2` gives `0`.
+
+## Common mistakes
+
+- Overwrite the entry for the current snapshot ID when several writes happen before a snapshot is taken.
+- Find the last recorded snapshot at or before the requested ID. Snapshot `1` has no exact entry for index `0`.
+- Keep the initial value zero available at every index. Untouched positions must still be readable.
