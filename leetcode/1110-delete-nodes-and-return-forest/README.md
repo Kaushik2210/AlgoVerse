@@ -34,3 +34,13 @@ The recursion also has to actually detach deleted nodes from the tree structure,
 **Time complexity:** O(n) — each node is visited once.
 
 **Space complexity:** O(h) for the recursion stack, plus O(k) for the delete-lookup set where k is `to_delete.length`.
+
+## Walkthrough
+
+Start with the level-order tree `[1, 2, 3, 4, 5, 6, 7]` and delete `[1, 3, 6]`. Deleting root `1` makes its children potential roots. Node `2` survives and keeps children `4` and `5`. Node `3` is also deleted, so look at its children next. Node `6` is deleted and contributes no tree. Node `7` survives as a separate root. The forest contains trees `[2, 4, 5]` and `[7]`.
+
+## Common mistakes
+
+- Add a potential root only if it survives. Node `3` qualifies by parent status but is itself deleted.
+- Recurse through deleted nodes to find surviving descendants that become roots.
+- Assign the recursive return value back to each child link. A deleted child returns null so it detaches from any surviving parent.
