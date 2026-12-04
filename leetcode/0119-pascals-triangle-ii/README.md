@@ -30,3 +30,24 @@ Better still, the whole row can be produced in place with O(1) extra space beyon
 **Time complexity:** O(rowIndex) — one pass to fill the row.
 
 **Space complexity:** O(rowIndex) for the output row, O(1) extra.
+
+## Walkthrough
+
+For zero-based `rowIndex = 5`, start with 1. Each next entry is the previous entry multiplied by `(5 - j + 1)`, then divided by `j`.
+
+```text
+column    computation    value
+0         base           1
+1         1 * 5 / 1      5
+2         5 * 4 / 2      10
+3         10 * 3 / 3     10
+4         10 * 2 / 4     5
+5         5 * 1 / 5      1
+```
+
+The row is `[1,5,10,10,5,1]`. At column 4, multiplying before dividing keeps the exact result.
+
+## Common mistakes
+
+- Use the zero-based row index. Row 5 contains six entries, including both ends.
+- Multiply before dividing with integers. Dividing 10 by 4 first would truncate it to 2 and make the next value 4 instead of 5.
