@@ -36,3 +36,13 @@ This is a DFS-with-memoization problem: define `quietest(x)` as the label of the
 **Time complexity:** O(n + e) where e is the number of richer relationships — each node and edge is visited once thanks to memoization.
 
 **Space complexity:** O(n + e) for the adjacency list, memo array, and recursion stack.
+
+## Walkthrough
+
+Let `richer = [[1, 0], [2, 0], [3, 1]]` and `quiet = [3, 2, 1, 0]`. From person `0`, follow edges to richer people `1` and `2`. The branch through `1` reaches person `3`, with quiet score `0`, and the branch through `2` returns person `2`, with quiet score `1`. Comparing both branches and person `0` makes `3` the answer for `0`. The answers by person are `[3, 3, 2, 3]`.
+
+## Common mistakes
+
+- For a pair `[a, b]`, add the traversal edge from `b` to `a`. The search starts with the poorer person.
+- Compare quiet scores and store person IDs. Person `3` has score `0`, so the result stores `3`.
+- Include the starting person as an eligible candidate. A person with no richer neighbors returns their own ID.
