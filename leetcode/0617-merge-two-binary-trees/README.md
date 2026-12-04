@@ -32,3 +32,23 @@ Because a new node is only created when both inputs are non-null, this naturally
 **Time complexity:** O(min(n1, n2)) — recursion only descends as far as both trees still have nodes; once one side hits `None`, that whole branch is copied in O(1) per remaining node without further comparison.
 
 **Space complexity:** O(min(h1, h2)) for the recursion stack, plus O(n) for the newly built merged tree.
+
+## Walkthrough
+
+The two roots overlap at value 2 and value 3. Their left children overlap as well.
+
+```text
+tree 1      tree 2      merged
+  2           3            5
+ /           / \          / \
+4           1   6        5   6
+ \                        \
+  7                        7
+```
+
+The merged root is `2 + 3 = 5` and its left child is `4 + 1 = 5`. The node 6 and the node 7 each have no counterpart at their own position, so they retain their values.
+
+## Common mistakes
+
+- Pair corresponding positions. Do not move a node to a different branch to find a partner.
+- Preserve the nonempty subtree when the other node is missing. Returning null in that case would lose all of its descendants.
