@@ -38,3 +38,22 @@ Once the table is built, `sumRegion(row1, col1, row2, col2)` uses the same inclu
 **Time complexity:** O(rows * cols) to build the prefix table once; O(1) per `sumRegion` call afterward.
 
 **Space complexity:** O(rows * cols) for the prefix table.
+
+## Walkthrough
+
+Use the 3-by-3 matrix below and query `sumRegion(1, 1, 2, 2)`. This asks for the bottom-right 2-by-2 rectangle, with inclusive endpoints.
+
+```text
+matrix          padded prefix table
+1  2  3          0   0   0   0
+4  5  6          0   1   3   6
+7  8  9          0   5  12  21
+                 0  12  27  45
+```
+
+Start from 45, subtract the top strip (6) and left strip (12), and add back their overlap (1). The result is `45 - 6 - 12 + 1 = 28`, equal to `5 + 6 + 8 + 9`.
+
+## Common mistakes
+
+- Add the top-left overlap back once. It was removed with both strips.
+- Offset the inclusive lower-right coordinates by one when reading the padded prefix table.
