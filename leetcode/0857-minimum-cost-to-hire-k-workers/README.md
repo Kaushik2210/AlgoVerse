@@ -42,3 +42,21 @@ Because ratios only increase as we go, and every group we ever evaluate uses the
 **Time complexity:** O(n log n) for the initial sort by ratio, plus O(n log k) for maintaining the size-k max-heap across the scan.
 
 **Space complexity:** O(n) for the sorted order and O(k) for the heap.
+
+## Walkthrough
+
+Set `quality = [8,4,2]`, `wage = [16,12,10]`, and `k = 2`. Their minimum rates per quality unit are 2, 3, and 5, already sorted.
+
+```text
+rate    eligible qualities    chosen qualities    total pay
+2       [8]                   -                   -
+3       [8,4]                 [8,4]               36
+5       [8,4,2]               [4,2]               30
+```
+
+Rate 5 lets the heap drop quality 8. The two chosen workers receive 20 and 10, meeting their respective minimum wages of 12 and 10. The higher rate wins because the total quality fell enough.
+
+## Common mistakes
+
+- Set the group's rate using its largest minimum rate. The smallest rate in the group can underpay another worker.
+- Remove the largest quality when the heap exceeds capacity. Once a rate is fixed, the total quality determines the pay.
