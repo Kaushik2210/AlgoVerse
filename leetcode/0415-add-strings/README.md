@@ -35,3 +35,22 @@ Walk both strings from the rightmost digit toward the front using two pointers, 
 **Time complexity:** O(max(n, m)) where n and m are the lengths of `num1` and `num2`.
 
 **Space complexity:** O(max(n, m)) for the result string.
+
+## Walkthrough
+
+Add `"995"` and `"7"`. Work from the ones digit toward the left and collect digits in reverse order.
+
+```text
+digits plus incoming carry    total    write    next carry
+5 + 7 + 0                      12       2        1
+9 + 0 + 1                      10       0        1
+9 + 0 + 1                      10       0        1
+0 + 0 + 1                       1       1        0
+```
+
+The collected digits are `[2,0,0,1]`. Reverse them to return `"1002"`.
+
+## Common mistakes
+
+- Use zero for a missing digit after the shorter input ends.
+- Continue while a carry remains. Stopping as soon as both input strings are exhausted would lose the leading 1.
