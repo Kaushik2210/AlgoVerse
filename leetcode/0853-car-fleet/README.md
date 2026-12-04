@@ -38,3 +38,22 @@ Because cars are processed strictly from closest-to-target to farthest, each car
 **Time complexity:** O(n log n) for sorting by position; the single pass afterward is O(n).
 
 **Space complexity:** O(n) for the sorted order (O(log n) if sorting in place is allowed to use less).
+
+## Walkthrough
+
+For target 12, use positions `[10,8,3,0]` and speeds `[2,4,3,1]`. Scan from the car closest to the target backward.
+
+```text
+position    solo arrival time    decision
+10          1                    start fleet 1
+8           1                    join fleet 1 at the target
+3           3                    start fleet 2
+0           12                   start fleet 3
+```
+
+The cars at 8 and 10 meet exactly at position 12. They count as one fleet, so the result is 3.
+
+## Common mistakes
+
+- Start a new fleet only when the time is strictly greater than the fleet ahead. Equal times are a meeting at the target.
+- Sort position-speed pairs together. Sorting the two arrays independently would assign speeds to the wrong cars.
