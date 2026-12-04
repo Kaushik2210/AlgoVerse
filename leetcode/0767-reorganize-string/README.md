@@ -33,3 +33,13 @@ If the heap empties out before the result reaches the original string's length, 
 **Time complexity:** O(n log k) where `k` is the number of distinct characters (at most 26), since every character placement does a constant number of heap operations.
 
 **Space complexity:** O(k) for the heap and counts, plus O(n) for the output string.
+
+## Walkthrough
+
+For `s = "aaabbc"`, the counts start at `a:3, b:2, c:1`. Pick `a` first and hold back its two remaining copies until another letter is placed. Pick `b` next, release `a`, and hold back the remaining `b`. The Python heap breaks equal counts alphabetically, so its complete sequence of picks is `a, b, a, b, a, c`. The resulting `"ababac"` has the original counts and no matching neighbors.
+
+## Common mistakes
+
+- Reinsert the previous letter after choosing the current one. Returning it to the heap too early can let it win twice in a row.
+- Reject a maximum count above `(n + 1) // 2`. Four copies of `a` in `"aaaabb"` need three separators, and only two are available.
+- Check character counts and adjacency when testing. Equal-frequency choices can give several valid outputs.
