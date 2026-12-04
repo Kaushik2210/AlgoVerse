@@ -39,3 +39,20 @@ Non-positive numbers need to be handled first: 0 can never be reached by multipl
 **Time complexity:** O(log n) — each division shrinks n geometrically.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+For `n = 180`, remove the factors in order.
+
+| Factor | Remaining values after division |
+| --- | --- |
+| `2` | `90 → 45` |
+| `3` | `15 → 5` |
+| `5` | `1` |
+
+The remainder is `1`, so the answer is `true`. Starting at `1` also returns `true` because no prime factors need removing.
+
+## Common mistakes
+
+- Divide by each allowed prime as long as it divides evenly. A single division per prime would leave `6` for this input.
+- Reject `0` before the loops. It is divisible by every allowed factor, and dividing it keeps it at zero.
