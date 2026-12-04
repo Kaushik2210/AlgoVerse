@@ -38,3 +38,22 @@ Then walk both sequences together, maintaining two hash maps: one from letter to
 **Time complexity:** O(n + m) where n is the length of `pattern` and m is the length of `s` — splitting the string and one pass through the letters.
 
 **Space complexity:** O(n) for the two hash maps.
+
+## Walkthrough
+
+For pattern `"abba"` and text `"red blue blue red"`, compare one pattern character with one whole word at a time.
+
+```text
+position    pair       action
+0           a, red     record a <-> red
+1           b, blue    record b <-> blue
+2           b, blue    check the existing pair
+3           a, red     check the existing pair
+```
+
+The mapping succeeds. Changing the pattern to `"abca"` fails at position 2 because `blue` is already linked to `b`.
+
+## Common mistakes
+
+- Compare the pattern length with the number of words before pairing them. A zip-like loop can stop early when the lengths differ.
+- Check word-to-character uniqueness as well as character-to-word consistency. Otherwise two pattern letters could share one word.
