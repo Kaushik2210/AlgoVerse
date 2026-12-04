@@ -30,3 +30,21 @@ Counting set bits can be done bit by bit with a shift-and-mask loop, but a faste
 **Time complexity:** O(k) where k is the number of set bits in `x ^ y`, bounded by 32.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+Compare decimal 19 and 10 using five-bit representations.
+
+```text
+19       10011
+10       01010
+XOR      11001
+clears   11000 -> 10000 -> 00000
+```
+
+The XOR has a 1 exactly where the two inputs differ. Clearing its lowest set bit three times reaches zero, so the Hamming distance is 3.
+
+## Common mistakes
+
+- Count set bits in the XOR. Adding the two individual bit counts also counts positions where both inputs have a 1.
+- Apply `v & (v - 1)` to the current XOR value after each step. Each iteration clears just one set bit.
