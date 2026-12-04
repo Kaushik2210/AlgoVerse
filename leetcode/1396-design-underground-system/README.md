@@ -44,3 +44,24 @@ The second map aggregates completed trips by route: the key is the `(startStatio
 **Time complexity:** O(1) average per operation — all three methods do a constant number of hash map lookups/updates.
 
 **Space complexity:** O(c + r) where c is the number of concurrently checked-in customers (bounded by in-progress check-ins) and r is the number of distinct station-pair routes seen so far.
+
+## Walkthrough
+
+Two riders check in at North and finish at South. One later reuses the same rider ID for the reverse trip.
+
+```text
+event                  duration    route aggregate (total, count)
+ID 1 North at 2        -           -
+ID 2 North at 5        -           -
+ID 1 South at 10       8           North -> South (8,1)
+ID 2 South at 17       12          North -> South (20,2)
+ID 1 South at 20       -           -
+ID 1 North at 27       7           South -> North (7,1)
+```
+
+North to South averages `20 / 2 = 10`. South to North is a separate route with average 7.
+
+## Common mistakes
+
+- Key the trip statistics by the ordered station pair. Reversing the route can change its travel time.
+- Store a total and count for each route, and clear an active check-in after checkout. A later trip with the same ID then starts with a fresh timestamp.
