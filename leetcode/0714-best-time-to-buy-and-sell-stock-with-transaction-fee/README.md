@@ -32,3 +32,22 @@ Initialize `hold = -prices[0]` (bought on day 0) and `cash = 0` (no transactions
 **Time complexity:** O(n) — one pass over the prices array.
 
 **Space complexity:** O(1) — only the two running state values are kept.
+
+## Walkthrough
+
+Use `prices = [1,4,3,7]` and fee 2. Here `hold` includes the cost of a current position, and the fee is charged when selling.
+
+```text
+price    hold    cash
+1        -1      0
+4        -1      1
+3        -1      1
+7        -1      4
+```
+
+At price 3, buying again after the first sale would leave `1 - 3 = -2`, which is worse than keeping the earlier position at `-1`. A single trade from 1 to 7 yields 4 after the fee. Splitting it into two trades would yield 3.
+
+## Common mistakes
+
+- Charge the fee exactly once per completed trade. Charging on both the buy and the sell undercounts the profit.
+- Compare holding through a dip with selling and buying back. A small dip may be cheaper than paying another fee.
