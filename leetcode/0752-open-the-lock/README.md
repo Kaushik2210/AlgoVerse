@@ -45,3 +45,18 @@ Two edge cases matter: if `"0000"` itself is in `deadends`, the lock is dead on 
 **Time complexity:** O(1) in the worst case, technically — the state space is bounded by 10^4 combinations regardless of input, and each state does O(1) work generating its 8 neighbors, so it's O(10^4 * 8), a constant.
 
 **Space complexity:** O(10^4) for the visited set and BFS queue in the worst case.
+
+## Walkthrough
+
+Let `deadends = ["0009"]` and `target = "0008"`. Two backward turns of the last wheel would be shortest if the intermediate state `0009` were allowed. Instead, BFS can find this detour.
+
+```text
+0000 -> 1000 -> 1009 -> 1008 -> 0008
+```
+
+The last wheel needs at least two turns. A route using a different wheel must also turn that wheel away from 0 and back again, which adds at least two turns. Staying on the last wheel alone requires eight forward turns. The four-turn detour is therefore optimal.
+
+## Common mistakes
+
+- Use wraparound in both directions. Turning 0 backward reaches 9.
+- Filter deadends before accepting or enqueuing a neighbor. A blocked state cannot be part of a path.
