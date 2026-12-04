@@ -37,3 +37,20 @@ A BIT stores partial sums where each index `i` (1-indexed internally) is respons
 **Time complexity:** O(log n) per `update` or `sumRange` call, O(n log n) for the initial build.
 
 **Space complexity:** O(n) for the tree array.
+
+## Walkthrough
+
+Start with `[3,1,4,2,5,6]`. The query `sumRange(1, 4)` initially returns 12. After `update(2, 7)`, the change is `7 - 4 = 3`.
+
+```text
+one-based tree index    covered input indices    old sum    new sum
+3                       [2,2]                    4          7
+4                       [0,3]                    10         13
+```
+
+A prefix query through input index 4 reads tree entries 5 and 4, giving `5 + 13 = 18`. Subtract the prefix through index 0 to get `18 - 3 = 15`.
+
+## Common mistakes
+
+- Propagate the difference between the new and old values. Adding the full replacement would count the old value twice.
+- Convert input indices to one-based tree indices for the low-bit jumps. Keep the public query and update indices zero-based.
