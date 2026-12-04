@@ -45,3 +45,19 @@ After processing every log entry, the counter itself is exactly the answer — i
 **Time complexity:** O(n) — one pass over logs.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+Process the following operations from the root. The depth is the number of parent moves needed to return to the root.
+
+```text
+operation     ../   a/   b/   ./   ../   ../   ../   c/
+depth          0     1    2    2    1     0     0     1
+```
+
+The parent moves at the root do nothing. The current-directory operation `"./"` leaves the depth unchanged. The final directory is one level below the root, so the answer is 1.
+
+## Common mistakes
+
+- Clamp parent moves at depth zero. There is no directory above the root.
+- Treat `"./"` as a no-op before treating other names ending in a slash as child directories.
