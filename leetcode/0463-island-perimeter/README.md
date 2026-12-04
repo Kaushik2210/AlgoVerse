@@ -31,3 +31,19 @@ Each individual land cell contributes 4 to the perimeter on its own (its four ed
 **Time complexity:** O(m * n) — a single scan over the grid, checking each cell against at most two neighbors.
 
 **Space complexity:** O(1) — no extra structures needed.
+
+## Walkthrough
+
+Use this small L-shaped island.
+
+```text
+1  1  0
+1  0  0
+```
+
+The three land cells contribute 12 sides before accounting for shared edges. The top-left cell shares one edge with the cell to its right and one with the cell below. Each shared edge removes two sides from the total, giving `12 - 2 - 2 = 8`.
+
+## Common mistakes
+
+- Check only right and down neighbors when subtracting two sides per shared edge. Checking all four directions would remove each shared edge twice.
+- Keep sides along the grid border. They are exposed just like sides next to water.
