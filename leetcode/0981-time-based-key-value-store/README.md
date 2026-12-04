@@ -31,3 +31,13 @@ Because timestamps for a given key are guaranteed to arrive in strictly increasi
 **Time complexity:** O(log n) per `get` (n being the number of entries for that key), O(1) amortized per `set`.
 
 **Space complexity:** O(total number of set calls) to store every version of every key.
+
+## Walkthrough
+
+Store `("mode", "cold", 2)`, then `("mode", "warm", 5)`, then `("mode", "hot", 9)`. A lookup at time `7` first finds `5` and saves `"warm"` as a candidate. It searches to the right for a later eligible version, finds `9` too late, and returns `"warm"`. A lookup at time `5` also returns `"warm"`. Time `1` and a lookup for a missing key both return the empty string.
+
+## Common mistakes
+
+- Find the greatest stored timestamp less than or equal to the request. A lookup between versions returns the earlier one.
+- After finding an eligible timestamp, save its value and search right for a later match.
+- Store history per key. Replacing the previous value on every write would make old timestamps impossible to query.
