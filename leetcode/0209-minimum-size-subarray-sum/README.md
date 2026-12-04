@@ -39,3 +39,21 @@ If the window sum never reaches `target` even using the whole array, no subarray
 **Time complexity:** O(n) — `left` and `right` each only move forward, so together they traverse the array at most twice.
 
 **Space complexity:** O(1) — just a running sum and two pointers.
+
+## Walkthrough
+
+For `target = 7` and `nums = [2,3,1,2,4,3]`, expand the right edge and keep shrinking while the current sum is at least 7.
+
+```text
+right index    valid windows seen before the sum falls below 7
+3              [2,3,1,2]
+4              [3,1,2,4], [1,2,4]
+5              [2,4,3], [4,3]
+```
+
+At the final index, removing 2 leaves the valid window `[4,3]`. Removing 4 would make it invalid, so the best length is 2. No one-element window reaches the target.
+
+## Common mistakes
+
+- Record the current length before dropping its leftmost element. That removal can make the window invalid.
+- Keep shrinking while the sum qualifies. Shrinking only once per right edge can miss the best window.
