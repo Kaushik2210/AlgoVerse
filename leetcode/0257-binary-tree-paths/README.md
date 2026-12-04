@@ -29,3 +29,22 @@ At any non-leaf node, recurse into whichever children exist, each carrying forwa
 **Time complexity:** O(n^2) in the worst case for a skewed tree — n nodes visited, and each leaf can involve rebuilding a path string of length up to n; O(n log n) for a balanced tree.
 
 **Space complexity:** O(n^2) worst case to store all the resulting path strings (a skewed tree has one path of length n), plus O(n) recursion depth.
+
+## Walkthrough
+
+Use this tree. A path is saved only when the scan reaches a node with no children.
+
+```text
+     4
+    / \
+  -2   7
+    \
+     5
+```
+
+The left branch builds `"4->-2"`, then continues to `"4->-2->5"` because -2 has a child. The right branch starts from the prefix `"4"` and adds `"4->7"`. These are the two returned paths.
+
+## Common mistakes
+
+- Check that both children are missing before recording a path. A node with just one child is still internal.
+- Keep a separate path per branch, either by passing the path string or by undoing additions to a mutable buffer when returning.
