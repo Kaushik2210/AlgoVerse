@@ -31,3 +31,21 @@ To do it in O(1) space, treat it exactly like the linked-list-cycle problem and 
 **Time complexity:** O(log n) per digit-square-sum computation, and the cycle/convergence length is bounded by a small constant in practice, so effectively O(log n) overall.
 
 **Space complexity:** O(1) with the cycle-detection approach (O(k) with a hash set, where k is the cycle length).
+
+## Walkthrough
+
+Starting from 7, the sum-of-squares sequence is `7 -> 49 -> 97 -> 130 -> 10 -> 1`. Floyd's fast pointer starts one step ahead of the slow pointer.
+
+```text
+stage       slow    fast
+initial      7       49
+round 1     49      130
+round 2     97        1
+```
+
+The fast pointer reaches 1, so 7 is happy. By contrast, starting at 4 gives `4 -> 16 -> 37 -> 58 -> 89 -> 145 -> 42 -> 20 -> 4`. The repeated 4 shows that the sequence cycles without reaching 1.
+
+## Common mistakes
+
+- Square each digit separately. For example, `49` maps to `4*4 + 9*9 = 97`.
+- Distinguish reaching 1 from meeting in another cycle. The fast pointer can reach 1 before the slow pointer does.
