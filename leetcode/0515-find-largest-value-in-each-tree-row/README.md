@@ -32,3 +32,27 @@ An empty tree returns an empty list immediately, since there are no rows at all.
 **Time complexity:** O(n) — every node is visited and enqueued exactly once.
 
 **Space complexity:** O(w) for the queue, where w is the maximum width of the tree (the largest number of nodes at any single level), plus O(d) for the output where d is the tree's depth.
+
+## Walkthrough
+
+Use this tree with only negative values.
+
+```text
+       -6
+      /  \
+    -3   -7
+    /      \
+  -9       -4
+
+row    values      maximum
+0      -6          -6
+1      -3, -7      -3
+2      -9, -4      -4
+```
+
+At the start of row 1 the queue contains `[-3,-7]`. Processing exactly those two entries leaves `[-9,-4]` queued for row 2. The result is `[-6,-3,-4]`.
+
+## Common mistakes
+
+- Initialize each row maximum from its first node or negative infinity. Starting at zero gives the wrong answer for an all-negative row.
+- Capture the queue length before processing a row so children do not become part of the same row.
