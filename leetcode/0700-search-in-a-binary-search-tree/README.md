@@ -32,3 +32,13 @@ This can be written recursively or as a plain iterative loop — since only one 
 **Time complexity:** O(h) where h is the tree height — O(log n) for a balanced BST, O(n) worst case for a skewed one.
 
 **Space complexity:** O(1) iteratively, or O(h) for the recursion stack if written recursively.
+
+## Walkthrough
+
+For `root = [8, 4, 12, 2, 6, 10, 14]` in level order, search for `4`. At `8`, the target is smaller, so follow the left child. The next node matches, and the returned subtree is `[4, 2, 6]`. Searching for `11` instead takes the path `8 → 12 → 10 → null` and returns `null`.
+
+## Common mistakes
+
+- Return the matching node itself so its children are included in the result.
+- Follow the direction implied by the current comparison. After moving right from `8` while looking for `11`, you still need to move left at `12`.
+- Check whether a child exists before reading its value. Reaching `null` ends the search.
