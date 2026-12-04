@@ -30,3 +30,22 @@ Build a `dp` array of size `n + 1`, where `dp[i]` is the fewest perfect squares 
 **Time complexity:** O(n * sqrt(n)) — for each of the n values, try up to sqrt(n) candidate perfect squares.
 
 **Space complexity:** O(n) — for the dp array.
+
+## Walkthrough
+
+For `n = 18`, compare every legal last square. Each candidate adds one square to a smaller solved state.
+
+```text
+last square    remaining value    best for remainder    total
+1              17                 2                     3
+4              14                 3                     4
+9               9                 1                     2
+16              2                 2                     3
+```
+
+The best choice uses `9 + 9`, for a count of 2. Greedily taking the largest square first gives `16 + 1 + 1` and uses three squares.
+
+## Common mistakes
+
+- Try all squares that fit the current value. The largest available square can leave an expensive remainder.
+- Set `dp[0] = 0`. The empty sum needs zero squares and lets a perfect square be counted with one transition.
