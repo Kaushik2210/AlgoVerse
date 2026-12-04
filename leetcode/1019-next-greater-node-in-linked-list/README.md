@@ -29,3 +29,13 @@ This is the classic "next greater element" pattern, solved with a **monotonic de
 **Time complexity:** O(n) — every index enters and leaves the stack at most once.
 
 **Space complexity:** O(n) for the values array and the stack.
+
+## Walkthrough
+
+For the list `[4, 4, 2, 5, 3, 6]`, the two copies of `4` and the `2` all wait on the stack. At index `3`, value `5` resolves those three positions. Then `5` and `3` wait until `6` arrives and resolves both. The last value has no successor, so return `[5, 5, 5, 6, 6, 0]`.
+
+## Common mistakes
+
+- Pop only for a strictly greater value. The second `4` cannot resolve the first one.
+- Store indices so duplicate values can each receive an answer in their original position.
+- Keep popping while the condition holds. One new node can answer multiple waiting positions.
