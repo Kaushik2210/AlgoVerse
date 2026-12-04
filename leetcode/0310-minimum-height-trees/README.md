@@ -35,3 +35,20 @@ Concretely: build an adjacency list and track each node's degree. Start with all
 **Time complexity:** O(n) — every node and edge is processed a constant number of times across the peeling process.
 
 **Space complexity:** O(n) for the adjacency list, degree array, and queue.
+
+## Walkthrough
+
+Take the six-node path `0 - 1 - 2 - 3 - 4 - 5`. Peel one complete layer of leaves at a time.
+
+```text
+round    removed    remaining
+1        0,5        1,2,3,4
+2        1,4        2,3
+```
+
+Both remaining nodes are valid roots. From node 2 the farthest endpoint is 5 at distance 3, and from node 3 the farthest endpoint is 0 at the same distance. The other roots have height at least 4.
+
+## Common mistakes
+
+- Record the current queue length before processing a layer. Newly exposed leaves belong to the next round.
+- Stop at one or two remaining nodes. Two adjacent centers can both minimize the height.
