@@ -30,3 +30,22 @@ The DP is identical to the LCS recurrence: `dp[i][j]` is the LCS length of `nums
 **Time complexity:** O(m*n), where m and n are the two array lengths.
 
 **Space complexity:** O(m*n) for the DP table.
+
+## Walkthrough
+
+Take `nums1 = [1, 2, 1]` and `nums2 = [1, 1, 2]`. Each cell counts the most lines using the corresponding prefix lengths.
+
+| Length from first array | 0 | 1 | 2 | 3 |
+| --- | --- | --- | --- | --- |
+| 0 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 1 | 1 | 1 |
+| 2 | 0 | 1 | 1 | 2 |
+| 3 | 0 | 1 | 2 | 2 |
+
+One optimal set joins index `0` to `0` and index `1` to `2`. Joining index `2` to `1` as well would cross the second line. The answer is `2`.
+
+## Common mistakes
+
+- Preserve order in both arrays. Identical frequency counts can still yield fewer lines than the total length.
+- On equal values, extend the diagonal by one. It excludes both newly matched endpoints from the previous subproblem.
+- On a mismatch, take the larger of the top and left cells. These represent dropping one endpoint from consideration.
