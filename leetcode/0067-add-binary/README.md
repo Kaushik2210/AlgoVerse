@@ -30,3 +30,23 @@ Walk both strings from the last character to the first with two pointers, treati
 **Time complexity:** O(max(n, m)) where n and m are the lengths of `a` and `b`.
 
 **Space complexity:** O(max(n, m)) for the result string.
+
+## Walkthrough
+
+Add `"1011"` and `"101"` from right to left. Use zero once the shorter input runs out.
+
+```text
+two bits + incoming carry    total    bit written    outgoing carry
+1 + 1 + 0                    2        0              1
+1 + 0 + 1                    2        0              1
+0 + 1 + 1                    2        0              1
+1 + 0 + 1                    2        0              1
+0 + 0 + 1                    1        1              0
+```
+
+The bits are written least significant first. Reverse them to get `"10000"`.
+
+## Common mistakes
+
+- Split each total using base 2. The output bit is the remainder modulo 2 and the carry is the quotient.
+- Keep looping when the inputs are exhausted and a carry remains. That final step produces the leading 1 here.
