@@ -56,3 +56,23 @@ Because `front` can move in either direction, indices are always kept non-negati
 **Time complexity:** O(1) for every operation.
 
 **Space complexity:** O(k) for the backing array.
+
+## Walkthrough
+
+Use capacity 3. The logical order below starts at the front, regardless of where the entries sit in the backing array.
+
+```text
+operation        front index    size    logical order
+insertLast(10)   0              1       [10]
+insertLast(20)   0              2       [10,20]
+insertFront(5)   2              3       [5,10,20]
+deleteLast()     2              2       [5,10]
+insertFront(2)   1              3       [2,5,10]
+```
+
+The first front insertion wraps index 0 backward to index 2. After the final insertion, the front is 2 and the rear is 10. Another insertion would fail because the deque is full.
+
+## Common mistakes
+
+- Wrap indices in both directions. A front insertion at index 0 moves to the last physical slot.
+- Use the size to distinguish empty from full and calculate the rear. Old values can remain in unused physical slots.
