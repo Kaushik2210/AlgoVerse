@@ -38,3 +38,20 @@ Memoize on `(index, m)` since both bound the state space to O(n^2) pairs, and ea
 **Time complexity:** O(n^3) — O(n^2) states, each doing O(n) work in the worst case.
 
 **Space complexity:** O(n^2) for the memo table (plus O(n) for the suffix sums).
+
+## Walkthrough
+
+Take `piles = [2,1,8,4]` with `M = 1`. Alice can take one or two piles first.
+
+```text
+Alice takes    remaining piles    Bob's best total    Alice's final total
+1 pile         [1,8,4]            9                  15 - 9 = 6
+2 piles        [8,4]              12                 15 - 12 = 3
+```
+
+If Alice takes one pile, Bob can take the next two for 9, leaving Alice the final pile of 4. If Alice takes two initially, Bob can take both remaining piles. Alice should therefore take one first and can guarantee 6.
+
+## Common mistakes
+
+- Update the next turn's `M` to `max(M, X)`. Two states with the same remaining piles can permit different moves.
+- Compare the player's final total after optimal opposition. The largest immediate pickup can leave the opponent a better position.
