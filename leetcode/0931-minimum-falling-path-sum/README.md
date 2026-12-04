@@ -34,3 +34,13 @@ Only the immediately previous row is ever needed, so the whole thing runs in a s
 **Time complexity:** O(n^2) — each cell is processed once with O(1) work.
 
 **Space complexity:** O(n) for the rolling previous-row array.
+
+## Walkthrough
+
+Use `matrix = [[4, 1, 7], [2, 8, 3], [6, -2, 5]]`. The first costs are `[4, 1, 7]`. The second cost row is `[3, 9, 4]`, obtained by adding each cell to its cheapest reachable predecessor. The bottom cost row is `[9, 1, 9]`. Its middle cell uses the preceding left cell, for a path `1 → 2 → -2` with total cost `1`.
+
+## Common mistakes
+
+- Read all predecessor costs from the completed previous row. Using newly written values would mix moves across the current row into the recurrence.
+- Limit predecessor columns to those in bounds. The first column can use columns `0` and `1` from the row above.
+- Return the minimum across the bottom row because a path may finish in any column.
