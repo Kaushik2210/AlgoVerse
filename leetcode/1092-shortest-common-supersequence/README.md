@@ -36,3 +36,21 @@ Because we're walking backward, the characters come out in reverse order, so rev
 **Time complexity:** O(m*n) to build the LCS table, where m and n are the two string lengths; reconstruction is O(m+n).
 
 **Space complexity:** O(m*n) for the DP table.
+
+## Walkthrough
+
+Take `str1 = "ab"` and `str2 = "ac"`. Their longest common subsequence is `"a"`, so an optimal supersequence has length `2 + 2 - 1 = 3`.
+
+```text
+suffix letters    action moving backward
+b and c           keep b, move left in the first string
+a and c           keep c, move left in the second string
+a and a           keep one a, move left in both strings
+```
+
+The backward sequence is `b,c,a`. Reverse it to get `"acb"`. Choosing the other first move at the tie also gives a shortest answer, `"abc"`.
+
+## Common mistakes
+
+- Keep the unmatched character before moving past it. The task needs both full strings as subsequences, including letters outside their common subsequence.
+- Append any leftover prefix once one string is exhausted, then reverse the full reconstruction.
