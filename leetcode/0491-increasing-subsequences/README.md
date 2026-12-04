@@ -29,3 +29,22 @@ Because the "seen at this level" set only tracks duplicates among siblings shari
 **Time complexity:** O(2^n * n) in the worst case — every subsequence corresponds to a distinct subset choice (up to duplicate pruning), and copying each valid one into the result costs O(n).
 
 **Space complexity:** O(n) for the recursion stack and current path, not counting the output.
+
+## Walkthrough
+
+For `nums = [2,3,3]`, the valid distinct subsequences of length at least two are `[2,3]`, `[2,3,3]`, and `[3,3]`.
+
+```text
+current path    choice                 resulting path
+[2]             first 3               [2,3]
+[2,3]           second 3              [2,3,3]
+[2]             second 3 as sibling    skip duplicate branch
+[]              first 3, then next 3  [3,3]
+```
+
+The second 3 can extend a branch that already chose the first 3. As a sibling of that first choice, however, it would repeat a branch with the same next value.
+
+## Common mistakes
+
+- Scope the duplicate set to one recursion call. A global set would suppress legitimate repeats in a subsequence.
+- Allow a number equal to the previous value. The required order is nondecreasing.
