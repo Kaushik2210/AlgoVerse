@@ -32,3 +32,22 @@ Because merge sort processes contiguous sub-ranges recursively, this correctly a
 **Time complexity:** O(n log n) — standard merge sort recursion, with O(n) work done per merge across O(log n) levels.
 
 **Space complexity:** O(n) for the indices array, the counts array, and the temporary merged buffer.
+
+## Walkthrough
+
+For `nums = [3,2,3,1]`, the left half contributes one smaller value to index 0, and the right half contributes one to index 2. The final merge compares the sorted left values `[2,3]` with the sorted right values `[1,3]`.
+
+```text
+next value     origin    right values already taken    added to count
+1              right    0                             -
+2              left     1                             1 at index 1
+3              left     1                             1 at index 0
+3              right    1                             -
+```
+
+Combining within-half and cross-half counts gives `[2,1,1,0]`. The right-hand 3 never counts as smaller than the left-hand 3.
+
+## Common mistakes
+
+- Choose the left item first on ties. Pulling the equal right item forward would count it as smaller.
+- Keep original indices as you merge. Counts belong to positions in the input, which matters when a value repeats.
