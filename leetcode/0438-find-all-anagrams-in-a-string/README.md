@@ -32,3 +32,22 @@ Since anagram just means "same letter multiset," comparing frequency counters is
 **Time complexity:** O(n) where n = len(s) — each position enters and leaves the window once; counter comparisons are bounded by the 26-letter alphabet.
 
 **Space complexity:** O(1) for the counters (at most 26 entries each), plus O(k) for the output list of matched indices.
+
+## Walkthrough
+
+Search for anagrams of `"aab"` in `"aaabaa"`. Keep a window of length 3 and update its counts by removing one letter and adding one letter.
+
+```text
+start    window    a count    b count    match
+0        aaa       3          0          no
+1        aab       2          1          yes
+2        aba       2          1          yes
+3        baa       2          1          yes
+```
+
+Return `[1,2,3]`. The matching windows overlap, so the window still advances by one after finding a match.
+
+## Common mistakes
+
+- Compare counts as well as membership. A repeated letter in the pattern has to occur the same number of times in the window.
+- Record the start index of each match. If the scan index points at the right end, subtract the window length minus one.
