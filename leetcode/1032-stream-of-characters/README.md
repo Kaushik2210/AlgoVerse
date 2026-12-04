@@ -35,3 +35,13 @@ Capping the buffer at `max_len` (the longest word length) keeps each query's wal
 **Time complexity:** Building the trie is O(sum of word lengths). Each `query` call is O(max_len) — walking back through at most the longest word's length of trie nodes.
 
 **Space complexity:** O(sum of word lengths) for the trie, plus O(max_len) for the stream buffer.
+
+## Walkthrough
+
+Use `words = ["ab", "cab", "ba"]`. Insert `"ba"`, `"bac"`, and `"ab"` into the trie, marking the end of each complete reversed word. Feed the queries `x, c, a, b, a`. The first three queries return `false`. After `b`, read backward as `b, a, c`. The walk reaches a terminal node after `b, a`, so suffix `"ab"` is already enough. After the final `a`, reading `a, b` finds suffix `"ba"`. The full result is `[false, false, false, true, true]`.
+
+## Common mistakes
+
+- Require a terminal marker. After `x, c, a`, the node reached by reading just `a` represents part of the reversed word `"ab"`.
+- Accept a match at an internal terminal node. Here the reversed path for `"ab"` also continues to the longer match `"cab"`.
+- Start with the newest character on every query. The answer is about a suffix of the current stream.
