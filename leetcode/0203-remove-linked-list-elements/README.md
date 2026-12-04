@@ -40,3 +40,22 @@ Return `dummy.next` as the new head.
 **Time complexity:** O(n) — one pass through the list.
 
 **Space complexity:** O(1) — only the dummy node and a couple of pointers.
+
+## Walkthrough
+
+Remove all 6s from `6 -> 6 -> 2 -> 6 -> 3 -> 6`. Place a dummy node before the list and make the pointer inspect its successor.
+
+```text
+pointer at    action                         remaining values
+dummy         skip the first 6               6 -> 2 -> 6 -> 3 -> 6
+dummy         skip the next 6                2 -> 6 -> 3 -> 6
+2             skip the 6 after 2             2 -> 3 -> 6
+3             skip the tail 6                2 -> 3
+```
+
+After skipping a node, the pointer stays where it is so it can inspect the new successor.
+
+## Common mistakes
+
+- Advance only when the successor is retained. Moving after a deletion can skip a consecutive match.
+- Return the dummy node's successor. The original head may have been the first node deleted.
