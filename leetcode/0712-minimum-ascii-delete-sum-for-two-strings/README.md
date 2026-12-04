@@ -37,3 +37,21 @@ The final answer sits at `dp[m][n]`.
 **Time complexity:** O(m*n) for the DP table, where m and n are the two string lengths.
 
 **Space complexity:** O(m*n) for the DP table.
+
+## Walkthrough
+
+For `s1 = "az"` and `s2 = "za"`, both strings can be reduced to either `"a"` or `"z"`. The prefix table records the minimum total ASCII deletion cost.
+
+| Prefix of `az` | Empty | `z` | `za` |
+| --- | --- | --- | --- |
+| Empty | 0 | 122 | 219 |
+| `a` | 97 | 219 | 122 |
+| `az` | 219 | 97 | 194 |
+
+At the last cell, deleting the ending `z` from `s1` costs `122 + 122 = 244`. Deleting the ending `a` from `s2` costs `97 + 97 = 194`. Keep `"z"` by deleting both copies of `a`.
+
+## Common mistakes
+
+- Initialize the empty-prefix row and column with cumulative ASCII costs. Matching a nonempty prefix with an empty one requires deleting all its letters.
+- Minimize total cost. Two choices can delete the same number of characters and still have different costs.
+- At a mismatch, charge only the character deleted by each candidate transition.
