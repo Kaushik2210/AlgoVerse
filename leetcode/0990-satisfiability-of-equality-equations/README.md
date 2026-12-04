@@ -45,3 +45,20 @@ With only 26 lowercase letters possible, the union-find can be sized as a fixed 
 **Time complexity:** O(n * α(26)) where n is the number of equations — each union/find operation is effectively O(1) with path compression, since the domain size (26) is a constant.
 
 **Space complexity:** O(26) = O(1) for the union-find parent array.
+
+## Walkthrough
+
+Process `["a!=c","b==c","a==b"]` in two passes.
+
+```text
+first pass    b == c    component {b,c}
+first pass    a == b    component {a,b,c}
+second pass   a != c    contradiction inside one component
+```
+
+The inequality is first in the input. It can only be judged after the equalities establish that `a` and `c` are equal through `b`. The result is false.
+
+## Common mistakes
+
+- Process every equality before checking any inequality. An early inequality may conflict with a chain formed later.
+- Compare final representatives rather than direct parents. Equality can be transitive across several unions.
