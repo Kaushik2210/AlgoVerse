@@ -36,3 +36,13 @@ Like the general bipartite-check problem, the dislike graph doesn't have to be c
 **Time complexity:** O(n + d) where d is the number of dislike pairs — building the adjacency list and running the traversal each touch every node and edge once.
 
 **Space complexity:** O(n + d) for the adjacency list plus O(n) for the group array and queue/stack.
+
+## Walkthrough
+
+Let `n = 6` and `dislikes = [[1, 2], [3, 4], [4, 5], [5, 3]]`. In the first component, give person `1` group A and person `2` group B. Then start a new search at person `3` and give them group A. Both `4` and `5` must go in group B because they each dislike `3`. The edge between `4` and `5` now joins two people in group B, so the answer is `false`. Person `6` is isolated and imposes no constraint.
+
+## Common mistakes
+
+- Restart from every unassigned person. A search from person `1` misses the triangle entirely.
+- Store each dislike in both adjacency lists. The pair constrains both people.
+- Check previously assigned neighbors too. That is where an odd cycle exposes two people in the same group.
