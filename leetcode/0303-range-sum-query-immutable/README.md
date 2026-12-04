@@ -31,3 +31,19 @@ Build a prefix-sum array `prefix` where `prefix[i]` holds the sum of `nums[0..i-
 **Time complexity:** O(n) to build the prefix array once in the constructor; O(1) per `sumRange` call afterward.
 
 **Space complexity:** O(n) for the prefix array.
+
+## Walkthrough
+
+For `nums = [4,-6,3,2]`, store the sum before each index and one final sum after the array.
+
+```text
+prefix index   0   1    2   3   4
+prefix sum     0   4   -2   1   3
+```
+
+The query `sumRange(1,3)` includes `[-6,3,2]`. Subtract the prefix before index 1 from the prefix ending just after index 3: `prefix[4] - prefix[1] = 3 - 4 = -1`.
+
+## Common mistakes
+
+- Use `right + 1` for the ending prefix. Using `right` leaves out the last item.
+- Include the initial zero so a query that starts at index 0 uses the same formula.
