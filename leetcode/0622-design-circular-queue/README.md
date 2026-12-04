@@ -54,3 +54,23 @@ The classic gotcha with a ring buffer is telling "empty" and "full" apart when u
 **Time complexity:** O(1) for every operation.
 
 **Space complexity:** O(k) for the backing array.
+
+## Walkthrough
+
+Use capacity 3. Keep a front index and a count of live entries.
+
+```text
+operation      front    size    logical order
+enQueue(10)    0        1       [10]
+enQueue(20)    0        2       [10,20]
+enQueue(30)    0        3       [10,20,30]
+deQueue()      1        2       [20,30]
+enQueue(40)    1        3       [20,30,40]
+```
+
+The final write uses `(1 + 2) % 3 = 0`, reusing the old front slot. The queue is full, with front value 20 and rear value 40.
+
+## Common mistakes
+
+- Wrap the write index with modulo after adding the live size to the front index.
+- Use the live size for empty and full checks. The backing array still holds values in slots that have been removed.
