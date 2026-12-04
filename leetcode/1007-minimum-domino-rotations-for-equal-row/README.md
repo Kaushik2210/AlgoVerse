@@ -34,3 +34,13 @@ Verified against `tops=[2,1,2,4,2,2], bottoms=[5,2,6,2,3,2]` -> 2 and `tops=[3,5
 **Time complexity:** O(n) — two linear scans over the dominoes, one per candidate value.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+Take `tops = [2, 3, 3, 4, 3, 3]` and `bottoms = [3, 1, 5, 3, 3, 2]`. The first domino gives candidates `2` and `3`. The pair `(3, 1)` rules out `2`. Every domino contains `3`, so count the flips for that candidate. Making the top row all `3` needs flips at zero-based indices `0` and `3`. Making the bottom row all `3` needs flips at indices `1`, `2`, and `5`. Return `2`.
+
+## Common mistakes
+
+- Try the first domino's bottom value when its top value fails. Here that fallback is the only feasible target.
+- Keep separate counts for the two destination rows. Each count assumes the entire answer goes into that row.
+- A domino showing the target on both faces needs no flip in either count.
