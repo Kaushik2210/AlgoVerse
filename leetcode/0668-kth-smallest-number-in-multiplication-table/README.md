@@ -31,3 +31,22 @@ This count is monotonically non-decreasing in `x`, so binary search `x` between 
 **Time complexity:** O(m log(mn)) — each binary search step counts in O(m).
 
 **Space complexity:** O(1) extra space.
+
+## Walkthrough
+
+In a 3-by-4 multiplication table, find the sixth smallest entry. At a threshold of 4, the row counts are `4,2,1`. At a threshold of 3, they are `3,1,1`.
+
+```text
+threshold    entries at most threshold    next range
+6            9                            [1,6]
+3            5                            [4,6]
+5            7                            [4,5]
+4            7                            [4,4]
+```
+
+The sixth entry is 4. The count jumps from 5 to 7 because 4 appears twice, at `1 * 4` and `2 * 2`.
+
+## Common mistakes
+
+- Count table cells, including repeated values. Deduplicating values changes their ranks.
+- Cap each row's contribution at the column count. For instance, row 1 has only four entries even at threshold 6.
