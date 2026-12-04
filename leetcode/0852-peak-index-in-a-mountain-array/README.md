@@ -39,3 +39,21 @@ Keep narrowing `[lo, hi]` until they meet; that index is the peak. Because the a
 **Time complexity:** O(log n) — binary search.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+For `arr = [0, 4, 9, 12, 7, 3, 1]`, start with the inclusive index range `[0, 6]`.
+
+| Range | Midpoint comparison | Next range |
+| --- | --- | --- |
+| `[0, 6]` | `12 > 7` at indices `3, 4` | `[0, 3]` |
+| `[0, 3]` | `4 < 9` at indices `1, 2` | `[2, 3]` |
+| `[2, 3]` | `9 < 12` at indices `2, 3` | `[3, 3]` |
+
+The remaining index is `3`, where the peak value is `12`.
+
+## Common mistakes
+
+- Keep `mid` on a descent. The first comparison already lands on the peak, so setting `hi = mid - 1` would lose it.
+- Use a loop that stops when the bounds meet. With `lo < hi`, the midpoint is always below `hi` and `mid + 1` is safe.
+- Return the index. The value `12` is the peak's contents.
