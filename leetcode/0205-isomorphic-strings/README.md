@@ -42,3 +42,23 @@ If every pair passes both checks, the strings are isomorphic.
 **Time complexity:** O(n) — one pass through both strings with O(1) hash map operations.
 
 **Space complexity:** O(1) — at most one entry per distinct character, and the alphabet is bounded.
+
+## Walkthrough
+
+Compare `"paper"` with `"title"`. Read the characters in pairs and keep both directions of the mapping.
+
+```text
+pair    effect
+p, t    record p -> t and t -> p
+a, i    record a -> i and i -> a
+p, t    reuse the existing match
+e, l    record e -> l and l -> e
+r, e    record r -> e and e -> r
+```
+
+Every source character has a consistent, unique target, so the strings are isomorphic. For `"ab"` and `"cc"`, the reverse map rejects the second pair because `c` is already linked to `a`.
+
+## Common mistakes
+
+- Check both directions. A consistent forward mapping can still send two different source characters to the same target.
+- Verify existing mappings before writing new ones. Overwriting a map entry hides an earlier contradiction.
