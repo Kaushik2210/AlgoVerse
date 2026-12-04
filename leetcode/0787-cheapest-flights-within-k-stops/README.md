@@ -36,3 +36,22 @@ After `k + 1` rounds, `dist[dst]` holds the cheapest price reachable within `k` 
 **Time complexity:** O(k * E) — k+1 rounds, each relaxing every edge once.
 
 **Space complexity:** O(n) for the distance arrays.
+
+## Walkthrough
+
+Use flights `[[0,1,2], [1,2,2], [2,3,2], [0,3,9]]` and fly from 0 to 3. With one intermediate stop allowed, use at most two flights.
+
+```text
+flight budget    cost to 0    cost to 1    cost to 2    cost to 3
+0                0            inf          inf          inf
+1                0            2            inf          9
+2                0            2            4            9
+3                0            2            4            6
+```
+
+The cheaper route that goes through 1 and 2 costs 6 but requires three flights. With two flights available, the direct flight for 9 is the answer.
+
+## Common mistakes
+
+- Translate `k` stops into a budget of `k + 1` flights. Zero stops still allows one direct flight.
+- Read costs from the previous round while writing the next. In-place updates could chain several edges during one round and exceed the budget.
