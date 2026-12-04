@@ -40,3 +40,13 @@ The key insight is that the window is always the largest *valid* window ending a
 **Time complexity:** O(n) — each index enters and leaves the window at most once.
 
 **Space complexity:** O(1) — the frequency map holds at most 3 distinct fruit types at any instant (2 valid plus the one that just triggered a shrink).
+
+## Walkthrough
+
+For `fruits = [1, 2, 1, 3, 3, 2, 2]`, the first three positions form `[1, 2, 1]` of length `3`. Adding the first `3` creates three types, so drop `1`, then `2`, leaving `[1, 3]`. The next `3` extends this to `[1, 3, 3]`. Adding the next `2` removes the last `1` from the left, giving `[3, 3, 2]`. The final `2` extends that window to length `4`, the maximum.
+
+## Common mistakes
+
+- Keep shrinking until a type's count reaches zero. Dropping just the first `1` leaves another `1` in this example, so all three types are still present.
+- Erase a type from the map when its count reaches zero so the map size reflects the actual number of types.
+- Record the length after restoring validity. A window with three types cannot contribute to the answer.
