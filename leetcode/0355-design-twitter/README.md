@@ -47,3 +47,22 @@ Each pop/push touches only the users actually involved, and since we only ever n
 **Time complexity:** `postTweet`/`follow`/`unfollow` are O(1) (or O(log n) if a followee set uses a balanced structure). `getNewsFeed` is O(k log k) where `k` is the number of people followed (each contributes at most a constant number of heap operations before the 10-tweet cap is hit).
 
 **Space complexity:** O(u + t) where `u` is the number of users (for the follow graph) and `t` is the number of tweets stored across all users.
+
+## Walkthrough
+
+User 1 follows user 2. They post in this order: `(1,80), (2,20), (1,5), (2,2)`, where each pair is `(user, tweet ID)`. The heap starts with tweet 5 from user 1 and tweet 2 from user 2.
+
+```text
+newest popped    next tweet from that author
+2                20
+5                80
+20               none
+80               none
+```
+
+The feed for user 1 is `[2,5,20,80]`. After user 1 unfollows user 2, the feed becomes `[5,80]`.
+
+## Common mistakes
+
+- Order by posting time. Tweet IDs do not encode recency.
+- Include the reader's own posts and stop after ten tweets. Advance only the author whose tweet was just popped.
