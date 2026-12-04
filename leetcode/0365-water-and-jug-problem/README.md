@@ -36,3 +36,12 @@ Special case: `targetCapacity = 0` is trivially always achievable (both jugs emp
 **Time complexity:** O(log(min(jug1Capacity, jug2Capacity))) for the Euclidean gcd computation.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+With capacities `4` and `6`, the combined limit is `10` and the gcd is `2`. To measure `8`, fill the 6-liter jug and pour from it into the empty 4-liter jug. The amounts are now `(4, 2)` in capacity order. Empty the 4-liter jug and pour the remaining 2 liters into it, giving `(2, 0)`. Refill the 6-liter jug to reach `(2, 6)`, a total of `8`.
+
+## Common mistakes
+
+- Check divisibility even when the requested amount fits. A target of `5` is at most `10`, but it is unreachable with these jugs because it is odd.
+- Check combined capacity even when the gcd divides the target. A target of `12` passes divisibility but exceeds the total capacity.
