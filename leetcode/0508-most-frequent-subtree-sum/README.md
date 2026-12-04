@@ -33,3 +33,21 @@ While computing each subtree sum, tally it in a hash map counting how many times
 **Time complexity:** O(n) — one post-order pass to compute all subtree sums, plus a linear pass over the frequency map (which has at most n distinct entries).
 
 **Space complexity:** O(n) for the frequency map and the recursion stack.
+
+## Walkthrough
+
+Take a root of value 5 with leaf children 2 and -5. Postorder computes both leaves before combining them with the root.
+
+```text
+subtree root    sum               count for that sum
+left leaf       2                 1
+right leaf      -5                1
+root            5 + 2 - 5 = 2     2
+```
+
+The left leaf and the entire tree contribute separate occurrences of sum 2. The result is `[2]`.
+
+## Common mistakes
+
+- Record one sum per real node. A null child contributes zero to its parent but does not create a subtree to count.
+- Return every sum tied for the highest frequency. Frequency determines the result, regardless of the magnitude of the sums.
