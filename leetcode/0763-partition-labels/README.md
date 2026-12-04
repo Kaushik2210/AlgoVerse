@@ -35,3 +35,21 @@ This works because it's always safe to close a partition as early as possible: w
 **Time complexity:** O(n) — one pass to record last occurrences, one pass to build partitions.
 
 **Space complexity:** O(1) extra — the last-occurrence table is bounded by the 26-letter alphabet.
+
+## Walkthrough
+
+Split `"abacbdde"`. The first `a` requires the first part to reach index 2. Before reaching it, the `b` at index 1 extends the required end to index 4.
+
+```text
+part      index range    length
+abacb     0 through 4    5
+dd        5 through 6    2
+e         7 through 7    1
+```
+
+The `c` at index 3 ends at its own index, but it cannot shorten the end already required by `b`. The output is `[5,2,1]`.
+
+## Common mistakes
+
+- Extend the boundary with the maximum last occurrence seen so far. A letter whose last occurrence is earlier cannot shrink the current part.
+- Finish a part only when the scan reaches that boundary. Cutting at the second `a` would leave `b` split between parts.
