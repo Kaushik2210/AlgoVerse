@@ -34,3 +34,20 @@ To make "the most profitable currently-affordable project" fast to find repeated
 **Time complexity:** O(n log n) — sorting by capital is O(n log n), and each of the n projects is pushed/popped from the heap at most once across the whole run, each operation O(log n).
 
 **Space complexity:** O(n) for the sorted list and the heap.
+
+## Walkthrough
+
+Take `k = 2`, `w = 0`, minimum capital `[0,0,2,5]`, and profits `[1,2,4,10]`.
+
+```text
+capital before    affordable unused profits    chosen profit    capital after
+0                 1,2                          2                2
+2                 1,4                          4                6
+```
+
+Taking the profit of 2 first makes the third project affordable in time for the second pick. The fourth project becomes affordable at capital 6, after both picks have been used.
+
+## Common mistakes
+
+- Treat minimum capital as an eligibility threshold. Completing a project adds its profit without deducting the threshold.
+- Add newly affordable projects after each pick. The best remaining choice can change as capital grows.
