@@ -37,3 +37,22 @@ The last recorded valid candidate is the answer. Handle `x = 0` and `x = 1` as i
 **Time complexity:** O(log x) — binary search halves the range each step.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+Find the floor of the square root of 27. The search starts with possible integer roots from 1 through 13.
+
+```text
+candidate    square    action
+7            49        search below 7
+3             9        remember 3, search higher
+5            25        remember 5, search higher
+6            36        search below 6
+```
+
+No candidates remain after testing 6. The last feasible candidate is 5, and `25 <= 27 < 36).
+
+## Common mistakes
+
+- Keep the best candidate with a square at most the input. Most inputs have no exact integer square root.
+- Widen the multiplication in a fixed-width language, or compare a positive candidate with `x / candidate` using integer division to avoid overflow.
