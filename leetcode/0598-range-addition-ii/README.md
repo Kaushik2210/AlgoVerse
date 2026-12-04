@@ -36,3 +36,21 @@ So there's no need to actually build the matrix or touch a single cell: track th
 **Time complexity:** O(ops.length) — one pass to find the two minimums.
 
 **Space complexity:** O(1) — no matrix ever gets built.
+
+## Walkthrough
+
+On a 4-by-5 matrix, apply `[[3,2],[2,4],[4,3]]`. Each operation increments a rectangle anchored at the top-left corner.
+
+```text
+operation    rows covered    columns covered
+[3,2]        0 through 2     0 through 1
+[2,4]        0 through 1     0 through 3
+[4,3]        0 through 3     0 through 2
+```
+
+Only the top-left 2-by-2 overlap belongs to all three rectangles. Its four cells reach the maximum value 3, so the answer is 4.
+
+## Common mistakes
+
+- Take the minimum row limit and minimum column limit separately. They can come from different operations.
+- With no operations, every cell is still tied at zero. The count is then the full matrix area.
