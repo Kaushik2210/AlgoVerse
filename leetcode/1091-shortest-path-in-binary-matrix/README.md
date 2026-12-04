@@ -39,3 +39,20 @@ Start by checking the two trivial dead ends: if the start or end cell is blocked
 **Time complexity:** O(n^2) — each of the n^2 cells is visited and enqueued at most once, with a constant 8 neighbors checked per cell.
 
 **Space complexity:** O(n^2) for the visited set and BFS queue.
+
+## Walkthrough
+
+Use this grid with zero-based coordinates.
+
+```text
+0  1  1
+1  0  1
+1  0  0
+```
+
+The start `(0,0)` has path length 1. Its only open neighbor is the diagonal cell `(1,1)`, giving length 2. From there, the destination `(2,2)` is one more diagonal move away, so the answer is 3.
+
+## Common mistakes
+
+- Allow all eight directions. The first move in this example is diagonal because both orthogonal neighbors are blocked.
+- Count cells on the path, including the starting cell. The shown path has two moves and length three.
