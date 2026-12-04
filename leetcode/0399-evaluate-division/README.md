@@ -35,3 +35,22 @@ Build the graph as an adjacency list mapping each variable to a list of `(neighb
 **Time complexity:** O(Q * (V + E)) — building the graph is O(E), and each of the Q queries runs its own traversal touching at most all V nodes and E edges.
 
 **Space complexity:** O(V + E) for the graph, plus O(V) for the visited set per query.
+
+## Walkthrough
+
+Suppose `a / b = 2` and `b / c = 4`. From `a` to `c`, follow `a -> b -> c` and multiply the weights to obtain `2 * 4 = 8`.
+
+```text
+query    calculation             result
+a / c    2 * 4                   8
+c / a    (1/4) * (1/2)           0.125
+b / b    zero-edge path          1
+x / x    x is absent             -1
+```
+
+The reverse query works because the graph stores a reciprocal edge for every equation.
+
+## Common mistakes
+
+- Multiply weights along the path. Intermediate variables cancel in a product of ratios.
+- Check that the variable exists before returning 1 for a self-query. Use a fresh visited set for each query.
