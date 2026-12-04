@@ -49,3 +49,23 @@ So the whole problem reduces to counting how many values of `k = 1, 2, 3, ...` s
 **Time complexity:** O(sqrt(n)) — the loop runs roughly `sqrt(2n)` times before `k*(k-1)/2` exceeds `n`.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+For `n = 15`, a sequence of length `k` starting at `a` sums to `k × a + k × (k - 1) / 2`. Subtract the second term and divide by `k` to find the start.
+
+| Length | Remainder | Positive consecutive sequence |
+| --- | --- | --- |
+| 1 | 15 | `[15]` |
+| 2 | 14 | `[7, 8]` |
+| 3 | 12 | `[4, 5, 6]` |
+| 4 | 9 | — |
+| 5 | 5 | `[1, 2, 3, 4, 5]` |
+
+At length `6`, the remainder would be zero, so the loop stops. The answer is `4`.
+
+## Common mistakes
+
+- Count the one-term representation. It is valid for every positive `n`.
+- Require a positive start. The six-term sequence starting at zero is outside the problem's rules.
+- Test divisibility before dividing. Truncating `9 / 4` would suggest a start that does not sum to `15`.
