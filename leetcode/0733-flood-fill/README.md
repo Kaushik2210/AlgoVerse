@@ -31,3 +31,21 @@ First record the starting pixel's original color. If it's already equal to the n
 **Time complexity:** O(m * n) — each pixel is visited and repainted at most once.
 
 **Space complexity:** O(m * n) for the recursion stack (or explicit stack/queue) in the worst case where the whole image is one connected region.
+
+## Walkthrough
+
+Start at `(0,0)` and recolor its component from 1 to 7.
+
+```text
+before       after
+1  1  0      7  7  0
+1  0  1      7  0  1
+0  1  1      0  1  1
+```
+
+The start reaches `(0,1)` and `(1,0)` directly. The other cells of color 1 have no four-directional path to the start through matching colors, so they remain unchanged.
+
+## Common mistakes
+
+- Follow only same-color neighbors in the four allowed directions. Diagonal contact does not connect the two groups.
+- Return early when the replacement color equals the original color. In-place recoloring cannot mark progress in that case.
