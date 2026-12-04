@@ -35,3 +35,19 @@ Otherwise, for each neighbor, the effort to reach it via this cell is `max(effor
 **Time complexity:** O(rows * cols * log(rows * cols)) — same shape as Dijkstra: each cell's outgoing edges (up to 4) may each trigger one heap push, and each heap operation is O(log(number of cells)).
 
 **Space complexity:** O(rows * cols) for the effort grid and the heap.
+
+## Walkthrough
+
+Use this height grid with the destination in the bottom-right corner.
+
+```text
+1   10   6
+3    5   7
+```
+
+The route `1 -> 3 -> 5 -> 7` has differences `2,2,2`, so its effort is 2. The top route `1 -> 10 -> 6 -> 7` has differences `9,4,1`, so its effort is 9. The first move must have difference 2 or 9, so effort 2 is optimal.
+
+## Common mistakes
+
+- Carry the largest edge difference seen so far. Adding the differences solves a different path objective.
+- Allow a better route to a cell to replace its tentative effort. In the grid above, the cell of height 10 is first enqueued at effort 9 from height 1. When the search reaches height 5 at effort 2, it can improve the tentative effort for height 10 to 5.
