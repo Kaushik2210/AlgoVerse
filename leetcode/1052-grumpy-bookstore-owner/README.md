@@ -35,3 +35,13 @@ The answer is just the fixed baseline plus the best recoverable window, since a 
 **Time complexity:** O(n) — one pass for the baseline, one pass for the sliding window.
 
 **Space complexity:** O(1) — a running sum and a couple of counters.
+
+## Walkthrough
+
+Use `customers = [4, 2, 8, 3, 6]`, `grumpy = [0, 1, 0, 1, 1]`, and `minutes = 2`. Minutes `0` and `2` give `4 + 8 = 12` satisfied customers regardless of the technique. For the four complete two-minute windows, the additional gains are `[2, 2, 3, 9]`. Using the last window recovers `3 + 6 = 9`, for a total of `21`.
+
+## Common mistakes
+
+- Add only grumpy-minute customers to the window gain. Other customers are already included in the baseline.
+- Subtract the outgoing minute's contribution when the window grows beyond the allowed length.
+- Choose one contiguous window. Combining separate grumpy minutes could use the technique more than once.
