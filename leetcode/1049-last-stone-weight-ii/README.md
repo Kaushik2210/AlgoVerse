@@ -32,3 +32,23 @@ Run a subset-sum DP: track the set of sums achievable using some subset of the s
 **Time complexity:** O(n * total) where total is the sum of all stones — the subset-sum DP considers each stone against every achievable sum so far.
 
 **Space complexity:** O(total) for the set/array of achievable sums.
+
+## Walkthrough
+
+For `stones = [2, 4, 5, 8]`, the total weight is `19`. Track subset sums up to `9`, half the total rounded down.
+
+| Stone just considered | Reachable sums up to 9 |
+| --- | --- |
+| None | `{0}` |
+| 2 | `{0, 2}` |
+| 4 | `{0, 2, 4, 6}` |
+| 5 | `{0, 2, 4, 5, 6, 7, 9}` |
+| 8 | `{0, 2, 4, 5, 6, 7, 8, 9}` |
+
+Choose `4 + 5 = 9` on one side and `2 + 8 = 10` on the other. The smallest difference is `1`. A smash order that reaches it is `8 - 5 = 3`, then `4 - 2 = 2`, then `3 - 2 = 1`.
+
+## Common mistakes
+
+- Extend only the sums from before the current stone. Extending a sum created at the same step could use one stone twice.
+- Include zero as the starting sum. It represents choosing no stones yet.
+- Return the difference between both sides, `total - 2 * best`. The best subset sum itself is just one side's weight.
