@@ -32,3 +32,13 @@ This works because higher bits dominate the XOR value more than any combination 
 **Time complexity:** O(n * 32) = O(n) — inserting and querying each number costs O(32) trie steps.
 
 **Space complexity:** O(n * 32) for the trie nodes in the worst case.
+
+## Walkthrough
+
+Take `nums = [6, 3, 10]`. With four bits, these values are `0110`, `0011`, and `1010`. When querying for `6`, the trie takes the leading `1` branch opposite its leading `0`. Only `10` has that prefix, so the remaining choices follow `10` to its leaf. The result is `0110 XOR 1010 = 1100`, or `12`. The two other pairs give `5` and `9`, so `12` is the maximum.
+
+## Common mistakes
+
+- Start at the most significant bit. A `1` there is worth more than every lower bit combined.
+- When the opposite child is absent, follow the existing same-bit child and leave that result bit at zero.
+- Keep leading zeros at the chosen width. The leading zero in `6` is what lets the query favor `10`.
