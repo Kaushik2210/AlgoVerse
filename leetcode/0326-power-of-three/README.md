@@ -36,3 +36,18 @@ There's also a neat constant-time trick specific to this problem: 3 is prime, so
 **Time complexity:** O(log₃ n) — one division per step until `n` shrinks to 1 or produces a remainder.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+Start with 135 and divide by 3 while division is exact.
+
+```text
+135 -> 45 -> 15 -> 5
+```
+
+The remaining factor 5 means 135 is not a power of three. By comparison, `81 -> 27 -> 9 -> 3 -> 1` has no leftover factor, so 81 is a power of three.
+
+## Common mistakes
+
+- Reject zero and negative inputs first. Zero would remain zero after division and could keep the loop running.
+- Require the value left after dividing out every factor of 3 to be 1. Being divisible by 3 at least once is insufficient.
