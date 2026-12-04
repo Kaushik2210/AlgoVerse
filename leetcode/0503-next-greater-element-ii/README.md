@@ -35,3 +35,21 @@ Anything left on the stack after the full 2n-step pass genuinely has no greater 
 **Time complexity:** O(n) — each index is pushed once and popped at most once, even though the loop runs 2n times.
 
 **Space complexity:** O(n) for the stack and the answer array.
+
+## Walkthrough
+
+Use `nums = [3,1,3,2]`. Track indices that still need a strictly greater value.
+
+```text
+read                    index resolved    next greater
+index 2, value 3        1                 3
+wrap: index 0, value 3  3                 3
+nothing larger         0 and 2           -1
+```
+
+The 2 at the end finds its answer only after wrapping. Neither 3 resolves the other, so the result is `[-1,3,-1,3]`.
+
+## Common mistakes
+
+- Pop only for a strictly greater value. Equal values must stay unresolved.
+- Store indices to distinguish repeated values. On the second pass, use the current value to resolve indices without pushing those indices again.
