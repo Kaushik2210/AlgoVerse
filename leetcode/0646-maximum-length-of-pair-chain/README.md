@@ -30,4 +30,14 @@ Why sorting by end (not by start, and not by length) works: picking the pair tha
 
 **Time complexity:** O(n log n) for the sort, then O(n) for the single greedy pass.
 
-**Space complexity:** O(1) extra (ignoring the space used by the sort itself, or O(log n) if counting the sort's recursion/stack space).
+**Space complexity:** O(1) for the scan. Sorting can use O(n) auxiliary space in Python and Java. The usual C++ introsort uses O(log n) stack space.
+
+## Walkthrough
+
+Take `[[1, 10], [2, 3], [3, 4], [4, 5], [6, 7]]`. Sorting by end gives `[[2, 3], [3, 4], [4, 5], [6, 7], [1, 10]]`. Accept `[2, 3]`, skip `[3, 4]` because its start equals the current end, then accept `[4, 5]` and `[6, 7]`. The final long pair starts too early. The longest chain has length `3`.
+
+## Common mistakes
+
+- Use `start > current_end`. A pair that starts exactly where the previous pair ends cannot follow it.
+- Sort by end. Sorting by start and immediately taking `[1, 10]` would leave no eligible follow-up pair.
+- Update `current_end` only for accepted pairs. If the skipped `[3, 4]` overwrote it, you would skip the valid `[4, 5]` too.
