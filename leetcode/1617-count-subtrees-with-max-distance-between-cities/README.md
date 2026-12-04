@@ -37,3 +37,21 @@ Increment `answer[diameter - 1]` for each valid connected subset found. After ch
 **Time complexity:** O(2^n * n) — 2^n subsets, each doing up to two BFS passes over at most n nodes and n-1 edges.
 
 **Space complexity:** O(n) per BFS for the distance array, plus O(n) for the adjacency list.
+
+## Walkthrough
+
+Use the path `1 - 2 - 3 - 4`. Restrict both BFS passes to the cities in a candidate subset.
+
+```text
+diameter    connected subsets
+1           {1,2}, {2,3}, {3,4}
+2           {1,2,3}, {2,3,4}
+3           {1,2,3,4}
+```
+
+The subset `{1,3}` is disconnected because it excludes city 2. For `{1,2,3}`, starting BFS at 2 finds either 1 or 3 as a farthest city. The second BFS from that endpoint reaches the opposite endpoint at distance 2. The result for all subsets is `[3,2,1]`.
+
+## Common mistakes
+
+- Check connectivity while visiting only selected cities. Traversing unselected cities can make an invalid subset look connected.
+- Use the second BFS to find the diameter. The farthest distance from an arbitrary starting city can be smaller.
