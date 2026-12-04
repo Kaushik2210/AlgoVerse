@@ -37,3 +37,20 @@ The one detail that's easy to miss: the graph isn't guaranteed to be connected. 
 **Time complexity:** O(V + E) — each node and edge is visited a constant number of times across all components.
 
 **Space complexity:** O(V) for the color array and BFS/DFS queue or recursion stack.
+
+## Walkthrough
+
+Consider `graph = [[1],[0],[3,4],[2,4],[2,3]]`. The edge on nodes 0 and 1 is bipartite, but the graph also has a separate triangle.
+
+```text
+start at 0    color 0 red and 1 blue
+start at 2    color 2 red and its neighbors 3 and 4 blue
+check 3-4     both endpoints are blue, so the graph fails
+```
+
+The answer is false because the triangle cannot alternate colors all the way around its three edges.
+
+## Common mistakes
+
+- Start a search from every uncolored node. A successful first component says nothing about a disconnected one.
+- Check edges to already colored neighbors. That comparison is where the odd cycle becomes visible.
