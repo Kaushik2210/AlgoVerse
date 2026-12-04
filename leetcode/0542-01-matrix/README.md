@@ -48,3 +48,21 @@ The answer matrix can be built by mutating the input in place (using the origina
 **Time complexity:** O(m*n) — every cell is enqueued and processed at most once.
 
 **Space complexity:** O(m*n) for the BFS queue and the visited/distance tracking.
+
+## Walkthrough
+
+Start BFS from both zeroes in this grid. Coordinates are zero-based.
+
+```text
+input          distances to the nearest zero
+0  1  1        0  1  1
+1  1  0        1  1  0
+1  1  1        2  2  1
+```
+
+The sources `(0,0)` and `(1,2)` start in the same distance-0 layer. The bottom-middle cell is first reached at distance 2 through `(2,2)` or `(1,1)). The first visit is enough because BFS processes each layer before the next one.
+
+## Common mistakes
+
+- Enqueue all zeroes before expanding the queue. Starting from a single zero can assign a distance that is too large.
+- Mark cells when enqueuing them. Two sources can discover the same neighbor in the same layer.
