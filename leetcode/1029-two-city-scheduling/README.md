@@ -35,3 +35,22 @@ Sort everyone by this difference ascending. The first `n` people (smallest, most
 **Time complexity:** O(n log n) for the sort, dominating the O(n) summation pass.
 
 **Space complexity:** O(1) extra (O(log n) for the sort's recursion, ignoring the input array itself).
+
+## Walkthrough
+
+Send two people to each city using costs `[[10,12],[40,100],[20,21],[50,3]]`. Sort by the change in cost from sending each person to A instead of B.
+
+```text
+cost A    cost B    A minus B    assigned city
+40        100       -60          A
+10         12        -2          A
+20         21        -1          B
+50          3        47          B
+```
+
+The total is `40 + 10 + 21 + 3 = 74`. The person costing 40 in A saves 60 compared with B, so that assignment matters more than sending someone to A whose absolute fare is lower.
+
+## Common mistakes
+
+- Sort by the signed cost difference. Sorting by the absolute fare to A ignores what you would pay in B.
+- Send exactly half of the people to each city. Picking each person's cheaper city independently can break the quotas.
