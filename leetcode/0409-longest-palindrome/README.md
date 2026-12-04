@@ -30,3 +30,21 @@ So count the frequency of each letter. For every letter, add the largest even nu
 **Time complexity:** O(n) to count the letters, where n is the length of `s`.
 
 **Space complexity:** O(1) — at most 52 distinct letters (upper and lowercase) can appear.
+
+## Walkthrough
+
+Take `s = "aaaBBccc"`. Each pair contributes one character to each side of the palindrome.
+
+```text
+letter    frequency    usable in pairs    leftover
+a         3            2                  1
+B         2            2                  0
+c         3            2                  1
+```
+
+Six letters can be paired. Use either leftover as the center, for a maximum length of 7. One arrangement is `"acBaBca"`.
+
+## Common mistakes
+
+- Add only one unmatched center across all characters. The second odd frequency does not add another center.
+- Keep uppercase and lowercase counts separate. They represent different characters in this problem.
