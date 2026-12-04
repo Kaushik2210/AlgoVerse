@@ -34,3 +34,22 @@ This greedy is optimal because giving the smallest sufficient cookie to the leas
 **Time complexity:** O(n log n + m log m) for sorting both arrays, dominating the O(n + m) merge-style scan.
 
 **Space complexity:** O(1) extra (ignoring the sort's own space).
+
+## Walkthrough
+
+Use sorted greed factors `[2,4,5]` and cookies of sizes `[1,2,3,5]`. Work on the least greedy child still waiting.
+
+```text
+cookie    child's greed    action
+1         2                too small, skip cookie
+2         2                assign and advance to the next child
+3         4                too small, skip cookie
+5         4                assign and advance to the next child
+```
+
+Two children are content. Using the smallest usable cookie first leaves larger cookies available for children with higher greed.
+
+## Common mistakes
+
+- Advance the child pointer only on a successful assignment. A too-small cookie does not mean the child cannot be helped later.
+- Sort both inputs first so skipped cookies are known to be too small for every remaining child.
