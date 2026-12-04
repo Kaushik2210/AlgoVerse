@@ -43,3 +43,21 @@ When the recursion reaches the end of `num`, the accumulated `value` is checked 
 **Time complexity:** O(4^n) in the worst case — at each of the n digit positions there are up to 3 operator choices times operand-length choices, so the branching factor is bounded by a small constant per digit, giving exponential but tightly bounded search space (n <= 10 keeps this fast in practice).
 
 **Space complexity:** O(n) for the recursion depth and the expression string being built, plus the space for the output list itself.
+
+## Walkthrough
+
+For `num = "234"` and `target = -10`, follow the branch that begins with `2-3`. The running value is `-1` and the signed last term is `-3`.
+
+```text
+expression    running value    last term
+2              2                2
+2-3           -1               -3
+2-3*4         -10              -12
+```
+
+Multiplication changes the contribution of the last term from `-3` to `-12`. Updating the expression gives `-1 - (-3) + (-3)*4 = -10`, which preserves multiplication precedence.
+
+## Common mistakes
+
+- Keep the sign of the previous term. For `2-3`, the term that multiplication replaces is `-3`.
+- Allow `0` as a token and reject longer tokens beginning with zero. For example, `1*0+5` is valid while `1*05` is invalid.
