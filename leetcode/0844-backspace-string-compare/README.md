@@ -42,3 +42,19 @@ The stack approach below is the one used for clarity; the reverse two-pointer ve
 **Time complexity:** O(n + m) — each string is processed once.
 
 **Space complexity:** O(n + m) for the stack version (building the two cleaned-up strings); the reverse two-pointer variant gets this down to O(1) extra space.
+
+## Walkthrough
+
+Compare `"ab##c"` with `"##c"`. Treat each stack as the text remaining after the characters processed so far.
+
+```text
+ab##c    a -> ab -> a -> empty -> c
+##c      empty -> empty -> c
+```
+
+Both texts finish as `"c"`. The two leading backspaces in the second text have no effect.
+
+## Common mistakes
+
+- Ignore a backspace on an empty stack. It does not carry over and erase a future character.
+- Apply consecutive backspaces individually. Two backspaces can erase two earlier characters.
