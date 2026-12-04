@@ -33,3 +33,21 @@ For each center, expand a left and right pointer outward one step at a time as l
 **Time complexity:** O(n^2) — there are O(n) centers, and each center's expansion can run up to O(n) steps in the worst case (e.g. a string of all the same character).
 
 **Space complexity:** O(1) extra — only a counter and a couple of pointers are used, no auxiliary data structure needed.
+
+## Walkthrough
+
+In `"abba"`, each character is a one-letter palindrome. The gap between the two `b` characters also supports two expansions.
+
+```text
+center type        successful substrings
+four characters    a, b, b, a
+gap in the middle  bb, abba
+other gaps         none
+```
+
+Counting by starting and ending position gives 6. The two occurrences of `b` both count.
+
+## Common mistakes
+
+- Expand from gaps as well as characters. Character centers miss every even-length palindrome.
+- Count occurrences rather than unique spellings. A set would incorrectly merge the two single-letter `b` palindromes.
