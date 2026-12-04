@@ -34,3 +34,21 @@ Optionally restore the array's signs afterward if you don't want to mutate the i
 **Time complexity:** O(n) — two linear passes: one to mark, one to collect.
 
 **Space complexity:** O(1) extra, not counting the output array — the input array itself is reused as the marker structure.
+
+## Walkthrough
+
+Take `nums = [2,2,3,5,5]`. For each value `v`, mark index `v - 1` as negative to indicate that `v` was seen.
+
+```text
+distinct seen value    newly marked index
+2                      1
+3                      2
+5                      4
+```
+
+The final signs are `[+, -, -, +, -]`. Positive indices 0 and 3 give the missing values `[1,4]`.
+
+## Common mistakes
+
+- Read each value with `abs` before using it as an index. Its cell may already be marked by an earlier value.
+- Make a cell negative only if it is currently positive. Flipping its sign a second time would erase the mark for a duplicate.
