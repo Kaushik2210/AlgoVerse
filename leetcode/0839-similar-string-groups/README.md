@@ -35,3 +35,13 @@ The naive pairwise check is O(n^2 * L) where n is the number of strings and L is
 **Time complexity:** O(n^2 * L) for the pairwise similarity checks, plus near-constant union-find operations.
 
 **Space complexity:** O(n) for the union-find parent array.
+
+## Walkthrough
+
+Take `["abcd", "abdc", "adbc", "dcba"]`. Swapping the final two characters connects `"abcd"` to `"abdc"`. Swapping indices `1` and `2` connects `"abdc"` to `"adbc"`. The first and third strings differ in three positions, yet the intermediate word joins them into one component. `"dcba"` has no one-swap connection to any of the other three, so there are `2` groups.
+
+## Common mistakes
+
+- Count connected components after processing the pairs. Two strings can belong to the same group through intermediate strings.
+- Use the anagram guarantee when checking mismatches. Under that guarantee, exactly two mismatches always exchange the same two characters.
+- Treat identical strings as similar. They require zero swaps and belong in the same component.
