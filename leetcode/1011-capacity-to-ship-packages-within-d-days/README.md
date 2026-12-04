@@ -37,3 +37,22 @@ This feasibility is monotonic in `cap` — a bigger capacity never needs more da
 **Time complexity:** O(n log(sum(weights) - max(weights))) — each binary search step runs an O(n) greedy simulation.
 
 **Space complexity:** O(1) extra space.
+
+## Walkthrough
+
+Ship `weights = [2,4,3,2,5]` within three days. The initial capacity range is `[5,16]`.
+
+```text
+capacity    greedy loads             next range
+10          [2,4,3] [2,5]           [5,10]
+7           [2,4] [3,2] [5]        [5,7]
+6           [2,4] [3,2] [5]        [5,6]
+5           [2] [4] [3,2] [5]      [6,6]
+```
+
+Capacity 6 works with one load per day. Capacity 5 needs four days, so 6 is the minimum.
+
+## Common mistakes
+
+- Keep packages in input order. Sorting changes the legal daily loads.
+- Start a new day only if the next package would exceed capacity. A load equal to the capacity is valid.
