@@ -36,3 +36,20 @@ The "1-indexed instead of 0-indexed" quirk doesn't actually complicate the algor
 **Time complexity:** O(n) where n is the length of columnTitle.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+Convert `"AZ"`. Treat A as 1 and Z as 26. Every new letter shifts the current total by a factor of 26 before contributing its value.
+
+```text
+letter    updated total
+A         0 * 26 + 1  = 1
+Z         1 * 26 + 26 = 52
+```
+
+So `"AZ"` is column 52. The next title, `"BA"`, gives `2 * 26 + 1 = 53`.
+
+## Common mistakes
+
+- Use letter values from 1 through 26. A zero-based letter code needs one added before inclusion.
+- Shift the accumulated prefix before adding each letter. Simply summing letter values loses position information.
