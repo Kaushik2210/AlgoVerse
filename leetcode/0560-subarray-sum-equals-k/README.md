@@ -34,3 +34,22 @@ Track a running prefix sum while walking the array once, and keep a hash map cou
 **Time complexity:** O(n) — one pass with O(1) average hash map operations.
 
 **Space complexity:** O(n) — the map can hold up to n distinct prefix sums.
+
+## Walkthrough
+
+For `nums = [1,-1,0,1]` and `k = 1`, start with one empty prefix of sum 0.
+
+```text
+value    current prefix    earlier prefix needed    new matches
+1         1                 0                        1
+-1        0                -1                        0
+0         0                -1                        0
+1         1                 0                        3
+```
+
+At the last element, there are three earlier prefixes of sum 0. They produce the suffixes `[1,-1,0,1]`, `[0,1]`, and `[1]`. Together with the first element by itself, that makes 4 subarrays.
+
+## Common mistakes
+
+- Count how often a prefix has appeared. Storing just one index loses valid starts.
+- Query before inserting the current prefix. For `k = 0`, inserting first would include an empty subarray.
