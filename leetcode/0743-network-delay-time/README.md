@@ -43,3 +43,23 @@ Once the heap empties, every node's shortest distance from `k` is known. If any 
 **Time complexity:** O(E log E) — every edge can be pushed onto the heap once, and each heap operation is O(log E).
 
 **Space complexity:** O(V + E) for the adjacency list, distance array, and heap.
+
+## Walkthrough
+
+Start at node 1 with weighted edges `[[1,2,7], [1,3,2], [3,2,1], [2,4,3]]`.
+
+```text
+heap entry processed    new arrival times
+(0,1)                   node 2 at 7, node 3 at 2
+(2,3)                   node 2 improves to 3
+(3,2)                   node 4 at 6
+(6,4)                   no outgoing edges
+(7,2)                   stale entry, skip
+```
+
+The earliest arrival times for nodes 1 through 4 are `[0,3,2,6]`. The signal has reached the whole network at time 6.
+
+## Common mistakes
+
+- Allow better paths to improve tentative times. Marking a node final when it first enters the heap would keep the slower time 7 for node 2.
+- Check for unreachable nodes before returning the largest arrival time. A finite maximum over only the reached nodes can hide a disconnected server.
