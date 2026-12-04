@@ -41,3 +41,21 @@ At each index `i`, if the current remainder has been seen before at index `first
 **Time complexity:** O(n) — one pass with O(1) average hash map operations.
 
 **Space complexity:** O(min(n, k)) — the map holds at most `k` distinct remainders, or `n` if `n < k`.
+
+## Walkthrough
+
+For `nums = [6,5,1]` and `k = 6`, the empty prefix starts with remainder 0 at index `-1`.
+
+```text
+index    prefix sum    remainder    effect
+0         6            0            gap 1, keep index -1
+1        11            5            store index 1
+2        12            0            gap 3, accept
+```
+
+At index 0, the single 6 is divisible by 6 but too short. At index 2, the repeated remainder identifies a valid interval of length 3. The shorter interval `[5,1]` also works.
+
+## Common mistakes
+
+- Check that the matching prefix indices differ by at least two. A single multiple does not satisfy the length requirement.
+- Keep the earliest index for each remainder. It gives the longest possible interval for every later match.
