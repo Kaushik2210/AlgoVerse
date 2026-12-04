@@ -37,3 +37,23 @@ Since each `dp[i]` only depends on the previous two values, you don't need an ar
 **Time complexity:** O(n) — one pass over the cost array.
 
 **Space complexity:** O(1) — only two rolling variables are kept.
+
+## Walkthrough
+
+For `cost = [4,9,2,6]`, let `dp[i]` be the minimum cost to reach position `i` before paying any cost for leaving it.
+
+```text
+position    best cost    best way to arrive
+0           0            start here
+1           0            start here
+2           4            jump from 0, paying 4
+3           6            step from 2, paying 2
+4           6            jump from 2, paying 2
+```
+
+Position 4 is above the last stair. The optimal route is `0 -> 2 -> 4`, costs `4 + 2 = 6`, and skips stair 3.
+
+## Common mistakes
+
+- Permit a start at either index 0 or index 1. Both initial arrival costs are zero in this DP definition.
+- When moving into a position, add the cost of the step you left. The top itself has no cost and is a valid destination for a two-step jump.
