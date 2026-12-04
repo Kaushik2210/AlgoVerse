@@ -31,3 +31,19 @@ This works because there's no need to know where the vowels are ahead of time â€
 **Time complexity:** O(n) â€” each pointer moves across the string at most once, so the total work is linear.
 
 **Space complexity:** O(n) for the mutable character list (O(1) extra if the language allows in-place mutation of the string representation).
+
+## Walkthrough
+
+In `"aB!Eo"`, the vowel positions are 0, 3, and 4. Swap `a` and `o` first. The left pointer then passes `B` and `!`, and both pointers meet at `E`.
+
+```text
+original     a B ! E o
+after swap   o B ! E a
+```
+
+The result is `"oB!Ea"`. The middle vowel and every non-vowel stay in their original positions.
+
+## Common mistakes
+
+- Include uppercase vowels. The `E` counts even though it does not move here.
+- Skip non-vowels independently on each side. Move both pointers only after swapping two vowels.
