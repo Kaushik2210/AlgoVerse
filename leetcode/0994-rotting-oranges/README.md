@@ -44,3 +44,24 @@ After BFS completes, if any fresh oranges remain uninfected (fresh count > 0), s
 **Time complexity:** O(m*n) — every cell is enqueued and processed at most once.
 
 **Space complexity:** O(m*n) for the BFS queue in the worst case (e.g. all oranges start rotten).
+
+## Walkthrough
+
+Both ends of the first row contain a rotten orange at minute 0.
+
+```text
+2  1  1  1  2
+0  0  1  0  0
+
+minute    newly rotten coordinates
+1         (0,1), (0,3)
+2         (0,2)
+3         (1,2)
+```
+
+The two fronts meet at the top-middle orange at minute 2. That orange can infect the one below it only in the following minute, so the answer is 3.
+
+## Common mistakes
+
+- Start BFS from every rotten orange together. Each is a source at minute 0.
+- Process one queue layer per minute and mark a fresh orange when it is added. Otherwise it can spread too early or be counted twice.
