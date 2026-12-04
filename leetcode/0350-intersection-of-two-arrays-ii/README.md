@@ -29,3 +29,22 @@ To keep the hash map as small as possible, build it from the shorter of the two 
 **Time complexity:** O(n + m) — one pass to build the frequency map, one pass to consume it while scanning the other array.
 
 **Space complexity:** O(min(n, m)) for the frequency map, built from the smaller array.
+
+## Walkthrough
+
+Count `nums1 = [2,2,5]`, then scan `nums2 = [2,5,5,2]` in order.
+
+```text
+read    action          remaining 2s    remaining 5s
+2       match           1               1
+5       match           1               0
+5       skip            1               0
+2       match           0               0
+```
+
+The intersection contains two copies of 2 and one copy of 5. The scan returns `[2,5,2]`, and the problem accepts any output order.
+
+## Common mistakes
+
+- Decrement a count after each match. The second 5 in the scan must not reuse the one available copy.
+- Keep multiplicities. Intersecting two sets would lose the second copy of 2.
