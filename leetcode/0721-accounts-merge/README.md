@@ -40,3 +40,20 @@ Path compression and union by rank on the union-find keep both `union` and `find
 **Time complexity:** O(N * alpha(N)) roughly, where N is the total number of email references — union-find operations are near-constant time with path compression, plus O(N log N) for sorting emails within groups at the end.
 
 **Space complexity:** O(N) for the union-find structure and the grouping map.
+
+## Walkthrough
+
+Three accounts with the same name contain these emails.
+
+```text
+Nia    a@x.com, b@x.com
+Nia    b@x.com, c@x.com
+Nia    d@x.com
+```
+
+The first account joins `a@x.com` and `b@x.com`. The second joins that component to `c@x.com`. The result has one account with `a@x.com, b@x.com, c@x.com` and another with only `d@x.com`.
+
+## Common mistakes
+
+- Merge by shared email. Two separate people can have the same name.
+- Group by each email's final representative after all unions. Collecting groups too early can miss transitive merges.
