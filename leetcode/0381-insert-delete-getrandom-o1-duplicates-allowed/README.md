@@ -31,3 +31,21 @@ Removing the vacated index from `indexes[val]` *before* touching the moved eleme
 **Time complexity:** O(1) average for `insert`, `remove`, and `getRandom`.
 
 **Space complexity:** O(n) for the array and the index sets.
+
+## Walkthrough
+
+Insert 4, 7, then another 4. The second 4 is stored as a separate occurrence, so the array is `[4,7,4]` and the index set for 4 is `{0,2}`.
+
+```text
+operation                    array    indices for 4    indices for 7
+after all inserts            [4,7,4]  {0,2}            {1}
+remove the 4 at index 0      [4,7]    {0}              {1}
+remove the remaining 4       [7]      {}               {0}
+```
+
+In the first removal, the tail is also 4. Remove the old occurrence at 0, then move the tail occurrence from 2 to 0. Before removal, sampling an array position gives 4 a probability of `2/3`.
+
+## Common mistakes
+
+- Keep every occurrence in the array. Sampling distinct keys would give 4 and 7 equal probabilities in the initial state.
+- Remove the chosen index before recording the moved occurrence. When the values match, both operations modify the same set.
