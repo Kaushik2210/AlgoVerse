@@ -31,3 +31,13 @@ Because the traversal processes `node.left` before touching `node` itself, the l
 **Time complexity:** O(n) — every node is visited and rewired exactly once.
 
 **Space complexity:** O(h) for the recursion stack (O(1) extra beyond that, since nodes are rewired in place rather than copied).
+
+## Walkthrough
+
+For level-order input `[5, 3, 8, 2, 4, 7, 9]`, visit nodes in the order `2, 3, 4, 5, 7, 8, 9`. The dummy node initially acts as the chain's tail. Visiting `2` links it after the dummy. Visiting `3` clears its original left link to `2` and links `2.right` to `3`. Visiting `4` extends the chain to `2 → 3 → 4`. Continuing this process returns node `2` as the new root, with the full sequence linked only via right children.
+
+## Common mistakes
+
+- Visit the original left subtree before clearing the left pointer. Clearing first loses nodes that belong earlier in the chain.
+- Attach each node after the previous node in the traversal and advance the tail. The next visit needs that tail to extend the existing chain.
+- Return the dummy's right child. The dummy is just a starting anchor and is outside the output tree.
