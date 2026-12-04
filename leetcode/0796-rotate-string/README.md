@@ -29,3 +29,20 @@ Any rotation of `s` is just some suffix of `s` followed by the remaining prefix.
 **Time complexity:** O(n^2) worst case for the substring search (or O(n) with a linear-time substring algorithm like KMP), where n is the length of `s`.
 
 **Space complexity:** O(n) for the doubled string.
+
+## Walkthrough
+
+Check whether `"terwa"` is a rotation of `"water"`. The rotation moves the two-character prefix `"wa"` to the end.
+
+```text
+original      water
+doubled       waterwater
+start at 2      terwa
+```
+
+The five-character window beginning at index 2 matches the goal, so the result is true.
+
+## Common mistakes
+
+- Check the lengths first. For example, `"ter"` occurs in the doubled string but cannot be a rotation of `"water"`.
+- Search the doubled string rather than the original. A rotated match can cross the boundary between the original suffix and prefix.
