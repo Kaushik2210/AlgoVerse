@@ -29,3 +29,21 @@ Count how many times each character appears, then order the distinct characters 
 **Time complexity:** O(n + u log u) where n is the string length and u is the number of unique characters — one pass to count, then a sort over the (small, bounded) set of unique characters, then a pass to rebuild the output string.
 
 **Space complexity:** O(n) for the frequency map and the output string.
+
+## Walkthrough
+
+For `s = "bbaaccc"`, count each character, then emit a single block for each character in descending frequency.
+
+```text
+character    count    block
+c            3        ccc
+b            2        bb
+a            2        aa
+```
+
+The result can be `"cccbbaa"` or `"cccaabb"` because `a` and `b` tie. In either case, all copies of a character stay together.
+
+## Common mistakes
+
+- Sort by frequency before choosing a block order. Alphabetical order alone would put the most frequent character last in this example.
+- Emit each character's full block. Alternating two characters with the same count would break the grouping requirement.
