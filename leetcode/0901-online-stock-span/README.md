@@ -49,3 +49,23 @@ The trick is that each popped entry already carries the count of everything *it*
 **Time complexity:** O(1) amortized per `next` call (O(n) total across n calls).
 
 **Space complexity:** O(n) for the stack in the worst case (strictly increasing prices never get popped).
+
+## Walkthrough
+
+Process prices `[100,80,80,70,85]`. The stack stores pairs of price and the span already compressed into that entry.
+
+```text
+price    popped pairs      new span    stack after push
+100      none              1           [(100,1)]
+80       none              1           [(100,1),(80,1)]
+80       (80,1)            2           [(100,1),(80,2)]
+70       none              1           [(100,1),(80,2),(70,1)]
+85       (70,1), (80,2)    4           [(100,1),(85,4)]
+```
+
+Price 85 absorbs both 80 days through one stack entry. The 100 remains because it stops the span.
+
+## Common mistakes
+
+- Pop on equality as well as on a lower price. Consecutive equal prices contribute to the span.
+- Add the stored span of each popped entry. Adding one per pop would lose days compressed into earlier entries.
