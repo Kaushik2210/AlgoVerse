@@ -38,3 +38,13 @@ If the tree is empty to begin with, the new node just becomes the root.
 **Time complexity:** O(h) where h is the tree height — one walk down from the root to find the insertion point.
 
 **Space complexity:** O(h) for the recursion stack (O(1) if done iteratively).
+
+## Walkthrough
+
+For `root = [8, 4, 12, 2, 6, 10, 14]`, insert `5`. Move left at `8`, right at `4`, and left at `6`. That child is empty, so attach a new leaf there and return the original root. The resulting level-order representation is `[8, 4, 12, 2, 6, 10, 14, null, null, 5]` after omitting trailing nulls.
+
+## Common mistakes
+
+- Assign the recursive result back to the child you visited. Otherwise, when the call creates the new leaf, its parent keeps the old null reference.
+- Return the subtree root from each nonempty recursive call. Returning the inserted leaf at every level would discard ancestors.
+- When the starting tree is empty, return the new node directly.
