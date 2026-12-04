@@ -34,3 +34,20 @@ The fix is a small offset: before taking the remainder each round, subtract 1 fr
 **Time complexity:** O(log₂₆ n) — the number of divisions needed is proportional to the number of base-26 digits, i.e. logarithmic in `columnNumber`.
 
 **Space complexity:** O(log₂₆ n) — for the output string, which grows with the number of digits.
+
+## Walkthrough
+
+Convert column 702. Subtract one before extracting each base-26 digit so remainders 0 through 25 can represent A through Z.
+
+```text
+column before step    after subtracting 1    remainder    letter    quotient
+702                   701                    25           Z         26
+26                    25                     25           Z         0
+```
+
+The letters are obtained from right to left. Reversing them gives `"ZZ"`. The next column, 703, rolls over to `"AAA"`.
+
+## Common mistakes
+
+- Subtract one on every iteration. A value divisible by 26 must produce Z as its current letter.
+- Reverse the collected letters at the end. Modulo extracts the rightmost letter first.
