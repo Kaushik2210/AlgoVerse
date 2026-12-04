@@ -26,12 +26,32 @@ Output: [1,null,3]
 
 The naive approach — insert each value one at a time into a BST using standard BST insertion — works and is simple, but there's a neater O(n) way that reads the array in one linear pass by exploiting what "preorder" plus "BST" together guarantee.
 
-In a preorder traversal (root, then left subtree, then right subtree) of a BST, once you've placed a node, every subsequent value that's smaller than it belongs somewhere in its left subtree, and this holds recursively — so the left subtree of a node consists of exactly the maximal run of following values that stay below that node's value, and the right subtree picks up wherever that run ends (up to some upper bound from further up the ancestor chain).
+In preorder, each subtree occupies one contiguous run. Within the current run, the values immediately after the root that are smaller than it belong to its left subtree. The right subtree follows and still has to satisfy the upper bound inherited from ancestors.
 
 So build recursively with an upper bound parameter. `build(bound)` looks at `preorder[i]`: if it's past the end of the array, or its value exceeds `bound`, there's no node here — return null without consuming anything. Otherwise, this value becomes the current node, advance `i`, then recursively build its left subtree with `node.val` as the new bound (anything from here up to node.val belongs on the left), and build its right subtree with the original `bound` still in effect (things belong on the right as long as they still satisfy whatever constraint an ancestor imposed).
 
 Because `i` is shared mutable state across the whole recursion (not reset per call), each array value gets consumed exactly once, and the recursive bound-checking naturally sorts every value into the correct left-or-right slot without needing to search or partition the array explicitly.
 
-**Time complexity:** O(n) — each array element is examined and consumed exactly once.
+**Time complexity:** O(n) — each node is consumed once, and each empty child slot adds at most one failed bound check.
 
 **Space complexity:** O(h) for the recursion stack, up to O(n) for a skewed tree.
+
+## Walkthrough
+
+For `preorder = [9, 4, 2, 7, 6, 13, 11]`, take `9` as the root. Its left subtree has upper bound `9` and begins with `4`. Node `2` fits in the left subtree of `4`. The next value, `7`, exceeds the bound for that subtree, so leave it unread until building the right child of `4`. Under `7`, take `6` as its left child. The next value, `13`, exceeds the entire left subtree's bound of `9`, so it becomes the right child of `9`. Node `11` then becomes the left child of `13`.
+
+```text
+       9
+      / \
+     4   13
+    / \  /
+   2   7 11
+      /
+     6
+```
+
+## Common mistakes
+
+- Advance the shared index only after accepting a value. A rejected value still belongs to a later subtree.
+- Give a node's right subtree the inherited upper bound. This is what keeps `13` out of the entire subtree rooted at `4`.
+- Start with a bound that admits the root. The input is guaranteed to be valid preorder for a BST, which is what lets the recursive construction infer the right subtree's lower bound.
