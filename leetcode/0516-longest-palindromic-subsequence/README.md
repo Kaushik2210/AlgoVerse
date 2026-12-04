@@ -33,3 +33,22 @@ Base case: a single character is a palindrome of length 1, so `dp[i][i] = 1`. Fi
 **Time complexity:** O(n^2) — the dp table has O(n^2) cells, each filled in O(1).
 
 **Space complexity:** O(n^2) for the dp table (reducible to O(n) with careful diagonal-by-diagonal rolling, but the 2D table is clearer).
+
+## Walkthrough
+
+Take `s = "agba"`. A one-letter interval has value 1. For the inner substring `"gb"`, the endpoints differ, so take the better of `"g"` and `"b"`, both of length 1.
+
+```text
+interval    decision                         best length
+g           single character                 1
+b           single character                 1
+gb          drop either endpoint             1
+agba        match outer a's around the inner  3
+```
+
+The two outer `a` characters add 2 to the inner optimum. Both `"aga"` and `"aba"` attain length 3 as subsequences.
+
+## Common mistakes
+
+- Skip either endpoint when they differ. The best palindrome may keep the characters between them.
+- Treat an empty inner interval as length zero. Adjacent equal characters can therefore contribute a palindrome of length two.
