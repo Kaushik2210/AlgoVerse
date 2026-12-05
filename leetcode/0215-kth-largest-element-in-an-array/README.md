@@ -48,9 +48,10 @@ read 6      drop 3             {5,6}
 read 4      drop 4             {5,6}  -> answer 5
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Duplicates count separately: this is the k-th largest element, not the k-th distinct value.
+- Use a min-heap for the retained top k values. Its root is the kth largest as soon as the heap has k entries.
 
 ## Follow-ups
 
