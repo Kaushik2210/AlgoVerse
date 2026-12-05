@@ -42,9 +42,10 @@ The subtlety is the last two walks of each layer need guards: if the rectangle h
           centre        5
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Re-check `top <= bottom` and `left <= right` before the last two passes, or a single row or column is visited twice.
+- Move each boundary once its edge has been processed. The next pass starts within the remaining rectangle.
 
 ## Follow-ups
 
