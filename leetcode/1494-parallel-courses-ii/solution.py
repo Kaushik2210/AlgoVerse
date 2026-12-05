@@ -1,3 +1,4 @@
+from itertools import combinations
 from typing import List
 
 
@@ -30,14 +31,16 @@ class Solution:
             if available == 0:
                 continue
 
-            # Try every possible subset of the available courses (up to k of
-            # them) that could be taken together next semester.
-            sub = available
-            while sub > 0:
-                if bin(sub).count('1') <= k:
-                    new_mask = mask | sub
-                    if dp[mask] + 1 < dp[new_mask]:
-                        dp[new_mask] = dp[mask] + 1
-                sub = (sub - 1) & available
+            # Taking an extra available course cannot delay any later course.
+            next_semester = dp[mask] + 1
+            if available.bit_count() <= k:
+                new_mask = mask | available
+                dp[new_mask] = min(dp[new_mask], next_semester)
+                continue
+
+            course_bits = [1 << c for c in range(n) if available & (1 << c)]
+            for choices in combinations(course_bits, k):
+                new_mask = mask | sum(choices)
+                dp[new_mask] = min(dp[new_mask], next_semester)
 
         return dp[full]
