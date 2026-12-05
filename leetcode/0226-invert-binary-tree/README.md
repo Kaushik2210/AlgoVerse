@@ -47,9 +47,10 @@ The order matters a little in how you write it (make sure you're not swapping be
  1   3 6   9      9   6 3   1
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Overwriting `root.left` and then reading it again copies one side twice. Hold both results, or swap in one statement.
+- Return the original root after swapping its children. A null subtree remains null.
 
 ## Follow-ups
 
