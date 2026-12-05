@@ -32,6 +32,21 @@ This is a direct rule-following transformation with no tricky part beyond carefu
 
 Join the transformed words back together with single spaces.
 
-**Time complexity:** O(n^2) in the worst case (or O(n) with an amortized-string-builder view), where n is the sentence length — the total number of 'a' characters appended across all words is 1 + 2 + ... + (word count), which is quadratic in the number of words in the worst case of many short words.
+**Time complexity:** O(n + w^2), where n is the sentence length and w is the number of words. The extra `a` characters alone number `w * (w + 1) / 2`.
 
-**Space complexity:** O(n) for the output sentence (plus the same for the trailing 'a's, which dominates the output size for a sentence with many words).
+**Space complexity:** O(n + w^2) for the output and, in the checked-in implementations, the strings used to assemble it.
+
+## Walkthrough
+
+Use `sentence = "Egg pan Up"`.
+
+1. `"Egg"` starts with the vowel `E`. Keep the word intact, append `"ma"`, then add one `a` to get `"Eggmaa"`.
+2. `"pan"` starts with the consonant `p`. Move it to the end to form `"anp"`, append `"ma"`, then add two `a` characters to get `"anpmaaa"`.
+3. `"Up"` starts with the vowel `U`. Append `"ma"` and three more `a` characters to get `"Upmaaaa"`.
+
+The output is `"Eggmaa anpmaaa Upmaaaa"`.
+
+## Common mistakes
+
+- Check uppercase vowels and preserve the original capitalization when rotating a word.
+- Count the extra `a` characters by one-based word position. The `a` already in `"ma"` is part of the base suffix.
