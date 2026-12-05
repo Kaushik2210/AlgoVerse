@@ -31,3 +31,13 @@ Verified against both example paths: `[[1,1],[3,4],[-1,0]]` -> 7 (max(2,3)=3 the
 **Time complexity:** O(n) — one pass over consecutive point pairs.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+Visit `[(1, -2), (-2, 0), (-2, 4), (0, 3)]` in order. The first leg needs three horizontal steps left and two vertical steps up. Two diagonal moves handle both axes, and one horizontal move finishes the leg in three seconds. The second leg moves straight up for four seconds. The third leg uses one diagonal down and right, followed by one horizontal step right, for two seconds. The total is `3 + 4 + 2 = 9`.
+
+## Common mistakes
+
+- Use the larger absolute coordinate difference for each leg. A single diagonal move can reduce both differences.
+- Sum costs between consecutive points. The visit order is fixed.
+- Use absolute differences so moving left or down still costs time.
