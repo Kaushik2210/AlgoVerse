@@ -31,3 +31,16 @@ Checking a substring for being a palindrome is the usual two-pointer or slice-re
 **Time complexity:** O(n * 2^n) in the worst case — there are up to 2^(n-1) ways to partition a string of length n (each gap between characters is either a cut or not), and each valid partition found takes O(n) to copy into the result, plus the palindrome checks along the way.
 
 **Space complexity:** O(n) for the recursion stack and the `path` list, not counting the output.
+
+## Walkthrough
+
+Use `s = "abba"`. Starting at index `0`, the method takes `"a"` first. Taking the shortest piece at every later index reaches `["a", "b", "b", "a"]`, which it copies into the result.
+
+After popping the later choices, the call at index `1` tries `"bb"` and then takes the final `"a"`, producing `["a", "bb", "a"]`. Back at index `0`, the two-pointer check rejects `"ab"` and `"abb"`. It accepts `"abba"` and saves the one-piece partition.
+
+The method returns `[["a", "b", "b", "a"], ["a", "bb", "a"], ["abba"]]`.
+
+## Common mistakes
+
+- Test `end - 1` as the inclusive right endpoint while slicing with the exclusive endpoint `end`.
+- Save a copy of `path` only after consuming all characters. Pop the last piece when returning to try the next endpoint.
