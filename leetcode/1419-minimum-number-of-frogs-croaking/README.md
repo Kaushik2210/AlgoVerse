@@ -43,3 +43,13 @@ The minimum number of frogs needed is simply the highest number of frogs that we
 **Time complexity:** O(n) — a single linear pass over the string.
 
 **Space complexity:** O(1) — a fixed-size array of 5 stage counters.
+
+## Walkthrough
+
+Read `"ccrrooaakkcroak"`. The first two letters start two croaks. Each pair `rr`, `oo`, and `aa` moves both frogs to the next stage. The first `k` frees one frog, then the second `k` frees the other. The final `croak` reuses an idle frog, so the peak number active at once stays at `2`.
+
+## Common mistakes
+
+- For any letter after `c`, require a waiting frog at the previous stage. Matching total letter counts cannot catch an invalid order.
+- Release a frog at `k` so later croaks can reuse it.
+- Reject a stream that ends with frogs waiting. For example, `"croakcroa"` is missing a final `k`.
