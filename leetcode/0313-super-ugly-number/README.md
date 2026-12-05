@@ -46,9 +46,10 @@ sequence    candidates                 next
 [1,2,4]     8, 7, 13, 19               7
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Advance **all** pointers that produced the minimum. `14 = 2 * 7` would otherwise appear twice.
+- Advance pointers against the growing sequence of values. Each pointer's next candidate multiplies its prime by a value already accepted.
 
 ## Follow-ups
 
