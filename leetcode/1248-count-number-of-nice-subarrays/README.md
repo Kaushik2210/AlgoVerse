@@ -45,9 +45,10 @@ subarrays with at most 2 odd numbers   12
 exactly 3                               2
 ```
 
-## Pitfalls
+## Common mistakes
 
 - A plain shrinking window cannot count "exactly k" directly, because even numbers allow several valid left ends.
+- Count every valid starting index for a fixed end. When subtracting at-most counts, treat a negative threshold as admitting no window.
 
 ## Follow-ups
 
