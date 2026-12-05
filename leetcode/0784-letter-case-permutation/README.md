@@ -33,6 +33,21 @@ When the position reaches the end of the string, the string built so far is one 
 
 This visits exactly one call per output string (since every recursive step either adds one fixed character or forks into two paths), so there's no wasted work generating invalid combinations to discard.
 
-**Time complexity:** O(2^L * L) where L is the number of letters in `s` — there are up to 2^L distinct outputs, each of length up to n, and building/copying each string costs O(n).
+**Time complexity:** O(2^L * n) where L is the number of letters in `s` — there are up to 2^L distinct outputs, each of length up to n, and building/copying each string costs O(n).
 
 **Space complexity:** O(2^L * n) for storing all output strings; O(n) additional for the recursion stack.
+
+## Walkthrough
+
+Use `s = "7Qa"`.
+
+1. Index 0 is the digit `7`, so every branch keeps it.
+2. At index 1, take the lowercase branch `q` first. At index 2, taking `a` and then `A` gives `"7qa"` and `"7qA"`.
+3. Backtrack to index 1 and take the uppercase branch `Q`. The two choices for the final letter give `"7Qa"` and `"7QA"`.
+
+One output order is `["7qa", "7qA", "7Qa", "7QA"]`.
+
+## Common mistakes
+
+- Branch twice at each letter, even if the input letter starts uppercase. Digits contribute one branch each.
+- Join the character buffer when saving each result. Storing the mutable buffer itself would let later branches overwrite earlier results.
