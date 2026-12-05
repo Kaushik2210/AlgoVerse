@@ -40,3 +40,15 @@ Marking indices visited before recursing is what keeps this from doing exponenti
 **Time complexity:** O(n) — each index is visited and expanded at most once thanks to the visited array.
 
 **Space complexity:** O(n) — the visited array plus recursion stack depth in the worst case.
+
+## Walkthrough
+
+Use `arr = [2, 2, 2, 0, 1]` with `start = 0`. Jump from index `0` to `2`, then from `2` to `4`. At index `4`, the forward jump leaves the array, but the backward jump lands on index `3`, whose value is `0`. Return `true`.
+
+For `arr = [2, 1, 2, 0]` with the same start, the only in-bounds jumps from reachable indices are `0 → 2 → 0`. The zero at index `3` is unreachable.
+
+## Common mistakes
+
+- Use the array value as the jump length and test the destination's value for zero.
+- Mark the source visited before following its jumps so a cycle cannot restart the search from the same index.
+- Check both directions. In the first example the last valid jump goes backward.
