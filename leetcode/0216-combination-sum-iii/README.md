@@ -13,7 +13,7 @@ Output: [[1,2,4]]
 **Example 2:**
 ```
 Input: k = 3, n = 9
-Output: [[1,2,6],[1,3,5],[1,4,7]]
+Output: [[1,2,6],[1,3,5],[2,3,4]]
 ```
 
 **Example 3:**
@@ -38,3 +38,13 @@ At each step there are two things to check: how many numbers are still needed (`
 **Time complexity:** O(C(9, k)) in the size of the output, since there are at most `C(9, k)` ways to choose k distinct digits from 1-9 — a small, bounded search space regardless of pruning, since digits only go up to 9.
 
 **Space complexity:** O(k) for the recursion stack and the current combination path, not counting the output storage.
+
+## Walkthrough
+
+For `k = 3` and `n = 12`, choosing `1` leaves two picks and a sum of `11`. If the next pick is `2`, the final slot needs `9`, so the search saves `[1, 2, 9]`. After backtracking, choosing `4` after `1` leaves `7` for the final slot. The call after choosing `7` has zero picks and zero sum remaining, so it saves `[1, 4, 7]`. Continuing in increasing candidate order returns `[[1, 2, 9], [1, 3, 8], [1, 4, 7], [1, 5, 6], [2, 3, 7], [2, 4, 6], [3, 4, 5]]`.
+
+## Common mistakes
+
+- Recurse from `candidate + 1` to keep each combination strictly increasing.
+- Save a copy of `path` only when both the remaining count and the remaining sum reach zero.
+- Pop the last pick after each recursive call to restore the path for the next candidate.
