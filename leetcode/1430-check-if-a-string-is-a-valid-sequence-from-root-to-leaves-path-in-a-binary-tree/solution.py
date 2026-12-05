@@ -11,11 +11,21 @@ class TreeNode:
 
 class Solution:
     def isValidSequence(self, root: Optional[TreeNode], arr: List[int]) -> bool:
-        def dfs(node, i):
-            if node is None or i >= len(arr) or node.val != arr[i]:
-                return False
-            if i == len(arr) - 1:
-                return node.left is None and node.right is None
-            return dfs(node.left, i + 1) or dfs(node.right, i + 1)
+        if root is None or not arr:
+            return False
 
-        return dfs(root, 0)
+        last = len(arr) - 1
+        stack = [(root, 0)]
+        while stack:
+            node, i = stack.pop()
+            if node.val != arr[i]:
+                continue
+            if i == last:
+                if node.left is None and node.right is None:
+                    return True
+                continue
+            if node.right is not None:
+                stack.append((node.right, i + 1))
+            if node.left is not None:
+                stack.append((node.left, i + 1))
+        return False
