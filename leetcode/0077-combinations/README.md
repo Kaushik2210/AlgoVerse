@@ -31,3 +31,15 @@ The `start` parameter is the whole trick: because you only ever move forward thr
 **Time complexity:** O(k * C(n, k)) — there are C(n, k) combinations, and copying each one into the result costs O(k).
 
 **Space complexity:** O(k) for the recursion depth and the `combo` buffer, not counting the output.
+
+## Walkthrough
+
+Take `n = 4` and `k = 3`. The method first appends 1, then 2, then 3. At length 3 it saves a copy of `[1, 2, 3]`. Back at `[1, 2]`, it pops 3, tries 4, and saves `[1, 2, 4]`.
+
+Returning to `[1]`, it goes through the branch `[1, 3]` to get `[1, 3, 4]`. The branch `[1, 4]` runs out of candidates before reaching length 3. Starting next with 2 yields `[2, 3, 4]`, and starts 3 and 4 yield no full combinations. The method returns `[[1, 2, 3], [1, 2, 4], [1, 3, 4], [2, 3, 4]]`.
+
+## Common mistakes
+
+- Pass num plus one as the next start to prohibit repeated picks and different orders of the same combination.
+- Save a copy at length k so subsequent pops leave the stored combination intact.
+- Pop the last choice after every recursive call, including calls that run out of candidates.
