@@ -2,7 +2,7 @@
 
 **Commonly asked at:** Amazon, LinkedIn, Meta
 
-Given a binary tree where every node has either 0 or 2 children, and where a node's value is always less than or equal to the value of each of its children, find the second smallest **distinct** value in the whole tree. Return -1 if it doesn't exist (i.e. every value in the tree is the same).
+Given a binary tree where every node has either 0 or 2 children, and where each internal node's value is the minimum of its two children's values, find the second smallest **distinct** value in the whole tree. Return -1 if it doesn't exist (i.e. every value in the tree is the same).
 
 **Example 1:**
 ```
@@ -34,3 +34,17 @@ This prunes large parts of the tree — once a subtree's root already differs fr
 **Time complexity:** O(n) worst case (e.g. all values equal except the very last node), though pruning skips large parts of the tree whenever an early divergence is found.
 
 **Space complexity:** O(h) for the recursion stack.
+
+## Walkthrough
+
+Use the level-order tree `[3, 3, 8, 3, 5, 8, 10]`.
+
+1. The root sets the minimum to `3`. The left child also has value `3`, so inspect its children.
+2. The left leaf `3` returns `-1` for an absent candidate. Its sibling `5` is greater than the minimum, so the left subtree returns `5`.
+3. The right subtree returns `8` immediately. Its descendants are at least `8` by the tree's ordering property.
+4. The smaller valid candidate is `5`, so the answer is `5`.
+
+## Common mistakes
+
+- Continue through nodes equal to the root value. They can have descendants with larger values.
+- Handle the `-1` sentinel before taking the minimum of the two results so a valid candidate survives.
