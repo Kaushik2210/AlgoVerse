@@ -48,9 +48,10 @@ walk from 0    node  0  3  2  4
 next is 3, seen at time 1 in this walk -> length 4 - 1 = 3
 ```
 
-## Pitfalls
+## Common mistakes
 
 - A node seen in an **earlier** walk does not form a new cycle. Compare with the walk's start time.
+- Preserve the visit timestamp assigned within each walk. Subtracting it from the current timestamp gives the cycle length when a node is revisited in that walk.
 
 ## Follow-ups
 
