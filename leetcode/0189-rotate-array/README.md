@@ -32,3 +32,13 @@ The reversal trick: reverse the entire array, then reverse the first `k` element
 **Time complexity:** O(n) — three reversal passes, each linear, so still O(n) total.
 
 **Space complexity:** O(1) — all reversals happen in place on the original array.
+
+## Walkthrough
+
+For `nums = [8, 3, 0, -2, 6]` and `k = 7`, the implementation reduces `k` to `2`. Reversing the full array gives `[6, -2, 0, 3, 8]`. Reversing indices `0` through `1` gives `[-2, 6, 0, 3, 8]`. Reversing indices `2` through `4` leaves `nums` as `[-2, 6, 8, 3, 0]`. The method returns `None`.
+
+## Common mistakes
+
+- Reduce `k` modulo the array length before choosing the reversal boundaries.
+- Pass `k - 1` as the inclusive end of the first segment and `k` as the start of the second.
+- Swap elements on the original list so the caller sees the rotated order.
