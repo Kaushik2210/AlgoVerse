@@ -33,3 +33,14 @@ Union-Find works just as well here — union every pair with `isConnected[i][j] 
 **Time complexity:** O(n^2) — the adjacency matrix itself has n^2 entries, and DFS/BFS touches each one at most once across the whole run.
 
 **Space complexity:** O(n) for the visited set and recursion/queue.
+
+## Walkthrough
+
+Use `isConnected = [[1,1,0,0],[1,1,1,0],[0,1,1,0],[0,0,0,1]]`. The outer loop starts a province at city 0. DFS marks 0, follows the edge to 1, and then follows the edge from 1 to 2. After that call returns, the visited flags are `[true,true,true,false]`.
+
+The outer loop skips 1 and 2 and starts a second DFS at 3. City 3 has only its self-connection, which the visited check skips. The function returns `2` provinces.
+
+## Common mistakes
+
+- Mark the current city visited before scanning its row so self-connections and back edges cannot recurse again.
+- Increment the province count in the outer loop only when starting DFS from an unvisited city.
