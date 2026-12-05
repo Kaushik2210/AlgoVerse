@@ -25,3 +25,13 @@ The key correctness detail that separates this from a buggy shuffle: the random 
 **Time complexity:** O(n) for both `shuffle()` and `reset()`.
 
 **Space complexity:** O(n) to store the original array and the working copy.
+
+## Walkthrough
+
+Create `Solution([8, 3, 5])`. In one possible call to `shuffle()`, the draw for `i = 2` is `j = 0`, giving `[5, 3, 8]`. For `i = 1`, the draw is `j = 1`, leaving the array as it is. The call returns `[5, 3, 8]`. Calling `reset()` next copies the saved original and returns `[8, 3, 5]`.
+
+## Common mistakes
+
+- Draw from the inclusive range `[0, i]` to allow the current value to stay in place.
+- Shrink the range on each iteration so finalized positions stay fixed.
+- Keep the stored original separate from the working array used by `shuffle()` and `reset()`.
