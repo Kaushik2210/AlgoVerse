@@ -31,4 +31,14 @@ Equivalently: after sorting descending, find the last index where `citations[i] 
 
 **Time complexity:** O(n log n) — dominated by the sort.
 
-**Space complexity:** O(n) or O(log n) depending on the sort's overhead (O(1) extra if sorting in place).
+**Space complexity:** O(n) for the sorted copy created by Python's `sorted`.
+
+## Walkthrough
+
+For `citations = [2, 8, 0, 3, 4]`, Python creates the sorted copy `[8, 4, 3, 2, 0]`. The first three counts meet their one-based ranks, raising `h` to `1`, then `2`, then `3`. At rank `4`, the count is `2`, so the loop stops and returns `3`.
+
+## Common mistakes
+
+- Sort in descending order before scanning ranks.
+- Compare each citation count with `i + 1` so the current paper is included.
+- Accept equality and stop at the first citation count below its rank.
