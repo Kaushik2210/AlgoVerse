@@ -42,7 +42,7 @@ Instead, track **four running states** in a single left-to-right pass, each repr
 - `buy2`: max profit after buying a second time, funded by profit already banked from the first sale.
 - `sell2`: max profit after completing the second buy-sell pair — this is the final answer.
 
-Initialize `buy1 = buy2 = -infinity` (or `-prices[0]`) and `sell1 = sell2 = 0`. For each price `p`, update in this order (each state can only improve using values from *before* this day, so update greedily by taking the best of "do nothing" vs "act today"):
+Initialize `buy1 = buy2 = -infinity` (or `-prices[0]`) and `sell1 = sell2 = 0`. For each price `p`, update from `buy1` through `sell2`. Each state keeps its previous best or uses the preceding state as already updated for that price.
 
 ```
 buy1  = max(buy1, -p)
@@ -51,10 +51,24 @@ buy2  = max(buy2, sell1 - p)
 sell2 = max(sell2, buy2 + p)
 ```
 
-The key insight is that `buy2` folds in `sell1`'s profit as its "budget," so the second transaction is automatically constrained to start after the first one closes — no explicit day-splitting or interval search needed. Updating all four every day and taking running maxes naturally lets the algorithm choose to skip either transaction (state values simply stay at their initial best) if that's more profitable, which also handles the "at most two" requirement (zero or one transactions are valid fallbacks).
+The key insight is that `buy2` folds in `sell1`'s profit as its "budget," so the second transaction is automatically constrained to start after the first one closes — no explicit day-splitting or interval search needed. The running maximum for `sell2` also covers zero or one profitable transactions. A buy and sell at the same price adds zero profit.
 
 The answer is `sell2` (it's initialized to 0 and can never go negative, so an all-declining array correctly yields 0).
 
 **Time complexity:** O(n) — one pass, constant work per day.
 
 **Space complexity:** O(1) — four scalar variables.
+
+## Walkthrough
+
+Use `prices = [2, 6, 1, 4, 2, 7]`. At price `2`, both buy states become `-2` and both sell states are zero. At `6`, `sell1` and `sell2` become `4`.
+
+At price `1`, `buy1` improves to `-1`, and `buy2` becomes `4 - 1 = 3`. At `4`, that second buy state raises `sell2` to `7`. The next price of `2` leaves all four states unchanged. At the final `7`, `sell1` rises to `6`, `buy2` stays at `3`, and `sell2` rises to `10`.
+
+The method returns `10`, from buying at `2` and selling at `6`, then buying at `1` and selling at `7`.
+
+## Common mistakes
+
+- Track both buy states as cash balances after paying the current price. The second balance includes the first sale's profit.
+- Preserve the previous best in every `max` update so a later price cannot erase an earlier opportunity.
+- Return `sell2` so the final balance represents completed transactions.
