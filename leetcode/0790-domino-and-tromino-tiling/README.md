@@ -53,7 +53,7 @@ ways   1  1  2  5  11  24
 
 For example, `ways[5] = 2 * 11 + 2 = 24`.
 
-## Pitfalls
+## Common mistakes
 
 - `ways[0] = 1` is needed by the recurrence even though no board has width 0 in the input.
 - Apply the modulus at every step in fixed-width languages.
