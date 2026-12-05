@@ -39,9 +39,10 @@ choose i, j    if |arr[i] - arr[j]| > a, skip the whole k loop
 choose k       test the b and c conditions
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Indices must satisfy `i < j < k`; each triple is counted once.
+- Map each bound to the corresponding pair of indices. The middle-to-last comparison uses b, while the first-to-last comparison uses c.
 
 ## Follow-ups
 
