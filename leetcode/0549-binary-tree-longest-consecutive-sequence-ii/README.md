@@ -4,13 +4,13 @@
 
 > **Note:** This is a LeetCode premium problem, so it can't be opened or submitted on a free account. Solved and verified independently against hand-built test cases.
 
-Given the root of a binary tree, find the length of the longest path where adjacent nodes have consecutive values. Unlike the simpler version of this problem, the path here can go in either direction (increasing or decreasing), and it can "bend" at a node — go up from one child and down into the other — as long as parent and child differ by exactly 1 at every step.
+Given the root of a binary tree, find the length of the longest path where adjacent nodes have consecutive values. Unlike the simpler version of this problem, the path here can go in either direction (increasing or decreasing), and it can "bend" at a node — go up from one child and down into the other — as long as the values increase by exactly 1 at every step or decrease by exactly 1 at every step along the whole path.
 
 **Example 1:**
 ```
 Input: root = [1,2,3]
 Output: 2
-Explanation: The longest consecutive path is 1 -> 2 or 2 -> 3, both length 2.
+Explanation: The longest consecutive path is 1 -> 2, with length 2.
 ```
 
 **Example 2:**
@@ -38,3 +38,17 @@ The key insight for allowing bends: the best path *through* this node combines a
 **Time complexity:** O(n) — a single post-order pass, each node processed once.
 
 **Space complexity:** O(h) for the recursion stack, where h is the tree height (worst case O(n) for a skewed tree).
+
+## Walkthrough
+
+Use `root = [20,6,null,5,7,4]` in level order. The leaf 4 gives both run lengths of 1. Node 5 extends its decreasing run to 2 by using child 4, and its increasing run stays at 1.
+
+At node 6, child 5 extends the decreasing run to 3, and child 7 extends the increasing run to 2. The code combines the runs as `3 + 2 - 1 = 4`, counting node 6 once. The path is `4 → 5 → 6 → 7`.
+
+Node 20 cannot extend either run through child 6 because the values differ by 14. The best length found below the root remains `4`, which the function returns.
+
+## Common mistakes
+
+- Extend an increasing run with the child's increasing length and a decreasing run with the child's decreasing length.
+- Subtract one when joining both runs because both lengths include the current node.
+- Update the best length at every node so a path entirely inside a subtree can win.
