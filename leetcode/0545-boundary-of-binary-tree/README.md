@@ -29,14 +29,14 @@ The boundary is really three separate pieces glued together, and the trick is de
 
 1. **The root**, always included first (unless it's a leaf, in which case it'll get picked up by the leaves pass instead — handle that as a special case for a single-node tree).
 2. **The left boundary**, excluding leaves: starting from `root.left`, keep going — prefer the left child if it exists, otherwise the right child — appending each node visited, but stop before adding a leaf (a node with no children at all). This traces the outer-left edge of the tree without duplicating any leaf.
-3. **All leaves**, left to right: a straightforward DFS (order matters — visit left subtree before right) collecting any node with no children, wherever it sits in the tree, not just on the boundary.
+3. **All leaves**, left to right: use an explicit DFS stack. Push each right child before its left sibling so leaves are collected from left to right.
 4. **The right boundary**, excluding leaves, but added in *reverse*: starting from `root.right`, keep going — prefer the right child if it exists, otherwise the left child — appending each node visited (again stopping before a leaf), then reverse this collected list before appending it, since the right boundary is walked top-down but reported bottom-up.
 
 Concatenating root + left-boundary + leaves + reversed-right-boundary gives the full anticlockwise boundary. The one edge case worth calling out: if the root has no children at all, the root step skips it and the leaf traversal adds it once — so skip the left/right boundary walks entirely when a child is missing (an empty walk naturally handles this), and make sure the leaf pass only adds the root as a leaf when the root truly has no children (single-node tree), not when it has at least one child.
 
 **Time complexity:** O(n) — each of the three passes (left boundary, leaves, right boundary) visits at most all n nodes.
 
-**Space complexity:** O(n) for the output list and O(h) recursion stack for the leaf DFS.
+**Space complexity:** O(h) auxiliary space for the leaf traversal stack and the saved right boundary, where h is the tree height. The output uses O(n) space.
 
 ## Walkthrough
 

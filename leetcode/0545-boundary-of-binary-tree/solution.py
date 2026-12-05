@@ -30,16 +30,16 @@ class Solution:
             node = node.left if node.left is not None else node.right
 
         # All leaves, left to right.
-        def collect_leaves(node: Optional[TreeNode]) -> None:
-            if node is None:
-                return
+        stack = [root]
+        while stack:
+            node = stack.pop()
             if is_leaf(node):
                 result.append(node.val)
-                return
-            collect_leaves(node.left)
-            collect_leaves(node.right)
-
-        collect_leaves(root)
+            else:
+                if node.right is not None:
+                    stack.append(node.right)
+                if node.left is not None:
+                    stack.append(node.left)
 
         # Right boundary, excluding leaves, collected top-down then reversed.
         right_boundary = []
