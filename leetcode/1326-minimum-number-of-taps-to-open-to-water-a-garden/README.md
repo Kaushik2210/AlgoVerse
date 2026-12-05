@@ -33,3 +33,13 @@ For each starting position `s` from 0 to `n - 1`, compute `farthest[s]`, the far
 **Time complexity:** O(n) — one pass to build the farthest-reach array from taps, one pass to sweep it.
 
 **Space complexity:** O(n) for the farthest-reach array.
+
+## Walkthrough
+
+Take `n = 7` and `ranges = [1, 2, 0, 1, 0, 2, 0, 0]`. At the left boundary, tap `0` covers `[0, 1]` and tap `1` covers `[0, 3]`. Choose tap `1` to reach `3`. The newly eligible taps include tap `3`, covering `[2, 4]`, and tap `5`, covering `[3, 7]`. Tap `5` completes the coverage, so the answer is `2`. No tap covers both ends by itself.
+
+## Common mistakes
+
+- Compute a tap's start from its position and radius. Tap `5` can extend coverage when the frontier reaches `3`.
+- Consider intervals that start exactly at the current boundary. The two selected intervals meet at `3` without a gap.
+- Return `-1` when no eligible interval extends the frontier. Counting a zero-length tap cannot cover a gap.
