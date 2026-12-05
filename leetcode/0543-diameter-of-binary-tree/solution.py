@@ -11,15 +11,26 @@ class TreeNode:
 
 class Solution:
     def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:
-        self.best = 0
+        if root is None:
+            return 0
 
-        def depth(node: Optional[TreeNode]) -> int:
-            if node is None:
-                return 0
-            left = depth(node.left)
-            right = depth(node.right)
-            self.best = max(self.best, left + right)
-            return 1 + max(left, right)
+        best = 0
+        stack = [(root, False)]
+        depths = []
+        while stack:
+            node, children_done = stack.pop()
+            if not children_done:
+                stack.append((node, True))
+                if node.right is not None:
+                    stack.append((node.right, False))
+                if node.left is not None:
+                    stack.append((node.left, False))
+                continue
 
-        depth(root)
-        return self.best
+            # The right child's result, if present, was pushed last.
+            right = depths.pop() if node.right is not None else 0
+            left = depths.pop() if node.left is not None else 0
+            best = max(best, left + right)
+            depths.append(1 + max(left, right))
+
+        return best

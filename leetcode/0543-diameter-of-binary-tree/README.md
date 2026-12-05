@@ -23,15 +23,13 @@ Output: 1
 
 ## Approach
 
-The tempting but wrong first idea is "the diameter is the depth of the left subtree plus the depth of the right subtree, computed at the root." That's true only if the longest path happens to pass through the root — but it might not. The real longest path could be entirely tucked away inside one subtree, between two nodes that never touch the root at all.
+At each node, the longest path through it has length `left_depth + right_depth` in edges, with an empty child contributing zero. Check this candidate at every node because the longest path may lie entirely inside one subtree. The depth the node contributes to its parent is `1 + max(left_depth, right_depth)`.
 
-So the diameter has to be checked at *every* node, not just the root, since any node could be the "peak" where the longest path bends from going down-left to going down-right. This is the exact same shape as Binary Tree Maximum Path Sum: write a helper that returns the depth of a subtree upward to its parent, but have it quietly update a global best value along the way using `left_depth + right_depth` — the length of the longest path that peaks at the current node.
+Use iterative postorder traversal. On the first visit, push the node back with a marker and push its children, right before left. When the marked node is popped, take the completed child depths from a second stack, reading the right child's depth first when present. Update the best diameter and push the current node's depth for its parent.
 
-Concretely, `depth(node)` returns 0 for a null node. Otherwise it recursively computes `left = depth(node.left)` and `right = depth(node.right)`, updates `best = max(best, left + right)`, and returns `1 + max(left, right)` as the depth to hand back up to the caller. The `left + right` sum is the number of edges in the path that goes from the deepest node in the left subtree, up through the current node, down to the deepest node in the right subtree — exactly a candidate diameter. Since every node gets its turn as the "peak," the true maximum is captured somewhere during the walk.
+**Time complexity:** O(n). Each node is processed a constant number of times.
 
-**Time complexity:** O(n) — each node is visited exactly once, doing O(1) work per visit.
-
-**Space complexity:** O(h) for the recursion stack, where h is the tree height (O(n) worst case, O(log n) if balanced).
+**Space complexity:** O(h) for the traversal and depth stacks, where h is the tree height.
 
 ## Walkthrough
 
