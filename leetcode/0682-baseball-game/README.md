@@ -61,9 +61,10 @@ D    [5, 10]
 +    [5, 10, 15]    sum 30
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Scores may be negative, so do not test tokens with `isdigit`. Handle the three operators and treat the rest as numbers.
+- For cancellation, remove the last recorded score from the stack. The next operation uses the updated history.
 
 ## Follow-ups
 
