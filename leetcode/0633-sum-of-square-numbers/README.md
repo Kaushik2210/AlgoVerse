@@ -36,3 +36,19 @@ Verified against `c = 5` -> true (1+4), `c = 3` -> false, `c = 0` -> true (0+0),
 **Time complexity:** O(sqrt(c)) — the two pointers cover a range of size sqrt(c) between them.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+Use `c = 52`. The implementation starts with `a = 0` and `b = isqrt(52) = 7`.
+
+1. The totals at `(0,7)` and `(1,7)` are 49 and 50. Both are below 52, so the code increments `a` each time.
+2. At `(2,7)`, the total is 53. The code decrements `b` to 6.
+3. With `b = 6`, the totals for `a = 2, 3, 4` are 40, 45, and 52. The final pair satisfies `4² + 6² = 52`.
+
+The function returns `true`.
+
+## Common mistakes
+
+- Start the upper pointer at the integer square root so its initial square fits within `c`.
+- Move only the lower pointer when the total is too small and only the upper pointer when it is too large.
+- Keep the loop condition inclusive to allow `a == b`, including the pair `(0,0)`.
