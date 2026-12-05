@@ -48,6 +48,11 @@ dungeon           required health on entry
 
 The goal requires 2 health on entry because its cell subtracts 1. The cell above it requires `2 - (-3) = 5` health on entry. The cell to its left requires 2. Starting at the top-left, the cheaper neighbor is the one below, so the answer is `2 - (-2) = 4`. Following down, then right leaves health `2, 2, 1` after entering the three cells.
 
+## Common mistakes
+
+- Calculate required health from the destination back toward the start. The next cell determines how much health you must leave the current cell with.
+- Clamp required health to at least one at every cell. A large healing bonus still requires surviving on entry.
+
 ## Pitfall
 
 A healing cell can reduce the computed entry requirement, but the minimum remains 1. The knight must still be alive on arrival.
