@@ -33,4 +33,18 @@ First build a map from `id` to the employee object so any employee can be looked
 
 **Time complexity:** O(n) — building the id-to-employee map is O(n), and the traversal visits each employee under the queried root exactly once.
 
-**Space complexity:** O(n) for the map plus O(h) for the recursion stack, where h is the depth of the reporting tree.
+**Space complexity:** O(n) for the map plus O(h) for the recursion stack, where h is the depth of the reporting tree. A chain near the input limit can exceed Python's default recursion limit. An iterative traversal avoids that depth limit.
+
+## Walkthrough
+
+Each record lists an employee ID, importance, and direct reports. Use `[[42, 6, [7, 99]], [81, 20, []], [99, -2, []], [7, 4, [13]], [13, 3, []]]` and query ID `42`.
+
+1. Start at employee `42` with importance `6`. Its direct reports are `7` and `99`.
+2. Employee `7` has importance `4` and one report, employee `13`, who contributes `3`. That branch returns `7`.
+3. Employee `99` contributes `-2`. Employee `81` is outside the reporting subtree. The total is `6 + 7 - 2 = 11`, so the answer is `11`.
+
+## Common mistakes
+
+- Look up employee IDs in the map. IDs such as `42` and `99` are independent of input positions.
+- Include the queried employee's own importance and carry negative contributions through the sum.
+- Use an explicit stack or queue to handle a reporting chain that exceeds Python's recursion limit.
