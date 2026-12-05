@@ -32,3 +32,14 @@ A slicker constant-space version tracks the running counts mod 3 directly with t
 **Time complexity:** O(n) — one pass through the array (with an inner loop of fixed size 32 for the bit-counting version, so still O(n) overall).
 
 **Space complexity:** O(1) — a constant number of integer variables.
+
+## Walkthrough
+
+Use `nums = [3, 5, 3, 3]`. The pair `(ones, twos)` starts at `(0, 0)`. The first `3` sets it to `(3, 0)`. Reading `5` changes it to `(6, 1)` because both inputs share the lowest bit, which has now occurred twice.
+
+The next `3` yields `(4, 2)`. The lowest bit has occurred three times and clears from both masks, while the bit worth `2` has occurred twice. The final `3` produces `(5, 0)`, and the method returns `5`.
+
+## Common mistakes
+
+- Compute `twos` with the newly updated `ones` so a bit enters only the mask for its current count modulo three.
+- Return `ones` after scanning the whole array. Bits in `twos` during the scan belong to counts currently at remainder two.
