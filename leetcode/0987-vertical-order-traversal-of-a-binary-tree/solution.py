@@ -12,20 +12,20 @@ class TreeNode:
 class Solution:
     def verticalTraversal(self, root: Optional[TreeNode]) -> List[List[int]]:
         triples = []
-
-        def dfs(node: Optional[TreeNode], row: int, col: int) -> None:
-            if node is None:
-                return
+        stack = [(root, 0, 0)] if root is not None else []
+        while stack:
+            node, row, col = stack.pop()
             triples.append((col, row, node.val))
-            dfs(node.left, row + 1, col - 1)
-            dfs(node.right, row + 1, col + 1)
+            if node.right is not None:
+                stack.append((node.right, row + 1, col + 1))
+            if node.left is not None:
+                stack.append((node.left, row + 1, col - 1))
 
-        dfs(root, 0, 0)
         triples.sort()
 
         result = []
         current_col = None
-        for col, row, val in triples:
+        for col, _, val in triples:
             if col != current_col:
                 result.append([])
                 current_col = col

@@ -32,13 +32,15 @@ Explanation: Nodes 5 and 6 land on the same (row, col); ties break by increasing
 
 There are three independent sort keys stacked on top of each other (column, then row, then value), and the cleanest way to get all three right without fiddly comparator logic is to just collect every `(col, row, val)` triple during a traversal and sort the whole collected list once.
 
-Traverse the tree — BFS or DFS both work, since final ordering is decided entirely afterward by the sort, not by traversal order — and for every node record its `(col, row, val)`. Track `col` starting at 0 for the root, `-1` for a left step and `+1` for a right step from the parent; track `row` similarly, `+1` for either child from the parent.
+Python uses an explicit DFS stack of nodes and their coordinates. Start the root at `(0, 0)` and record `(col, row, val)` when popping a node. Push each child with `row + 1` and adjust its column by `-1` for the left child or `+1` for the right child.
 
 Once every node's triple is collected, sort the whole list by the tuple `(col, row, val)` — Python's tuple sort (and most languages' stable multi-key sort) naturally handles "primary key column, secondary key row, tertiary key value" in one call, since it compares tuples element by element. Then walk the sorted list and group consecutive entries that share the same `col` into their own output list.
 
 **Time complexity:** O(n log n) — visiting every node is O(n), but sorting all n triples dominates.
 
-**Space complexity:** O(n) for the collected triples and the output structure.
+**Space complexity:** O(n) for the collected triples and the output structure, including O(h) for the traversal stack, where h is the tree height.
+
+Java and C++ collect the same triples with recursive DFS before sorting and grouping them.
 
 ## Walkthrough
 
@@ -47,4 +49,3 @@ Take `root = [8, 4, 12, null, 9, 3, 14]` in level order. The root places `8` at 
 ## Common mistakes
 
 - Sort by column first and row second. Value decides the order only when both coordinates match.
-- Use an explicit stack or queue for a tree that can reach depth 1,000. The checked-in recursive Python traversal can hit the default recursion limit on such a chain.
