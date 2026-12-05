@@ -25,15 +25,15 @@ Output: false
 
 ## Approach
 
-This is just Two Sum wearing a tree costume. The BST ordering property doesn't actually save you much work here — you still need to check every node against every value seen so far, since a matching pair could live anywhere in the tree relative to each other, not necessarily along the same root-to-leaf path.
+Use a hash set to check each node's complement among the values already visited. A matching pair can span different branches.
 
-Walk the tree with any traversal (DFS works fine, order doesn't matter) while keeping a hash set of every value visited so far. At each node, before adding it to the set, check whether `k - node.val` is already in the set. If it is, some earlier node paired with this one sums to `k`, so return true immediately. If not, add the current value and keep going into both children.
+Walk the tree using an explicit DFS stack. Push the right child before the left to visit the left subtree first. At each node, before adding it to the set, check whether `k - node.val` is already in the set. If it is, some earlier node paired with this one sums to `k`, so return true immediately. If not, add the current value and keep going into both children.
 
 The only subtlety is checking before inserting, so a single node can't pair with itself when `k` happens to equal `2 * node.val`.
 
 **Time complexity:** O(n) — every node is visited once, with O(1) average set operations.
 
-**Space complexity:** O(n) — the hash set can hold up to every node's value, plus O(h) for the recursion stack.
+**Space complexity:** O(n) — the hash set can hold up to every node's value, plus O(h) for the DFS stack, where h is the tree height.
 
 ## Walkthrough
 
