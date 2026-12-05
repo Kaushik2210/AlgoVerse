@@ -43,7 +43,7 @@ Start with `"1"`. For each of the remaining `n - 1` steps, scan the current stri
 1211     "one 1, one 2, two 1s"   -> 111221
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Count a whole run before appending, so the last run is not missed.
 - Collect pieces in a list or builder instead of concatenating strings in the loop.
