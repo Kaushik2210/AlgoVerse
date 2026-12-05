@@ -29,3 +29,12 @@ Repeatedly summing digits until one remains is exactly the "digital root" of a n
 **Time complexity:** O(1) with the digital-root formula, versus O(log num) per digit-sum pass (and a handful of passes) for the direct simulation.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+For `num = 99`, the zero guard falls through. The expression subtracts `1` to get `98`, takes the remainder `8` modulo `9`, and adds `1`. The method returns `9`, which also matches the digit sums `9 + 9 = 18` and `1 + 8 = 9`.
+
+## Common mistakes
+
+- Handle `0` before applying the positive-input formula.
+- Keep the subtraction inside the modulo operation and the addition outside it so positive multiples of `9` produce `9`.
