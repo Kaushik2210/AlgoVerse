@@ -48,9 +48,10 @@ count first
 scan: l appears twice, o twice, v once -> index 2
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Scan the **string** the second time so the order is preserved.
+- Return the first unique character's index. Return -1 once every character has a repeated count.
 
 ## Follow-ups
 
