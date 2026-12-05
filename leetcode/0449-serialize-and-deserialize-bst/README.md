@@ -34,3 +34,18 @@ Concretely, `deserialize` can recursively rebuild the tree from an index into th
 **Time complexity:** O(n) for serialize (single traversal); O(n) for deserialize using the bounded-recursion approach (each value processed once) — O(n^2) worst case for the naive repeated-insertion approach on a skewed tree, though O(n log n) average case.
 
 **Space complexity:** O(n) for the serialized string/value list, plus O(h) recursion stack for either direction.
+
+## Walkthrough
+
+Use the BST `[8,3,12,null,5]` in level order. Preorder visits 8, 3, 5, and 12, so serialization produces `"8,3,5,12"`.
+
+1. The builder consumes 8 as the root and 3 as its left child. For the left child of 3, the next value 5 exceeds the upper bound 3, so the cursor stays put.
+2. The right child of 3 accepts 5 because `3 < 5 < 8`. Subsequent recursive calls on this side leave 12 pending because it exceeds the upper bound 8.
+3. The root's right subtree accepts 12 with lower bound 8. The cursor reaches the end, leaving 12 with no children.
+
+The round trip returns the tree `[8,3,12,null,5]`.
+
+## Common mistakes
+
+- Advance the shared cursor only after the next value passes both bounds.
+- Carry the inherited lower bound into a left call and the inherited upper bound into a right call.
