@@ -53,7 +53,7 @@ digit 0   result = 2^10 * 2^0  = 1024
 
 It relies on `a^(10x + d) = (a^x)^10 * a^d`.
 
-## Pitfalls
+## Common mistakes
 
 - Reduce `a` modulo the modulus first, since it can be large.
 - In fixed-width languages, take the remainder after every multiplication.
