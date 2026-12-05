@@ -39,4 +39,20 @@ This greedy approach is optimal because pushing a colliding frequency down to th
 
 **Time complexity:** O(n + 26^2) — O(n) to count frequencies, and since each of the 26 buckets can decrement at most 26 times in the worst case, the inner while loop is bounded by a small constant overall.
 
-**Space complexity:** O(1) — a fixed 26-entry frequency array and a set bounded by 26 values.
+**Space complexity:** O(1) — a frequency counter and a set, each bounded by 26 entries.
+
+## Walkthrough
+
+Use `s = "aaaabbbbccccdd"`.
+
+1. Count the letters. The frequencies for `a`, `b`, `c`, and `d` are `[4, 4, 4, 2]` in first-appearance order.
+2. Keep `a` at 4. Delete one `b` to claim frequency 3.
+3. Delete two `c` characters to pass the occupied frequencies 4 and 3 and claim 2.
+4. Delete one `d` to move from 2 to the available frequency 1.
+
+The output is `1 + 2 + 1 = 4`.
+
+## Common mistakes
+
+- Keep lowering a colliding frequency while it is positive and occupied. Charge one deletion for each decrement.
+- Store only positive frequencies in the used set so several letters can be deleted entirely.
