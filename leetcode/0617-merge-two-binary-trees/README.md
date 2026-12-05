@@ -23,15 +23,13 @@ Output: [2,2]
 
 ## Approach
 
-This is a simultaneous DFS over both trees, walking them position by position and building a new tree as it goes.
+Use an explicit DFS stack of triples containing the two overlapping input nodes and their merged output node. If either root is missing, return the other root directly.
 
-At each pair of positions: if one of the two nodes is `None`, the merged subtree at this position is just whatever the other tree has there (including everything below it) — there's nothing to sum, and no need to recurse further into it, since the whole subtree can be reused directly. If neither is `None`, create a new node whose value is the sum of both, then recursively merge the left children into its left child and the right children into its right child.
+For each pair of corresponding children, attach the existing subtree directly when only one child exists. When both exist, create a child whose value is their sum, attach it to the output, and push the three nodes onto the stack. Only overlapping positions allocate new nodes. The traversal leaves both input trees intact.
 
-Because a new node is only created when both inputs are non-null, this naturally builds a brand-new tree without mutating either input (an alternative in-place approach could merge into `root1` directly by reusing its nodes, which saves allocations but destroys the original tree — worth keeping in mind if the inputs need to be preserved).
+**Time complexity:** O(m + 1), where m is the number of overlapping positions. Each overlapping position checks two child pairs, and attaching a shared subtree takes O(1).
 
-**Time complexity:** O(min(n1, n2)) — recursion only descends as far as both trees still have nodes; once one side hits `None`, that whole branch is copied in O(1) per remaining node without further comparison.
-
-**Space complexity:** O(min(h1, h2)) for the recursion stack, plus O(n) for the newly built merged tree.
+**Space complexity:** O(h) for the stack, where h is the height of the overlapping portion, plus O(m) for newly allocated output nodes.
 
 ## Walkthrough
 

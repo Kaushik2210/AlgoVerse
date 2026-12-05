@@ -17,6 +17,19 @@ class Solution:
             return root1
 
         merged = TreeNode(root1.val + root2.val)
-        merged.left = self.mergeTrees(root1.left, root2.left)
-        merged.right = self.mergeTrees(root1.right, root2.right)
+        stack = [(root1, root2, merged)]
+        while stack:
+            first, second, target = stack.pop()
+            for side in ("left", "right"):
+                child1 = getattr(first, side)
+                child2 = getattr(second, side)
+                if child1 is None:
+                    child = child2
+                elif child2 is None:
+                    child = child1
+                else:
+                    child = TreeNode(child1.val + child2.val)
+                    stack.append((child1, child2, child))
+                setattr(target, side, child)
+
         return merged
