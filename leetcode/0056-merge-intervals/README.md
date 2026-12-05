@@ -33,7 +33,7 @@ Because everything is sorted by start, once you've moved past an interval you'll
 
 **Time complexity:** O(n log n) — dominated by the sort; the single pass after that is O(n).
 
-**Space complexity:** O(n) for the output (or O(log n) extra if you don't count the output and just consider the sort's space).
+**Space complexity:** O(n) for the output and O(n) auxiliary space in Python for the copied interval slice. The Python solution also sorts the input and extends some of its interval objects in place.
 
 ## Walkthrough
 
@@ -46,9 +46,10 @@ start with [1,3]
 [15,18]  15 > 10  new interval
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Extend with `max(last_end, end)`. A nested interval such as `[2,3]` inside `[1,6]` must not shrink it.
+- Sort by start before the sweep. Otherwise an interval that begins earlier can arrive after the merged block it belongs to.
 
 ## Follow-ups
 
