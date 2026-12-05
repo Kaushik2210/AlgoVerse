@@ -28,3 +28,13 @@ Unlike 3Sum, there's no need to skip duplicate values here — the goal isn't co
 **Time complexity:** O(n^2) — O(n log n) sort plus an O(n) loop with an O(n) two-pointer scan inside.
 
 **Space complexity:** O(1) extra (ignoring sort space).
+
+## Walkthrough
+
+For `nums = [-5, -1, 2, 5, 8]` and `target = 10`, the first anchor is `-5`. Its two-pointer sums are `2, 5, 8`, all below the target, so the left pointer advances after each one. With anchor `-1`, the pair `(2, 8)` gives sum `9`. Moving left forward gives pair `(5, 8)` with sum `12`, so move right backward. The final anchor `2` gives `15`. The closest sum is `9`, one away from the target.
+
+## Common mistakes
+
+- Update the closest sum before moving a pointer. A candidate can be optimal even when it misses the target.
+- When the sum is too small, advance the left pointer. When it is too large, retreat the right one.
+- Return the sum itself. Its absolute difference from the target is used only for comparisons.
