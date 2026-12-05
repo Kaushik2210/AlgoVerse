@@ -49,7 +49,7 @@ At the very end, the string is valid only if the stack is completely empty — o
 )   pop gives [   expected ( -> false
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Check for an empty stack before popping: `")"` alone must return `false`.
 - End with `not stack`: `"(("` never mismatches but is still invalid.
