@@ -58,9 +58,9 @@ So a formula cell stores not a value but a **list of cell references it depends 
 
 Because the problem guarantees no circular references, the recursive `get` always terminates — there's no cycle-detection needed.
 
-**Time complexity:** O(1) for `set`. O(R) for `sum`, where R is the total number of cells the range tokens expand to (bounded by height * width, since ranges never exceed the sheet). `get` is O(d) where d is the total size of the dependency chain being walked — in the worst case a long chain of formulas each referencing many cells, but bounded by the sheet size since there's no cycling.
+**Time complexity:** Setting a raw value is O(1). Installing a formula takes O(R + V), where R counts its expanded cell references and V counts all calls in recursive evaluation. A get operation takes O(V). Repeated references can make V much larger than the number of distinct cells.
 
-**Space complexity:** O(height * width) for the sheet matrix, plus O(sum of formula sizes) for the stored dependency lists — at most one list per cell, each of size at most height * width.
+**Space complexity:** O(height × width + F + D), where F counts stored reference occurrences across all formulas and D is the maximum dependency depth during evaluation.
 
 ## Walkthrough
 
@@ -71,10 +71,12 @@ set B2 = 2
 get C3                    -> 6
 ```
 
-## Pitfalls
+## Common mistakes
 
 - `set` must delete any formula on that cell.
 - Repeated references count every time, so keep a list, not a set.
+
+> **Python implementation note.** The checked-in Python code expands repeated dependency references on every read. A 15-cell acyclic test with each formula referencing the preceding cell twice made 32,767 recursive evaluations.
 
 ## Follow-ups
 
