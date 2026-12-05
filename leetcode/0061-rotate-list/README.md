@@ -27,8 +27,20 @@ Rotating right by `k` is equivalent to: find the node that's `k` positions from 
 
 First handle the trivial cases: empty list, single node, or `k = 0` all mean no rotation happens. Otherwise, walk the list once to get its length `n`, and reduce `k` with `k %= n` since rotating by a multiple of `n` is a no-op (this also handles `k` being much larger than the list length, and if `k` becomes 0 after the mod, return early). Connect the tail to the head to make it circular temporarily — this makes the "wrap around" trivial.
 
-Now walk forward `n - k` steps from the head to land on what will become the new tail (the node just before the new head). The node after it is the new head. Break the circle there: set the new tail's `next` to null, and return the new head.
+Now walk forward `n - k - 1` links from the head to land on what will become the new tail (the node just before the new head). The node after it is the new head. Break the circle there: set the new tail's `next` to null, and return the new head.
 
 **Time complexity:** O(n) — one pass to find the length, another (at most) to find the new tail.
 
 **Space complexity:** O(1) — only pointer rewiring, no new nodes.
+
+## Walkthrough
+
+Rotate `[2, 4, 6, 8]` right by `k = 6`. The scan finds length 4 and tail 8, and `6 % 4` reduces the rotation to 2. Linking node 8 to node 2 temporarily makes a circle.
+
+The new tail belongs at position `length - k = 2` when counting nodes from 1. From node 2, advance one link to node 4. Save its successor, node 6, as the new head, then clear node 4's link. Traversal from the returned head gives `[6, 8, 2, 4]`.
+
+## Common mistakes
+
+- Reduce k modulo the length before creating a circle and return early when the remainder is zero.
+- Advance length minus k minus one links from the old head to reach the new tail.
+- Save the new head before clearing the new tail's next pointer.
