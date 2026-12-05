@@ -14,15 +14,20 @@ class Solution:
         if depth == 1:
             return TreeNode(val, left=root)
 
-        def dfs(node, current_depth):
-            if node is None:
-                return
+        if root is None:
+            return None
+
+        stack = [(root, 1)]
+        while stack:
+            node, current_depth = stack.pop()
             if current_depth == depth - 1:
                 node.left = TreeNode(val, left=node.left)
                 node.right = TreeNode(val, right=node.right)
-            else:
-                dfs(node.left, current_depth + 1)
-                dfs(node.right, current_depth + 1)
+                continue
 
-        dfs(root, 1)
+            if node.right is not None:
+                stack.append((node.right, current_depth + 1))
+            if node.left is not None:
+                stack.append((node.left, current_depth + 1))
+
         return root

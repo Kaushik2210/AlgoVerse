@@ -8,7 +8,7 @@ Given the root of a binary tree, and two integers `val` and `depth`, add a new r
 ```
 Input: root = [4,2,6,3,1,5], val = 1, depth = 2
 Output: [4,1,1,2,null,null,6,3,1,5]
-Explanation: at depth 2, nodes 2 and 6 each get a new pair of "1" children wrapped around their existing subtrees.
+Explanation: the root gets two new children at depth 2. The subtrees rooted at 2 and 6 attach to the new left and right children, respectively.
 ```
 
 **Example 2:**
@@ -19,21 +19,22 @@ Output: [4,2,null,1,1,3,null,null,1]
 
 **Constraints:**
 - The number of nodes in the tree is in the range `[1, 10^4]`
-- `1 <= Node.val <= 10^4`
-- `-100 <= val <= 100`
+- The tree depth is in the range `[1, 10^4]`
+- `-100 <= Node.val <= 100`
+- `-10^5 <= val <= 10^5`
 - `1 <= depth <= the depth of tree + 1`
 
 ## Approach
 
-This is a DFS that tracks the current depth, with the actual insertion happening one level above the target: to insert a row at `depth`, walk down to every node currently sitting at `depth - 1` and splice new nodes in between it and its existing children.
+This is an iterative DFS that tracks the current depth, with the actual insertion happening one level above the target: to insert a row at `depth`, walk down to every node currently sitting at `depth - 1` and splice new nodes in between it and its existing children.
 
 Special case: if `depth == 1`, there's no "level 0" node to attach a new row under — the entire tree just gets wrapped by a brand new root, with the original tree as its left child.
 
-Otherwise, DFS from the root tracking `current_depth`. When `current_depth == depth - 1`, that's the target level — for the current node, create a new node holding `val` whose left child is the current node's existing left subtree, and set that as the current node's new left child (and symmetrically for the right side, new node's right child is the old right subtree, becoming the current node's new right child). When `current_depth` is anything less than `depth - 1`, just recurse into both children with `current_depth + 1`, without touching anything yet.
+Otherwise, push the root and its depth onto a stack. At `depth - 1`, insert both new children and attach the original left subtree to the new left child's left and the original right subtree to the new right child's right. Stop descending that branch. At shallower levels, push the existing children with their depths incremented by one.
 
 **Time complexity:** O(n) — in the worst case (a `depth` reaching the tree's full height) every node is visited.
 
-**Space complexity:** O(h) for the recursion stack, where h is the tree's height.
+**Space complexity:** O(h) auxiliary space for the stack, where h is the tree height. The inserted row uses two new nodes per parent at `depth - 1`, or one new node when `depth == 1`.
 
 ## Walkthrough
 
