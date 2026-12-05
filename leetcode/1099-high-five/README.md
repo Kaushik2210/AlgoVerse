@@ -29,10 +29,19 @@ Output: [[1,100],[7,100]]
 
 ## Approach
 
-Rather than collecting every score per student and sorting the whole list just to grab the top 5, keep a min-heap of size at most 5 per student. Push every incoming score onto its student's heap, and whenever the heap grows past 5 entries, pop the smallest — this way the heap always holds exactly the five highest scores seen so far for that student (the "worst" of the current top five is the first thing evicted when a better score needs room).
+Rather than collecting every score per student and sorting the whole list just to grab the top 5, keep a min-heap of size at most 5 per student. Push every incoming score onto its student's heap, and whenever the heap grows past 5 entries, pop the smallest — this way the heap holds up to five of the highest scores seen so far for that student, keeping all scores until there are five (the "worst" of the current top five is the first thing evicted when a better score needs room).
 
 After processing every item, each student's heap holds exactly their top five scores. Sum each heap and divide by 5 (integer division, matching the required rounding). Since answers must be sorted by student id, iterate over the student ids in sorted order when building the result.
 
 **Time complexity:** O(n log 5) = O(n) for processing all items (each heap push/pop is O(log 5), a constant), plus O(k log k) to sort the k distinct student ids for output order.
 
 **Space complexity:** O(k) heaps of size at most 5 each, where k is the number of distinct students — O(k) overall.
+
+## Walkthrough
+
+Process `items = [[8, 72], [2, 50], [8, 99], [2, 80], [8, 40], [2, 80], [8, 86], [2, 91], [8, 90], [2, 93], [8, 83]]`. Student `8` has five scores before `83` arrives. Adding `83` grows that heap to six, so `40` is removed. The five retained scores total `430`, giving `430 // 5 = 86`. Student `2` keeps all five scores, including both `80` entries, for `394 // 5 = 78`. The output in student ID order is `[[2, 78], [8, 86]]`.
+
+## Common mistakes
+
+- Keep one heap per student and retain repeated scores as separate entries.
+- Use integer division by five and emit rows in ascending student ID order.
