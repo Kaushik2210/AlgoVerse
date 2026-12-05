@@ -37,3 +37,13 @@ That single comparison handles all six subtractive pairs (IV, IX, XL, XC, CD, CM
 **Time complexity:** O(n) — one pass over the string, comparing each symbol to its neighbor.
 
 **Space complexity:** O(1) — the symbol-to-value map has a fixed, constant size.
+
+## Walkthrough
+
+Read `"CDXLIX"` from left to right. Each symbol contributes its value with a minus sign when the next symbol is larger. The contributions are `-100, +500, -10, +50, -1, +10`. The three subtractive pairs contribute `400`, `40`, and `9`, so the total is `449`.
+
+## Common mistakes
+
+- Look only at the immediate successor. The rule concerns a pair of neighbors.
+- Add equal adjacent symbols. In `"III"`, each `I` contributes `1`.
+- Always add the final symbol because it has no successor.
