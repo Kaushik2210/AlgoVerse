@@ -35,3 +35,16 @@ Push the root onto a stack. Then repeatedly pop a node, record its value, and pu
 **Time complexity:** O(n) — every node is visited and pushed/popped exactly once.
 
 **Space complexity:** O(n) — the stack holds up to O(h) nodes at a time in the worst case for a balanced tree, but can hold up to O(n) for a completely skewed tree; the output list itself is also O(n).
+
+## Walkthrough
+
+Use the level-order tree `[7, 3, 9, null, 5, 8]`. The method pops `7` and records it. It pushes `9` followed by `3`, making `3` the next node to pop.
+
+After recording `3`, the method pushes its right child `5`. That node is popped before the pending `9`. Popping `9` pushes its left child `8` onto the stack, and the final pop records `8`.
+
+The method returns `[7, 3, 5, 9, 8]`.
+
+## Common mistakes
+
+- Record each node as soon as it is popped so it appears before its descendants.
+- Push the right child first so the left subtree is processed before the right subtree.
