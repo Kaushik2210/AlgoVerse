@@ -37,3 +37,13 @@ At the end, `length` is the answer.
 **Time complexity:** O(n) — one pass through the array.
 
 **Space complexity:** O(1) — only a couple of scalar variables tracked.
+
+## Walkthrough
+
+Use `nums = [2, 4, 6, 6, 3, 5]`. The length starts at 1. The first `+2` sets `prev_diff` to `1` and grows the length to 2. The next `+2` and the `0` leave both variables unchanged. The `-3` sets `prev_diff` to `-1` and grows the length to 3. The final `+2` grows it to 4, which the method returns. One subsequence of that length is `[2, 6, 3, 5]`.
+
+## Common mistakes
+
+- Initialize the length to 1 for nonempty input so the starting element counts.
+- Leave the previous sign unchanged across a zero difference.
+- Extend the length only for the first nonzero difference or a later sign change.
