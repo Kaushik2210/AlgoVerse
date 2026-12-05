@@ -51,9 +51,10 @@ A         cancels a   stack empty
 c, C      cancel      result ""
 ```
 
-## Pitfalls
+## Common mistakes
 
 - The pair must be the same letter in **different** cases. `"aa"` stays.
+- Recheck the new stack top against the next input character after a deletion. Removing a bad pair can expose another pair.
 
 ## Follow-ups
 
