@@ -31,18 +31,35 @@ Explanation: The subsequence [6,1,5] gives 6 - 1 + 5 = 10.
 
 ## Approach
 
-Track two running quantities as we scan left to right, each representing the best alternating sum achievable so far under a constraint on what kind of term would come *next*:
-- `even`: the best alternating sum so far, assuming the *next* chosen element (if any) would be added (i.e., we're currently at an "even" position in the subsequence, 0-indexed — including the state of having chosen nothing yet).
-- `odd`: the best alternating sum so far, assuming the *next* chosen element (if any) would be subtracted.
+Track two running values based on the sign of the last chosen term. The names refer to the zero-based index of that term in the subsequence.
 
-For each new number `x`, both states get a chance to improve, computed from the *old* `even`/`odd` values (not chained onto each other):
-- `new_even = max(even, odd + x)` — either skip `x` and stay in the same state, or we were in the "next is added" state (`odd`, meaning our previous pick was a subtraction) and now add `x`, advancing us back to the "next is subtracted" state.
-- `new_odd = max(odd, even - x)` — either skip `x`, or we were in the "next is subtracted" state (`even`) and now subtract `x`.
+- `even` tracks the best sum ending with an added term, with a baseline of zero.
+- `odd` tracks the best sum ending with a subtracted term, with a baseline of zero that allows a new subsequence to start.
 
-Both `even` and `odd` start at 0. Starting in the `even` state with value 0 represents having picked nothing yet and being free to add the very next element for free (0 + x0), which correctly captures that the first chosen element is always added.
+For each number `x`, compute both transitions from the previous state values.
 
-At the end, `even` holds the answer, since the empty subsequence (sum 0) is a valid baseline and any subsequence that ends after an "add" step also lands in the `even`-tracked state (the state that permits stopping cleanly, since a subsequence can be of any length and doesn't need to end on a subtracted term).
+- `new_even = max(even, odd + x)` keeps the existing sum or adds `x` after a subtraction. The zero baseline in `odd` also lets `x` start a subsequence.
+- `new_odd = max(odd, even - x)` keeps the existing sum or subtracts `x` after an addition.
+
+Return `even`. All input values are positive, so dropping a final subtracted term from any subsequence improves its sum.
 
 **Time complexity:** O(n) — one pass, constant work per element.
 
 **Space complexity:** O(1) extra space — just the two running values.
+
+## Walkthrough
+
+```text
+Input: nums = [7, 3, 8, 2, 6]
+Output: 16
+```
+
+1. Start with `(even, odd) = (0, 0)`. Reading `7` gives `(7, 0)`. Reading `3` gives `(7, 4)` because `7 - 3 = 4`.
+2. Reading `8` gives `(12, 4)` because `4 + 8 = 12`. Reading `2` gives `(12, 10)` because `12 - 2 = 10`.
+3. Reading `6` gives `(16, 10)` because `10 + 6 = 16`. Return `even`. The subsequence `[7, 3, 8, 2, 6]` attains that sum.
+
+## Common mistakes
+
+- Keep the input order and assign signs according to the positions in the selected subsequence.
+- Include the old value of each state in its maximum so the current number can be skipped.
+- Compute both transitions using the state values from before the current number.
