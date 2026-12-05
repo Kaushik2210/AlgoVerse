@@ -52,7 +52,7 @@ sort     2,4        1,3
 merge    1,2,3,4
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Cut the list at the middle, or the recursion never shrinks.
 - With two nodes, `slow` must land on the second one.
