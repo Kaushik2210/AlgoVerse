@@ -48,10 +48,11 @@ left  right  heights  area  move
 ...                          best stays 49
 ```
 
-## Pitfalls
+## Common mistakes
 
-- Area uses the **shorter** line. Using the taller one overstates every pair.
-- Moving the taller pointer can skip the optimal pair, because the width shrinks while the limit cannot rise.
+- Compute the area using the lower of the two heights. The higher line cannot raise the water level by itself.
+- Move the pointer at the shorter line. Holding it fixed while shrinking the width cannot improve that pair's area.
+- Track the best area across the whole scan. Later pairs can lose more in width than they gain in height.
 
 ## Follow-ups
 
