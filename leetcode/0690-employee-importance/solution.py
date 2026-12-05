@@ -14,11 +14,10 @@ class Solution:
     def getImportance(self, employees: List['Employee'], id: int) -> int:
         by_id = {employee.id: employee for employee in employees}
 
-        def dfs(employee_id: int) -> int:
-            employee = by_id[employee_id]
-            total = employee.importance
-            for sub_id in employee.subordinates:
-                total += dfs(sub_id)
-            return total
-
-        return dfs(id)
+        total = 0
+        stack = [id]
+        while stack:
+            employee = by_id[stack.pop()]
+            total += employee.importance
+            stack.extend(employee.subordinates)
+        return total

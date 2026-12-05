@@ -29,11 +29,11 @@ Output: -3
 
 The employee list is really an adjacency list in disguise: each employee's `subordinates` field points to the neighbors reachable from them. The problem is asking for "the sum of all node values reachable from the given start node," which is a plain graph/tree traversal.
 
-First build a map from `id` to the employee object so any employee can be looked up in O(1) instead of scanning the list every time. Then run DFS (or BFS) starting from the given id: add the current employee's importance to a running total, and recurse into each of their subordinates, doing the same for each one. Since the problem guarantees no cycles and each employee has at most one leader, this is really a tree (or forest) rooted at the queried id, so there's no need to track visited nodes — just walk down until every branch bottoms out at a leaf with no subordinates.
+Build a map from employee ID to employee record for O(1) average lookup. In Python, initialize a stack with the queried ID. Pop an ID, add that employee's importance, and push their direct reports. Each employee has at most one direct leader and the reporting graph is acyclic, so each reachable employee is visited once. Java and C++ use recursive DFS with the same ID lookup.
 
-**Time complexity:** O(n) — building the id-to-employee map is O(n), and the traversal visits each employee under the queried root exactly once.
+**Time complexity:** O(n) for n employee records. Building the map takes O(n), and the traversal visits each reachable employee once.
 
-**Space complexity:** O(n) for the map plus O(h) for the recursion stack, where h is the depth of the reporting tree. A chain near the input limit can exceed Python's default recursion limit. An iterative traversal avoids that depth limit.
+**Space complexity:** O(n) for the map and up to O(n) for Python's stack of pending reports, which can grow when one employee has many direct reports. Java and C++ use an additional O(h) call stack for reporting depth h.
 
 ## Walkthrough
 
@@ -47,4 +47,3 @@ Each record lists an employee ID, importance, and direct reports. Use `[[42, 6, 
 
 - Look up employee IDs in the map. IDs such as `42` and `99` are independent of input positions.
 - Include the queried employee's own importance and carry negative contributions through the sum.
-- Use an explicit stack or queue to handle a reporting chain that exceeds Python's recursion limit.
