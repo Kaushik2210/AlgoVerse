@@ -32,3 +32,17 @@ This is effectively checking trie-reachability from the root without actually bu
 **Time complexity:** O(sum of L^2) where L is a word's length — building each prefix string and hashing it costs O(L) per prefix, and there are L prefixes per word. Could be brought down to O(sum of L) with a trie, but isn't necessary here.
 
 **Space complexity:** O(sum of L) for the hash set of all words.
+
+## Walkthrough
+
+Use `words = ["spin", "spar", "sp", "spa", "span", "s"]`.
+
+1. Reject `spin` because the prefix `spi` is missing.
+2. Accept `spar` after finding `s`, `sp`, `spa`, and `spar` in the set. It becomes the best candidate with length 4.
+3. The prefixes of `span` are `s`, `sp`, `spa`, and `span`. All are present. The two length-4 candidates first differ at their last letter, where `n` comes before `r`. Return `"span"`.
+
+## Common mistakes
+
+- Check every prefix length. `spin` has the first two prefixes and still fails at length 3.
+- Build the complete membership set before scanning candidates. A required prefix can appear later in the input.
+- Compare lexicographic order only when a candidate ties the current best length.
