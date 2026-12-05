@@ -33,4 +33,19 @@ If the node's value is already within range, keep the node, but its children mig
 
 **Time complexity:** O(n) worst case — every node is visited once, though out-of-range subtrees can be pruned without recursing into both children.
 
-**Space complexity:** O(h) for the recursion stack.
+**Space complexity:** O(h) for the recursion stack. A skewed tree can exceed Python's default recursion limit. An explicit stack or iterative traversal handles that depth.
+
+## Walkthrough
+
+Trim the level-order tree `[10, 4, 14, 2, 7, 12, 17, null, null, 6, 8]` to `[6, 12]`.
+
+1. Keep root `10` and trim both of its subtrees.
+2. Node `4` is below the lower bound. Skip its left subtree rooted at `2` and continue with `7`. Keep `7` and its children `6` and `8`, then attach `7` as the left child of `10`.
+3. Node `14` is above the upper bound. Skip its right subtree rooted at `17` and attach `12` as the right child of `10`.
+4. The trimmed tree in level order is `[10, 7, 12, 6, 8]`.
+
+## Common mistakes
+
+- Retain values equal to either bound. Both `6` and `12` survive this example.
+- Below `low`, search the right subtree for a replacement. Above `high`, search the left subtree.
+- Capture the returned root at the call site and assign the returned child roots inside the recursion.
