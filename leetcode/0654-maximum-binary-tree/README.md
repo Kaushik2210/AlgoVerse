@@ -24,13 +24,15 @@ Output: [3,null,2,null,1]
 
 ## Approach
 
-The construction rule is already a direct recursive definition — find the maximum in the current range, make it the root, then recurse on the sub-ranges to its left and right for the two subtrees. So the implementation is exactly that, done over index ranges into the original array rather than slicing new arrays each time (slicing works but costs extra copying; using `lo`/`hi` bounds avoids it).
+Python scans the array from left to right and keeps a stack of nodes with decreasing values. The stack represents the rightmost path in the tree built so far.
 
-`build(lo, hi)`: if `lo > hi`, the range is empty, return `None`. Otherwise scan `nums[lo..hi]` for the index of the maximum value, create a node with that value, then recursively build the left subtree from `(lo, max_idx - 1)` and the right subtree from `(max_idx + 1, hi)`.
+For each new node, pop all smaller nodes from the stack. The last popped node roots the entire displaced subtree, so attach it as the new node's left child. If a larger node remains at the top, attach the new node as its right child. Push the new node. After the scan, the bottom of the stack holds the root.
 
-**Time complexity:** O(n^2) in the worst case — a strictly increasing or decreasing array makes every recursive call scan a range that's only one shorter than the last, giving the same skewed-recursion pattern as an unbalanced binary search tree build.
+**Python time complexity:** O(n), because each node is pushed once and popped at most once.
 
-**Space complexity:** O(n) for the recursion stack in the worst (skewed) case, plus O(n) for the output tree itself.
+**Python space complexity:** O(n) in the worst case for the stack, plus O(n) for the result tree.
+
+Java and C++ recursively scan each index range for its maximum and then build the two subtrees. A sorted array gives those variants O(n²) time and O(n) call-stack space.
 
 ## Walkthrough
 
@@ -44,11 +46,5 @@ right       root 5 with left child 0
 
 ## Common mistakes
 
-- A sorted input produces a chain and O(n^2) time.
-- Restrict each recursive call to the segment on its side of the maximum. The selected maximum cannot be included in either child segment.
-
-> **Python implementation note.** A sorted array of 1,000 values can exceed the checked-in Python solution's call-stack limit when the limit is 1,000. An iterative monotonic stack avoids that depth limit.
-
-## Follow-ups
-
-- *O(n):* keep a decreasing stack. Smaller values popped become the new node's left child, and the new node becomes the right child of whatever remains.
+- Attach the last popped node as the left child. Its subtree already contains the nodes popped before it.
+- Take the root from the bottom of the stack.

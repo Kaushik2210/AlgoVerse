@@ -11,18 +11,12 @@ class TreeNode:
 
 class Solution:
     def constructMaximumBinaryTree(self, nums: List[int]) -> Optional[TreeNode]:
-        def build(lo, hi):
-            if lo > hi:
-                return None
-
-            max_idx = lo
-            for i in range(lo + 1, hi + 1):
-                if nums[i] > nums[max_idx]:
-                    max_idx = i
-
-            node = TreeNode(nums[max_idx])
-            node.left = build(lo, max_idx - 1)
-            node.right = build(max_idx + 1, hi)
-            return node
-
-        return build(0, len(nums) - 1)
+        stack = []
+        for value in nums:
+            node = TreeNode(value)
+            while stack and stack[-1].val < value:
+                node.left = stack.pop()
+            if stack:
+                stack[-1].right = node
+            stack.append(node)
+        return stack[0] if stack else None
