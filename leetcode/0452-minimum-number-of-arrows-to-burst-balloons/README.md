@@ -33,3 +33,14 @@ Walk through the sorted balloons keeping track of the current arrow's position, 
 **Time complexity:** O(n log n) for the sort; the single pass afterward is O(n).
 
 **Space complexity:** O(1) extra (ignoring the space used by the sort itself, or O(log n) to O(n) depending on the sort implementation).
+
+## Walkthrough
+
+Use `points = [[6,9],[0,3],[2,5],[3,6]]`. Sorting by right endpoint yields `[[0,3],[2,5],[3,6],[6,9]]`.
+
+The first arrow goes at 3. The next two intervals both contain 3, including `[3,6]`, whose left endpoint equals the arrow position. For `[6,9]`, the start 6 exceeds 3, so the code adds an arrow at 9. The result is `2` arrows.
+
+## Common mistakes
+
+- Sort by right endpoint so the first interval in each group sets the arrow position.
+- Use the strict comparison `start > arrow_pos`. A balloon that starts exactly at the arrow position still bursts.
