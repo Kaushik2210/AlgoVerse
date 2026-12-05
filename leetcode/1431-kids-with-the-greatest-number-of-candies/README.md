@@ -35,3 +35,16 @@ The only thing that matters is the current maximum, computed once up front — i
 **Time complexity:** O(n) — one pass to find the max, one pass to build the answer.
 
 **Space complexity:** O(n) for the output array (O(1) extra beyond that).
+
+## Walkthrough
+
+1. Use `candies = [6, 2, 8, 4]` and `extraCandies = 2`.
+2. Find the original maximum of `8`.
+3. Give each kid the extra candies in a separate trial. The hypothetical totals in input order are `[8, 4, 10, 6]`.
+4. The first kid ties the maximum and the third exceeds it. The output is `[true, false, true, false]`.
+
+## Common mistakes
+
+- Use `>=` so a kid who ties the original maximum qualifies.
+- Compute the maximum from the original counts and reuse it for every trial.
+- Append one decision per kid in the original order.
