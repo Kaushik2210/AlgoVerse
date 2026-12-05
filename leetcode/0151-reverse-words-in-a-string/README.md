@@ -47,9 +47,10 @@ split()    ["hello", "world"]
 result     "world hello"
 ```
 
-## Pitfalls
+## Common mistakes
 
 - `split(" ")` keeps empty strings; `split()` with no argument does not.
+- Reverse whole words. Reversing characters inside each word changes the tokens.
 
 ## Follow-ups
 
