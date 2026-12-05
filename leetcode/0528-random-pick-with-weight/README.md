@@ -23,3 +23,15 @@ Finding which segment a random `target` falls into is exactly the "first index w
 **Time complexity:** O(n) to build the prefix sums once at construction. O(log n) per `pickIndex()` call.
 
 **Space complexity:** O(n) for the prefix sum array.
+
+## Walkthrough
+
+Use `w = [2,4,1]`. Construction builds `prefix = [2,6,7]`, so the draw can be any integer from 1 through 7.
+
+For a draw of 6, the search starts with `lo = 0` and `hi = 2`. Index 1 has prefix sum 6, so equality moves `hi` to 1. Index 0 has prefix sum 2, so `lo` moves to 1. The returned index is `1`. A draw of 7 moves `lo` straight to 2 and returns `2`. Across all draws, indices 0, 1, and 2 receive two, four, and one possible draws respectively.
+
+## Common mistakes
+
+- Keep the random draw one-based and include the total weight as a possible draw.
+- On equality, keep the midpoint in the search range by setting `hi = mid`.
+- Stub the draw in tests to verify both sides of a prefix boundary deterministically.
