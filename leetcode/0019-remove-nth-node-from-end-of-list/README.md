@@ -48,7 +48,7 @@ move both until fast is None   slow = 3
 slow.next = slow.next.next     1,2,3,5
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Start both pointers at the dummy. Removing the head (`n` equals the length) then needs no special case.
 - The gap is `n + 1`, so that `slow` stops **before** the node to delete.
