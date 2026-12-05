@@ -49,10 +49,11 @@ take 0 from [2], 2 from [1,3]   3 > 2  -> take more from [2]
 take 1 from [2], 1 from [1,3]   valid  -> median = max(2, 1) = 2
 ```
 
-## Pitfalls
+## Common mistakes
 
-- Binary search the **shorter** array, so the other cut never goes out of range.
-- Use infinities for cuts at either end.
+- Search the shorter array so the complementary cut stays within the longer one, including when one array is empty.
+- Treat a missing left element as negative infinity and a missing right element as positive infinity. This covers cuts at either end.
+- For an even total, average the larger left boundary and smaller right boundary once both cross-partition comparisons pass.
 
 ## Follow-ups
 
