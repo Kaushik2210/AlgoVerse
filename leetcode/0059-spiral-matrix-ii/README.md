@@ -30,3 +30,22 @@ Since it's an `n x n` square (not a general rectangle), there's no need to guard
 **Time complexity:** O(n^2) — every cell is visited and written exactly once.
 
 **Space complexity:** O(n^2) for the output matrix (O(1) extra beyond that).
+
+## Walkthrough
+
+Set `n = 4`. The first top pass writes 1 through 4, then the right pass writes 5 through 7 under the top-right corner. The bottom pass writes 8 through 10 right to left, and the left pass writes 11 and 12 from bottom to top. The remaining boundaries are rows 1 through 2 and columns 1 through 2.
+
+On the inner layer, the top pass writes 13 and 14, the right pass writes 15, and the bottom pass writes 16. The left pass has no rows remaining. The method returns this matrix.
+
+```text
+[[ 1,  2,  3,  4],
+ [12, 13, 14,  5],
+ [11, 16, 15,  6],
+ [10,  9,  8,  7]]
+```
+
+## Common mistakes
+
+- Shrink the corresponding boundary after each side so adjacent passes do not write the same corner twice.
+- Keep the counter across layer transitions so the inner layer starts at 13 in this example.
+- Use descending ranges for the bottom and left passes.
