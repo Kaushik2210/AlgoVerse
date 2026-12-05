@@ -21,23 +21,19 @@ Output: 5
 
 ## Approach
 
-The obvious-looking recursive formula — `1 + min(depth(left), depth(right))` — has a trap: a leaf is a node with *no children*, not just any node that's missing one child. If a node has only a right child and no left child, the "shortest path" can't dead-end at the missing left child (that's not a leaf, it's just absent), so the min-depth calculation has to skip past a one-sided node rather than treating its missing side as depth 0.
+The Python solution uses breadth-first search. Start with the root at depth 1 and enqueue each existing child at its parent's depth plus one. The queue visits nodes in increasing depth order, so the first node with no children gives the minimum depth. An empty tree returns 0.
 
-So the recursion needs a special case: if a node has only one child, the minimum depth through that node is `1 + depth(the existing child)`, not `1 + min(0, depth(child))` — take the max of the depths when one side is null (equivalently, just recurse into whichever side exists). Only when both children are null (a true leaf) does depth become 1. When both children exist, take `1 + min(left, right)` as expected.
+**Time complexity:** O(n) in the worst case, where n is the number of nodes.
 
-A breadth-first search is arguably more natural for a *minimum* depth question: BFS explores level by level, so the very first leaf node encountered (a node with no children) sits at the minimum possible depth, and the search can stop immediately without visiting the rest of the tree. This is the DFS version below since it stays close to the tree's own recursive shape and doesn't need an explicit queue, but it's worth noting BFS can short-circuit earlier on a lopsided tree.
-
-**Time complexity:** O(n) — in the worst case (e.g. a tree that's really just a long chain to one leaf) every node is visited once.
-
-**Space complexity:** O(h) for the recursion stack, where h is the tree's height — O(n) worst case for a completely skewed tree, O(log n) for a balanced one.
+**Space complexity:** O(w) for the queue, where w is the maximum number of nodes on any level. This is O(n) in the worst case.
 
 ## Walkthrough
 
-Use the level-order tree `[8, 4, 12, null, 6]`. Node `4` has only the right child `6`. Since `6` is a leaf, its recursive call returns `1`, and the call at `4` returns `2`.
+Use the level-order tree `[8, 4, 12, null, 6]`. Start with node 8 at depth 1. Its children, 4 and 12, enter the queue at depth 2.
 
-Node `12` is a leaf and returns `1`. The root has two children, so its call returns `1 + min(2, 1) = 2`. The shortest path is `8 -> 12`.
+Visiting 4 enqueues its only child, 6, at depth 3. The next node in the queue is 12, a leaf at depth 2. The method returns 2 for the path `8 -> 12`.
 
 ## Common mistakes
 
-- Follow the existing child of a one-child node so a missing link cannot end a path.
-- Return `1` for a leaf to count the node itself in the depth.
+- Check that both children are absent before treating a node as a leaf.
+- Start the root at depth 1 because depth counts nodes along the path.

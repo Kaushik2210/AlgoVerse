@@ -1,3 +1,4 @@
+from collections import deque
 from typing import Optional
 
 
@@ -14,12 +15,13 @@ class Solution:
         if root is None:
             return 0
 
-        if root.left is None and root.right is None:
-            return 1
+        queue = deque([(root, 1)])
+        while True:  # Every non-leaf enqueues at least one child.
+            node, depth = queue.popleft()
+            if node.left is None and node.right is None:
+                return depth
 
-        if root.left is None:
-            return 1 + self.minDepth(root.right)
-        if root.right is None:
-            return 1 + self.minDepth(root.left)
-
-        return 1 + min(self.minDepth(root.left), self.minDepth(root.right))
+            if node.left is not None:
+                queue.append((node.left, depth + 1))
+            if node.right is not None:
+                queue.append((node.right, depth + 1))
