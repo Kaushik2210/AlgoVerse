@@ -11,22 +11,24 @@ class TreeNode:
 
 class Solution:
     def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:
-        inorder_index = {val: i for i, val in enumerate(inorder)}
-        self.pre_pos = 0
+        if not preorder:
+            return None
 
-        def build(left: int, right: int) -> Optional[TreeNode]:
-            if left > right:
-                return None
+        root = TreeNode(preorder[0])
+        stack = [root]
+        inorder_pos = 0
 
-            root_val = preorder[self.pre_pos]
-            self.pre_pos += 1
-            root = TreeNode(root_val)
+        for preorder_pos in range(1, len(preorder)):
+            child = TreeNode(preorder[preorder_pos])
+            parent = stack[-1]
+            if parent.val != inorder[inorder_pos]:
+                parent.left = child
+            else:
+                # Pop nodes whose left subtrees are complete.
+                while stack and stack[-1].val == inorder[inorder_pos]:
+                    parent = stack.pop()
+                    inorder_pos += 1
+                parent.right = child
+            stack.append(child)
 
-            mid = inorder_index[root_val]
-            # everything left of mid in inorder is the left subtree, everything right is the right subtree
-            root.left = build(left, mid - 1)
-            root.right = build(mid + 1, right)
-
-            return root
-
-        return build(0, len(inorder) - 1)
+        return root

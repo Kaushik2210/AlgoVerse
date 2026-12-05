@@ -23,15 +23,15 @@ Output: [-1]
 
 ## Approach
 
-The key fact that makes this solvable is what each traversal order tells you. Preorder visits root, then left subtree, then right subtree — so the very first element of any preorder slice is always the root of that subtree. Inorder visits left subtree, then root, then right subtree — so once you know which value is the root, its position in the inorder slice splits everything to its left (the whole left subtree) from everything to its right (the whole right subtree).
+Preorder visits the root before its children. Inorder visits each node after its left subtree and before its right subtree.
 
-So: the first value in `preorder` is the overall root. Look that value up in `inorder` to find its index — everything before that index in `inorder` belongs to the left subtree, everything after belongs to the right subtree, and their sizes tell you exactly how many elements of `preorder` (after the root) belong to each side too. Recurse: build the left subtree from the corresponding preorder/inorder slices, then the right subtree from theirs, and attach them to the root.
+Python creates the root from the first preorder value. It keeps a stack of nodes still awaiting their inorder visit and a cursor at the next inorder value. If the stack's top does not match that value, the next preorder node is the top node's left child. On a match, pop and advance the inorder cursor for every consecutive match. The next preorder node is the right child of the last node popped. Push each new node so it can be matched on a later iteration.
 
-To avoid the overhead of literally slicing arrays at every call, use index ranges into the original arrays instead, plus a hash map from value to its index in `inorder` for O(1) lookups (instead of scanning to find the root each time). Also keep a single pointer that always points to the next unused element of `preorder` — since preorder is consumed strictly left to right no matter how the recursion branches, one shared pointer advances correctly across the whole build.
+Java and C++ use a recursive construction with a map of inorder indices. Each root's index splits its inorder range into the left and right subtrees, as shown in the walkthrough.
 
-**Time complexity:** O(n) — each node is created once, and the hash map turns each root lookup in `inorder` into O(1).
+**Time complexity:** O(n). Python pushes each node once and pops it at most once. Java and C++ use the index map for root lookups.
 
-**Space complexity:** O(n) — O(n) for the hash map, plus O(h) recursion depth (worst case O(n) for a skewed tree).
+**Auxiliary space:** O(h) for Python's stack, where h is the tree height, excluding the output tree. Java and C++ use O(n) for the index map plus O(h) for recursive calls.
 
 ## Walkthrough
 
@@ -46,9 +46,7 @@ next 20    left: 15         right: 7
 ## Common mistakes
 
 - Build the left subtree first, since preorder lists it first.
-- Values must be unique for the index map to work.
-
-> **Python implementation note.** The checked-in Python recursion exceeds a limit of 1,000 frames on ascending preorder and inorder lists with 1,500 unique values. An iterative reconstruction avoids this call-stack limit.
+- Unique values let Python match each stack entry to its inorder position and let Java and C++ map each value to one index.
 
 ## Follow-ups
 
