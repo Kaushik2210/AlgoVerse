@@ -12,31 +12,33 @@ class TreeNode:
 class Codec:
     def serialize(self, root: Optional[TreeNode]) -> str:
         tokens = []
-
-        def dfs(node: Optional[TreeNode]) -> None:
+        stack = [root]
+        while stack:
+            node = stack.pop()
             if node is None:
                 tokens.append('#')
-                return
-            tokens.append(str(node.val))
-            dfs(node.left)
-            dfs(node.right)
-
-        dfs(root)
+            else:
+                tokens.append(str(node.val))
+                stack.extend((node.right, node.left))
         return ','.join(tokens)
 
     def deserialize(self, data: str) -> Optional[TreeNode]:
         tokens = iter(data.split(','))
+        value = next(tokens)
+        if value == '#':
+            return None
 
-        def dfs() -> Optional[TreeNode]:
-            val = next(tokens)
-            if val == '#':
-                return None
-            node = TreeNode(int(val))
-            node.left = dfs()
-            node.right = dfs()
-            return node
-
-        return dfs()
+        root = TreeNode(int(value))
+        # Push the right slot first so the left subtree consumes its tokens first.
+        stack = [(root, 'right'), (root, 'left')]
+        while stack:
+            parent, side = stack.pop()
+            value = next(tokens)
+            if value != '#':
+                child = TreeNode(int(value))
+                setattr(parent, side, child)
+                stack.extend(((child, 'right'), (child, 'left')))
+        return root
 
 
 # Your Codec object will be instantiated and called as such:
