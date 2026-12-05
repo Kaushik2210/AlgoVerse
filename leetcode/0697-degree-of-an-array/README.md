@@ -32,3 +32,13 @@ Verified against `[1,2,2,3,1]` -> 2 (degree 2, shortest span is the [2,2] pair) 
 **Time complexity:** O(n) — one pass to build the maps, one pass over distinct values to find the answer.
 
 **Space complexity:** O(n) for the three maps, bounded by the number of distinct values.
+
+## Walkthrough
+
+For `nums = [2, 1, 2, 3, 1, 1, 2]`, both `1` and `2` appear three times, so the degree is `3`. The occurrences of `2` span indices `0..6`, length `7`. The occurrences of `1` span `1..5`, length `5`. Keeping every occurrence of either value preserves the degree, and the shorter span wins. Return `5`.
+
+## Common mistakes
+
+- Preserve the first occurrence and update only the last occurrence as repeats arrive.
+- Compare spans for every value tied for the degree.
+- Include both endpoints when counting the subarray length.
