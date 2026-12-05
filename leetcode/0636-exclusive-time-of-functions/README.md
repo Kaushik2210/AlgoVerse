@@ -45,3 +45,13 @@ Since only the function on top of the stack ever accumulates time on any given s
 **Time complexity:** O(m) where m is the number of log entries — each is processed once.
 
 **Space complexity:** O(n) for the stack (bounded by recursion depth) and O(n) for the result array.
+
+## Walkthrough
+
+Use `n = 2` with logs `["0:start:1", "1:start:3", "1:end:4", "0:end:7"]`. Function `0` first gets ticks `1` and `2`. Function `1` gets ticks `3` and `4`, then execution returns to `0` at tick `5`. The outer call also gets ticks `5`, `6`, and `7`. The exclusive totals are `[5, 2]`.
+
+## Common mistakes
+
+- Count the end tick in the ending call's time. This is the reason for adding one at an end event.
+- Resume the caller at the tick after the nested call ends.
+- Credit elapsed time to the top frame. The caller is paused during a nested call.
