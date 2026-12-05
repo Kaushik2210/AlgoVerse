@@ -47,7 +47,7 @@ place 6, then 5, then 3     [1,2,3,3,5,6]
 place 2 from nums2          [1,2,2,3,5,6]
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Filling from the front overwrites unread values.
 - Loop on `j`: leftovers in `nums1` are already in place.
