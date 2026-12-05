@@ -45,7 +45,7 @@ reverse second   1,2,3     5,4
 weave            1,5,2,4,3
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Cut the list with `slow.next = None`. Leaving the link creates a cycle during the weave.
 - The first half is the longer one for odd lengths, so loop while `second` exists.
