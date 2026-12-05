@@ -11,15 +11,16 @@ class TreeNode:
 
 class Solution:
     def convertBST(self, root: Optional[TreeNode]) -> Optional[TreeNode]:
-        self.running_sum = 0
+        running_sum = 0
+        stack = []
+        node = root
+        while stack or node is not None:
+            while node is not None:
+                stack.append(node)
+                node = node.right
 
-        def reverse_inorder(node: Optional[TreeNode]) -> None:
-            if node is None:
-                return
-            reverse_inorder(node.right)
-            self.running_sum += node.val
-            node.val = self.running_sum
-            reverse_inorder(node.left)
-
-        reverse_inorder(root)
+            node = stack.pop()
+            running_sum += node.val
+            node.val = running_sum
+            node = node.left
         return root

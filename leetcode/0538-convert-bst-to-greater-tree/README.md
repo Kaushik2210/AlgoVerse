@@ -24,15 +24,11 @@ Output: [1,null,1]
 
 ## Approach
 
-"Sum of everything greater than this node" is exactly a suffix sum, if the nodes are visited from largest to smallest. A standard inorder traversal (left, node, right) visits BST nodes from smallest to largest — reversing it (right, node, left) visits them from largest to smallest instead, which is exactly the order needed.
+Reverse inorder visits BST values from largest to smallest. Save each node on a stack while descending through its right children. When that descent ends, pop the next node, add its original value to the running sum, and overwrite its value with that sum. Continue from its left child. The assigned sum includes the node's original value and every greater value.
 
-Walk the tree with this reverse-inorder traversal while keeping a running sum that accumulates as larger nodes are visited first. At each node: recurse right first (visiting everything strictly greater), add the current node's original value to the running sum, overwrite the node's value with that updated running sum, then recurse left (visiting everything strictly smaller, which still needs the running sum as it stands now — including everything visited so far, which is everything greater than or equal to the current node).
+**Time complexity:** O(n). Every node is pushed and popped once.
 
-Because the running sum already includes the current node's own value by the time it's assigned, each node ends up holding "original value + sum of everything strictly greater" as required.
-
-**Time complexity:** O(n) — every node is visited exactly once.
-
-**Space complexity:** O(h) for the recursion stack; the tree is modified in place with no extra data structures.
+**Space complexity:** O(h) for the traversal stack, where h is the tree height. The original nodes and child links are retained.
 
 ## Walkthrough
 
