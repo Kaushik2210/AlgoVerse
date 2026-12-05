@@ -45,10 +45,12 @@ At each node, first check it satisfies `low < node.val < high` (strict, since du
 
 Every child looks fine next to its parent, but `3` sits in the right subtree of `5`. It is checked against the range `(5, 6)` and rejected.
 
-## Pitfalls
+## Common mistakes
 
 - Bounds are strict: duplicate values are not allowed.
 - Node values can equal the 32-bit limits, so use infinity (or `None`) as the starting bounds.
+
+> **Python implementation note.** The checked-in Python recursion exceeds a limit of 1,000 frames on a valid 1,500-node right-skewed BST. An explicit stack can carry the same lower and upper bounds.
 
 ## Follow-ups
 
