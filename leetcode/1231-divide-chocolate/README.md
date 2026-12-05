@@ -35,3 +35,21 @@ Feasibility is monotonic: a smaller `s` is easier to reach (more pieces fit), a 
 **Time complexity:** O(n log(sum(sweetness) / (k+1))) — each binary search step is an O(n) greedy scan.
 
 **Space complexity:** O(1) extra space.
+
+## Walkthrough
+
+Use `sweetness = [1, 2, 7, 1, 2, 6]` and `k = 2`. Two cuts must produce three pieces. Total sweetness is `19`, so the search starts at `[1, 6]`.
+
+| Minimum to try | Pieces the greedy scan can make | Next range |
+| --- | --- | --- |
+| 4 | 2 | `[1, 3]` |
+| 2 | 4 | `[2, 3]` |
+| 3 | 4 | `[3, 3]` |
+
+At minimum `3`, the scan cuts pieces with sums `3, 7, 3, 6`. Combine the last two to make exactly three pieces with sums `3, 7, 9`. The largest guaranteed sweetness is `3`.
+
+## Common mistakes
+
+- Check for at least `k + 1` pieces. Adjacent qualifying pieces can be merged to reach the exact count.
+- Cut as soon as a piece reaches the minimum. That leaves the most chocolate available for later pieces.
+- Use the upper midpoint when keeping a feasible midpoint as the new lower bound. The interval must shrink even when it has only two values.
