@@ -31,3 +31,18 @@ This avoids any explicit direction-flag bookkeeping cell-by-cell: instead of wal
 **Time complexity:** O(m*n) — every cell is visited exactly once across all diagonals.
 
 **Space complexity:** O(1) extra (excluding the O(m*n) output array).
+
+## Walkthrough
+
+Use `mat = [[7,8,9],[4,5,6]]`. The code considers four diagonals, with index `d = r + c`.
+
+- For `d = 0`, row 0 gives 7. For `d = 1`, rows 0 and 1 give 8 and 4.
+- For `d = 2`, the row bounds are 0 and 1. The code reverses this even diagonal, reading `mat[1][1] = 5` before `mat[0][2] = 9`.
+- For `d = 3`, both row bounds are 1, so the only entry is `mat[1][2] = 6`.
+
+The result is `[7,8,4,5,9,6]`.
+
+## Common mistakes
+
+- Clamp the row range using both matrix dimensions so the computed column `d - r` stays in bounds.
+- Reverse the row iteration on even diagonals and include the upper row bound in each range.
