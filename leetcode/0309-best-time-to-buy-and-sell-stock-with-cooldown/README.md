@@ -36,3 +36,13 @@ Initialize day 0 with `hold = -prices[0]` (bought immediately), `sold = -infinit
 **Time complexity:** O(n) — one pass over the prices array.
 
 **Space complexity:** O(1) — only the three running state values are kept.
+
+## Walkthrough
+
+Use `prices = [2, 5, 4, 1, 6]`. On day 0, `(hold, sold, rest)` starts at `(-2, -inf, 0)`. At price 5 the states become `(-2, 3, 0)`. The next day, at price 4, they become `(-2, 2, 3)`, making the earlier sale's profit available after the cooldown. At price 1 the states become `(2, -1, 3)`. At price 6 they become `(2, 8, 3)`, so the method returns `8`.
+
+## Common mistakes
+
+- Save the previous day's states before computing any of today's transitions.
+- Use the previous `rest` state to fund a buy, so a sale cannot fund a purchase the following day.
+- Take the maximum of the final `sold` and `rest` values.
