@@ -55,3 +55,17 @@ A single shared helper, `walk(parts, create_dirs)`, does all the path traversal:
 **Time complexity:** O(d) for `mkdir` and `addContentToFile`, where d is the number of path components — each is a single hashmap lookup/insert. O(d + k log k) for `ls`, where k is the number of entries being listed (for the sort) — or O(d) if using a structure like Java's `TreeMap`/C++'s `map` that keeps children sorted automatically, as the reference solutions here do. O(d) for `readContentFromFile`.
 
 **Space complexity:** O(total characters across all created paths and file contents) — one trie node per unique path component, plus the stored content strings.
+
+## Walkthrough
+
+Start with a fresh `FileSystem`. Call `mkdir("/lab/run")`, `addContentToFile("/lab/run/z.txt", "red")`, `addContentToFile("/lab/run/a.txt", "one")`, and `addContentToFile("/lab/run/z.txt", "blue")`.
+
+The path walk creates `lab` and then `run` during `mkdir`. The next two calls attach file nodes under `run` in the order `z.txt`, `a.txt`. The last call follows the existing path to `z.txt` and appends `"blue"` to the stored `"red"`.
+
+The results are `["a.txt","z.txt"]` for `ls("/lab/run")`, `["z.txt"]` for `ls("/lab/run/z.txt")`, and `"redblue"` for `readContentFromFile("/lab/run/z.txt")`.
+
+## Common mistakes
+
+- Filter empty path components so the leading slash and root path resolve correctly.
+- When listing a directory, sort its immediate child names. When listing a file, return a list containing its basename.
+- Append new content to the existing string when the file already exists.
