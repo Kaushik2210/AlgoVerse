@@ -53,7 +53,7 @@ coins    0  1  2  1  1  2  2
 
 Greedy takes `4 + 1 + 1` (three coins). The table finds `3 + 3`.
 
-## Pitfalls
+## Common mistakes
 
 - Return `-1` when the amount stays unreachable.
 - Amount `0` needs `0` coins.
