@@ -11,23 +11,28 @@ class TreeNode:
 
 class Solution:
     def pathSum(self, root: Optional[TreeNode], targetSum: int) -> List[List[int]]:
+        if root is None:
+            return []
+
         result = []
         path = []
+        stack: List[tuple[Optional[TreeNode], int]] = [(root, targetSum)]
 
-        def dfs(node: Optional[TreeNode], remaining: int) -> None:
-            if node is None:
-                return
+        while stack:
+            node, remaining = stack.pop()
+            if node is None:  # Leave the current node after visiting its children.
+                path.pop()
+                continue
 
             path.append(node.val)
             remaining -= node.val
-
             if node.left is None and node.right is None and remaining == 0:
                 result.append(path[:])
-            else:
-                dfs(node.left, remaining)
-                dfs(node.right, remaining)
 
-            path.pop()
+            stack.append((None, 0))
+            if node.right is not None:
+                stack.append((node.right, remaining))
+            if node.left is not None:
+                stack.append((node.left, remaining))
 
-        dfs(root, targetSum)
         return result

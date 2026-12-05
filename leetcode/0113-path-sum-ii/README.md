@@ -29,13 +29,13 @@ Output: []
 
 ## Approach
 
-This is a depth-first search where you carry the "path so far" and the "remaining sum needed" down the recursion, and only record a path when you land on a leaf with exactly zero remaining.
+The Python solution uses an explicit stack for depth-first search and shares one running `path` across all branches. When visiting a node, append its value to `path` and subtract it from the remaining target. At a leaf with zero remaining, save a copy of `path`.
 
-Do a DFS from the root, appending each node's value onto a running `path` list and subtracting its value from `remaining`. At a leaf (`node.left is None and node.right is None`), copy the current `path` into the results if `remaining` is zero after the subtraction. Otherwise, recurse into both children with the updated path and remaining sum. The crucial bit for correctness is backtracking: after exploring both children, pop the current node back off `path` before returning to the parent call, so sibling subtrees don't see stale values left over from this branch. Appending a *copy* of `path` (not the list itself) when recording a match matters too, since `path` keeps getting mutated as the DFS continues.
+Push a backtracking marker before pushing the node's children. Push the right child before the left so the left subtree is processed first. When the marker comes off the stack, both subtrees have been processed and the current node's value can be popped from `path`.
 
-**Time complexity:** O(n^2) worst case — O(n) nodes visited, and each valid path found can cost up to O(n) to copy into the results (a skewed tree with many matching paths hits this bound; on average it's much better).
+**Time complexity:** O(n + L), where n is the number of nodes and L is the total number of values in the returned paths. This is O(n²) in the worst case.
 
-**Space complexity:** O(h) for the recursion stack and the running path, not counting the output.
+**Space complexity:** O(h) auxiliary space for the stack and running path, where h is the tree's height. The returned paths use O(L) space.
 
 ## Walkthrough
 
