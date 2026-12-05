@@ -29,8 +29,24 @@ The trick is what happens when the running total exceeds the current course's de
 - If the course just added happens to be the longest one taken so far, popping the max drops exactly it, no different from rejecting it outright.
 - If some earlier course is longer, swapping it out for the current one keeps the *same number* of courses scheduled but frees up more slack (since we removed a bigger duration than we might otherwise have), which can only help future courses fit.
 
-Either way, the heap size (representing the count of courses currently kept) only ever grows or stays the same as time proceeds — it never decreases below what it was before considering the current course, except by exactly one when an overflow forces a swap. At the end, the heap's size is the answer.
+Either way, the heap size (representing the count of courses currently kept) only ever grows or stays the same as time proceeds — an overflow removes one entry after the push, so the size returns to its previous value. At the end, the heap's size is the answer.
 
 **Time complexity:** O(n log n) — sorting is O(n log n), and each of the n courses does one O(log n) heap push and at most one O(log n) heap pop.
 
 **Space complexity:** O(n) for the max-heap in the worst case (all courses taken).
+
+## Walkthrough
+
+Use `courses = [[2,6],[5,5],[1,7]]`. Sorting by deadline yields `[[5,5],[2,6],[1,7]]`.
+
+1. The first course takes five days, meets its deadline, and puts `-5` in the heap.
+2. Adding the second course raises the total to seven days, above its deadline of six. Popping the heap removes `-5`, the entry for the longest course, bringing the total back to two days.
+3. The final course raises the total to three days and fits by day seven. The heap now contains the entries for durations 2 and 1.
+
+The function returns the final heap size, `2`.
+
+## Common mistakes
+
+- Sort by deadline before deciding which durations to keep.
+- Store negated durations with Python's min-heap so an overflow removes the longest course.
+- Add the negative value popped from the heap to the total, and keep a course when the total exactly meets its deadline.
