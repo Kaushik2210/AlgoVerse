@@ -34,3 +34,19 @@ Then for every cell `(r, c)`, clamp the block's corners to the matrix bounds: `r
 **Time complexity:** O(m*n) — building the prefix sums and filling the answer are both linear in the number of cells.
 
 **Space complexity:** O(m*n) — the padded prefix sum matrix (the output matrix isn't counted as extra space).
+
+## Walkthrough
+
+Use `mat = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]` and `k = 1`. At zero-based cell `(2, 3)`, clip the window to rows `1..2` and columns `2..3`. From the full prefix sum `78`, subtract the top strip `10` and the left strip `33`. Add back their shared part `3`, giving `38`.
+
+```text
+14 24 30 22
+33 54 63 45
+30 48 54 38
+```
+
+## Common mistakes
+
+- Clip rectangle bounds to the matrix before querying the prefix table.
+- Translate an inclusive bottom or right boundary to the padded prefix index by adding one.
+- Add back the upper-left overlap. It was subtracted as part of both strips.
