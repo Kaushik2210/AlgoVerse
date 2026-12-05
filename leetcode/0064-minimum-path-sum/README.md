@@ -32,3 +32,15 @@ Just like Unique Paths, each row only needs the row above it, so the 2D table co
 **Time complexity:** O(m * n) — every cell is processed once.
 
 **Space complexity:** O(n) — one row of running costs, instead of the full grid.
+
+## Walkthrough
+
+Use `grid = [[2, 1, 4], [3, 0, 2]]`. The first row has only one path to each cell, so the cost buffer starts as `[2, 3, 7]`. On the second row, the first entry increases to `2 + 3 = 5`.
+
+At column 1, the old buffer entry is 3 from above and the updated entry to the left is 5. Adding the cell's 0 to the cheaper cost writes 3. At column 2, the choices are 7 from above and the just-written 3 from the left. Adding 2 gives the final buffer `[5, 3, 5]`. The method returns `5`.
+
+## Common mistakes
+
+- Initialize the top row with running sums so every entry includes the cost of reaching it.
+- Update the first column separately because paths there arrive from above.
+- Scan each remaining row from left to right so the left neighbor holds this row's cost.
