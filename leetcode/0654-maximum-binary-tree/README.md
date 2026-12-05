@@ -7,7 +7,7 @@ Given an integer array `nums` with distinct values, build a "maximum binary tree
 **Example 1:**
 ```
 Input: nums = [3,2,1,6,0,5]
-Output: [6,3,5,null,2,0,null,null,null,null,1]
+Output: [6,3,5,null,2,0,null,null,1]
 Explanation: 6 is the max, so it's the root. Left of 6 is [3,2,1], right of 6 is [0,5]; each side recurses the same way.
 ```
 
@@ -42,9 +42,12 @@ left        root 3, then 2, then 1 down the right
 right       root 5 with left child 0
 ```
 
-## Pitfalls
+## Common mistakes
 
 - A sorted input produces a chain and O(n^2) time.
+- Restrict each recursive call to the segment on its side of the maximum. The selected maximum cannot be included in either child segment.
+
+> **Python implementation note.** A sorted array of 1,000 values can exceed the checked-in Python solution's call-stack limit when the limit is 1,000. An iterative monotonic stack avoids that depth limit.
 
 ## Follow-ups
 
