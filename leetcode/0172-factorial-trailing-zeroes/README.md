@@ -36,3 +36,12 @@ Counting the total power of 5 in `n!` means counting, across all numbers from 1 
 **Time complexity:** O(log₅ n) — the loop divides by 5 each iteration.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+For `n = 26`, the first division by `5` leaves `n = 5` and sets `count = 5`. The next division leaves `n = 1` and raises `count` to `6`, accounting for the extra factor of `5` in `25`. The last division produces `0`, so the loop ends and the method returns `6`.
+
+## Common mistakes
+
+- Use floor division to count whole multiples at each step.
+- Keep dividing the current quotient by `5` to capture factors contributed by higher powers of `5`.
