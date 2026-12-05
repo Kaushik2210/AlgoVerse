@@ -47,9 +47,10 @@ encode(long)    same long URL -> same short URL
 decode(short)   dictionary lookup
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Check the code is unused before assigning it.
+- Keep a short-code-to-URL mapping so decoding returns the full original URL. The opaque code does not encode the address text reversibly by itself.
 
 ## Follow-ups
 
