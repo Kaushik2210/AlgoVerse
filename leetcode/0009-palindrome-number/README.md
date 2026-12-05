@@ -38,3 +38,21 @@ For an even-length number, the two halves should be exactly equal (`x == reverse
 **Time complexity:** O(log x) — proportional to the number of digits, and only half of them are actually walked.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+For `x = 73137`, start with reversed half `0`. Moving digits from the right gives pairs of remaining value and reversed half:
+
+| Step | Remaining value | Reversed half |
+| --- | --- | --- |
+| 1 | 7313 | 7 |
+| 2 | 731 | 73 |
+| 3 | 73 | 731 |
+
+Stop at step three because the reversed half has caught up. Dropping the middle digit from `731` leaves `73`, which matches the remaining value. Return `true`.
+
+## Common mistakes
+
+- For an odd-length input, compare with the reversed half after dividing it by ten.
+- Reject positive values that end in zero. Their written decimal forms cannot start with a matching zero.
+- Keep `0` itself as a valid palindrome.
