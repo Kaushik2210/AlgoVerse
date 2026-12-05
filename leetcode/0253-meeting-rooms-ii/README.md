@@ -48,9 +48,10 @@ end 10     rooms 1
 start 15   rooms 2      peak = 2
 ```
 
-## Pitfalls
+## Common mistakes
 
 - On a tie, process the end first so the room is reused.
+- Track the maximum number of simultaneous meetings over the sweep. The active count at the last event does not give the peak.
 
 ## Follow-ups
 
