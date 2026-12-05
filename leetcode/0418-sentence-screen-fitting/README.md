@@ -46,3 +46,18 @@ After processing all `rows` rows, `start` is the total number of characters type
 **Time complexity:** O(rows) — each row does O(1) amortized work; a word can only be at most `cols`-long worth of backward stepping, and in practice each row's fix-up is bounded and doesn't blow up the total.
 
 **Space complexity:** O(L) where L is the total length of the joined sentence — for building the string `s`.
+
+## Walkthrough
+
+Use `sentence = ["cat","go"]`, `rows = 3`, and `cols = 5`. The implementation repeats `"cat go "` and tracks a cursor called `start`.
+
+1. Row 1 tentatively moves `start` from 0 to 5, inside `go`. The rewind stops at 4, the start of `go`, so the row displays `cat`.
+2. Row 2 advances from 4 to 9, inside the next `cat`. It rewinds to 7, leaving only `go` on the row.
+3. Row 3 advances from 7 to 12 and rewinds to 11, again leaving `cat` on the row.
+
+The return value is `11 // 7 = 1` complete sentence.
+
+## Common mistakes
+
+- Include a trailing space in the repeating string so the last word and the next first word have a separator.
+- Keep `start` cumulative across rows. Apply modulo only when reading a character from the repeating string.
