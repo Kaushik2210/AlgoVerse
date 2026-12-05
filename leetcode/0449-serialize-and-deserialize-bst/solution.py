@@ -11,37 +11,38 @@ class TreeNode:
 
 class Codec:
     def serialize(self, root: Optional[TreeNode]) -> str:
+        if root is None:
+            return ''
+
         values: List[str] = []
-
-        def preorder(node: Optional[TreeNode]) -> None:
-            if node is None:
-                return
+        stack = [root]
+        while stack:
+            node = stack.pop()
             values.append(str(node.val))
-            preorder(node.left)
-            preorder(node.right)
-
-        preorder(root)
+            if node.right is not None:
+                stack.append(node.right)
+            if node.left is not None:
+                stack.append(node.left)
         return ','.join(values)
 
     def deserialize(self, data: str) -> Optional[TreeNode]:
         if not data:
             return None
 
-        values = [int(v) for v in data.split(',')]
-        self.index = 0
-
-        def build(lower: int, upper: int) -> Optional[TreeNode]:
-            if self.index == len(values) or not (lower < values[self.index] < upper):
-                return None
-
-            val = values[self.index]
-            self.index += 1
+        values = map(int, data.split(','))
+        root = TreeNode(next(values))
+        stack = [root]
+        for val in values:
             node = TreeNode(val)
-            node.left = build(lower, val)
-            node.right = build(val, upper)
-            return node
-
-        return build(float('-inf'), float('inf'))
+            if val < stack[-1].val:
+                stack[-1].left = node
+            else:
+                parent = stack.pop()
+                while stack and val > stack[-1].val:
+                    parent = stack.pop()
+                parent.right = node
+            stack.append(node)
+        return root
 
 
 # Your Codec object will be instantiated and called as such:

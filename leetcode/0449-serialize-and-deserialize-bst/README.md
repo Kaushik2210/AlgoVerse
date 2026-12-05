@@ -25,27 +25,25 @@ Output: []
 
 ## Approach
 
-The general binary tree version of this problem (LeetCode 297) needs explicit null markers in the serialized string, because a plain preorder sequence of values alone is ambiguous — there's no way to tell where one subtree ends and another begins without some kind of structural marker.
+Serialize with iterative preorder traversal. Visit the node and push its right child before its left child so the left subtree is visited next. Join the collected value strings once with commas. An empty tree produces an empty string, and the format has no null markers.
 
-A BST removes that ambiguity for free. Serialize the tree as a plain preorder traversal — node, then left subtree, then right subtree — with just the values, no null markers needed at all (a comma-separated string of values works fine). Reconstruction works because BST ordering pins down exactly which values in the sequence belong in the left subtree and which belong in the right: after the first value (the root), every subsequent value in the preorder sequence that's *less than* the root belongs to the left subtree (and they appear before any right-subtree values, since preorder always finishes an entire left subtree before touching the right one), and everything *greater* belongs to the right subtree.
+Deserialize by processing values in preorder. Keep a stack of nodes whose right subtrees have yet to begin. If the next value is smaller than the top node's value, attach it as that node's left child. Otherwise, pop the smaller nodes from the stack and attach the new node as the right child of the last node popped. Push the new node onto the stack.
 
-Concretely, `deserialize` can recursively rebuild the tree from an index into the value list plus a `(lower, upper)` bound: take the next value as the current node (advance the index), then recursively build its left child while values stay less than the current node's value and within bounds, then build its right child the same way with an updated lower bound. Or, equivalently, do it the same way the BST insertion problem (700/701) works: walk the preorder values in order and insert each one into the BST being rebuilt using standard BST insertion — since inserting in preorder order reproduces the exact original shape.
+**Time complexity:** O(n) in either direction. Each node is pushed and popped at most once, and each value is converted once.
 
-**Time complexity:** O(n) for serialize (single traversal); O(n) for deserialize using the bounded-recursion approach (each value processed once) — O(n^2) worst case for the naive repeated-insertion approach on a skewed tree, though O(n log n) average case.
-
-**Space complexity:** O(n) for the serialized string/value list, plus O(h) recursion stack for either direction.
+**Space complexity:** O(h) for either traversal stack, where h is the tree height, plus O(n) for the tokens and the serialized string or reconstructed tree.
 
 ## Walkthrough
 
 Use the BST `[8,3,12,null,5]` in level order. Preorder visits 8, 3, 5, and 12, so serialization produces `"8,3,5,12"`.
 
-1. The builder consumes 8 as the root and 3 as its left child. For the left child of 3, the next value 5 exceeds the upper bound 3, so the cursor stays put.
-2. The right child of 3 accepts 5 because `3 < 5 < 8`. Subsequent recursive calls on this side leave 12 pending because it exceeds the upper bound 8.
-3. The root's right subtree accepts 12 with lower bound 8. The cursor reaches the end, leaving 12 with no children.
+1. Start with 8 on the stack. Attach 3 as its left child and push 3.
+2. Value 5 is greater than 3 and smaller than 8. Pop 3, attach 5 as its right child, and push 5.
+3. Value 12 is greater than both 5 and 8. Pop both, attach 12 as the right child of 8, and push 12.
 
 The round trip returns the tree `[8,3,12,null,5]`.
 
 ## Common mistakes
 
-- Advance the shared cursor only after the next value passes both bounds.
-- Carry the inherited lower bound into a left call and the inherited upper bound into a right call.
+- Push the right child first during serialization so the left child is visited first.
+- Attach a right child to the last node popped during deserialization. Popping only one node can place the child in the wrong subtree.
