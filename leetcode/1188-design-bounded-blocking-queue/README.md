@@ -13,15 +13,14 @@ Implement a thread-safe bounded blocking queue that supports the following metho
 
 Your implementation will be used with multiple producer threads calling `enqueue` and multiple consumer threads calling `dequeue` concurrently, and the class must guarantee no element is lost or duplicated and that no thread busy-waits (spins) while blocked.
 
-**Example (single-threaded trace, illustrating ordering only):**
+**Example (one possible producer-consumer trace):**
 ```
 Input:
-1
 ["BoundedBlockingQueue", "enqueue", "enqueue", "enqueue", "dequeue", "dequeue", "dequeue", "size"]
 [[2], [1], [0], [2], [], [], [], []]
 
 Output:
-[1, 0, 1, 0, 0, 2, 0]
+[null, null, null, null, 1, 0, 2, 0]
 
 Explanation:
 Producer thread starts with capacity 2:
@@ -29,7 +28,8 @@ queue.enqueue(1);  // queue = [1]
 queue.enqueue(0);  // queue = [1, 0]
 queue.enqueue(2);  // blocks -- queue is full at capacity 2
 Consumer thread:
-queue.dequeue();   // returns 1, queue = [0], unblocks the producer's enqueue(2)
+queue.dequeue();   // returns 1 and frees a slot
+// The producer finishes enqueue(2), giving queue = [0, 2].
 queue.dequeue();   // returns 0, queue = [2]
 queue.dequeue();   // returns 2, queue = []
 queue.size();       // 0
@@ -55,9 +55,9 @@ Two logical conditions matter here, so it helps to think of two "signals" riding
 
 **`enqueue(element)`**: acquire the lock, then while the queue is at capacity, wait (which releases the lock while sleeping and reacquires it on wake). Once there's room, push the element and signal `not_empty` so a waiting consumer can proceed.
 
-**`dequeue()`**: acquire the lock, then while the queue is empty, wait on `not_full`... wait, on `not_empty`. Once there's an element, pop it, signal `not_full` so a waiting producer can proceed, and return the value.
+**`dequeue()`**: acquire the lock, then while the queue is empty, wait on `not_empty`. Once there's an element, pop it, signal `not_full` so a waiting producer can proceed, and return the value.
 
-The waits are always in a `while` loop rather than a single `if` check — this guards against **spurious wakeups** and against races where multiple threads wake up but only one of them actually gets to act before the condition becomes false again (e.g. two consumers both wake up on "not empty" but only one queue slot was freed).
+The waits are always in a `while` loop rather than a single `if` check — this guards against **spurious wakeups** and against races where multiple threads wake up but only one of them actually gets to act before the condition becomes false again (e.g. two consumers both wake up on "not empty" but only one item was added).
 
 `size()` just takes the lock and reads the length — trivial, but still needs the lock since the queue's size is shared mutable state.
 
@@ -66,3 +66,12 @@ Note: LeetCode's Python judge for this problem historically had known execution 
 **Time complexity:** O(1) for `enqueue`, `dequeue`, and `size` once a thread is unblocked and holding the lock — the wait itself is not busy-waiting, so no CPU is spent while blocked.
 
 **Space complexity:** O(capacity) for the queue's storage, plus O(1) for the lock and condition variables.
+
+## Walkthrough
+
+Create a queue with capacity `2`. Enqueue `7` and `4` to fill it as `[7, 4]`, so `size()` returns `2`. `dequeue()` returns `7` and frees one slot. Enqueue `9` to make `[4, 9]`, then dequeue twice to get `4` followed by `9`. The final `size()` returns `0`. The outputs for `enqueue(7)`, `enqueue(4)`, `size()`, `dequeue()`, `enqueue(9)`, `dequeue()`, `dequeue()`, and `size()` are `[null, null, 2, 7, null, 4, 9, 0]`.
+
+## Common mistakes
+
+- Recheck the queue predicate in a loop after a wakeup. Another thread may have taken the newly available item or slot first.
+- Notify a consumer after appending an item and a producer after removing one. Pair both conditions with the lock that guards the queue.
