@@ -32,3 +32,18 @@ At each node, use the BST property to decide which subtrees are even worth visit
 **Time complexity:** O(n) worst case (e.g. every node lies in range), but typically less since out-of-range subtrees get pruned entirely without being visited.
 
 **Space complexity:** O(h) for the recursion stack.
+
+## Walkthrough
+
+Use the level-order tree `[11, 5, 17, 2, 8, 14, 20, null, null, 7, 9]` with `low = 7` and `high = 14`.
+
+1. Node 11 is within range, so count it and inspect both branches.
+2. Node 5 is too small, so skip its left subtree containing 2. Its right subtree contributes `8 + 7 + 9 = 24`.
+3. Node 17 is too large, so skip its right subtree containing 20. The left subtree contributes 14, which is the upper bound.
+
+The output is `11 + 24 + 14 = 49`.
+
+## Common mistakes
+
+- Include nodes equal to either bound. Prune left when the current value is below `low` and right when it is above `high`.
+- Use an explicit stack when the tree can exceed the language's recursion limit. The recursive Python solution can raise `RecursionError` on a long skewed tree.
