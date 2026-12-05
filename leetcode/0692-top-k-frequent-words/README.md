@@ -32,3 +32,13 @@ Count every word's frequency with a hash map, then sort the unique words by that
 **Time complexity:** O(u log u) where u is the number of unique words — dominated by the sort.
 
 **Space complexity:** O(u) for the frequency map and the sorted list of unique words.
+
+## Walkthrough
+
+Take `words = ["oak", "ash", "pine", "oak", "fir", "ash", "pine", "ash"]` with `k = 2`. The counts are `ash: 3`, `oak: 2`, `pine: 2`, and `fir: 1`. Sort the distinct words by decreasing count, using alphabetical order for ties. The resulting order is `ash, oak, pine, fir`, so return `["ash", "oak"]`.
+
+## Common mistakes
+
+- Apply alphabetical order only for equal counts. A less frequent word comes later.
+- Rank the distinct words after counting. Repeated occurrences affect rank but occupy one result slot.
+- Check ties at the cutoff. Picking `pine` ahead of `oak` changes the result here.
