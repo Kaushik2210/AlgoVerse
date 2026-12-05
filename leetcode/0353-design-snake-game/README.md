@@ -34,9 +34,9 @@ On each `move`: compute the new head position from the current head plus the dir
 
 Next check whether the new head lands on the current food's coordinates (only the food at `food[foodIndex]` is ever active, since food appears one at a time in the given order). This determines whether the snake grows this turn.
 
-Then check self-collision against the body set — but with one carve-out: the current tail cell is about to be vacated this same move (unless the snake is growing, in which case the tail stays put), so landing exactly on the tail is only a real collision when the snake isn't also eating food this turn. Any other occupied cell is always a genuine collision.
+Then check self-collision against the body set — but with one carve-out: the current tail cell is about to be vacated this same move (unless the snake is growing, in which case the tail stays put), so a move onto the tail is legal when that cell will be vacated. Any other occupied cell is always a genuine collision.
 
-If nothing invalidates the move, push the new head onto the deque and set. If food was eaten, advance to the next food and bump the score, leaving the tail in place (the snake grew by one). Otherwise, pop the old tail off both the deque and the set, since the body didn't grow this turn.
+On a legal move without food, Python removes the old tail from both structures before adding the head. The two coordinates can coincide. If food was eaten, the tail stays in place and the score increases.
 
 **Time complexity:** O(1) per `move` call (hash set operations on coordinate tuples are O(1) on average).
 
@@ -52,4 +52,4 @@ Create `SnakeGame(2, 2, [[0, 1], [1, 0]])` and play `R`, `D`, `L`, `R`. From `(0
 - Keep the tail in place on a move that eats the active food.
 - Keep the deque and occupied set in sync when the head enters the vacating tail cell. Removing the old tail from the set after inserting that same coordinate can erase the new head.
 
-> **Python implementation note.** The listed code can miss a body collision after moving into the vacating tail cell. On a 2 by 2 board with food at (0,1) and (1,0), the moves R, L, D, U should end with -1. Remove the old tail from the occupied set before adding the new head on a non-growing move to keep both representations in sync.
+On the same board, Python also returns `[1, 1, 2, -1]` for `R, L, D, U`. The left move enters the vacating tail cell. The final up move hits a body cell that must still count as occupied.

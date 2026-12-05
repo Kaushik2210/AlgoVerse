@@ -40,15 +40,14 @@ class SnakeGame:
         if new_head in self.body_set and not (new_head == tail and not eats_food):
             return -1
 
-        self.body.append(new_head)
-        self.body_set.add(new_head)
-
         if eats_food:
             self.food_index += 1
             self.score += 1
         else:
-            old_tail = self.body.popleft()
-            self.body_set.discard(old_tail)
+            self.body_set.remove(self.body.popleft())
+
+        self.body.append(new_head)
+        self.body_set.add(new_head)
 
         return self.score
 
