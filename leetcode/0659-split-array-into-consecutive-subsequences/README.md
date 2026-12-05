@@ -44,3 +44,13 @@ If every number gets placed this way, every run that was ever started ended up w
 **Time complexity:** O(n) — a single pass with O(1) amortized hash map operations per element.
 
 **Space complexity:** O(n) for the `count` and `tails` maps.
+
+## Walkthrough
+
+For `nums = [1, 2, 3, 4, 4, 5, 5, 6]`, start with `[1, 2, 3]`, reserving the `2` and `3` immediately. The first `4` extends that sequence. The second `4` cannot extend a sequence ending in `3`, so reserve a `5` and `6` to start `[4, 5, 6]`. The unreserved `5` extends the first sequence. Both sequences have length at least three, so return `true`.
+
+## Common mistakes
+
+- Prefer extending a sequence ending at `x - 1` before starting a new one at `x`.
+- Reserve both `x + 1` and `x + 2` when starting a subsequence.
+- Track multiplicity. A single occurrence can belong to only one subsequence.
