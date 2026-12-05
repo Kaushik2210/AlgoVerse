@@ -39,7 +39,7 @@ So convert every number to a string, sort the list using that custom pairwise co
 [3,30,34,5,9]  order 9, 5, 34, 3, 30  -> "9534330"
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Sorting numerically or lexicographically alone gives the wrong order.
 - All zeros must give `"0"`, not `"000"`.
