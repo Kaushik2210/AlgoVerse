@@ -38,7 +38,7 @@ length 3 windows of "123456789":  123, 234, 345, ...
 inside the range:                 123, 234
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Generating by length and then start position already gives sorted output.
 - Do not scan every number in the range.
