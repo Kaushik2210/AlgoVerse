@@ -6,9 +6,9 @@ A binary tree can be transformed by picking any nodes and swapping their left an
 
 **Example 1:**
 ```
-Input: root1 = [1,2,3,4,5,6,null,null,null,7,8], root2 = [1,3,2,null,6,4,5,null,null,7,8]
+Input: root1 = [1,2,3,4,5,6,null,null,null,7,8], root2 = [1,3,2,null,6,4,5,null,null,null,null,7,8]
 Output: true
-Explanation: flipping the children of node 1 and node 5 in root1 produces root2.
+Explanation: flipping the children of node 1 and node 3 in root1 produces root2.
 ```
 
 **Example 2:**
@@ -38,3 +38,18 @@ Otherwise, recursively check both pairings (straight and swapped) and return tru
 **Time complexity:** O(min(n1, n2)) — the recursion can only descend as deep as both trees together allow, and it stops as soon as a mismatch is found; in the worst case (fully equivalent trees) it's O(n) where n is the number of nodes.
 
 **Space complexity:** O(min(h1, h2)) for the recursion stack, bounded by the smaller tree's height.
+
+## Walkthrough
+
+Use level-order trees `root1 = [8, 4, 12, 2]` and `root2 = [8, 12, 4, null, null, null, 2]`.
+
+1. Both roots contain 8. Pairing left children directly compares 4 with 12 and fails. Pairing across matches 4 with 4 and 12 with 12.
+2. At the matched nodes containing 4, the first tree's left child is 2 and the second tree's right child is 2. The swapped pairing aligns both the node 2 and the empty child.
+3. The leaves containing 2 and 12 have empty children in both trees, completing the comparison.
+
+The output is `true`.
+
+## Common mistakes
+
+- Choose the child pairing independently at each node. Matching with a swap at the root leaves descendant pairings open.
+- Check node values and missing children as you recurse. Identical sets of values can have different parent-child relationships.
