@@ -24,6 +24,7 @@ Explanation: hitting (1,1) removes it — nothing else depended on it, so 0 fall
 - grid[i][j] is 0 or 1
 - 1 <= hits.length <= 4 * 10^4
 - hits[i].length == 2
+- Hit coordinates are in bounds and each coordinate pair occurs once.
 
 ## Approach
 
@@ -37,10 +38,27 @@ The trick that makes this tractable is to **run the whole process in reverse**, 
    - Record the current size of the roof's connected component.
    - Place the brick back into the working grid, union it with any of its now-present brick neighbors, and union it with the roof directly if `r == 0`.
    - Record the roof's connected component size again.
-   - The increase in size, **minus 1** (to exclude the brick just placed, which doesn't count as having "fallen"), is exactly how many bricks would have fallen at that hit when time ran forward — because adding this brick back is precisely undoing the forward hit, and whatever *newly* joins the roof's component at this moment is exactly what depended on this brick (directly or transitively) to stay connected.
+   - The increase in size, **minus 1** and clamped at zero, is how many bricks would have fallen at that hit when time ran forward. The subtraction excludes the restored brick, and the clamp handles restorations that leave the roof component unchanged. The bricks that newly join the roof component are the ones that depended on this cell to stay connected.
 
 Since hits are processed in reverse, `result[i]` computed while undoing hit `i` is stored directly at index `i` — no re-reversal of the result mapping is needed, only the walk order is reversed.
 
-**Time complexity:** O(m*n + h * α(m*n)) where h is the number of hits — building the initial union-find is O(m*n), and each of the h reverse-hits does O(1) neighbor checks with near-O(1) amortized union-find operations.
+**Time complexity:** O((m * n + h) * α(m * n)) for building the initial union-find and reconnecting the bricks, where h is the number of hits.
 
-**Space complexity:** O(m*n) for the union-find arrays and the working grid.
+**Space complexity:** O(m * n) for the union-find arrays and the working grid, plus O(h) for the output.
+
+## Walkthrough
+
+Use `grid = [[1, 0, 1], [1, 0, 1], [1, 1, 1]]` and `hits = [[0, 2], [1, 0], [0, 1]]`.
+
+1. After zeroing all hit cells, the roof component contains the virtual roof and the brick at `(0, 0)`, so its size is 2.
+2. Undo `(0, 1)`. The cell was originally empty, so its answer is 0.
+3. Restore `(1, 0)`. The bottom row and the brick at `(1, 2)` reconnect to the roof. Its component grows from 2 to 7, so the corresponding hit caused `7 - 2 - 1 = 4` other bricks to fall.
+4. Restore `(0, 2)`. The roof component grows from 7 to 8, so the corresponding hit caused zero other bricks to fall.
+
+In the original hit order, the output is `[0, 4, 0]`.
+
+## Common mistakes
+
+- Track the size of the roof component. Joining two floating groups does not make either group stable.
+- Subtract the restored brick from the increase and clamp at zero. A brick restored away from the roof can leave the component size unchanged.
+- Write each count at the original hit index while processing the hits backward.
