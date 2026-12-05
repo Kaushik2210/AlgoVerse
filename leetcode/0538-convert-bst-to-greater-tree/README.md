@@ -33,3 +33,17 @@ Because the running sum already includes the current node's own value by the tim
 **Time complexity:** O(n) — every node is visited exactly once.
 
 **Space complexity:** O(h) for the recursion stack; the tree is modified in place with no extra data structures.
+
+## Walkthrough
+
+Use the BST `[4,-2,9,null,1]` in level order. Reverse in-order visits the original values `9, 4, 1, -2`.
+
+The running sum becomes 9 at the right child, 13 at the root, and 14 at node 1 in the left subtree. Then the original `-2` lowers the sum to 12. Each node receives the running sum immediately after its own value is added.
+
+The tree keeps its shape and has level order `[13,12,9,null,14]`.
+
+## Common mistakes
+
+- Visit right, node, then left so the running sum already includes every greater value.
+- Add the node's original value to the running sum before overwriting the node.
+- Reset the running sum at the start of each conversion, including when reusing a solution instance.
