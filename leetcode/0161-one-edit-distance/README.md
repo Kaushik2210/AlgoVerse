@@ -43,3 +43,17 @@ From there, split into two cases based on whether the lengths are equal:
 **Time complexity:** O(n) where n is the length of the longer string — each case is a single linear scan.
 
 **Space complexity:** O(1) beyond the input strings.
+
+## Walkthrough
+
+Use `s = "spare"` and `t = "sare"`. The lengths differ by one, so the method swaps the strings locally to keep `"sare"` under the first pointer and `"spare"` under the second.
+
+Both pointers advance past `"s"`. The mismatch between `"a"` and `"p"` sets `found_difference` and advances only the pointer in `"spare"`. The two pointers then match `"a"`, `"r"`, and `"e"` in order.
+
+The method returns `True` because deleting `"p"` from the original first string produces the second.
+
+## Common mistakes
+
+- Put the shorter string first in the unequal-length branch so a mismatch advances only the longer string's pointer.
+- Treat a second mismatch in that scan as failure. The only skip has already been used.
+- For equal lengths, require exactly one differing position so identical strings return false.
