@@ -50,9 +50,10 @@ index   3   2   1   0
 best    7  10  12  -1     negative -> Bob
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Values can be negative, so taking more is not always better, and `best` must start at negative infinity.
+- Subtract the opponent's best score difference after a take. The same suffix state is evaluated from the next player's perspective.
 
 ## Follow-ups
 
