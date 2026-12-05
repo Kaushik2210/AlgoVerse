@@ -43,3 +43,29 @@ Because the puzzle is guaranteed to have exactly one solution, the first success
 **Time complexity:** worst case exponential in the number of empty cells (bounded by 9^k for k empty cells), but the O(1) constraint checks via the tracking sets, combined with immediate pruning of invalid branches, make this fast in practice for real puzzles (which have a unique solution and heavy constraints).
 
 **Space complexity:** O(1) beyond the input board — the three tracking-set arrays hold at most 9 sets of up to 9 digits each, and the recursion depth is bounded by 81 (number of cells).
+
+## Walkthrough
+
+Use the following board, with each line representing one row of character cells.
+
+```text
+.23456789
+456789123
+789123456
+234567891
+567891234
+891234567
+345678912
+678912345
+91234567.
+```
+
+The scan collects `(0, 0)` and `(8, 8)` in that order. At `(0, 0)`, row 0 already contains digits 2 through 9, and column 0 and box 0 both allow `1`. The solver writes `"1"` and adds it to the three sets. At `(8, 8)`, digits 1 through 7 are already in row 8, and digit 9 is at `(8, 0)`. Column 8 and box 8 allow `8`, so the solver writes `"8"`.
+
+The next recursive call has processed both blanks and signals success. The original board now has first row `123456789` and last row `912345678`, with all seven middle rows unchanged.
+
+## Common mistakes
+
+- Record a placement in the board and all three sets before recursing.
+- When a branch fails, restore the dot and remove the digit from all three sets before trying again.
+- Read the solved cells from the input board after the call.
