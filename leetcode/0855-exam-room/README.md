@@ -38,6 +38,22 @@ Maintain the occupied seats in a sorted list (Python's `bisect` module keeps ins
 
 For `leave(p)`: binary search for `p` in the sorted list and remove it.
 
-**Time complexity:** O(k) per `seat()` call, where k is the number of currently occupied seats (scanning all gaps), plus O(log k) for the sorted insert. O(log k) per `leave()` call for the binary search removal (the removal itself is O(k) due to list shifting, but this is fine given the 10^4 call cap).
+**Time complexity:** O(k) worst case per `seat()` or `leave()` call in Python, where k is the number of occupied seats. `seat()` scans the gaps, and inserting or removing from the sorted list can shift O(k) elements.
 
 **Space complexity:** O(k) for the sorted list of occupied seats.
+
+## Walkthrough
+
+Create `ExamRoom(9)`, call `seat()` four times, call `leave(4)`, then call `seat()` again.
+
+1. Seat 0 is chosen in the empty room. Seat 8 comes next because it is 8 positions from seat 0.
+2. With seats 0 and 8 occupied, seat 4 is the midpoint at distance 4.
+3. The gaps `(0, 4)` and `(4, 8)` offer seats 2 and 6, both at distance 2. Seat 2 wins the tie.
+4. Leaving seat 4 joins the gaps around it. The new gap from 2 to 8 offers seat 5 at distance 3.
+
+The five seating calls return `[0, 8, 4, 2, 5]`.
+
+## Common mistakes
+
+- Score each end seat by its full distance to the closest occupied seat. Only an interior gap uses half its width.
+- Scan candidates in seat order and update the choice only for a strictly greater distance. This keeps the lower seat in a tie.
