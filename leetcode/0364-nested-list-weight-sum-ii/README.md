@@ -38,3 +38,13 @@ An alternative single-pass trick exists (accumulate a running "level sum" and ad
 **Time complexity:** O(n) for each of the two passes, so O(n) overall, where n is the total count of integers and lists.
 
 **Space complexity:** O(d) for the recursion stack on each pass, where d is the maximum nesting depth.
+
+## Walkthrough
+
+Use `nestedList = [2, [3, [1]], 4]`. On the first pass, the outer list starts at depth 1 and the recursion reaches depth 3 at `[1]`, setting `bottom` to 3. The second pass gives weight 3 to the top-level integers `2` and `4`, weight 2 to `3`, and weight 1 to the innermost `1`. The inner branch contributes `3 * 2 + 1 * 1 = 7`, so the outer call returns `2 * 3 + 7 + 4 * 3 = 25`.
+
+## Common mistakes
+
+- Finish computing the maximum depth before assigning any weights.
+- Add 1 in `bottom - depth + 1` so the deepest integer contributes its own value.
+- Pass `depth + 1` only when recursing into a nested list.
