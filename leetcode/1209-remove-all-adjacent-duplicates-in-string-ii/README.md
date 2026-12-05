@@ -33,3 +33,13 @@ At the end, reconstruct the final string by expanding each remaining `(character
 **Time complexity:** O(n) — each character triggers O(1) stack work, and the final reconstruction also visits each remaining character once.
 
 **Space complexity:** O(n) for the stack.
+
+## Walkthrough
+
+Take `s = "aabbbaac"` and `k = 3`. The first two `a` characters form a run of length two. The three `b` characters then fill and remove a run, exposing those two `a` characters again. The next `a` joins them and removes the resulting run of three. The final `a` and `c` survive, so the result is `"ac"`.
+
+## Common mistakes
+
+- Compare each incoming character with the current stack top. Removing a run can bring together characters that were separated in the input.
+- Pop a run as soon as its count reaches `k`. If the next character is the same, it starts a new run.
+- Expand each surviving run by its count when rebuilding the string.
