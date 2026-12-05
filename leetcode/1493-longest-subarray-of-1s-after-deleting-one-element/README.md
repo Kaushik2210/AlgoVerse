@@ -15,7 +15,7 @@ Explanation: Delete the 0 to get [1,1,1], length 3.
 ```
 Input: nums = [0,1,1,1,0,1,1,0,1]
 Output: 5
-Explanation: Delete one of the 0s at index 4 or 7 to get a run of 5 ones, e.g. [1,1,1,_,1,1] after deleting index 4.
+Explanation: Delete the 0 at index 4 to join the neighboring runs of three and two ones.
 ```
 
 **Example 3:**
@@ -38,3 +38,15 @@ This is the same variable-size sliding window as Max Consecutive Ones III with `
 **Time complexity:** O(n) — each index enters and leaves the window at most once.
 
 **Space complexity:** O(1) — a couple of counters.
+
+## Walkthrough
+
+1. Use `nums = [1, 0, 1, 1, 0, 1, 1]`.
+2. At right index `3`, the window from index `0` is `[1, 0, 1, 1]`. Its length minus one gives a candidate of `3`.
+3. At right index `4`, the window has two zeros. Move `left` past the zero at index `1`, leaving `[1, 1, 0]` at indices `2` through `4`.
+4. At right index `6`, the window is `[1, 1, 0, 1, 1]`. Delete the zero at index `4` to obtain four consecutive ones. The result is `4`.
+
+## Common mistakes
+
+- Shrink the window until at most one zero remains before updating the best length.
+- Use `right - left` for the candidate length. The required deletion also costs one element in an all-ones window.
