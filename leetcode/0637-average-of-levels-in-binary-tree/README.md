@@ -29,3 +29,13 @@ Pop exactly that many nodes off the front, accumulating their sum and pushing an
 **Time complexity:** O(n) — every node is visited and enqueued/dequeued exactly once.
 
 **Space complexity:** O(w) where w is the maximum width of the tree — the queue holds at most one full level at a time, worst case O(n) for a wide tree.
+
+## Walkthrough
+
+Use the level-order tree `[6, -4, 7, 2, -3, null, 8]`. Level zero contains just `6`. The next level contains `-4` and `7`, with sum `3` and average `1.5`. Their children form the final level `[2, -3, 8]`, with sum `7` and average `7 / 3`. The result is `[6.0, 1.5, 7 / 3]`.
+
+## Common mistakes
+
+- Capture the queue length at the start of each level. The queue grows as children are enqueued.
+- Divide by the number of actual nodes. Missing children contribute neither a value nor a count.
+- Use floating-point division so noninteger averages survive.
