@@ -11,16 +11,22 @@ class TreeNode:
 
 class Solution:
     def rob(self, root: Optional[TreeNode]) -> int:
-        def helper(node: Optional[TreeNode]):
+        stack = [(root, False)]
+        totals = []
+
+        while stack:
+            node, children_done = stack.pop()
             if node is None:
-                return (0, 0)  # (robbed, not_robbed)
+                totals.append((0, 0))
+            elif not children_done:
+                stack.append((node, True))
+                stack.append((node.right, False))
+                stack.append((node.left, False))
+            else:
+                right_robbed, right_skipped = totals.pop()
+                left_robbed, left_skipped = totals.pop()
+                robbed = node.val + left_skipped + right_skipped
+                skipped = max(left_robbed, left_skipped) + max(right_robbed, right_skipped)
+                totals.append((robbed, skipped))
 
-            left_robbed, left_not = helper(node.left)
-            right_robbed, right_not = helper(node.right)
-
-            robbed = node.val + left_not + right_not
-            not_robbed = max(left_robbed, left_not) + max(right_robbed, right_not)
-
-            return (robbed, not_robbed)
-
-        return max(helper(root))
+        return max(totals.pop())
