@@ -4,7 +4,7 @@
 
 > **Note:** This is a LeetCode premium problem, so it can't be opened or submitted on a free account. Solved and verified independently against hand-built test cases.
 
-You're given the availability schedules of two people as lists of non-overlapping time slots (`slots1` and `slots2`, each `[start, end]`), and a meeting `duration`. Return the earliest time slot `[start, end]` that works for both people and is at least `duration` minutes long. If there's no such slot, return an empty array.
+You're given the availability schedules of two people as lists of non-overlapping time slots (`slots1` and `slots2`, each `[start, end]`), and a meeting `duration`. Return the earliest time slot `[start, end]` that works for both people and is exactly `duration` minutes long. If there's no such slot, return an empty array.
 
 **Example 1:**
 ```
@@ -36,4 +36,13 @@ If the overlap isn't big enough (or the slots don't overlap at all), advance whi
 
 **Time complexity:** O(n log n + m log m) for sorting, then O(n + m) for the merge walk.
 
-**Space complexity:** O(log n + log m) for the sort, O(1) otherwise.
+**Space complexity:** O(n + m) for the sorted copies and Python's sorting workspace. The two-pointer scan uses O(1) additional space.
+
+## Walkthrough
+
+Use `slots1 = [[30, 45], [3, 12]]`, `slots2 = [[9, 16], [32, 40]]`, and `duration = 5`. Sort the first calendar to begin with `[3, 12]`. Its overlap with `[9, 16]` is `[9, 12]`, three minutes long, so advance past `[3, 12]`. The pair `[30, 45]` and `[9, 16]` is disjoint, so advance past `[9, 16]`. The next overlap is `[32, 40]`, eight minutes long. The earliest five-minute meeting gives output `[32, 37]`.
+
+## Common mistakes
+
+- Advance the slot with the earlier end when an overlap is too short. This preserves the longer-lived slot for the next comparison.
+- Allow an overlap exactly as long as `duration`, and return `start + duration` as the meeting end.
