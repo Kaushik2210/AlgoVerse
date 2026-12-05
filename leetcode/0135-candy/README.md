@@ -35,3 +35,16 @@ Neither pass alone is enough, because a child might need to beat both neighbors 
 **Time complexity:** O(n) — two linear passes plus a final summation pass.
 
 **Space complexity:** O(n) — for the two auxiliary candy arrays (could be reduced to O(1) extra by combining passes cleverly, but O(n) is clear and standard).
+
+## Walkthrough
+
+Use `ratings = [1, 4, 3, 2, 2]`. Both candy arrays start with all ones. The left-to-right sweep increases only the count at index `1`, giving `left = [1, 2, 1, 1, 1]`.
+
+The right-to-left sweep leaves the equal ratings at indices `3` and `4` at one candy each. It raises index `2` to two candies and index `1` to three, giving `right = [1, 3, 2, 1, 1]`.
+
+Taking the larger count at each index gives `[1, 3, 2, 1, 1]`. The method returns `8`.
+
+## Common mistakes
+
+- Use strict `>` comparisons so equal adjacent ratings leave that direction's count at its baseline.
+- Take the maximum of the two directional counts for each child. At index `1`, three candies satisfy both neighbors' requirements.
