@@ -34,3 +34,15 @@ At the end, strip any leading zeros from the result array (there's at most one m
 **Time complexity:** O(n1 * n2) — every pair of digits is multiplied exactly once.
 
 **Space complexity:** O(n1 + n2) for the result array (aside from the output string itself).
+
+## Walkthrough
+
+Multiply `"27"` by `"48"`. The digit array starts at `[0, 0, 0, 0]`. The rightmost pair gives `7 * 8 = 56`, so index 3 gets 6 and index 2 gets a carry of 5. Then `7 * 4 + 5 = 33` leaves the array at `[0, 3, 3, 6]`.
+
+The next pair gives `2 * 8 + 3 = 19`, writing 9 at index 2 and increasing index 1 to 4. Finally, `2 * 4 + 4 = 12` writes 2 at index 1 and carries 1 to index 0. Joining `[1, 2, 9, 6]` returns `"1296"`.
+
+## Common mistakes
+
+- Add the value already in the destination slot before taking the ones digit.
+- Accumulate the carry in the slot immediately to the left with addition.
+- Trim only leading zeros so a product that ends in zero keeps that digit.
