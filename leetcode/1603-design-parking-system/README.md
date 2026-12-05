@@ -27,3 +27,20 @@ There's nothing to design here beyond a small fixed-size counter per car type. S
 **Time complexity:** O(1) per `addCar` call.
 
 **Space complexity:** O(1) — three counters regardless of input size.
+
+## Walkthrough
+
+Initialize `ParkingSystem(0, 2, 1)`. The counters below are ordered big, medium, small.
+
+1. `addCar(2)` returns `true` and leaves `[0, 1, 1]`.
+2. `addCar(1)` returns `false` and leaves `[0, 1, 1]`.
+3. `addCar(3)` returns `true` and leaves `[0, 1, 0]`.
+4. `addCar(2)` returns `true` and leaves `[0, 0, 0]`.
+5. `addCar(2)` returns `false` and leaves `[0, 0, 0]`.
+
+The call results are `[true, false, true, true, false]`.
+
+## Common mistakes
+
+- Map types 1, 2, and 3 to the big, medium, and small counters respectively.
+- Accept a car only when its own counter is positive. Decrement that counter after a successful check.
