@@ -43,9 +43,10 @@ start with 1b    skipped, 1a is unused
 start with 2     [2,1a,1b]
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Equal values must be used in left-to-right order. Without sorting, the neighbour test does not work.
+- Skip an equal value only while the preceding copy is still unused in the current path. This removes equivalent branches while allowing both copies in one result.
 
 ## Follow-ups
 
