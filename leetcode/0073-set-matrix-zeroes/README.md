@@ -46,7 +46,7 @@ Finally, use the two booleans saved at the start to decide whether to zero out t
 1 1 1        1 1 1        1 0 1
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Record whether the first row and column had zeros **before** using them as markers, and clear them last.
 - Zeroing as you scan spreads new zeros across the whole matrix.
