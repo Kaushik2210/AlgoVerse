@@ -31,3 +31,14 @@ So just walk the array once, keeping a running XOR of everything seen so far, an
 **Time complexity:** O(n) — one pass over the array.
 
 **Space complexity:** O(1) — a single accumulator variable.
+
+## Walkthrough
+
+Use `nums = [6, 3, 6, 5, 3]`. The method applies `reduce` with XOR and initial value `0`. Reading the values in order changes the accumulator to `6`, then `5`, then `3`, then `6`, then `5`.
+
+The second `6` cancels the first, and the final `3` cancels the earlier `3`. The method returns the unpaired value `5`.
+
+## Common mistakes
+
+- Start from XOR's identity `0` when folding the whole list so the first item participates exactly once.
+- XOR every entry, even when duplicates are far apart. Cancellation depends on parity across the full array.
