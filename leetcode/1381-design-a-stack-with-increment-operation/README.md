@@ -45,3 +45,13 @@ Given the tight constraints (array size and call count both capped at 1000), a p
 **Time complexity:** O(1) amortized for `push`/`pop`, O(k) for `increment`.
 
 **Space complexity:** O(maxSize) for the backing array.
+
+## Walkthrough
+
+Create `CustomStack(3)`. Push `2, 4, 6, 8`. The fourth push is ignored because the stack is full. The stack, listed bottom to top, is `[2, 4, 6]`. Calling `increment(2, 10)` changes it to `[12, 14, 6]`, so the next pop returns `6`. Then `increment(5, 1)` changes both remaining entries to `[13, 15]`. Three further pops return `15, 13, -1`.
+
+## Common mistakes
+
+- Start incrementing at the bottom, regardless of which element would pop next.
+- Clamp the number of updated entries to the current size. The requested count can exceed the number of values present.
+- Ignore a push made at capacity. Existing entries remain in place.
