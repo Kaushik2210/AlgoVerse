@@ -39,9 +39,10 @@ Allocate a new `n x m` matrix, then walk every cell `(r, c)` of the input and co
              3 6
 ```
 
-## Pitfalls
+## Common mistakes
 
 - The result is `cols x rows`. Building it as `rows x cols` fails on non-square input.
+- Write input at row r and column c to output at row c and column r.
 
 ## Follow-ups
 
