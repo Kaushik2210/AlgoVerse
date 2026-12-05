@@ -38,6 +38,22 @@ Every time a new `[start, end)` comes in, add its `+1`/`-1` deltas into the map 
 
 Since a sorted map (like Python's `SortedDict` or a balanced BST such as Java's `TreeMap`) keeps insertion O(log n), and each `book` call requires a full O(n) walk over all keys to recompute the max, this is O(n) per call, O(n^2) total — fine for the constraint of 400 calls. For much larger inputs, a segment tree with lazy propagation over the coordinate-compressed range would bring each query down to O(log n).
 
-**Time complexity:** O(n log n) per `book` call (O(log n) to insert, O(n) to walk and recompute the max — dominated by the walk), O(n^2) for n total calls.
+**Time complexity:** The C++ and Java solutions maintain ordered maps and take O(n) per call and O(n^2) over n calls. The Python solution sorts its dictionary keys on each call, taking O(n log n) per call and O(n^2 log n) over n calls.
 
-**Space complexity:** O(n) for the sorted map of delta events.
+**Space complexity:** O(n) for the delta map and, in Python, the sorted list of its keys.
+
+## Walkthrough
+
+Book `[2, 5)`, `[5, 8)`, `[3, 7)`, and `[4, 6)` in that order.
+
+1. After `[2, 5)`, the active count rises to 1 at 2 and returns to 0 at 5.
+2. Adding `[5, 8)` makes the net delta at 5 equal to 0. The maximum stays 1.
+3. Adding `[3, 7)` raises the count to 2 at 3, and it stays at 2 through the shared endpoint at 5.
+4. Adding `[4, 6)` raises the count to 3 at 4. It falls to 2 at 6.
+
+The four calls return `[1, 1, 2, 3]`.
+
+## Common mistakes
+
+- Accumulate all deltas at a shared timestamp before measuring the active count. A booking ending there frees its slot immediately.
+- Track the highest running count across the full sweep. The count after the final endpoint is zero.
