@@ -56,9 +56,10 @@ The base case is that an empty prefix of either string gives an LCS of 0, which 
   e   1  2  3
 ```
 
-## Pitfalls
+## Common mistakes
 
 - A subsequence may skip characters. A substring may not, and needs a different recurrence.
+- On matching characters, extend the diagonal state. On a mismatch, compare the two states that each skip one character.
 
 ## Follow-ups
 
