@@ -44,9 +44,10 @@ count of 3 = 2    even
 count of 2 = 4    even   -> true
 ```
 
-## Pitfalls
+## Common mistakes
 
 - A count of 4 is fine: it forms two pairs.
+- Check that every frequency is even. An even total length alone does not guarantee that equal pairs exist.
 
 ## Follow-ups
 
