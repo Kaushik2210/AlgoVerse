@@ -41,9 +41,10 @@ read 2   write at 1
 read 3   skip          k = 2
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Only the first `k` slots matter; whatever follows is ignored.
+- Advance the write index only when keeping a value. Moving it after a removal leaves a gap in the returned prefix.
 
 ## Follow-ups
 
