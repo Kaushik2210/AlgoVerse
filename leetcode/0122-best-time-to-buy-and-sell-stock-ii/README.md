@@ -40,3 +40,14 @@ This greedy approach is optimal because summing all positive consecutive differe
 **Time complexity:** O(n) — one pass through the prices.
 
 **Space complexity:** O(1) — just a running profit total.
+
+## Walkthrough
+
+Use `prices = [4, 2, 5, 5, 1, 3]`. The drop from `4` to `2` leaves `profit` at zero. The rise from `2` to `5` adds `3`, and the two consecutive prices of `5` leave the total unchanged.
+
+The drop from `5` to `1` is skipped. The final rise from `1` to `3` adds `2`. The method returns `5`.
+
+## Common mistakes
+
+- Compare each price with the immediately preceding price. A new rise can start right after a drop.
+- Add the size of each positive difference so a large increase contributes its full gain.
