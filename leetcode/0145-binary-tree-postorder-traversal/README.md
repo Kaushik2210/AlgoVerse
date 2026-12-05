@@ -37,3 +37,14 @@ Concretely: push the root, and while the stack isn't empty, pop a node, append i
 **Time complexity:** O(n) — each node is visited, pushed, and popped exactly once, plus one O(n) reversal at the end.
 
 **Space complexity:** O(n) — the stack and the result list are both bounded by the number of nodes.
+
+## Walkthrough
+
+Use the level-order tree `[6, 2, 9, 1, null, 7]`. The method pops `6` and pushes its left child `2`, followed by its right child `9`. The next pop records `9`, whose child `7` is then processed before the pending `2`.
+
+The remaining pops record `2` and its child `1`, so the list before reversal is `[6, 9, 7, 2, 1]`. Reversing it gives the returned postorder `[1, 2, 7, 9, 6]`.
+
+## Common mistakes
+
+- Push the left child before the right child so the right subtree comes first in the intermediate list.
+- Reverse the collected list once after the stack empties so descendants appear before their parents.
