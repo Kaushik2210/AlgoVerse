@@ -48,7 +48,7 @@ skip '_'              right moves down onto 'b'
 pointers meet         -> true
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Keep `left < right` inside both skip loops. A string of only punctuation would otherwise run off the end.
 - Digits count. Filtering with `isalpha` makes `"0P"` look like a palindrome.
