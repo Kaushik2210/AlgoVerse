@@ -11,20 +11,16 @@ class TreeNode:
 
 class Solution:
     def longestConsecutive(self, root: Optional[TreeNode]) -> int:
+        if root is None:
+            return 0
+
         best = 0
-
-        def dfs(node):
-            nonlocal best
-            if node is None:
-                return 0
-            length = 1
-            for child in (node.left, node.right):
-                if child is not None and child.val == node.val + 1:
-                    length = max(length, 1 + dfs(child))
-                else:
-                    dfs(child)
+        stack = [(root, 1)]
+        while stack:
+            node, length = stack.pop()
             best = max(best, length)
-            return length
-
-        dfs(root)
+            for child in (node.left, node.right):
+                if child is not None:
+                    next_length = length + 1 if child.val == node.val + 1 else 1
+                    stack.append((child, next_length))
         return best

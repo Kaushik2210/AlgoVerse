@@ -26,13 +26,13 @@ Explanation: The longest consecutive path is 2 -> 3, not 3 -> 2 -> 1 since the p
 
 ## Approach
 
-Do a post-order DFS where each call returns the length of the longest consecutive run starting *at* that node and extending downward. For a node, look at each child: if the child's value is exactly `node.val + 1`, that child can extend the current run, so the candidate length through that child is `1 + dfs(child)`. If it doesn't extend (or there's no child), the run rooted at this node is just length 1, but the child's own subtree still needs to be explored for its own local runs — recurse into it regardless so its answer contributes to the global best.
+Python uses a top-down DFS with a stack of nodes and the lengths of consecutive runs ending at them. Start with length 1 at the root. If a child's value is exactly one more than its parent's, extend the run by one. Otherwise, start a new run of length 1 at that child. Track the largest length seen across all branches.
 
-Keep a running global maximum updated at every node with the best length found rooted there, since the best consecutive run overall doesn't have to pass through the root — it can live entirely inside any subtree, starting wherever a run happens to begin.
+**Time complexity:** O(n), with one visit per node.
 
-**Time complexity:** O(n) — every node is visited exactly once by the DFS.
+**Space complexity:** O(h) for the explicit DFS stack, where h is the tree height and can be n on a skewed tree.
 
-**Space complexity:** O(h) for the recursion stack, where h is the tree height (worst case O(n) for a skewed tree).
+Java and C++ use recursive postorder DFS. Their calls compute the best run starting at each node rather than carrying the length down from its parent. The walkthrough shows those starting lengths.
 
 ## Walkthrough
 
@@ -48,10 +48,8 @@ answer 3
 
 ## Common mistakes
 
-- Still recurse into a child that breaks the run: a longer path may start below it.
+- Visit children that break the run. A longer path may start below them.
 - Reset the current run to one when a child breaks the consecutive sequence. The child can start a new run.
-
-> **Python implementation note.** The checked-in Python recursion exceeds a limit of 1,000 frames on a 2,000-node chain. An explicit stack can carry the current run length.
 
 ## Follow-ups
 
