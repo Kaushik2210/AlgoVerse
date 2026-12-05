@@ -48,3 +48,13 @@ Steps:
 **Time complexity:** O(n) — each index is visited once, and each value group is fully expanded exactly once total across the whole BFS.
 
 **Space complexity:** O(n) for the visited set, the queue, and the value-to-indices map.
+
+## Walkthrough
+
+For `arr = [8, 3, 8, 4, 3, 9]`, begin at index `0`. One jump reaches indices `1` and `2`, using adjacency and the other occurrence of `8`. Two jumps reach indices `3` and `4`. Index `4` is reachable from `1` because both hold `3`. From `4`, move right to index `5` in the third jump. The shortest route can be written `0 → 1 → 4 → 5`.
+
+## Common mistakes
+
+- Count jumps by BFS layer. The start index is at distance zero.
+- Mark indices when enqueuing them so adjacent and equal-value moves cannot queue the same index repeatedly.
+- Clear each equal-value group after its first expansion. Every member has already been considered from the earliest reachable layer for that value.
