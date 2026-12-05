@@ -35,3 +35,13 @@ After all updates are recorded this way, do one pass computing a running sum of 
 **Time complexity:** O(length + updates.length) — O(1) per update to record, then one linear pass to reconstruct.
 
 **Space complexity:** O(length) for the diff array (result array not counted as extra).
+
+## Walkthrough
+
+Use `length = 4` and `updates = [[0, 2, 3], [2, 3, -2]]`. The first update adds 3 at index 0 and subtracts 3 at index 3, giving `diff = [3, 0, 0, -3, 0]`. The second subtracts 2 at index 2 and adds 2 at index 4, making `diff = [3, 0, -2, -3, 2]`. Summing from left to right through index 3 produces `[3, 3, 1, -2]`, the returned array.
+
+## Common mistakes
+
+- Cancel the increment at `end + 1` to keep the update active at the inclusive endpoint.
+- Reserve the extra slot so an update through the final index can record its cancellation.
+- Accumulate boundary writes and stop the final prefix pass after `length` entries.
