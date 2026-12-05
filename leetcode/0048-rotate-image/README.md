@@ -40,9 +40,10 @@ Both steps work entirely in place: the transpose only swaps pairs of cells, and 
 7 8 9              3 6 9                9 6 3
 ```
 
-## Pitfalls
+## Common mistakes
 
 - In the transpose, start `j` at `i + 1`. Looping over the whole matrix swaps everything twice.
+- Reverse each row after transposing. Reversing the row order instead produces a counterclockwise rotation.
 
 ## Follow-ups
 
