@@ -34,3 +34,13 @@ The only subtlety is checking before inserting, so a single node can't pair with
 **Time complexity:** O(n) — every node is visited once, with O(1) average set operations.
 
 **Space complexity:** O(n) — the hash set can hold up to every node's value, plus O(h) for the recursion stack.
+
+## Walkthrough
+
+Take level-order tree `[8, 4, 11, 2, 6]` and target `13`. The DFS sees `8, 4, 2, 6` before reaching the root's right child `11`. Its complement is `2`, already in the seen set, so the method returns `true`. With target `16`, no distinct pair exists. The single node with value `8` cannot be used twice.
+
+## Common mistakes
+
+- Look up the complement before inserting the current value. This prevents a node from pairing with itself.
+- Share the seen set across both subtree traversals. Valid pairs can cross branches.
+- Stop as soon as a matching pair is found.
