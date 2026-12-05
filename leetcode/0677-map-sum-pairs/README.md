@@ -42,3 +42,13 @@ For `sum(prefix)`: walk the trie one character at a time following `prefix`. If 
 **Time complexity:** O(L) per `insert` or `sum` call, where L is the length of the key/prefix — nothing scales with the number of stored keys.
 
 **Space complexity:** O(N) where N is the total length of all inserted keys, for the trie nodes.
+
+## Walkthrough
+
+Insert `("map", 5)` and `("mat", 3)`. Both keys contribute to prefix `"ma"`, so its total is `8`. Inserting `("map", 2)` replaces the original value. Its difference is `2 - 5 = -3`, which reduces the sums along the `"map"` path. Prefix `"ma"` now has total `5`, `"map"` has `2`, and `"mat"` still has `3`.
+
+## Common mistakes
+
+- Propagate the change from the old value on overwrite. Adding the full replacement would count the original twice.
+- Update every node along the key's path, including the complete key.
+- Return zero when the queried prefix has no path in the trie.
