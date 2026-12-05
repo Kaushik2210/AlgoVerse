@@ -43,9 +43,10 @@ bit 1   next state, written during the first pass
 shift right once to publish every next state together
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Count with `& 1`, or already updated cells corrupt their neighbours.
+- Read each cell's old state while deciding its neighbors. Shift the stored next state into place only after the full scan.
 
 ## Follow-ups
 
