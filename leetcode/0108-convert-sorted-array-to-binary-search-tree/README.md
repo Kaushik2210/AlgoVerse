@@ -32,3 +32,16 @@ No searching or comparisons are needed at all — the sortedness of the input do
 **Time complexity:** O(n) — every element becomes exactly one node, visited once.
 
 **Space complexity:** O(log n) for the recursion stack on a balanced tree (not counting the O(n) output tree itself).
+
+## Walkthrough
+
+Use `nums = [-6, -2, 4, 9]`. The first call to `build` receives the inclusive range `[0, 3]` and computes midpoint `1`, making `-2` the root.
+
+The left range `[0, 0]` produces the leaf `-6`. The right range `[2, 3]` picks midpoint `2`, so `4` has an empty left range and a right child of `9`. Every empty range returns `None`.
+
+The tree in level order is `[-2, -6, 4, null, null, null, 9]`.
+
+## Common mistakes
+
+- Use the floor midpoint to reproduce the exact shape this implementation returns for even-length ranges.
+- Recurse on `[lo, mid - 1]` and `[mid + 1, hi]` so each array element becomes one node.
