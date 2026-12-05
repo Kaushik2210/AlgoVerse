@@ -34,3 +34,15 @@ The only real trap is overflow. This problem is normally solved in a language wi
 **Time complexity:** O(log x) — one iteration per digit of the input.
 
 **Space complexity:** O(1) — just a running integer accumulator.
+
+## Walkthrough
+
+For `x = -12040`, keep the negative sign aside and extract digits from the magnitude. The digits come off in the order `0, 4, 0, 2, 1`. Updating the accumulator with `result * 10 + digit` gives `0 → 4 → 40 → 402 → 4021`. Restore the sign to return `-4021`.
+
+For `x = 1563847412`, the next append at accumulator `214748365` would create `2147483651`, which exceeds `2147483647`. Return `0` before doing the overflowing multiply in a 32-bit implementation.
+
+## Common mistakes
+
+- Preserve the sign separately when extracting digits from the magnitude.
+- Guard the multiply before performing it in a fixed-width integer. Checking only after the operation can miss an overflow that already happened.
+- Return an integer. The first extracted zero disappears naturally from the reversed value.
