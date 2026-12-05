@@ -35,3 +35,16 @@ Because the cursor only ever moves forward and each character is visited exactly
 **Time complexity:** O(n) — every character of the string is examined a constant number of times.
 
 **Space complexity:** O(h) for the recursion stack (worst case O(n) for a skewed tree), plus O(n) for the tree nodes created.
+
+## Walkthrough
+
+Parse `s = "12(-3(5))(20)"`. The integer parser reads both digits of 12 and stops at the first opening parenthesis.
+
+The first child call consumes `-3` as one signed value. Inside that call, the next opening parenthesis starts its left child 5. After parsing 5, the child parser returns and the call for `-3` consumes the closing parenthesis for 5. The next character is another closing parenthesis, so `-3` has no right child.
+
+The root call consumes the closing parenthesis for `-3`. It then sees another opening parenthesis and parses 20 as the right child. The resulting level order is `[12,-3,20,5]`.
+
+## Common mistakes
+
+- Consume the optional minus sign and every digit before testing for children.
+- After each recursive child call, consume its closing parenthesis before checking for a second child.
