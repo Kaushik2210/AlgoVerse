@@ -11,22 +11,17 @@ class TreeNode:
 
 class Solution:
     def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:
-        count = 0
-        result = -1
+        stack = []
+        node = root
+        while stack or node is not None:
+            while node is not None:
+                stack.append(node)
+                node = node.left
 
-        def inorder(node: Optional[TreeNode]) -> None:
-            nonlocal count, result
-            if node is None or count >= k:
-                return
+            node = stack.pop()
+            k -= 1
+            if k == 0:
+                return node.val
+            node = node.right
 
-            inorder(node.left)
-            if count >= k:
-                return
-            count += 1
-            if count == k:
-                result = node.val
-                return
-            inorder(node.right)
-
-        inorder(root)
-        return result
+        return -1
