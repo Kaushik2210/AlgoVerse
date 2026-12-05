@@ -56,9 +56,10 @@ Target 5, first row `1 4 7 11 15`
  5       found
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Start at the top right or bottom left. From the top left, both directions increase.
+- At the top-right corner, move down if the current value is too small and left if it is too large. Each move discards an entire row or column.
 
 ## Follow-ups
 
