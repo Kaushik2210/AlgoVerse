@@ -40,9 +40,10 @@ input    0000 1011
 output   1101 0000
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Always run all 32 rounds. Stopping when `n` becomes zero loses the trailing zeros of the result.
+- Consume the low bit and shift it into the growing result on every round. Reading the same input bit repeatedly gives the wrong order.
 
 ## Follow-ups
 
