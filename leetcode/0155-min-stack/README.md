@@ -64,9 +64,10 @@ pop         [-2, 0]      [-2, -2]
 getMin      -> -2
 ```
 
-## Pitfalls
+## Common mistakes
 
 - A single `current_min` variable fails after popping the minimum, because the previous minimum is lost.
+- Preserve duplicate minima across pushes. Popping one copy should leave the other copy as the minimum.
 
 ## Follow-ups
 
