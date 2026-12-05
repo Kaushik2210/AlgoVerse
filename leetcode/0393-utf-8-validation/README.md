@@ -42,3 +42,13 @@ While continuation bytes are expected, each one must match the pattern `10xxxxxx
 **Time complexity:** O(n) — one pass over the bytes.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+Use `data = [65, 226, 130, 172]`. ASCII byte `65` starts with `0`, so `remaining` stays at 0. Byte `226` is `11100010` and sets `remaining` to 2. The top two bits of `130` (`10000010`) and `172` (`10101100`) are both `10`, so the counter drops to 1 and then 0. The method returns `True`.
+
+## Common mistakes
+
+- When `remaining` is positive, apply the continuation-byte mask before considering any leading-byte pattern.
+- Set `remaining` to the number of bytes still needed after the lead byte.
+- Check `remaining == 0` at the end to reject a truncated character.
