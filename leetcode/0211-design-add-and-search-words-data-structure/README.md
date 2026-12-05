@@ -57,9 +57,10 @@ b    follow a, d  -> word end, return true
 
 `any` stops at the first branch that succeeds.
 
-## Pitfalls
+## Common mistakes
 
 - At the end of the pattern return `node.is_end`, not `true`, or prefixes count as words.
+- A dot can follow every child edge. Return success if any of those branches completes the entire remaining pattern.
 
 ## Follow-ups
 
