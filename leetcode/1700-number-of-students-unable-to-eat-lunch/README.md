@@ -41,9 +41,10 @@ serve 1, 0, 0     left  0: 0, 1: 3
 top is 0 and nobody wants it -> 3 students stay hungry
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Simulating the queue works but hides the point: rotation lets any remaining student reach the front.
+- Stop when no remaining student wants the sandwich currently on top. Sandwiches below it are inaccessible.
 
 ## Follow-ups
 
