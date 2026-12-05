@@ -34,3 +34,15 @@ Phase 2 — locate the entry: this relies on the math of where they meet. Let th
 **Time complexity:** O(n) — each phase is a bounded number of linear passes.
 
 **Space complexity:** O(1) — only a couple of pointers, no extra data structure.
+
+## Walkthrough
+
+Use `head = [8, 4, 8, 6]` with the tail linked back to index `1`. Both pointers start at index `0`. The pairs of indices `(slow, fast)` after each advance are `(1, 2)`, `(2, 1)`, and `(3, 3)`.
+
+The method creates `pointer` at the head and leaves `slow` at index `3`. Moving each forward once brings `pointer` to index `1` from the head and `slow` to index `1` through the tail's link. The method returns the original node at index `1`, whose value is `4`.
+
+## Common mistakes
+
+- Compare nodes with `is` so repeated values cannot create a false meeting.
+- After the first meeting, start a pointer at the head and advance both pointers one link per step to locate the entry.
+- Check `fast` and `fast.next` before the two-link advance so acyclic lists can terminate safely.
