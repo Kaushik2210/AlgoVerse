@@ -27,3 +27,19 @@ In the code, buckets are sorted descending and popped from the end (equivalent t
 **Time complexity:** O(m * n * log(min(m, n))) — each diagonal has at most min(m, n) elements, and every element is sorted once as part of its diagonal's bucket.
 
 **Space complexity:** O(m * n) for the diagonal buckets.
+
+## Walkthrough
+
+Start with `[[8, 4, 1, 6], [7, 3, 9, 0], [2, 5, 2, 3]]`. The cells at `(0,0)`, `(1,1)`, and `(2,2)` share key zero, so their values `[8, 3, 2]` go back as `[2, 3, 8]`. The key `-1` diagonal has values `[4, 9, 3]` and becomes `[3, 4, 9]`. The method sorts each bucket in descending order so popping from its end gives the next smallest value.
+
+```text
+2 3 0 6
+5 3 4 1
+2 7 8 9
+```
+
+## Common mistakes
+
+- Use row minus column for top-left to bottom-right diagonals. Row plus column groups the opposite direction.
+- Keep separate buckets even when values repeat across diagonals.
+- Match pop direction to sort order. Popping from the end of an ascending bucket would write the largest entry first.
