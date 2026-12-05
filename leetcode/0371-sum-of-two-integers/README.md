@@ -39,7 +39,7 @@ a = 001, b = 100   sum without carry 101, carry 000
 result 101 = 5
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Python integers have no fixed width. Without the mask, a negative operand can loop forever.
 - Convert back to signed when bit 31 is set.
