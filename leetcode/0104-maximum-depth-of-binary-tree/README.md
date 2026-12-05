@@ -41,9 +41,12 @@ node 20               -> 1 + max(1, 1) = 2
 node 3                -> 1 + max(1, 2) = 3
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Depth counts **nodes**, not edges, so a single node has depth 1.
+- Return zero for a missing subtree and add one to the larger child depth at a node.
+
+> **Python implementation note.** The checked-in Python recursion exceeds a limit of 1,000 frames on a 1,500-node chain. An explicit stack or level-order traversal avoids that depth limit.
 
 ## Follow-ups
 
