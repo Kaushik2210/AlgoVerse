@@ -27,8 +27,19 @@ The brute-force approach tries every starting position in `haystack` and checks 
 
 KMP fixes that by never re-examining characters of `haystack` unnecessarily. The key insight is a precomputed "failure function" (LPS array — longest proper prefix that's also a suffix) built once over `needle`: for every prefix of `needle`, it tells you the length of the longest prefix of `needle` that is also a suffix of that prefix. When a mismatch happens partway through a match, this table tells you exactly how far the needle pointer can safely "fall back" to — reusing the fact that the characters already matched form a known prefix of `needle` — instead of restarting the needle pointer at 0 and re-scanning haystack characters that were already consumed.
 
-Building the LPS array is itself a two-pointer scan over `needle`: track the length of the current matching prefix/suffix as you extend a candidate pointer through `needle`, falling back within the LPS table itself on a mismatch. Then the main scan walks `haystack` once with a needle pointer that only ever moves forward or falls back via the table — it never revisits a haystack character, giving strict O(n + m).
+Building the LPS array is itself a two-pointer scan over `needle`: track the length of the current matching prefix/suffix as you extend a candidate pointer through `needle`, falling back within the LPS table itself on a mismatch. Then the main scan walks `haystack` once with a needle pointer that only ever moves forward or falls back via the table — the haystack pointer never moves backward, and a fallback can compare the current character again. The scan still takes O(n + m) including preprocessing.
 
 **Time complexity:** O(n + m) — building the LPS table is O(m), and the main scan is O(n), where n = len(haystack), m = len(needle).
 
 **Space complexity:** O(m) for the LPS table.
+
+## Walkthrough
+
+Search for `needle = "aab"` in `haystack = "aaaab"`. The LPS table is `[0, 1, 0]`. After two matches, `i = 2` points at the third `a` and `j = 2` points at `b`.
+
+On that mismatch, set `j = lps[1] = 1` and keep `i = 2`. The current `a` now matches. At `i = 3` the same fallback and match happen again. The final `b` match advances the pointers to `i = 5` and `j = 3`, so the method returns `i - j = 2`.
+
+## Common mistakes
+
+- Keep the haystack pointer on the current character when a mismatch falls back through LPS.
+- Subtract the matched length from the advanced haystack pointer to get the start index.
