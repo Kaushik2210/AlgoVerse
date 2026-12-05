@@ -11,17 +11,26 @@ class TreeNode:
 
 class Solution:
     def isBalanced(self, root: Optional[TreeNode]) -> bool:
-        def height(node: Optional[TreeNode]) -> int:
-            if node is None:
-                return 0
-            left_height = height(node.left)
-            if left_height == -1:
-                return -1
-            right_height = height(node.right)
-            if right_height == -1:
-                return -1
-            if abs(left_height - right_height) > 1:
-                return -1
-            return max(left_height, right_height) + 1
+        if root is None:
+            return True
 
-        return height(root) != -1
+        stack = [(root, False)]
+        heights = []
+        while stack:
+            node, children_done = stack.pop()
+            if not children_done:
+                stack.append((node, True))
+                if node.right is not None:
+                    stack.append((node.right, False))
+                if node.left is not None:
+                    stack.append((node.left, False))
+                continue
+
+            # The right child's height is on top when both children exist.
+            right_height = heights.pop() if node.right is not None else 0
+            left_height = heights.pop() if node.left is not None else 0
+            if abs(left_height - right_height) > 1:
+                return False
+            heights.append(1 + max(left_height, right_height))
+
+        return True

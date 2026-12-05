@@ -28,15 +28,15 @@ Output: true
 
 ## Approach
 
-The direct translation of the definition is: for every node, compute the height of its left subtree and its right subtree, check they differ by at most 1, and also check both subtrees are themselves balanced. Done naively — a separate height function called at every node — that recomputes heights over and over, giving O(n^2) in the worst case (a skewed tree).
+Compute subtree heights and check balance in one bottom-up pass. An empty subtree has height zero. At each node, reject a height difference greater than 1. Otherwise, its height is 1 plus the larger child height.
 
-The fix is to compute height and check balance in the same bottom-up pass. Write a recursive helper that returns the height of a subtree, but the moment it discovers an imbalance anywhere below, it short-circuits and propagates a sentinel value (like -1) straight up instead of a real height. Since a genuine height is always >= 0, -1 can never be confused with one, so any ancestor checking its children's "heights" immediately sees the -1, knows the subtree below is already broken, and just passes the -1 further up without doing any more work. Only if both children come back with real (non-negative) heights does the current node actually compare them and compute its own height normally.
+Python uses a postorder work stack. On the first visit, schedule the node for a second visit after its children. On the second visit, pop the child heights from a separate stack, using zero for a missing child. Return false immediately on an imbalance. Otherwise, push the current node's height for its parent. Each stored height is consumed by its parent.
 
-This way, each node is visited exactly once no matter what, and a single traversal both proves the tree is balanced and short-circuits out of the rest of the tree as soon as it finds it isn't.
+Java and C++ use a recursive postorder helper with a `-1` sentinel to propagate an imbalance, as shown in the walkthrough.
 
-**Time complexity:** O(n) — every node is visited once, and the short-circuit still bounds each node's work to O(1) beyond its own recursive calls.
+**Time complexity:** O(n) worst case, with constant work per node.
 
-**Space complexity:** O(h) for the recursion stack, where h is the tree's height (O(log n) balanced, O(n) worst case skewed).
+**Auxiliary space:** O(h), where h is the tree height. Python's stacks hold pending work and child heights along the active traversal path. Java and C++ use the call stack.
 
 ## Walkthrough
 
@@ -50,8 +50,6 @@ a gap above 1 returns -1, which passes straight up
 
 - Checking heights separately at every node costs O(n^2) on skewed trees.
 - Every node must be balanced, not only the root.
-
-> **Python implementation note.** A 1,500-node chain exceeds a Python recursion limit of 1,000 before the recursive height check can report the imbalance. An explicit postorder stack can compute the same child heights.
 
 ## Follow-ups
 
