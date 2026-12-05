@@ -25,13 +25,13 @@ Output: 23
 
 ## Approach
 
-Summing every node in the tree and filtering by range works, but it visits nodes that a BST's ordering already tells you can't possibly be in range — that's wasted work worth pruning.
+Start an explicit DFS stack with the root, or return zero for an empty tree. Pop a node and add its value if it lies in the inclusive range. Push its left child only when the node's value exceeds `low`, and push its right child only when the value is less than `high`. Values are unique, so a subtree on the other side of a node exactly at a bound can also be skipped.
 
-At each node, use the BST property to decide which subtrees are even worth visiting. If the current node's value is less than `low`, then by BST ordering its entire left subtree is also less than `low` — skip it entirely and only recurse right. Symmetrically, if the current node's value is greater than `high`, its entire right subtree is too large — skip it and only recurse left. Otherwise the current node is in range (add its value) and both subtrees might still contain qualifying nodes, so recurse into both.
+Java and C++ use recursive DFS and prune a subtree when the current value falls strictly outside the range.
 
-**Time complexity:** O(n) worst case (e.g. every node lies in range), but typically less since out-of-range subtrees get pruned entirely without being visited.
+**Time complexity:** O(n) worst case for n nodes. BST ordering can prune entire subtrees.
 
-**Space complexity:** O(h) for the recursion stack.
+**Space complexity:** O(h) for Python's explicit stack or the Java and C++ call stack, where h is the tree height.
 
 ## Walkthrough
 
@@ -45,5 +45,4 @@ The output is `11 + 24 + 14 = 49`.
 
 ## Common mistakes
 
-- Include nodes equal to either bound. Prune left when the current value is below `low` and right when it is above `high`.
-- Use an explicit stack when the tree can exceed the language's recursion limit. The recursive Python solution can raise `RecursionError` on a long skewed tree.
+- Include nodes equal to either bound. With unique values, Python skips the left subtree at or below `low` and the right subtree at or above `high`.
