@@ -43,9 +43,10 @@ pick 2 -> ...                [2,1,3] [2,3,1]
 pick 3 -> ...                [3,1,2] [3,2,1]
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Undo both changes after recursing: pop the path and reset the flag.
+- Track used indices for the current branch. A position can appear in other branches after it is released.
 
 ## Follow-ups
 
