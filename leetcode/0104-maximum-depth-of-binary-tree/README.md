@@ -21,15 +21,13 @@ Output: 2
 
 ## Approach
 
-There isn't really a "slow" brute force to avoid here — the interesting part is picking a clean way to think about the recursion. The depth of a tree rooted at any node is just 1 (for that node itself) plus whichever of its two subtrees is deeper. That statement is true at every level of the tree, which makes it a textbook case for recursion.
+Python uses depth-first traversal. An empty tree has depth zero. Otherwise, push the root with depth 1. Each time you pop a node, update the maximum depth and push its children with depth one greater. The largest depth seen is the answer.
 
-So define the function on a node: if the node is `null`, its depth is 0 (an empty tree has no depth). Otherwise, recursively find the depth of the left subtree and the depth of the right subtree, take the bigger of the two, and add 1 for the current node. That's it — the base case (null node) stops the recursion, and every other call just combines the answers from its two children.
+Java and C++ use the recursive recurrence shown in the walkthrough. An empty subtree has depth 0, and a node's depth is 1 plus the larger depth of its two subtrees.
 
-An equivalent iterative version does a level-by-level breadth-first traversal, counting how many full layers you process — useful if you want to avoid recursion depth limits on a very unbalanced tree, but the recursive version is the cleanest expression of the idea.
+**Time complexity:** O(n), with one visit per node.
 
-**Time complexity:** O(n) — every node is visited exactly once.
-
-**Space complexity:** O(h) — the recursion stack grows with the tree's height h; O(log n) for a balanced tree, up to O(n) for a completely skewed one.
+**Auxiliary space:** O(h) for Python's explicit stack and the Java and C++ call stacks, where h is the tree height.
 
 ## Walkthrough
 
@@ -44,11 +42,9 @@ node 3                -> 1 + max(1, 2) = 3
 ## Common mistakes
 
 - Depth counts **nodes**, not edges, so a single node has depth 1.
-- Return zero for a missing subtree and add one to the larger child depth at a node.
-
-> **Python implementation note.** The checked-in Python recursion exceeds a limit of 1,000 frames on a 1,500-node chain. An explicit stack or level-order traversal avoids that depth limit.
+- Start the root at depth 1. An empty tree has depth 0.
 
 ## Follow-ups
 
 - *Minimum depth* (LeetCode 111) is not just `min`: a missing child is not a leaf.
-- *The tree is a very long chain.* Use level-order traversal to avoid overflowing the call stack.
+- *Count levels with breadth-first traversal.* A queue uses O(w) space, where w is the maximum number of nodes at a single level.
