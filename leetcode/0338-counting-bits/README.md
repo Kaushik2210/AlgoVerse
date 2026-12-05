@@ -45,9 +45,10 @@ bits     0  1  1   2   1    2
 
 `bits[5] = bits[2] + 1`: drop the last bit, then add it back.
 
-## Pitfalls
+## Common mistakes
 
 - The output has `n + 1` entries.
+- Use the already computed count for i shifted right by one. Add one only if the low bit of i is set.
 
 ## Follow-ups
 
