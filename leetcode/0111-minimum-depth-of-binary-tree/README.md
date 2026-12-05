@@ -30,3 +30,14 @@ A breadth-first search is arguably more natural for a *minimum* depth question: 
 **Time complexity:** O(n) — in the worst case (e.g. a tree that's really just a long chain to one leaf) every node is visited once.
 
 **Space complexity:** O(h) for the recursion stack, where h is the tree's height — O(n) worst case for a completely skewed tree, O(log n) for a balanced one.
+
+## Walkthrough
+
+Use the level-order tree `[8, 4, 12, null, 6]`. Node `4` has only the right child `6`. Since `6` is a leaf, its recursive call returns `1`, and the call at `4` returns `2`.
+
+Node `12` is a leaf and returns `1`. The root has two children, so its call returns `1 + min(2, 1) = 2`. The shortest path is `8 -> 12`.
+
+## Common mistakes
+
+- Follow the existing child of a one-child node so a missing link cannot end a path.
+- Return `1` for a leaf to count the node itself in the depth.
