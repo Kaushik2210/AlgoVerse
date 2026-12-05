@@ -34,3 +34,21 @@ This is monotonic: increasing the divisor only ever shrinks (or keeps equal) eac
 **Time complexity:** O(n log(max(nums))) — each binary search step sums ceiling-divisions over all n elements.
 
 **Space complexity:** O(1) extra space.
+
+## Walkthrough
+
+For `nums = [2, 5, 9]` and `threshold = 6`, begin with divisor range `[1, 9]`.
+
+| Divisor | Rounded terms | Sum | Next range |
+| --- | --- | --- | --- |
+| 5 | `[1, 1, 2]` | 4 | `[1, 5]` |
+| 3 | `[1, 2, 3]` | 6 | `[1, 3]` |
+| 2 | `[1, 3, 5]` | 9 | `[3, 3]` |
+
+The answer is `3`. Any larger divisor can only leave each rounded term unchanged or make it smaller.
+
+## Common mistakes
+
+- Round each quotient up before adding. Rounding just the final total changes the predicate.
+- Treat equality with the threshold as feasible.
+- Keep a feasible midpoint in the search. It might be the smallest valid divisor.
