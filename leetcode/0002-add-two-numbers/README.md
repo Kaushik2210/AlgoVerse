@@ -48,10 +48,11 @@ So just simulate grade-school addition. Walk both lists at the same time, adding
 3 + 4 + 1   = 8    result 7,0,8
 ```
 
-## Pitfalls
+## Common mistakes
 
-- Keep looping while a carry remains: `5 + 5` needs a second node.
-- Converting to integers fails for very long lists in fixed-width languages.
+- Keep looping while either list has a node or a carry remains. Adding `[5]` and `[5]` needs a final `1` node.
+- Treat a missing digit as zero and advance each cursor only while it has a node.
+- Work one digit at a time. Converting the whole list to a fixed-width integer can overflow.
 
 ## Follow-ups
 
