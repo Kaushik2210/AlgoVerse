@@ -44,3 +44,13 @@ Verified with a stub `guess` function against picks of 6 (n=10), 1 (n=1), the bo
 **Time complexity:** O(log n) — binary search halves the window each call.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+Use `n = 12` with the hidden pick `8`. The first midpoint is `6`, so `guess(6)` returns `1` and moves `lo` to 7. The midpoint of `[7, 12]` is `9`, so `guess(9)` returns `-1` and moves `hi` to 8. The midpoint of `[7, 8]` is `7`, which pushes `lo` to 8. The last probe is `guess(8)`, which returns `0`, and the method returns `8`.
+
+## Common mistakes
+
+- Interpret a positive API response as a signal to raise the lower bound.
+- Use `mid + 1` or `mid - 1` after a miss so the next window excludes the tested point.
+- Keep the loop running when `lo == hi` so the final candidate is checked.
