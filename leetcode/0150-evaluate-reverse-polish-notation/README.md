@@ -44,7 +44,7 @@ The one trap is division: Python's `//` floors toward negative infinity, but the
 +    4 + 2 = 6     stack: 6
 ```
 
-## Pitfalls
+## Common mistakes
 
 - The **first** pop is the right-hand operand. Swapping them breaks `-` and `/`.
 - Python's `//` rounds down, so `6 // -132` is `-1`. The problem wants truncation toward zero, which gives `0`.
