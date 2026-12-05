@@ -48,6 +48,11 @@ last balloon    best coins before it    final burst    total
 
 The best order is `3, 2, 4`. Bursting 3 earns `2*3*4 = 24`. Then 2 earns `1*2*4 = 8`, and 4 earns `1*4*1 = 4`. In the subproblem that removes 2 and 3, balloon 4 is still present and serves as the right boundary.
 
+## Common mistakes
+
+- Choose the last balloon popped inside the interval. Its two surviving neighbors are then fixed for that subproblem.
+- Pad both ends with 1 so the outermost balloons use the same recurrence.
+
 ## Pitfall
 
 The interval boundaries stay in place while you solve the interior. If you include a boundary among the burst candidates, the two subproblems no longer have fixed neighbors.
