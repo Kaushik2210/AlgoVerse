@@ -35,3 +35,12 @@ Finding the cycle's entry point is the standard two-phase Floyd's algorithm:
 **Time complexity:** O(n) — both phases of Floyd's algorithm take a linear number of steps.
 
 **Space complexity:** O(1) — just a couple of pointers, and the array is never modified.
+
+## Walkthrough
+
+Use `nums = [2, 4, 1, 4, 3]`. The code initializes `(slow, fast)` to `(2, 1)`. The next pairs are `(1, 3)`, `(4, 3)`, then `(3, 3)`. Resetting `slow` to 0 gives `(0, 3)`. With both pointers now moving one step at a time, they visit `(2, 4)`, `(1, 3)`, then `(4, 4)`. The method returns `4`.
+
+## Common mistakes
+
+- Use the value at the current index as the next index for every step.
+- Reset `slow` to index 0 after the first meeting, then move both pointers one step per iteration.
