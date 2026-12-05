@@ -46,9 +46,12 @@ node 1   3 is not 2 -> length 1
 answer 3
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Still recurse into a child that breaks the run: a longer path may start below it.
+- Reset the current run to one when a child breaks the consecutive sequence. The child can start a new run.
+
+> **Python implementation note.** The checked-in Python recursion exceeds a limit of 1,000 frames on a 2,000-node chain. An explicit stack can carry the current run length.
 
 ## Follow-ups
 
