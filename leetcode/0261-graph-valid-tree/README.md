@@ -49,9 +49,10 @@ union 2-0   same root already -> false
 
 The edge count was right, but one node (3) is left out and there is a cycle.
 
-## Pitfalls
+## Common mistakes
 
 - A tree needs exactly `n - 1` edges **and** no cycle. Either test alone is not enough.
+- Treat each edge as undirected. Traversal-based cycle checks need to ignore the edge back to the parent.
 
 ## Follow-ups
 
