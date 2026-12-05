@@ -34,3 +34,13 @@ Do a recursive DFS carrying the current depth along. Starting at depth 1 for the
 **Time complexity:** O(n) where n is the total count of integers and lists across the whole nested structure — every element is visited exactly once.
 
 **Space complexity:** O(d) for the recursion stack, where d is the maximum nesting depth.
+
+## Walkthrough
+
+Use `nestedList = [3, [-2, [4]], 1]`. The outer call at depth 1 adds `3`. The next call at depth 2 starts with `-2 * 2 = -4`, then visits `[4]` at depth 3 and receives `4 * 3 = 12`. The depth-2 call returns 8 to the outer call. The last top-level integer adds 1, giving a result of `3 + 8 + 1 = 12`.
+
+## Common mistakes
+
+- Start the outer call at depth 1 and increase depth only when descending into a child list.
+- Call `isInteger()` before choosing `getInteger()` or `getList()`.
+- Carry the sign through multiplication when an integer is negative.
