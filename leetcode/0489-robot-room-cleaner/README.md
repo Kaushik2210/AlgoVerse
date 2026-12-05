@@ -29,7 +29,7 @@ Explanation: the room and starting position are only used by the judge to simula
 
 This is a DFS over the room, but the room graph isn't handed to you — it has to be discovered live through `move()`, and there's no way to query "am I at (r, c)". The fix is to build a local coordinate system: treat the starting cell as `(0, 0)` and track every subsequent position relative to it, using the deltas that `move()` calls produce. As long as the robot's rotations and moves are tracked consistently, this "virtual grid" behaves exactly like a real one for the purposes of DFS.
 
-Keep a `visited` set of these virtual `(r, c)` coordinates and a fixed clockwise direction order — up, right, down, left. At each cell: clean it, then try all 4 directions relative to the *global* virtual grid (not relative to the robot's current heading) by rotating and calling `move()`. If a neighboring cell is open (`move()` returns `true`) and hasn't been visited, recurse into it with the new heading.
+Keep a `visited` set of these virtual `(r, c)` coordinates and a fixed clockwise direction order — up, right, down, left. At each cell: clean it, then try all 4 directions clockwise, starting from the entry heading, by rotating and calling `move()`. If a neighboring cell is open (`move()` returns `true`) and hasn't been visited, recurse into it with the new heading.
 
 The subtlety is getting back. `move()` only goes forward, so after finishing a subtree, the robot needs to return to the parent cell facing the same direction it was in before descending — otherwise the loop trying all 4 directions from the parent breaks. The fix: turn 180 degrees (two `turnRight()` calls), `move()` back into the parent cell, then turn another 180 degrees to restore the original heading. This "turn around, step back, turn around again" is the only way to retreat given an API with no reverse-move primitive.
 
@@ -38,3 +38,18 @@ Because `turnRight()` is called once per direction tried (whether or not that di
 **Time complexity:** O(N) where N is the number of open cells — each cell is visited once, and each visit does O(1) work aside from the fixed 4-direction exploration (each of which is O(1) robot calls, with a bounded backtrack cost).
 
 **Space complexity:** O(N) for the visited set and the recursion stack.
+
+## Walkthrough
+
+Use `room = [[1,0],[1,1]]` with the robot at `(1,0)` facing up. The code labels that starting cell `(0,0)` in its own coordinates and cleans it.
+
+1. Moving up succeeds, so DFS enters virtual cell `(-1,0)` and cleans physical cell `(0,0)`. The other directions there lead to walls, the edge of the room, or the visited start.
+2. Backtracking turns the robot around, moves it to physical cell `(1,0)`, and turns it around again to face up. The parent's next clockwise turn makes it face right.
+3. The robot moves right to physical cell `(1,1)`, cleans it, and backtracks again. The remaining directions from the start are blocked.
+
+All three open cells are cleaned once. The robot ends at `(1,0)` facing up.
+
+## Common mistakes
+
+- Check the virtual neighbor against `visited` before calling `move()`.
+- On return from a child, restore both the parent position and the heading used to enter the child before turning toward the next neighbor.
