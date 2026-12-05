@@ -36,3 +36,13 @@ The key insight to double check with a test: this is NOT about position on the c
 **Time complexity:** O(n) — each senator is banned or requeued a bounded number of times, and the total work across all rounds is linear in the number of senators.
 
 **Space complexity:** O(n) for the two queues.
+
+## Walkthrough
+
+For `senate = "DRR"`, the queues start as Dire `[0]` and Radiant `[1, 2]`. Dire at time `0` acts before Radiant at time `1`, removes that senator, and returns at time `3`. Radiant at time `2` then acts before Dire at time `3` and removes the last Dire senator. The winner is `"Radiant"`.
+
+## Common mistakes
+
+- Compare the earliest scheduled turns from each party.
+- Add the original string length to the acting senator's position when sending them to the next round.
+- Requeue only the senator whose turn came first.
