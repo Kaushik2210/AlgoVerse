@@ -8,7 +8,7 @@ You're given a tree with `n` nodes rooted at node 0, described by a `parent` arr
 ```
 Input: parent = [-1,0,0,1,1,2], s = "abacbe"
 Output: 3
-Explanation: the longest valid path is 3 -> 1 -> 4 (characters c, b, e), or similarly one going through node 2.
+Explanation: one longest valid path is 3 -> 1 -> 0 (characters c, b, a).
 ```
 
 **Example 2:**
@@ -30,12 +30,29 @@ Explanation: the path 2 -> 0 -> 3 works (characters b, a, c); node 1 shares its 
 
 This is a tree-diameter style problem: the longest valid path either stays entirely within one subtree or passes through some node as its "peak," combining its two best downward branches. The twist here is that a branch only counts if consecutive characters along it actually differ.
 
-Do a post-order traversal (children fully processed before their parent). For each node `u`, define `longest_down[u]` as the length of the longest valid chain starting at `u` and going strictly downward. To compute it, look at every child `c` of `u`: if `s[c] != s[u]`, that child's own `longest_down[c]` chain can be appended onto `u`, giving a candidate chain length of `longest_down[c] + 1` through `u`. Children with a matching character can't extend a path through `u` at all, so they're skipped entirely.
+Do a post-order traversal (children fully processed before their parent). For each node `u`, define `longest_down[u]` as the length of the longest valid chain starting at `u` and going strictly downward. To compute it, look at every child `c` of `u`: if `s[c] != s[u]`, that child's own `longest_down[c]` chain can be appended onto `u`, giving a candidate chain length of `longest_down[c] + 1` through `u`. Skip matching-character edges when extending a path through `u`. The traversal still processes those children's subtrees.
 
 Track the best and second-best such child chain lengths (`best1` and `best2`) among valid children. `longest_down[u] = 1 + best1` (just `u` extended by its best usable child). The best path with `u` as its peak connects both branches: `1 + best1 + best2` — `u` itself plus its two best distinct valid downward chains. Update the running answer with this value at every node, since the true longest path's peak could be anywhere in the tree.
 
-Because n can reach 10^5, the post-order traversal is done iteratively (first push nodes onto a stack in a normal top-down order to record a valid post-order processing sequence, then process that sequence in reverse) rather than with plain recursion, avoiding a stack overflow on a long skinny tree.
+Because n can reach 10^5, the post-order traversal is done iteratively (record a parent-before-child order with a stack, then process that order in reverse) rather than with plain recursion, avoiding a stack overflow on a long skinny tree.
 
 **Time complexity:** O(n) — every node and every parent-child edge is visited a constant number of times.
 
 **Space complexity:** O(n) for the children lists, the traversal order, and the `longest_down` array.
+
+## Walkthrough
+
+```text
+Input: parent = [-1, 0, 0, 1, 2, 2, 5], s = "abbcbad"
+Output: 6
+```
+
+1. Process children before their parents. The leaves `3`, `4`, and `6` each have a downward length of `1`.
+2. Node `1` extends to `3` for length `2`. Node `5` extends to `6` for length `2`, and node `2` extends that chain for length `3`. The edge `2 -> 4` is skipped because both nodes have character `b`.
+3. At node `0`, the usable child lengths are `2` and `3`. Its downward length is `4`, and the path through both branches has length `1 + 2 + 3 = 6`. The path is `3 -> 1 -> 0 -> 2 -> 5 -> 6`.
+
+## Common mistakes
+
+- Compare characters across each parent-child edge and keep processing the child's subtree when that edge is unusable.
+- Extend the parent with the best single child chain. Use the two largest valid child lengths when updating the overall answer.
+- Count nodes by starting each leaf's downward length at `1`.
