@@ -31,3 +31,15 @@ The box-index formula is the only mildly clever part: dividing both row and colu
 **Time complexity:** O(1) — the board is always 9x9 (81 cells), so it's a bounded amount of work regardless of framing; more descriptively, O(N^2) for an N x N board with N=9.
 
 **Space complexity:** O(1) — the tracking sets hold at most 81 entries total, bounded by the fixed board size.
+
+## Walkthrough
+
+Start with a 9-by-9 board of dots and place `"4"` at zero-based cells `(0, 1)` and `(2, 2)`. The scan skips the dots and records the first `4` in `rows[0]`, `cols[1]`, and `boxes[0]`.
+
+The second `4` has a fresh row and column, but `(2 // 3) * 3 + 2 // 3` is also `0`. The digit is already in `boxes[0]`, so the method returns `False`.
+
+## Common mistakes
+
+- Skip dots before checking or updating the sets.
+- Use integer division by three on both coordinates when computing the box index.
+- Check the row, column, and box independently. A collision in any one is enough to reject the board.
