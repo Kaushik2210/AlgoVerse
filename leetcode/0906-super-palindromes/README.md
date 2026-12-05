@@ -35,3 +35,19 @@ This shrinks the search from "test up to 10^18 numbers" down to "test roughly 2*
 **Time complexity:** O(S * D), where S is the number of seeds (~10^5) and D is the digit length of the numbers involved — dominated by building strings and reversing them, so effectively O(10^5) with small constant work per seed.
 
 **Space complexity:** O(D) per candidate for the string manipulation, no large storage needed.
+
+## Walkthrough
+
+Use `left = "100"` and `right = "1300"`.
+
+1. A root in range must be at least 10 because `10² = 100`. It can be at most 36 because `36² = 1296` and `37² = 1369`.
+2. The palindrome roots in that interval are `11`, `22`, and `33`, formed by mirroring seeds `1`, `2`, and `3` into even-length roots.
+3. Their squares are `121`, `484`, and `1089`. The first two read the same in reverse. Reversing `1089` gives `9801`.
+
+The output is `2`.
+
+## Common mistakes
+
+- Check the square for palindromicity after mirroring the root. A palindrome root like `33` can have a non-palindrome square.
+- Mirror the middle digit only once when forming odd-length roots. Seed `12` yields `121` in the odd case and `1221` in the even case.
+- Compare squares against both inclusive bounds using integer arithmetic.
