@@ -44,9 +44,10 @@ Whenever `remaining` hits exactly 0, the current path is a valid combination —
 7              remaining 0 -> record
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Recurse with `i` to allow reuse. Using `i + 1` forbids it, and restarting at `0` produces permutations of the same set.
+- Stop a branch once its sum exceeds the target. The positive candidates can only raise the sum further.
 
 ## Follow-ups
 
