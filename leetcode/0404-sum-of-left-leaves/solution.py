@@ -11,11 +11,18 @@ class TreeNode:
 
 class Solution:
     def sumOfLeftLeaves(self, root: Optional[TreeNode]) -> int:
-        def dfs(node: Optional[TreeNode], is_left: bool) -> int:
-            if node is None:
-                return 0
-            if node.left is None and node.right is None:
-                return node.val if is_left else 0
-            return dfs(node.left, True) + dfs(node.right, False)
+        if root is None:
+            return 0
 
-        return dfs(root, False)
+        total = 0
+        stack = [(root, False)]
+        while stack:
+            node, is_left = stack.pop()
+            if is_left and node.left is None and node.right is None:
+                total += node.val
+
+            if node.right is not None:
+                stack.append((node.right, False))
+            if node.left is not None:
+                stack.append((node.left, True))
+        return total

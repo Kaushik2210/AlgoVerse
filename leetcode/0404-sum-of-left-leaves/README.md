@@ -24,13 +24,11 @@ Explanation: the root has no children, so there are no left leaves.
 
 ## Approach
 
-A leaf by itself doesn't know whether it's a "left leaf" — that's a property of its relationship to its parent, not of the node itself. So the check has to happen one level up: whenever a node looks at its left child, it can tell right away whether that child is a leaf.
+Use a depth-first stack of pairs containing a node and a flag for whether it was reached through a left edge. Start with the root and a false flag. Push right children with a false flag and left children with a true flag. Add a node's value only when its flag is true and both children are absent.
 
-The cleanest way to carry that information down is to pass a flag through the recursion telling each node whether it was reached via a left edge. Start the root with `is_left = False` (the root is nobody's child). When recursing into `node.left`, pass `True`; into `node.right`, pass `False`. At each node, if it's a leaf (no children) and it was reached via a left edge, its value counts — otherwise it contributes 0. Non-leaf nodes just pass the sum of both subtrees up.
+**Time complexity:** O(n). Every node is visited once.
 
-**Time complexity:** O(n) — every node is visited exactly once.
-
-**Space complexity:** O(h) — recursion stack depth, worst case O(n) for a skewed tree.
+**Space complexity:** O(h) for the DFS stack, where h is the tree height.
 
 ## Walkthrough
 
