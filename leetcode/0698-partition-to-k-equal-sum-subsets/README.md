@@ -26,19 +26,33 @@ Output: false
 
 First, check feasibility cheaply: the total sum must be divisible by `k` (otherwise equal subsets are impossible), and the target subset sum is `total / k`. Also, if any single element exceeds the target, it's immediately impossible.
 
-From there this is a backtracking search: try to fill `k` buckets, one at a time, each up to the target sum, using every element exactly once. Two pruning choices make this tractable even though it's exponential in the worst case:
+From there this is a backtracking search: try placing each element into one of `k` buckets, each up to the target sum, using every element exactly once. Two pruning choices make this tractable even though it's exponential in the worst case:
 
 **Sort descending first.** Placing large elements early fails fast — a bucket that can't fit a big number gets rejected sooner, pruning huge chunks of the search tree before wasting time on small numbers.
 
-**Fill one bucket completely before starting the next, and skip retrying equivalent empty buckets.** Think of it as: pick the next unplaced element, and try putting it into each bucket that has room. If a bucket is completely empty (sum 0 so far) and placing the element there still leads to failure down the line, there's no point trying the *next* empty bucket either — from the search's perspective, all empty buckets are interchangeable, so failing in one means every other empty bucket would fail identically. Immediately return false without exploring more empty buckets. Also, once a bucket exactly reaches the target sum, don't try adding anything else to it — move on to filling the next bucket.
+**Skip buckets with equivalent sums.** At a fixed recursion depth, buckets with the same sum have the same remaining capacity. Try one representative of each sum. If placement in an empty bucket fails, all remaining empty buckets are equivalent and the search can stop trying them.
 
-Concretely: maintain a `buckets` array of size `k`, and a `used` boolean array (or sort descending and recurse index by index). At each step, take the next number to place, and for each bucket `i`:
+Maintain a `buckets` array of size `k` and recurse over the sorted elements by index. At each step, take the next number and try each bucket:
 - Skip if `buckets[i] + nums[idx] > target`.
-- Skip duplicate attempts: if `buckets[i] == 0` and a previous empty bucket was already tried and failed at this position, break out of the loop (they're symmetric).
+- Skip a bucket sum already tried for this element. If a placement in an empty bucket fails, stop trying empty buckets.
 - Add `nums[idx]` to `buckets[i]`, recurse to place the next number, and backtrack (remove it) if that path fails.
 
-The recursion bottoms out successfully when every number has been placed (all buckets, by construction, sum to a multiple of the target no greater than it, and the total was checked upfront to divide evenly, so full placement implies every bucket hit the target exactly).
+The recursion succeeds when every number has been placed. The bucket sums total `k * target` and each is at most `target`, so every bucket must reach `target` exactly.
 
-**Time complexity:** Exponential in the worst case (roughly O(k^(n-k)) with pruning), but the empty-bucket pruning and descending order keep it fast enough for `n <= 16`.
+**Time complexity:** Sorting takes O(n log n). For k >= 2, the search takes O(k^n) in the worst case. With one bucket, placement takes O(n). Descending order and pruning equal bucket sums reduce the number of branches explored.
 
-**Space complexity:** O(n + k) for the recursion depth and the buckets array.
+**Space complexity:** O(nk + n + k) as an upper bound for the per-call sets of tried sums, recursion stack, and buckets.
+
+## Walkthrough
+
+Use `nums = [2, 5, 4, 6, 3, 5, 2]` and `k = 3`. The total is `27`, so each bucket needs `9`. Sort the numbers into `[6, 5, 5, 4, 3, 2, 2]`.
+
+1. Put `6` in the first bucket. Each `5` needs its own bucket because adding it to either occupied bucket would exceed `9`. The sums are `[6, 5, 5]`.
+2. Put `4` in the second bucket and `3` in the first. The sums become `[9, 9, 5]`.
+3. Place both `2`s in the third bucket, reaching `[9, 9, 9]`. The partition is `[6, 3]`, `[5, 4]`, and `[5, 2, 2]`, so the answer is `true`.
+
+## Common mistakes
+
+- Treat repeated values as separate elements. Both copies of `5` and both copies of `2` are required here.
+- Restore the bucket's previous sum after a recursive branch fails.
+- Scope the set of tried bucket sums to the current recursive call. Deeper calls have a different next element.
