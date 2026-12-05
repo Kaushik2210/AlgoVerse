@@ -48,7 +48,7 @@ ready 1, 2    order [0,1,2]    frees 3
 ready 3       order [0,1,2,3]
 ```
 
-## Pitfalls
+## Common mistakes
 
 - A pair `[course, prereq]` is an edge from the prerequisite to the course.
 - A short order means there is a cycle.
