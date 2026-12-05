@@ -33,3 +33,13 @@ So: partition the array into two groups by that bit, XOR each group independentl
 **Time complexity:** O(n) — a constant number of passes over the array.
 
 **Space complexity:** O(1) — no extra data structures, just a few integers.
+
+## Walkthrough
+
+For `nums = [4, 6, 2, 7, 4, 2]`, the first XOR pass cancels both copies of `4` and both copies of `2`, leaving `6 ^ 7 = 1`. Then `xor_all & -xor_all` gives `1`. Only `7` has that bit set, so the second pass leaves `a = 7`. The implementation recovers `b` as `1 ^ 7 = 6` and returns `[7, 6]`.
+
+## Common mistakes
+
+- Isolate a bit from the XOR of all the values so the two singletons differ at that position.
+- Test `n & diff_bit` when choosing values for the second XOR pass.
+- Recover the other singleton with `xor_all ^ a`. Either order is accepted.
