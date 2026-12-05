@@ -57,3 +57,15 @@ The key insight is that `..` is only special as a *whole path component*, so spl
 **Time complexity:** O(n) where n is the length of `path` — each character is visited a constant number of times across the split and stack operations.
 
 **Space complexity:** O(n) for the stack and the split segments.
+
+## Walkthrough
+
+Simplify `"/../.cache//tmp/.././..draft/"`. The leading empty component is skipped, and the first `..` leaves the empty stack alone. The method pushes `.cache`, skips the empty component from the double slash, and pushes `tmp`, giving `[".cache", "tmp"]`.
+
+The next `..` pops `tmp`. The exact `.` component is skipped, while `..draft` is pushed as a name. After skipping the trailing empty component, the method joins the two names with slashes and returns `"/.cache/..draft"`.
+
+## Common mistakes
+
+- Compare whole components to the exact strings '.' and '..' so dotted names survive.
+- Check that the stack has a component before popping for '..'.
+- Add the leading slash even when all components have been removed.
