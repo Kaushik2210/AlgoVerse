@@ -48,7 +48,7 @@ The reason this is O(n) overall rather than O(n^2): every number is only ever th
 2    1 present   -> skip
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Iterate over the **set**, not the original list. A run start repeated many times would otherwise be walked many times, which degrades to O(n^2).
 - An empty array must return `0`.
