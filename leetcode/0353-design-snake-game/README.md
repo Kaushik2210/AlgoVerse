@@ -38,6 +38,18 @@ Then check self-collision against the body set — but with one carve-out: the c
 
 If nothing invalidates the move, push the new head onto the deque and set. If food was eaten, advance to the next food and bump the score, leaving the tail in place (the snake grew by one). Otherwise, pop the old tail off both the deque and the set, since the body didn't grow this turn.
 
-**Time complexity:** O(1) per `move` call (hash set operations are O(1) average; encoding a 2D cell as a single integer key keeps the set simple).
+**Time complexity:** O(1) per `move` call (hash set operations on coordinate tuples are O(1) on average).
 
 **Space complexity:** O(n) where n is the snake's current length, for the deque and the mirrored hash set.
+
+## Walkthrough
+
+Create `SnakeGame(2, 2, [[0, 1], [1, 0]])` and play `R`, `D`, `L`, `R`. From `(0, 0)`, `R` eats at `(0, 1)` and keeps the tail. `D` moves to `(1, 1)` and removes `(0, 0)`, leaving the score at 1. `L` eats at `(1, 0)`, so the deque from tail to head is `[(0, 1), (1, 1), (1, 0)]`. The final `R` targets the occupied interior cell `(1, 1)`, so the collision check returns `-1`. The moves return `[1, 1, 2, -1]`.
+
+## Common mistakes
+
+- Use height to bound row indices and width to bound column indices.
+- Keep the tail in place on a move that eats the active food.
+- Keep the deque and occupied set in sync when the head enters the vacating tail cell. Removing the old tail from the set after inserting that same coordinate can erase the new head.
+
+> **Python implementation note.** The listed code can miss a body collision after moving into the vacating tail cell. On a 2 by 2 board with food at (0,1) and (1,0), the moves R, L, D, U should end with -1. Remove the old tail from the occupied set before adding the new head on a non-growing move to keep both representations in sync.
