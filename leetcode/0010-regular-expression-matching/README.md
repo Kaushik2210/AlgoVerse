@@ -67,10 +67,11 @@ a*   used twice
 b    matches b            -> true
 ```
 
-## Pitfalls
+## Common mistakes
 
-- `*` applies to the character before it, not to anything on its own.
-- Initialise row 0, because patterns such as `a*b*` match the empty string.
+- For zero copies of a starred item, skip both the item and the star by reading `dp[i][j - 2]`.
+- When the item matches the current character, consume one input character and keep the same pattern column. That leaves the star available for further repetitions.
+- Initialize matches against an empty input using the same zero-copy transition. A pattern such as `a*b*` can match no characters.
 
 ## Follow-ups
 
