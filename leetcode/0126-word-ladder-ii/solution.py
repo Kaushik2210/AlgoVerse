@@ -45,13 +45,17 @@ class Solution:
             return []
 
         results = []
-
-        def backtrack(word: str, path: List[str]) -> None:
-            if word == beginWord:
-                results.append([beginWord] + path[::-1])
-                return
-            for parent in parents[word]:
-                backtrack(parent, path + [word])
-
-        backtrack(endWord, [])
+        path = [endWord]
+        # Each iterator resumes where its word left off after a branch.
+        stack = [iter(parents[endWord])]
+        while stack:
+            parent = next(stack[-1], None)
+            if parent is None:
+                stack.pop()
+                path.pop()
+            elif parent == beginWord:
+                results.append([beginWord, *reversed(path)])
+            else:
+                path.append(parent)
+                stack.append(iter(parents[parent]))
         return results

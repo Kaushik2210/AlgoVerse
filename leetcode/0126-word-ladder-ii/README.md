@@ -35,13 +35,13 @@ Finding *a* shortest path is a straightforward BFS (that's problem 127). Finding
 
 Stop the BFS as soon as `endWord` is found in the layer just processed — going further would only find longer (non-shortest) paths.
 
-**Phase 2 — backtrack from endWord to beginWord using the parent map.** With `parents[word]` giving every word that could precede `word` on some shortest path, DFS backward from `endWord`: at each step, try every parent, prepend it to the path being built, and recurse, until `beginWord` is reached (base case: append the completed path, reversed, to the answer). This naturally enumerates every shortest path since we only backtrack through recorded shortest-path parent edges.
+**Phase 2 — reconstruct shortest ladders.** Start at `endWord` and follow the recorded parents back toward `beginWord`. In Python, an explicit stack holds an iterator over each active word's parents. Append a parent to the current reverse path when descending, and pop the word when its parent iterator is exhausted. When a branch reaches `beginWord`, emit the completed ladder in forward order. Java and C++ use recursive backtracking over the same parent map.
 
-If `endWord` is never reached during the BFS, return an empty list immediately (also handle the trivial precondition that `endWord` must be in `wordList` up front).
+If BFS never reaches `endWord`, return an empty list.
 
-**Time complexity:** O(N * L^2 * 26) for the BFS (N words, L word length, each word tries L positions × 26 letters, each candidate hashed/compared in O(L)), plus the cost of the backtracking DFS which is bounded by the total size of all output paths — this can be large in the worst case since the number of shortest paths can itself be exponential, but is bounded by what the problem's constraints allow in practice.
+**Python time complexity:** O(N × L² × 26 + S), where N is the dictionary size, L is the word length, and S is the total number of word entries across all returned ladders. BFS tries 26 letters at each position and constructs and hashes each candidate in O(L). Reconstruction spends O(S) time enumerating and emitting the paths.
 
-**Space complexity:** O(N * L) for the word set and parent map, plus the space for the output paths.
+**Python space complexity:** O(N + E + D) auxiliary space when counting references to the input words, where E is the number of recorded shortest-path parent edges and D is the maximum active path length. The output holds O(S) word references.
 
 ## Walkthrough
 
@@ -61,8 +61,6 @@ While expanding layer 3, both `dog` and `log` reach `cog`. Record both parents b
 
 - Finish the entire BFS layer where the target is found. Another parent in that layer can contribute a second shortest path.
 - Keep all parent edges that lead to a word at its earliest distance. Reconstruct paths from those edges.
-
-> **Python implementation note.** The checked-in Python backtracking exceeded a recursion limit of 1,000 on a stress test with one 1,351-word shortest ladder. An explicit stack can enumerate parent paths without that depth limit.
 
 ## Pitfall
 
