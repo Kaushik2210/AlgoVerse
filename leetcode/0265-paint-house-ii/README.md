@@ -43,3 +43,13 @@ After processing every house this way, the answer is the minimum value in the fi
 **Time complexity:** O(n * k) — two O(k) passes per house.
 
 **Space complexity:** O(k) for the rolling previous-row array (could even be reduced to a few scalar variables, but keeping the row makes the recurrence clearer).
+
+## Walkthrough
+
+For `costs = [[5, 2, 2, 7], [1, 3, 4, 0]]`, the first row becomes `prev`. The scan records `min1 = 2` at index `1`, and the equal total at index `2` sets `min2 = 2`. In the second row, color `1` uses `min2` and each other color uses `min1`. Adding those costs produces `[3, 5, 6, 2]`, so the method returns `2`.
+
+## Common mistakes
+
+- Let two colors with equal totals occupy both minimum slots.
+- Use the index of the first minimum to decide when to use the second minimum.
+- Add each color's current painting cost to the chosen previous total before taking the final minimum.
