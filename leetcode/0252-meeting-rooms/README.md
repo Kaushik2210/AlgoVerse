@@ -43,9 +43,10 @@ sorted by start
 5 < 30  -> overlap -> false
 ```
 
-## Pitfalls
+## Common mistakes
 
 - A meeting that starts exactly when another ends is allowed.
+- Order the meetings by start before comparing consecutive intervals. Input order does not guarantee adjacency in time.
 
 ## Follow-ups
 
