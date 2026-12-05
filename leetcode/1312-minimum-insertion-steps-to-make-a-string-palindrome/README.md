@@ -39,3 +39,13 @@ Base case: any single character or empty range needs 0 insertions (`dp[i][i] = 0
 **Time complexity:** O(n^2) — the dp table has O(n^2) cells, each filled in O(1).
 
 **Space complexity:** O(n^2) for the dp table (reducible to O(n) with diagonal rolling).
+
+## Walkthrough
+
+For `s = "cabca"`, the ends differ. Mirroring the first `c` leaves `"abca"` to solve, while mirroring the last `a` leaves `"cabc"`. Both substrings have matching ends. Their interiors, `"bc"` and `"ab"`, each need one insertion. The two outer choices therefore both cost `1 + 1 = 2`. One valid palindrome is `"cabcbac"`, formed by inserting a `b` before the last original `a` and a `c` at the end.
+
+## Common mistakes
+
+- When endpoints match, carry over the inner cost without adding an insertion.
+- When endpoints differ, evaluate both ways of adding a matching endpoint.
+- Keep the original characters in order. The two inserted characters complete the palindrome without moving any original character.
