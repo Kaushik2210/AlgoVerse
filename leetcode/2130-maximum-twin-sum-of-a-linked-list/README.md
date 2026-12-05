@@ -42,9 +42,12 @@ reversed back  3, 2
 twin sums      7, 4     -> 7
 ```
 
-## Pitfalls
+## Common mistakes
 
 - The method relies on an even length, which the problem guarantees.
+- Advance the slow and fast pointers to locate the second half before reversing. If the caller needs the old order, restore the changed links after computing the result.
+
+> **Python implementation note.** The checked-in Python solution reverses the second half in place and leaves the links changed. For the caller to retain the original list, reverse that half back before returning.
 
 ## Follow-ups
 
