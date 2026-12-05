@@ -32,3 +32,13 @@ Walk down from the root, keeping track of the closest value seen so far (startin
 **Time complexity:** O(h) where h is the height of the tree — O(log n) for a balanced BST, O(n) worst case for a completely skewed one.
 
 **Space complexity:** O(1) with an iterative walk (O(h) if done recursively, for the call stack).
+
+## Walkthrough
+
+Use `root = [10, 4, 15, 2, 8, null, null, null, null, 7]` in level order and `target = 6.25`. The method starts with `10` as the closest value and moves left. At `4`, the distance drops from `3.75` to `2.25`, so `4` becomes the best and the search moves right. At `8`, the distance drops to `1.75` and the search moves left. At `7`, it drops to `0.75` and the search moves left again. That child is empty, so the method returns `7`.
+
+## Common mistakes
+
+- Compare absolute distances before updating the saved value.
+- Use the comparison with the current node to choose the next child.
+- Return the saved closest value when the search reaches an empty child.
