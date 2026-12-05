@@ -39,3 +39,16 @@ Then define `dp[i]` as the minimum number of cuts needed to partition the prefix
 **Time complexity:** O(n^2) — building the palindrome table is O(n^2), and computing `dp[i]` for each `i` scans up to `i` earlier positions, giving O(n^2) total for the DP.
 
 **Space complexity:** O(n^2) for the palindrome table (can be reduced, but the straightforward version keeps it), plus O(n) for the `dp` array.
+
+## Walkthrough
+
+Use `s = "aabcb"`. Filling the table by length marks each single character, then `"aa"` at indices `0..1` and `"bcb"` at indices `2..4`. The longer match uses the already marked inner character `"c"`.
+
+The prefixes `"a"` and `"aa"` start with zero cuts. Appending the palindrome `"b"` to `"aa"` makes the best cost for `"aab"` one. Appending `"c"` to `"aab"` gives two cuts for `"aabc"`. For the full string, the cut after index `1` leaves the suffix `"bcb"` and costs `dp[1] + 1 = 1`.
+
+The method returns `1`, achieved by `"aa" | "bcb"`.
+
+## Common mistakes
+
+- Fill shorter substrings first so a table lookup for the inside of a longer substring is ready.
+- Use `dp[j] + 1` when the suffix begins at `j + 1`. Give a palindromic whole prefix zero cuts.
