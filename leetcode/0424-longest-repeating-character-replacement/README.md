@@ -48,9 +48,10 @@ window    length  maxFreq  to replace
 "BABBA"   5       3        2   too many, slide
 ```
 
-## Pitfalls
+## Common mistakes
 
 - The final window need not be valid. Only its **length** is meaningful, because it never exceeds the best valid length.
+- Measure needed replacements as the window length minus the tracked largest frequency. Several other letters may all need replacing.
 
 ## Follow-ups
 
