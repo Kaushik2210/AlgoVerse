@@ -31,28 +31,24 @@ Output: []
 
 ## Approach
 
-First use the BST ordering to find the node: walk down from the root, going left if `key` is smaller and right if `key` is larger, until either the node is found or a null is hit (meaning `key` isn't in the tree).
+Walk down the BST to find the key and keep a reference to the matching node's parent. If the key is absent, return the original root. A node with at most one child can be replaced by that child. A leaf's replacement is empty.
 
-Once the node to delete is located, there are three shapes it can come in:
-- **No children (leaf):** just remove it — return `null` in its place.
-- **One child:** the node is redundant, so splice it out by returning whichever child it has, promoting that subtree up to take its place.
-- **Two children:** this is the interesting case. The node can't simply be removed because both of its subtrees need a new home. The standard trick is to replace the node's value with its in-order successor (the smallest value in its right subtree — keep going left from `node.right` until there's no more left child), and then recursively delete that successor's original node from the right subtree. Because the successor is the smallest node on the right side, it has no left child, so deleting *it* only ever reduces to the leaf or one-child case, never back into another two-child case.
+When the matching node has two children, find its in-order successor by following left pointers from its right child. If the successor is deeper than the immediate right child, reconnect its parent to the successor's right child, then give the successor the original right subtree. An immediate right child already has the correct right subtree. In both cases, give the successor the original left subtree. Moving the successor itself preserves the identity of every surviving node.
 
-All of this is naturally expressed as a recursive function that returns the (possibly new) root of the subtree it was called on, with the caller reassigning `node.left = delete(...)` or `node.right = delete(...)` as it unwinds.
+Connect the replacement to the matching node's parent. If the matching node was the root, return the replacement as the new root.
 
-**Time complexity:** O(h) where h is the tree height — one pass down to find the node, and (in the two-child case) one more pass down the right subtree to find and remove the successor.
+**Time complexity:** O(h), where h is the tree height. The search and successor lookup each follow one downward path.
 
-**Space complexity:** O(h) for the recursion stack.
+**Space complexity:** O(1) auxiliary space for node references.
 
 ## Walkthrough
 
 Use `root = [8,3,13,null,null,10,15,null,11]` and `key = 8`. The matching node has two children, so the code starts at its right child 13 and follows the left pointer to 10.
 
-The code copies 10 into the root, then recursively deletes the original 10 from the subtree rooted at 13. That call goes left and finds a node whose left child is empty. It returns the right child 11, which becomes `13.left`.
-
-The returned tree is `[10,3,13,null,null,11,15]` in level order.
+Move 11 to `13.left` to fill the successor's old position. Give 10 the original left and right subtrees rooted at 3 and 13, then return 10 as the new root. The returned tree is `[10,3,13,null,null,11,15]` in level order.
 
 ## Common mistakes
 
 - Find the successor by following left pointers from the right child until there are none.
-- Assign each recursive return value back to its child pointer so a successor's surviving child stays attached.
+- Reattach the successor's right child to its former parent when moving a deeper successor.
+- Keep the successor's existing right link when the successor is the immediate right child.

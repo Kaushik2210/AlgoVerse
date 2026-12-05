@@ -11,23 +11,36 @@ class TreeNode:
 
 class Solution:
     def deleteNode(self, root: Optional[TreeNode], key: int) -> Optional[TreeNode]:
-        if root is None:
-            return None
+        parent = None
+        node = root
+        while node is not None and node.val != key:
+            parent = node
+            node = node.left if key < node.val else node.right
 
-        if key < root.val:
-            root.left = self.deleteNode(root.left, key)
-        elif key > root.val:
-            root.right = self.deleteNode(root.right, key)
+        if node is None:
+            return root
+
+        if node.left is None:
+            replacement = node.right
+        elif node.right is None:
+            replacement = node.left
         else:
-            if root.left is None:
-                return root.right
-            if root.right is None:
-                return root.left
-
-            successor = root.right
+            successor_parent = node
+            successor = node.right
             while successor.left is not None:
+                successor_parent = successor
                 successor = successor.left
-            root.val = successor.val
-            root.right = self.deleteNode(root.right, successor.val)
 
+            if successor_parent is not node:
+                successor_parent.left = successor.right
+                successor.right = node.right
+            successor.left = node.left
+            replacement = successor
+
+        if parent is None:
+            return replacement
+        if parent.left is node:
+            parent.left = replacement
+        else:
+            parent.right = replacement
         return root
