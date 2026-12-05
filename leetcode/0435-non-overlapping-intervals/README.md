@@ -54,9 +54,10 @@ Sorting by end coordinate is what makes the greedy choice correct: always keepin
 [3,4]  keep            removed = 1
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Intervals that only touch do not overlap here, so the test is `start < prev_end`.
+- Keep the interval that finishes first when selecting survivors. The earlier end leaves more room for later intervals.
 
 ## Follow-ups
 
