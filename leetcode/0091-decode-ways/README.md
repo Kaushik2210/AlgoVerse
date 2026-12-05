@@ -44,7 +44,7 @@ Since `ways[i]` only ever depends on the two values right before it, there's no 
 "226"   3 ways   (2 2 6, 22 6, 2 26)
 ```
 
-## Pitfalls
+## Common mistakes
 
 - `0` cannot stand alone: `"10"` has one reading and `"30"` has none.
 - `"06"` is not a valid code for 6.
