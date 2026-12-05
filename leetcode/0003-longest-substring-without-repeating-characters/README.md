@@ -52,9 +52,11 @@ right  char  left  window  best
 3      a     2     "ba"    2
 ```
 
-## Pitfalls
+## Common mistakes
 
-- The `last_seen[ch] >= left` check matters at index 3. The old `a` is at index 0, outside the window, and jumping to it would move `left` backwards.
+- Move `left` only for a duplicate at or after the current left edge. The first `a` in `"abba"` is already outside the window when the last `a` arrives.
+- Read the previous index before overwriting the map entry for the current character.
+- Measure the window as `right - left + 1` after adjusting the boundary. Both endpoint characters count.
 
 ## Follow-ups
 
