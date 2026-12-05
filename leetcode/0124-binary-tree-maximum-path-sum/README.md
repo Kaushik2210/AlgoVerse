@@ -53,10 +53,12 @@ node   best path bending here   gain sent to parent
 answer 42
 ```
 
-## Pitfalls
+## Common mistakes
 
 - A parent can extend only **one** side. Returning both children would make a path that forks.
 - Start `best` at negative infinity, since every value may be negative.
+
+> **Python implementation note.** The checked-in Python recursion exceeds a limit of 1,000 frames on a 1,500-node chain of ones. An iterative postorder traversal can compute the same downward gains.
 
 ## Follow-ups
 
