@@ -38,13 +38,27 @@ The hard part is the recurrence, because we must count *distinct strings*, not d
 dp[i][j] = dp[i+1][j] + dp[i][j-1] - dp[i+1][j-1]
 ```
 
-**`s[i] == s[j]` (call this character `c`):** every distinct palindromic subsequence of the *inner* range `s[i+1..j-1]` can be wrapped in `c` on both sides to make a new distinct palindrome, contributing `2 * dp[i+1][j-1]` (once as itself, once wrapped in `c...c`), plus the two singleton palindromes `c` and `cc` themselves. But that "wrap everything" logic overcounts when `c` also appears *inside* the inner range, because then some of those wrapped palindromes are indistinguishable from ones you'd get by wrapping a different, narrower occurrence of `c`. To fix this, find the leftmost occurrence of `c` after `i` (call it `lo`) and the rightmost occurrence of `c` before `j` (call it `hi`):
+**`s[i] == s[j]` (call this character `c`):** every distinct palindromic subsequence of the *inner* range `s[i+1..j-1]` can be wrapped in `c` on both sides to make a new distinct palindrome, contributing `2 * dp[i+1][j-1]` (once as itself, once wrapped in `c...c`), plus the additional candidates `c` and `cc`. But that "wrap everything" logic overcounts when `c` also appears *inside* the inner range, because then some of those wrapped palindromes are indistinguishable from ones you'd get by wrapping a different, narrower occurrence of `c`. To fix this, find the leftmost occurrence of `c` after `i` (call it `lo`) and the rightmost occurrence of `c` before `j` (call it `hi`):
 - If there's no `c` inside at all (`lo > hi`): nothing to double-count, so `dp[i][j] = 2*dp[i+1][j-1] + 2` (the `+2` accounts for `c` and `cc` themselves).
-- If there's exactly one `c` inside (`lo == hi`): the singleton palindrome `c` (from that inner occurrence) would get generated twice by the wrapping, so only add 1 instead of 2: `dp[i][j] = 2*dp[i+1][j-1] + 1`.
-- If there are two or more `c`s inside (`lo < hi`): wrapping the *entire* inner range in `c` already reproduces every palindrome that a narrower `c...c` wrapping would produce (since the narrower wrap's palindromes are a subset), so we've over-added the whole inner interval `dp[lo+1][hi-1]` worth of palindromes a second time and need to subtract it back out: `dp[i][j] = 2*dp[i+1][j-1] - dp[lo+1][hi-1]`.
+- If there's exactly one `c` inside (`lo == hi`): the inner interval already contributes `c`, so only `cc` adds a distinct palindrome: `dp[i][j] = 2*dp[i+1][j-1] + 1`.
+- If there are two or more `c`s inside (`lo < hi`): both `c` and `cc` already occur in the inner interval. A wrapped palindrome `c + p + c` also occurs there exactly when its non-empty middle `p` fits between `lo` and `hi`. Subtract the number of such middles: `dp[i][j] = 2*dp[i+1][j-1] - dp[lo+1][hi-1]`.
 
-Filling `dp` by increasing substring length (base case `dp[i][i] = 1` for every single character) gives `dp[0][n-1]` in O(n^2) states, each O(n) to compute the `lo`/`hi` scan in the worst case — O(n^3) overall, which comfortably handles `n <= 1000` for this specific alphabet-of-4 structure since the `lo`/`hi` scans amortize well in practice; the constant-alphabet property is really what keeps the recurrence from needing more machinery than plain interval DP.
+Fill `dp` by increasing interval length. Single-character intervals contribute 1 and empty intervals contribute 0. Reduce each result modulo `10^9 + 7`.
 
-**Time complexity:** O(n^2) DP states; each transition does an O(n) scan for `lo`/`hi` in the worst case, so O(n^3) worst case, though in practice this runs comfortably within limits for n <= 1000.
+**Time complexity:** O(n^2) for the four-character alphabet. An individual transition can scan O(n) positions. For each character, the gaps between consecutive occurrences sum to O(n). The left and right scans each cross one such gap at most per transition, and each gap is scanned for at most O(n) choices of the opposite endpoint.
 
 **Space complexity:** O(n^2) for the `dp` table.
+
+## Walkthrough
+
+Use `s = "aabaa"` and number the characters from 0 through 4.
+
+1. The interval `s[1..3] = "aba"` has four distinct non-empty palindromic subsequences, `a`, `b`, `aa`, and `aba`.
+2. The outer endpoints are both `a`, with inner occurrences at indices 1 and 3. The interval between those inner occurrences is `s[2..2] = "b"`, which contributes one to the overlap in the recurrence.
+3. Compute `dp[0][4] = 2 * 4 - 1 = 7`. The seven strings are `a`, `b`, `aa`, `aaa`, `aaaa`, `aba`, and `aabaa`. The answer is `7`.
+
+## Common mistakes
+
+- Count each resulting string once even if several index selections produce it.
+- Treat empty intervals as zero so the recurrence handles adjacent endpoints.
+- Normalize the result after subtraction into the range from 0 through `10^9 + 6`.
