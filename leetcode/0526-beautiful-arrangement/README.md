@@ -39,7 +39,7 @@ valid     [1,2,3]  [2,1,3]  [3,2,1]
 count 3
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Positions start at 1, not 0.
 - Check divisibility before recursing, so dead branches are never explored.
