@@ -41,7 +41,7 @@ step 3    None <- 1 <- 2 <- 3
 return prev (3)
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Save `curr.next` before overwriting it, or the rest of the list is gone.
 - Return `prev`, not `curr`. `curr` is `None` when the loop ends.
