@@ -43,9 +43,10 @@ index      0  1  2  3  4
 farthest   3  3  3  3  stop: index 4 > 3
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Check `i > farthest` **before** extending the reach.
+- Update the frontier using the current index plus its jump length. The value alone is a distance to travel from that index.
 
 ## Follow-ups
 
