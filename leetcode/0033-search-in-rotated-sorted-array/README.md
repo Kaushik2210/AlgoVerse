@@ -44,7 +44,7 @@ lo hi mid  sorted half     target inside?  next
 4  4  4    nums[4] == 0    return 4
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Use `nums[lo] <= nums[mid]`. With `<`, a two-element window where `lo == mid` is misread.
 - Keep one end of each range check inclusive (`nums[lo] <= target`) and the `mid` end exclusive.
