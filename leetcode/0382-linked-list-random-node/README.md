@@ -35,3 +35,13 @@ That's **reservoir sampling** with a reservoir of size 1. Walk the list once. Ke
 **Time complexity:** O(n) per `getRandom()` call, where n is the list length — the tradeoff for not needing O(n) space.
 
 **Space complexity:** O(1) beyond the input list itself.
+
+## Walkthrough
+
+Use the list `5 -> 8 -> -1`. One possible call starts with `result = 5` and `count = 1`. At the second node, the draw from `[1, 2]` is `2`, matching the count and replacing `result` with `8`. At the third node, the draw from `[1, 3]` is `1`, so `result` stays at `8`. This call returns `8`.
+
+## Common mistakes
+
+- Initialize each call from the head and start counting at 1.
+- Increment the count before drawing for the next node so its replacement probability is `1 / count`.
+- Advance to the next node after every draw to give each node its chance.
