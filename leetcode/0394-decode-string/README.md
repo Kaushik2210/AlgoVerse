@@ -56,9 +56,10 @@ c]       "a" + "c" * 2 = "acc"
 ]        "" + "acc" * 3 = "accaccacc"
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Counts can have several digits.
+- Save both the prefix and repeat count when opening a bracket. At its close, expand the completed fragment and attach it to that saved prefix.
 
 ## Follow-ups
 
