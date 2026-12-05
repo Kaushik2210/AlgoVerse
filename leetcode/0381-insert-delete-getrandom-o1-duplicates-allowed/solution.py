@@ -1,39 +1,36 @@
 import random
-from collections import defaultdict
 
 
 class RandomizedCollection:
     def __init__(self):
-        self.values = []
-        self.indexes = defaultdict(set)
+        self.values = []  # (value, position in that value's index list)
+        self.indexes = {}
 
     def insert(self, val: int) -> bool:
-        is_new = len(self.indexes[val]) == 0
-        self.indexes[val].add(len(self.values))
-        self.values.append(val)
+        indexes = self.indexes.setdefault(val, [])
+        is_new = not indexes
+        indexes.append(len(self.values))
+        self.values.append((val, len(indexes) - 1))
         return is_new
 
     def remove(self, val: int) -> bool:
-        if not self.indexes[val]:
+        indexes = self.indexes.get(val)
+        if indexes is None:
             return False
 
-        remove_idx = next(iter(self.indexes[val]))
-        self.indexes[val].discard(remove_idx)  # this occurrence of val is gone
+        remove_idx = indexes.pop()
+        tail = self.values.pop()
+        if remove_idx < len(self.values):
+            self.values[remove_idx] = tail
+            last_val, last_slot = tail
+            self.indexes[last_val][last_slot] = remove_idx
 
-        last_idx = len(self.values) - 1
-        last_val = self.values[last_idx]
-
-        if remove_idx != last_idx:
-            self.values[remove_idx] = last_val
-            # the value that used to live at last_idx now lives at remove_idx
-            self.indexes[last_val].discard(last_idx)
-            self.indexes[last_val].add(remove_idx)
-
-        self.values.pop()
+        if not indexes:
+            del self.indexes[val]
         return True
 
     def getRandom(self) -> int:
-        return random.choice(self.values)
+        return random.choice(self.values)[0]
 
 
 # Your RandomizedCollection object will be instantiated and called as such:

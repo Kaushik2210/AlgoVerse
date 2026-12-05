@@ -16,36 +16,31 @@ s.remove(1);   // true, removes one copy of 1
 
 ## Approach
 
-The single-value version's trick — a hashmap from value to its one index in a backing array — breaks the moment duplicates are allowed, since a value can now live at multiple array positions simultaneously. The fix is to let the map hold a **set of indices** per value instead of a single index, while keeping the same backing-array-plus-swap-to-delete structure for O(1) random access and O(1) removal.
+Store one entry in a backing array for each occurrence. A hash map gives each value a list of its occupied array indices. Each array entry holds the value and its position within that value's index list, so a moved entry can update its index directly.
 
-Keep an array of all elements (duplicates included, so a value's frequency in the array matches its actual count) and a hash map from value to the set of indices in the array where it currently appears.
+- `insert(val)` appends the new array index to the value's index list and appends the entry to the array. It returns true if this is the first current occurrence of the value.
+- `remove(val)` looks up the value without creating a map entry. If present, it pops the last index from the value's list and pops the tail entry from the array. If the removed occurrence left a hole, move the tail entry there and update its index using the stored position. This also works when both occurrences have the same value because their positions in the index list are distinct. Delete the map entry when its list becomes empty.
+- `getRandom()` samples uniformly across the backing array and returns the sampled value. Each duplicate contributes one equally likely entry.
 
-`insert(val)`: append `val` to the array, add the new index to `indexes[val]`. Return true only if `indexes[val]` had zero entries before this insert (i.e., `val` is brand new to the collection).
+**Time complexity:** O(1) average per operation, with amortized O(1) list appends and pops. Updating the moved entry's index takes one indexed assignment.
 
-`remove(val)`: if `indexes[val]` is empty, return false. Otherwise pick *any* one index of `val` as the slot to vacate, and remove that index from `indexes[val]` immediately — that single removal is what "one fewer occurrence of val" means, before anything else happens. Then, only if the vacated slot isn't already the array's last position, move the last element into that slot and update *its* value's index set (drop the old last-position index, add the newly occupied one), and pop the array's last element.
-
-Removing the vacated index from `indexes[val]` *before* touching the moved element's bookkeeping is the detail that matters: if `val` happens to equal the value currently at the last position, doing the val-removal first and the moved-element update second means the two updates land on the same set without one undoing the other. Reversing that order (updating the moved value's set first, then discarding the vacated index from `indexes[val]`) ends up discarding two indices from the same set when only one occurrence was actually removed — an easy bug to introduce and one worth testing for explicitly, since it only shows up when the removed value and the last array element coincide.
-
-`getRandom()`: same as before — pick a uniformly random index into the full array (duplicates and all), so values with more copies are proportionally more likely.
-
-**Time complexity:** O(1) average for `insert`, `remove`, and `getRandom`.
-
-**Space complexity:** O(n) for the array and the index sets.
+**Space complexity:** O(n) for the current entries and index lists, where n counts occurrences. The Python dictionary can retain capacity proportional to the peak number of distinct values.
 
 ## Walkthrough
 
-Insert 4, 7, then another 4. The second 4 is stored as a separate occurrence, so the array is `[4,7,4]` and the index set for 4 is `{0,2}`.
+Insert 4, 7, then another 4. The array holds one entry per occurrence. The table shows just the values in the array.
 
 ```text
 operation                    array    indices for 4    indices for 7
-after all inserts            [4,7,4]  {0,2}            {1}
-remove the 4 at index 0      [4,7]    {0}              {1}
-remove the remaining 4       [7]      {}               {0}
+after all inserts            [4,7,4]  [0,2]            [1]
+remove 7                     [4,4]    [0,1]            absent
+remove one 4                 [4]      [0]              absent
 ```
 
-In the first removal, the tail is also 4. Remove the old occurrence at 0, then move the tail occurrence from 2 to 0. Before removal, sampling an array position gives 4 a probability of `2/3`.
+Removing 7 moves the tail 4 from array index 2 to index 1. That entry points to position 1 in the index list for 4, so update that position to 1. Before the first removal, sampling an array position gives 4 a probability of `2/3`.
 
 ## Common mistakes
 
 - Keep every occurrence in the array. Sampling distinct keys would give 4 and 7 equal probabilities in the initial state.
-- Remove the chosen index before recording the moved occurrence. When the values match, both operations modify the same set.
+- Update the moved occurrence at its stored position. This keeps its array index correct even when both occurrences have the same value.
+- Use a lookup that leaves the map alone on a miss, and delete a value's mapping after removing its last occurrence.
