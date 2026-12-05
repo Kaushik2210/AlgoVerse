@@ -49,9 +49,10 @@ drop the first house   [3,2]  -> 3
 answer 3 (not 4: the two 2s are neighbours)
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Handle a single house first, since both slices would be empty.
+- Solve two linear instances, excluding one endpoint each time. Including both endpoints violates the circular adjacency rule.
 
 ## Follow-ups
 
