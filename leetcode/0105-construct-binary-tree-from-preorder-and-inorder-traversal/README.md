@@ -43,10 +43,12 @@ next 9     leaf
 next 20    left: 15         right: 7
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Build the left subtree first, since preorder lists it first.
 - Values must be unique for the index map to work.
+
+> **Python implementation note.** The checked-in Python recursion exceeds a limit of 1,000 frames on ascending preorder and inorder lists with 1,500 unique values. An iterative reconstruction avoids this call-stack limit.
 
 ## Follow-ups
 
