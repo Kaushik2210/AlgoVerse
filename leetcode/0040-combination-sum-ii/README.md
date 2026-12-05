@@ -53,9 +53,10 @@ first pick 1 (index 1)   skipped: same value at the same depth
 first pick 2             finds [2,6]
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Skip only when `i > start`. Skipping whenever values match would lose `[1,1,6]`.
+- Advance to the next index after choosing a candidate. Reusing the same index would spend one occurrence twice.
 
 ## Follow-ups
 
