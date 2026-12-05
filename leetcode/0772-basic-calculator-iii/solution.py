@@ -1,58 +1,38 @@
 class Solution:
     def calculate(self, s: str) -> int:
-        self.i = 0
+        def apply(total: int, term: int, op: str, value: int) -> tuple[int, int]:
+            if op == "+":
+                return total + term, value
+            if op == "-":
+                return total + term, -value
+            if op == "*":
+                return total, term * value
 
-        def evaluate() -> int:
-            stack = []
-            num = 0
-            op = '+'
+            quotient = abs(term) // abs(value)
+            if (term < 0) != (value < 0):
+                quotient = -quotient
+            return total, quotient
 
-            while self.i < len(s):
-                ch = s[self.i]
-                if ch == ' ':
-                    self.i += 1
-                    continue
-                if ch.isdigit():
-                    num = num * 10 + int(ch)
-                    self.i += 1
-                    continue
-                if ch == '(':
-                    self.i += 1
-                    num = evaluate()
-                    self._apply(stack, op, num)
-                    op = None
-                    num = 0
-                    if self.i < len(s) and s[self.i] == ')':
-                        self.i += 1
-                    if self.i < len(s) and s[self.i] in '+-*/':
-                        op = s[self.i]
-                        self.i += 1
-                    continue
-                if ch == ')':
-                    self._apply(stack, op, num)
-                    return sum(stack)
-                if ch in '+-*/':
-                    self._apply(stack, op, num)
+        frames = []
+        total = term = value = 0
+        op = "+"
+        for i in range(len(s) + 1):
+            ch = s[i] if i < len(s) else "+"  # Flush the final term.
+            if ch == " ":
+                continue
+            if ch.isdigit():
+                value = value * 10 + int(ch)
+            elif ch == "(":
+                frames.append((total, term, op))
+                total = term = value = 0
+                op = "+"
+            else:
+                total, term = apply(total, term, op, value)
+                if ch == ")":
+                    value = total + term
+                    total, term, op = frames.pop()
+                else:
                     op = ch
-                    num = 0
-                    self.i += 1
-                    continue
+                    value = 0
 
-            self._apply(stack, op, num)
-            return sum(stack)
-
-        return evaluate()
-
-    def _apply(self, stack, op, num):
-        if op is None:
-            return
-        if op == '+':
-            stack.append(num)
-        elif op == '-':
-            stack.append(-num)
-        elif op == '*':
-            stack.append(stack.pop() * num)
-        elif op == '/':
-            prev = stack.pop()
-            quotient = abs(prev) // num
-            stack.append(quotient if (prev >= 0) == (num >= 0) else -quotient)
+        return total + term

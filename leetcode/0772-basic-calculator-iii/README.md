@@ -31,32 +31,24 @@ Output: 21
 
 ## Approach
 
-This combines the two hard parts of Basic Calculator I and II — operator precedence (`*` and `/` bind tighter than `+` and `-`) and nested parentheses — into one problem, so a single stack-based scan needs to handle both at once.
+The Python solution keeps a running total of completed additive terms and a separate current term. Addition and subtraction move the old term into the total and start a new term. Multiplication and division fold the next value into the current term, which preserves operator precedence. Each operation is applied when the following operator, closing parenthesis, or end of input completes its operand.
 
-Use a recursive-descent-flavored single pass with an explicit stack of numbers and a "current operator" tracker, driven by an index that's shared across recursive calls (a mutable pointer, effectively) so a parenthesized group can be evaluated by recursing and then resuming the outer scan right where the group left off:
+An opening parenthesis saves the outer total, term, and operator on an explicit stack and starts a fresh inner calculation. A closing parenthesis completes that inner calculation, restores the saved frame, and uses the inner result as the outer operand.
 
-- Walk through the string character by character, skipping spaces.
-- If you see a digit, parse the full number.
-- If you see `(`, recurse to evaluate everything inside the matching parentheses as its own sub-expression, treating the result as a single number.
-- Whenever you have a complete number in hand, look at the *previous* operator (starting as `+`) to decide how to fold it in: for `+`, push the number; for `-`, push its negation; for `*`, pop the top of the stack, multiply, and push the result back; for `/`, pop the top, divide (truncating toward zero), and push the result back. This defers `+`/`-` until everything is on the stack, but resolves `*`/`/` immediately against the last pushed value, which is exactly what gives multiplication and division higher precedence.
-- When you hit an operator character (`+ - * /`) or the end of the string (or a `)`, which ends the current recursive call), update the "previous operator" to the new one and continue.
-- At the end of a pass (top-level or inside a parenthesized group), the stack holds only values that need to be summed — sum the stack for the final result of that scope.
+**Time complexity:** O(n), where n is the expression length.
 
-**Time complexity:** O(n) — each character is processed once across the top-level scan and all the recursive calls combined.
-
-**Space complexity:** O(n) for the stack and the recursion depth in the worst case of deeply nested parentheses.
+**Space complexity:** O(d) for Python's saved frames, where d is the maximum nesting depth.
 
 ## Walkthrough
 
 Evaluate `12+3*(8-(2+1))+(1-8)/3`.
 
-1. The innermost group `2+1` gives 3. The enclosing group becomes `8-3 = 5`.
-2. The outer stack holds `[12, 3]` before the multiplication. Multiplying the last term by 5 gives `[12, 15]`.
-3. The group `1-8` gives `-7`. Dividing by 3 truncates toward zero, replacing the last term with `-2` and leaving `[12, 15, -2]`.
-
-The output is `25`.
+1. The innermost group `2+1` gives `3`. The enclosing group becomes `8-3 = 5`.
+2. After restoring the outer frame, multiply its current term `3` by `5`. The completed additive total is `12` and the current term is `15`.
+3. The group `1-8` gives `-7`. Dividing by `3` truncates toward zero, leaving `-2` as the final term. Add it to `12 + 15` to get `25`.
 
 ## Common mistakes
 
-- Apply multiplication and division to the most recent stack term. Earlier terms are still waiting to be summed.
-- Truncate division toward zero for either sign. For example, `7/(2-5)` evaluates to `-2`, while the checked-in Python division step returns `3` because its floor division uses a signed divisor.
+- Apply multiplication and division to the current term. Earlier additive terms are already represented by the total.
+- Divide the magnitudes and then restore the sign. For example, `7/(2-5)` evaluates to `-2`.
+- Save the pending outer operator before entering parentheses. The saved operator determines how to combine the inner result with the outer term.
