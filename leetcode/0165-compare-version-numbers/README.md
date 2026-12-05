@@ -38,3 +38,15 @@ Split each version on `.` to get a list of revision strings, then walk both list
 **Time complexity:** O(n + m) where n and m are the lengths of the two version strings — splitting and scanning are both linear.
 
 **Space complexity:** O(n + m) for the split revision lists.
+
+## Walkthrough
+
+Use `version1 = "02.004"` and `version2 = "2.4.0.3"`. After splitting on dots, the first two integer pairs are `(2, 2)` and `(4, 4)`, so both positions tie.
+
+At index `2`, the first version has run out of parts and supplies zero. The second version's explicit `"0"` also gives zero. At index `3`, the first version again supplies zero and the second supplies `3`. The method returns `-1` at that comparison.
+
+## Common mistakes
+
+- Convert each part to an integer before comparing so leading zeros have no effect.
+- Iterate through the longer list of revisions and substitute zero for missing parts. A later nonzero part can decide the result.
+- Return as soon as a revision differs because later positions cannot override that decision.
