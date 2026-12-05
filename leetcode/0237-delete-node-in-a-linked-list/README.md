@@ -33,3 +33,13 @@ Concretely: copy the value from `node.next` into `node.val`, then skip over `nod
 **Time complexity:** O(1) — just a value copy and a pointer update, no traversal needed.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+Start with `7 → 2 → 8 → 3` and pass the node holding `2`. The method copies `8` from its successor, which briefly leaves two adjacent nodes holding `8`. It then points the updated node directly to `3`, bypassing the original successor. The list becomes `7 → 8 → 3`, and the method returns `None`.
+
+## Common mistakes
+
+- Copy the successor's value before updating `node.next`.
+- Assign `node.next.next` to `node.next` so the list keeps any nodes after the successor.
+- Apply the copy-and-skip steps to a node with a successor, as guaranteed by the input.
