@@ -35,3 +35,13 @@ So after updating the row/column/diagonal counters for the move just played, jus
 **Time complexity:** O(1) per `move` call.
 
 **Space complexity:** O(n) for the row and column counter arrays (the two diagonal counters are O(1)).
+
+## Walkthrough
+
+Create `TicTacToe(3)` and call `move` with `(0, 0, 1)`, `(0, 2, 2)`, `(2, 2, 1)`, `(1, 1, 2)`, `(1, 0, 1)`, and `(2, 0, 2)` in order. Player 2's first mark at `(0, 2)` sets `anti_diag` to `-1`. The center at `(1, 1)` updates both diagonals, bringing `anti_diag` to `-2` and `diag` from `2` to `1`. Player 2 finishes at `(2, 0)`, taking `anti_diag` to `-3`. Its magnitude reaches the board size, so the calls return `[0, 0, 0, 0, 0, 2]`.
+
+## Common mistakes
+
+- Check both diagonal conditions independently because a center square may update both.
+- Use `row + col == n - 1` to find the anti-diagonal with zero-based indices.
+- Compare the absolute count with `n` so a line of player 2's marks also wins.
