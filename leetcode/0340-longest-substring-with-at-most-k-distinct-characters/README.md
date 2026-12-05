@@ -46,9 +46,10 @@ add b    3 distinct -> drop from the left until "eb"
 add a    drop e -> "ba"        best 3
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Delete a key when its count reaches zero, or the distinct count stays too high.
+- Update the best window length after shrinking back to at most k distinct values.
 
 ## Follow-ups
 
