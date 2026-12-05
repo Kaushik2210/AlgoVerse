@@ -38,3 +38,13 @@ Split the sentence into words, run this replacement on each, and join them back 
 **Time complexity:** O(D + S) where D is the total length of all dictionary roots (for building the trie) and S is the total length of the sentence (each word's trie walk is bounded by the word's own length, and finding a match short-circuits early).
 
 **Space complexity:** O(D) for the trie.
+
+## Walkthrough
+
+Let `dictionary = ["car", "cart", "do"]` and `sentence = "cartoon dog cat"`. Walking `"cartoon"` reaches the terminal node for `"car"` first. The walk for `"dog"` reaches the terminal node for `"do"`. For `"cat"`, the path reaches `"ca"` and then has no `t` edge and no completed root. Keep that word to get `"car do cat"`.
+
+## Common mistakes
+
+- Stop at the first terminal node to select the shortest matching root.
+- Require a terminal marker before replacing a word. A partial path can be too short.
+- Process each word independently so a root cannot span a space.
