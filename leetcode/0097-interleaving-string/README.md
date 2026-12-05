@@ -64,6 +64,11 @@ target prefix    reachable states (i, j)
 
 The final state has consumed both sources, so the answer is true.
 
+## Common mistakes
+
+- Reject a length mismatch before allocating the table. Every character from both inputs must be used.
+- At state i, j, compare the next candidate with position i + j - 1 in the merged prefix. Either source can supply that final character.
+
 ## Pitfall
 
 A greedy choice to always take from `s1` on a tie fails on this example. Keep both reachable states when the next character matches both sources.
