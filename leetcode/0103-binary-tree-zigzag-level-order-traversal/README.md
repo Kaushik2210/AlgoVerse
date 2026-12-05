@@ -35,3 +35,16 @@ The only change from plain level order is what you do with each level's collecte
 **Time complexity:** O(n) — every node is visited once and each level's values are reversed at most once, which is still linear in total across all levels.
 
 **Space complexity:** O(n) — the queue holds up to one full level's worth of nodes, and the result stores every node's value.
+
+## Walkthrough
+
+Use the level-order tree `[8, 4, 9, 2, 6, null, 11]`. The queue starts with `8`. Its level contributes `[8]` and queues `4` and `9`.
+
+The next level starts with two nodes. Popping them collects `[4, 9]` and queues `2, 6, 11` in that order. The direction flag reverses the collected values to `[9, 4]`. The last level collects `[2, 6, 11]` and keeps that order.
+
+The method returns `[[8], [9, 4], [2, 6, 11]]`.
+
+## Common mistakes
+
+- Capture the queue length before processing each level so newly enqueued children stay in the next level.
+- Reverse the values collected for every second level and keep enqueuing children left first.
