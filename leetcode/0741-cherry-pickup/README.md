@@ -8,7 +8,7 @@ You're given an `n x n` grid. Each cell is `1` (a cherry), `0` (empty), or `-1` 
 ```
 Input: grid = [[0,1,-1],[1,0,-1],[1,1,1]]
 Output: 5
-Explanation: The path down-right-right-down then back up-left-left-up picks up 5 cherries total.
+Explanation: Go down, down, right, right to collect 4 cherries. Return left, up, up, left to collect the remaining cherry at (0, 1).
 ```
 
 **Example 2:**
@@ -48,3 +48,18 @@ The base case is `dp[0][0][0] = grid[0][0]` (both paths start together at the or
 **Time complexity:** O(n^3) — `t` ranges over `2n-1` values, and for each, `r1` and `r2` each range over up to `n` values.
 
 **Space complexity:** O(n^2) if only the current and previous `t` layers are kept (or O(n^3) for a straightforward 3D table).
+
+## Walkthrough
+
+Use `grid = [[1, 1], [1, 1]]`. Model the round trip as two forward paths.
+
+1. At step 0, both paths stand at `(0, 0)`, so the starting state contains 1 cherry.
+2. At step 1, let the first path go right to `(0, 1)` and the second go down to `(1, 0)`. Their state now contains 3 cherries. Sending both paths to the same cell would give 2.
+3. At step 2, both paths reach `(1, 1)`. Add the destination cherry once to the best previous total of 3.
+
+The output is `4`.
+
+## Common mistakes
+
+- Keep blocked or unreachable states separate from states that collect zero cherries. Only reachable predecessors can extend a path.
+- Count a shared cell once, including the start and destination. At a fixed step, equal row indices imply equal column indices.
