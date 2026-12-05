@@ -45,3 +45,19 @@ For the pairwise check, put every similar pair into a hash set as both orderings
 **Time complexity:** O(p + n) where p is the number of similar pairs and n is the sentence length — O(p) to build the set, O(n) to check the sentences (each lookup is O(1) average).
 
 **Space complexity:** O(p) for the set of similar pairs.
+
+## Walkthrough
+
+Use `sentence1 = ["small", "quiet", "room"]`, `sentence2 = ["tiny", "calm", "room"]`, and `similarPairs = [["tiny", "small"], ["quiet", "still"], ["still", "calm"]]`.
+
+1. Both sentences have three words. Store each listed pair in both orientations.
+2. At index 0, `("small", "tiny")` matches the reversed orientation of the first pair.
+3. At index 1, the lookup for `("quiet", "calm")` fails. The two pairs through `"still"` do not create a direct match.
+
+The output is `false`.
+
+## Common mistakes
+
+- Check the lengths before zipping the sentences. Zip stops at the shorter sentence and can hide an extra word.
+- Accept identical words immediately, even when neither word appears in the pair list.
+- Require an explicit pair for different words. A chain of pairs is insufficient.
