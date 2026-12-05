@@ -37,3 +37,13 @@ Each step eliminates at least one index from consideration for good, so the poin
 **Time complexity:** O(n) — the two pointers together traverse the array at most once.
 
 **Space complexity:** O(1) — just the two pointer variables, no auxiliary data structures.
+
+## Walkthrough
+
+For `numbers = [-4, 1, 3, 6, 10]` and `target = 7`, the endpoint values `-4` and `10` sum to `6`, so the left pointer moves to `1`. Now `1 + 10 = 11`, so the right pointer moves to `6`. The sum `1 + 6 = 7` matches at zero-based positions `1` and `3`. The method adds one to each position and returns `[2, 4]`.
+
+## Common mistakes
+
+- Move the left pointer for a sum below the target and the right pointer for a sum above it.
+- Keep the loop condition `left < right` so each pair uses two distinct positions.
+- Convert both positions to one-based indices when returning the pair.
