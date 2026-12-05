@@ -32,3 +32,18 @@ Whatever's left over in the count map afterward is characters from `s` that `ord
 **Time complexity:** O(n + m) where n is the length of `s` and m is the length of `order` — one pass to count `s`, one pass over `order`, and a pass over any leftover characters.
 
 **Space complexity:** O(n) for the character counts and the result string.
+
+## Walkthrough
+
+Use `order = "zac"` and `s = "baccab"`.
+
+1. Count two copies each of `b`, `a`, and `c`.
+2. The priority scan skips `z` because its count is zero, then emits `"aa"` and `"cc"`.
+3. Only the two copies of `b` remain in the count map, so append `"bb"`.
+
+One valid output is `"aaccbb"`.
+
+## Common mistakes
+
+- Emit every copy of each priority character before advancing through `order`.
+- Remove a character from the count map after emitting its copies so the leftover pass cannot duplicate them.
