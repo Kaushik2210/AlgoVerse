@@ -29,9 +29,11 @@ This looks like Kadane's algorithm (max subarray sum, problem 53) but products b
 
 At each index, compute both candidates before overwriting anything: `current_max = max(nums[i], nums[i] * prev_max, nums[i] * prev_min)` and `current_min = min(nums[i], nums[i] * prev_max, nums[i] * prev_min)`. Taking `nums[i]` alone as a candidate handles the case where starting fresh at this element beats extending the previous subarray (e.g. after a zero). Track the running best-of-all-current_max seen so far.
 
+Python, Java, and C++ initialize the ending products and overall best from the first value, then scan the remaining elements by index.
+
 **Time complexity:** O(n) — a single pass, constant work per element.
 
-**Space complexity:** The running products use O(1) state. The Python version also copies the remaining elements with nums[1:] and therefore uses O(n) auxiliary space.
+**Space complexity:** O(1) auxiliary space for the running products and candidates.
 
 ## Walkthrough
 
