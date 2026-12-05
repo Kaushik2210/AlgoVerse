@@ -32,20 +32,13 @@ Output: circular doubly linked list 1 <-> 2 <-> 3 <-> (back to 1)
 
 ## Approach
 
-An in-order traversal of a BST visits nodes in ascending sorted order — exactly the order the final linked list needs. So the plan is: do an in-order traversal, and instead of collecting values, rewire each node's `left`/`right` pointers on the fly to link it to the previously-visited node and vice versa.
+An in-order traversal visits BST nodes in ascending order. The Python solution uses a stack to descend through left children. When a node comes off the stack, link its `left` to the previous node and the previous node's `right` to it. Remember the first visited node as the head, then move to the current node's right subtree.
 
-Keep a `last` pointer to the most recently visited (i.e., second-to-last-in-sorted-order-so-far) node, starting as `None`. During the in-order walk, when visiting node `cur`:
-- if `last` exists, link `last.right = cur` and `cur.left = last` (connect the previous node to this one);
-- also remember the very first node visited — that becomes the head of the list (and the tail's `right` needs to eventually wrap to it);
-- update `last = cur` and continue into the right subtree.
+After the traversal, set the tail's `right` to the head and the head's `left` to the tail. The list reuses the BST nodes. An empty tree returns `None`.
 
-After the traversal finishes, `last` is the largest node and `first` is the smallest — close the circle by setting `last.right = first` and `first.left = last`.
+**Time complexity:** O(n), where n is the number of nodes. Each node is pushed and popped once.
 
-This reuses the tree's own `left`/`right` fields as the list's `prev`/`next` fields, so no extra nodes are allocated — the tree is transformed into the list structure in place.
-
-**Time complexity:** O(n) — every node is visited exactly once.
-
-**Space complexity:** O(h) for the recursion stack, where h is the tree height (O(log n) balanced, O(n) worst case skewed).
+**Space complexity:** O(h) for the traversal stack, where h is the tree's height.
 
 ## Walkthrough
 

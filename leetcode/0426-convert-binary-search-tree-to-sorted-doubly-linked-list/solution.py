@@ -11,30 +11,27 @@ class Node:
 
 class Solution:
     def treeToDoublyList(self, root: Optional['Node']) -> Optional['Node']:
-        if not root:
+        if root is None:
             return None
 
-        self.first = None
-        self.last = None
+        first = last = None
+        stack = []
+        node = root
 
-        def inorder(node: Optional['Node']) -> None:
-            if not node:
-                return
-            inorder(node.left)
+        while node is not None or stack:
+            while node is not None:
+                stack.append(node)
+                node = node.left
 
-            if self.last:
-                self.last.right = node
-                node.left = self.last
+            node = stack.pop()
+            if last is None:
+                first = node
             else:
-                self.first = node
-            self.last = node
+                last.right = node
+                node.left = last
+            last = node
+            node = node.right
 
-            inorder(node.right)
-
-        inorder(root)
-
-        # close the circle
-        self.last.right = self.first
-        self.first.left = self.last
-
-        return self.first
+        last.right = first
+        first.left = last
+        return first
