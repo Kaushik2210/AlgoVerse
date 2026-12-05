@@ -39,3 +39,17 @@ Base case: an empty suffix produces one sentence — the empty sentence `[""]`, 
 **Time complexity:** Bounded by the number of valid segmentations produced, which can itself be exponential in the worst case (this is inherent to the problem, not the algorithm) — but memoization guarantees each starting index is expanded only once, so no suffix's work is repeated needlessly. For inputs where the answer set is small/moderate this runs comfortably fast; the given constraints (`s.length <= 20`) keep worst case manageable.
 
 **Space complexity:** O(2^n) in the worst case, dominated by storing all the generated sentences and the memoization cache.
+
+## Walkthrough
+
+Use `s = "bluebirdsong"` and `wordDict = ["blue", "bird", "bluebird", "song"]`. The first dictionary prefix encountered is `"blue"`. From index `4`, the prefix `"bird"` advances the search to index `8`.
+
+At index `8`, the word `"song"` reaches the end, where the base case returns `[""]`. The method caches `["song"]` at index `8` and joins it to `"bird"`, then to `"blue"`. The root call later finds `"bluebird"` and reuses the cached sentence at index `8`.
+
+The method returns `["blue bird song", "bluebird song"]`.
+
+## Common mistakes
+
+- Return `[""]` at the end of the string so the preceding recursive call has one suffix to join.
+- Keep trying longer prefixes after finding a dictionary match. Both `"blue"` and `"bluebird"` lead to complete sentences.
+- Insert a space only when the returned suffix has text so each sentence ends at its final word.
