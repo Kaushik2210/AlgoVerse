@@ -14,30 +14,29 @@ class Solution:
         if not s:
             return None
 
-        self.i = 0
+        stack = []
+        root = None
+        i = 0
+        while i < len(s):
+            if s[i] == '(':
+                i += 1
+            elif s[i] == ')':
+                stack.pop()
+                i += 1
+            else:
+                start = i
+                if s[i] == '-':
+                    i += 1
+                while i < len(s) and s[i].isdigit():
+                    i += 1
+                node = TreeNode(int(s[start:i]))
 
-        def parse_int():
-            start = self.i
-            if s[self.i] == '-':
-                self.i += 1
-            while self.i < len(s) and s[self.i].isdigit():
-                self.i += 1
-            return int(s[start:self.i])
+                if not stack:
+                    root = node
+                elif stack[-1].left is None:
+                    stack[-1].left = node
+                else:
+                    stack[-1].right = node
+                stack.append(node)
 
-        def parse_node():
-            val = parse_int()
-            node = TreeNode(val)
-
-            if self.i < len(s) and s[self.i] == '(':
-                self.i += 1  # consume '('
-                node.left = parse_node()
-                self.i += 1  # consume ')'
-
-            if self.i < len(s) and s[self.i] == '(':
-                self.i += 1  # consume '('
-                node.right = parse_node()
-                self.i += 1  # consume ')'
-
-            return node
-
-        return parse_node()
+        return root

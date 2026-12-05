@@ -26,25 +26,23 @@ Output: [-4,2,6,3,1,5,7]
 
 ## Approach
 
-The grammar is naturally recursive, so a recursive-descent parser handles it directly with a single shared index cursor instead of splitting the string or scanning for matching brackets ahead of time: `parseNode()` reads an integer, then checks whether the next character is `(`. If so, it consumes that `(`, recursively parses the left subtree, then consumes the matching `)`. It then repeats the same check for a right subtree. Since a right child can only exist if a left child is present first (per the format's own rule that an empty left forces an omitted right too), checking sequentially — left first, then right — naturally matches the string's structure without extra bookkeeping.
+Scan the string from left to right and keep a stack of nodes whose subtrees are still being read. An opening parenthesis starts a child expression. Read its integer by consuming an optional minus sign followed by all its digits. The first integer becomes the root. For every later integer, attach the new node to the parent at the top of the stack. Fill the left child first, then the right child if present. Push the new node onto the stack so it becomes the parent for its own children. A closing parenthesis completes the node on top, so pop it to restore its parent.
 
-Parsing the integer itself needs to handle an optional leading `-` for negative values, then consume all following digits.
+**Time complexity:** O(n), where n is the string length. The scan examines each character a constant number of times.
 
-Because the cursor only ever moves forward and each character is visited exactly once (as part of a number, or as a paren consumed exactly when entering/leaving a subtree), the whole string is processed in one linear pass, with the recursion depth mirroring the tree's height.
-
-**Time complexity:** O(n) — every character of the string is examined a constant number of times.
-
-**Space complexity:** O(h) for the recursion stack (worst case O(n) for a skewed tree), plus O(n) for the tree nodes created.
+**Space complexity:** O(h) auxiliary space for the stack, where h is the tree height. The returned tree uses O(m) space for m nodes.
 
 ## Walkthrough
 
-Parse `s = "12(-3(5))(20)"`. The integer parser reads both digits of 12 and stops at the first opening parenthesis.
+Parse the root value 12 in `s = "12(-3(5))(20)"` and push it onto the stack.
 
-The first child call consumes `-3` as one signed value. Inside that call, the next opening parenthesis starts its left child 5. After parsing 5, the child parser returns and the call for `-3` consumes the closing parenthesis for 5. The next character is another closing parenthesis, so `-3` has no right child.
+1. The next integer is -3. Attach it to the left of 12 and push it.
+2. Attach 5 to the left of -3 and push it. The next two closing parentheses pop 5 and -3, leaving 12 on top.
+3. The left child of 12 is already filled, so attach 20 on the right. The final closing parenthesis pops 20.
 
-The root call consumes the closing parenthesis for `-3`. It then sees another opening parenthesis and parses 20 as the right child. The resulting level order is `[12,-3,20,5]`.
+The resulting level order is `[12,-3,20,5]`.
 
 ## Common mistakes
 
-- Consume the optional minus sign and every digit before testing for children.
-- After each recursive child call, consume its closing parenthesis before checking for a second child.
+- Consume the optional minus sign and every digit before creating a node.
+- Pop once per closing parenthesis so the next child attaches to the correct parent.
