@@ -50,6 +50,11 @@ cap    greedy pieces                 next range
 
 Capacity 18 is the first feasible value. Its largest piece is `[10,8]`, with sum 18.
 
+## Common mistakes
+
+- Count how many pieces a proposed maximum permits by greedily filling each piece until adding the next value would cross the bound.
+- Use the largest element as the lower bound and the total sum as the upper bound. Every element belongs to some piece.
+
 ## Pitfall
 
 The check uses **at most** `m` pieces. With nonnegative values, you can split existing pieces until there are exactly `m` without increasing any sum, provided `m <= nums.length`. Requiring the greedy pass itself to produce exactly `m` could reject a feasible cap.
