@@ -39,3 +39,13 @@ So the whole check is: compute `x = n ^ (n >> 1)`, then verify `x & (x + 1) == 0
 **Time complexity:** O(1) — a fixed number of bit operations regardless of n's size.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+The binary form of `42` is `101010`. Shift it right once to get `010101`. XOR gives `111111` because neighboring bits differ, and the top bit is compared with zero. Adding one gives `1000000`, whose AND with `111111` is zero. Thus `42` passes. For `44`, the XOR is `111010`, and the same AND test leaves a nonzero result.
+
+## Common mistakes
+
+- Compare adjacent bits using a shift of one position.
+- Check that the XOR is a run of low-order ones. A bit count does not tell you where the zeros are.
+- Parenthesize the bitwise AND before testing equality in languages where equality has higher precedence.
