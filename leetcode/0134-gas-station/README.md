@@ -34,3 +34,14 @@ So one linear pass computes both the total-feasibility check and, simultaneously
 **Time complexity:** O(n) — one pass over the stations.
 
 **Space complexity:** O(1) — just a few running totals.
+
+## Walkthrough
+
+Use `gas = [3, 1, 4]` and `cost = [2, 4, 2]`. Station `0` adds a net `1` to both tanks. Station `1` adds `-3`, dropping both tanks to `-2`. The method moves `start` to `2` and resets just `current_tank` to zero.
+
+Station `2` adds `2`, leaving `current_tank = 2` and `total_tank = 0`. The method returns index `2`. On the actual circuit from there, the fuel after the legs leaving stations `2, 0, 1` is `2, 3, 0`.
+
+## Common mistakes
+
+- Reset only `current_tank` when a candidate fails. Keep every station's difference in `total_tank` for the feasibility check.
+- Move the candidate to `i + 1` only when the running tank is strictly negative. Zero fuel after a leg is valid.
