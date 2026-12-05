@@ -47,3 +47,18 @@ The DFS's final return value at the root is exactly the answer.
 **Time complexity:** O(n) — each node is visited exactly once.
 
 **Space complexity:** O(h) for the recursion stack, where h is the tree's height.
+
+## Walkthrough
+
+Use the level-order tree `[8, 4, 12, 2, 6, null, 14, 1, null, null, 7]`. Measure the height of a leaf as 1.
+
+1. Node 2 sees its deepest leaf at node 1 and returns height 2 with candidate 1. Node 6 returns height 2 with candidate 7.
+2. Node 4 receives equal heights and returns height 3 with itself as the candidate, since the deepest leaves lie on both sides.
+3. At node 8, the left height is 3 and the right height through node 12 is 2. The candidate remains node 4.
+
+The output is the subtree rooted at node 4, serialized as `[4, 2, 6, 1, null, null, 7]`.
+
+## Common mistakes
+
+- Use a consistent height convention. With empty children at height 0, a leaf returns height 1.
+- When one child has greater height, propagate its existing candidate. The child itself may sit above the smallest qualifying subtree.
