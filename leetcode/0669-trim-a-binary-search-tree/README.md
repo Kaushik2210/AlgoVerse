@@ -25,15 +25,15 @@ Output: [3,2,null,1]
 
 ## Approach
 
-The key realization is that trimming a subtree can return a *different* node as its new root — when the current node itself falls outside `[low, high]`, it has to be dropped, but part of its subtree might still belong in the final tree and needs to bubble up to take its place.
+Python first finds a root within `[low, high]`. At a node below `low`, move right because its left subtree is also too small. At a node above `high`, move left because its right subtree is also too large. If this search runs out of nodes, the trimmed tree is empty.
 
-Process recursively with a function that returns "the trimmed version of this subtree." If the current node's value is less than `low`, the node itself and everything in its left subtree are too small (by BST ordering) — discard both and recurse into the right subtree, returning whatever that trim produces as the replacement. Symmetrically, if the node's value is greater than `high`, discard it and its right subtree, recursing into the left subtree instead.
+Once the root is in range, walk down its left boundary. When a left child falls below `low`, replace it with its right child and check that replacement at the same parent. When the left child is in range, its right subtree is in range by BST ordering, so continue down the left. On the right boundary, replace each right child above `high` with its left child, and continue right once the child is in range. These pointer updates preserve the structure of the surviving nodes.
 
-If the node's value is already within range, keep the node, but its children might still need trimming — recursively trim both the left and right subtrees and reassign the results back onto `root.left` and `root.right` (this is what correctly splices in a promoted grandchild when a direct child got discarded). Return the node itself.
+Java and C++ recursively trim subtrees and reattach the roots returned by those calls.
 
-**Time complexity:** O(n) worst case — every node is visited once, though out-of-range subtrees can be pruned without recursing into both children.
+**Python time complexity:** O(h) for a tree of height h. The root search and the two boundary walks each follow a descending path, so the worst case for a skewed tree is O(n).
 
-**Space complexity:** O(h) for the recursion stack. A skewed tree can exceed Python's default recursion limit. An explicit stack or iterative traversal handles that depth.
+**Python space complexity:** O(1) auxiliary space. Java and C++ use O(h) call stack space and take O(n) time in the worst case.
 
 ## Walkthrough
 
@@ -48,4 +48,4 @@ Trim the level-order tree `[10, 4, 14, 2, 7, 12, 17, null, null, 6, 8]` to `[6, 
 
 - Retain values equal to either bound. Both `6` and `12` survive this example.
 - Below `low`, search the right subtree for a replacement. Above `high`, search the left subtree.
-- Capture the returned root at the call site and assign the returned child roots inside the recursion.
+- Capture the returned root at the call site. When splicing out an out-of-range child, check its replacement before continuing down the boundary.
