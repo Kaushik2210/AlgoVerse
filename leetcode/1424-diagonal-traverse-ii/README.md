@@ -33,3 +33,13 @@ This sidesteps needing to know each row's length in advance or handling out-of-b
 **Time complexity:** O(n) where n is the total number of elements — every element is visited once to bucket it and once to emit it.
 
 **Space complexity:** O(n) for the diagonal buckets and the output.
+
+## Walkthrough
+
+For `nums = [[7, 8, 9, 10], [11], [12, 13, 14], [15, 16]]`, grouping by row plus column collects keys `0` through `4`. Key `3` collects `[10, 13, 15]` in row order, so it emits `[15, 13, 10]`. The other groups emit `[7]`, `[11, 8]`, `[12, 9]`, and `[16, 14]` in key order around that group. The flattened result is `[7, 11, 8, 12, 9, 15, 13, 10, 16, 14]`.
+
+## Common mistakes
+
+- Iterate each row at its own length. The second row in this example has no column one.
+- Use row plus column as the diagonal key.
+- Reverse the collected entries within each diagonal. The largest row index must come first.
