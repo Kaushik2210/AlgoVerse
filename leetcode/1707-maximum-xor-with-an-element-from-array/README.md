@@ -29,6 +29,24 @@ Answering one query with a single scan is O(n), and doing that for every query i
 
 The wrinkle here is the `<= mi` constraint — every query only "sees" a filtered subset of `nums`. Handling that per query with a fresh trie build would be wasteful, so instead process queries offline: sort `nums` ascending, sort the queries by their limit `mi` ascending too, then walk through the queries in that order while incrementally inserting every number `<= mi` into the trie as `mi` grows. Because `mi` only increases as we advance through the sorted query order, once a number has been inserted it stays valid for every later query — nothing ever needs to be removed. If the trie is still empty when a query comes up (no `nums[j] <= mi` yet), its answer is `-1`; otherwise query the trie for the max XOR with `xi` and record the answer at the query's original index before moving on.
 
-**Time complexity:** O((n + q) log(maxVal)) — sorting nums and queries is O(n log n + q log q), and each number is inserted once (O(30) bits) while each query does one O(30)-bit trie walk.
+**Time complexity** is `O(n log n + q log q + (n + q)B)`, where `B = 31` is the number of bit positions visited by the Python solution. The first two terms account for sorting. Each number is inserted once, and each query walks at most `B` trie levels.
 
-**Space complexity:** O(n * 30) in the worst case for the trie nodes, plus O(q) for the sorted query order and answer array.
+**Space complexity** is `O(nB + q)` for the trie, sorted query order, and answer array.
+
+## Walkthrough
+
+```text
+Input: nums = [6, 2, 9, 4], queries = [[7, 9], [3, 1], [2, 4]]
+Output: [14, -1, 6]
+```
+
+1. Sort the numbers to get `[2, 4, 6, 9]`. Process the queries in limit order `1, 4, 9`.
+2. At limit `1`, the trie is empty. Store `-1` at index `1`.
+3. At limit `4`, insert `2` and `4`. For `x = 2`, the opposite bit at the `4` place leads to `4`, so store `2 ^ 4 = 6` at index `2`.
+4. At limit `9`, insert `6` and `9`. For `x = 7`, the opposite bit at the `8` place leads to `9`, so store `7 ^ 9 = 14` at index `0`. Return the stored answers in input order.
+
+## Common mistakes
+
+- Insert values using `nums[idx] <= m` so a value equal to the limit stays eligible.
+- Keep the original index of each query when sorting by limit.
+- Check that the trie contains a number before following any bit branches.
