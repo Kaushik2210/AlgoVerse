@@ -31,3 +31,12 @@ Verified against `[[1,1],[2,3],[3,2]]` -> true and `[[1,1],[2,2],[3,3]]` -> fals
 **Time complexity:** O(1) — a fixed number of arithmetic operations regardless of input.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+With `points = [[2, 1], [2, 4], [5, 3]]`, subtract the first point from each of the other two to get vectors `(0, 3)` and `(3, 2)`. Their cross product is `0 * 2 - 3 * 3 = -9`. Any nonzero sign means the points form a boomerang, so the output is `true`.
+
+## Common mistakes
+
+- Use integer cross products to handle vertical segments without dividing by zero.
+- Require a nonzero cross product. Repeated points create a zero vector or equal vectors, which give a product of zero.
