@@ -37,3 +37,14 @@ Glue `s` to itself: `s + s`. Then strip off the very first and very last charact
 **Time complexity:** O(n^2) worst case for the substring search (or O(n) with a linear-time string matching algorithm), where n is the length of `s`.
 
 **Space complexity:** O(n) for the doubled, trimmed string.
+
+## Walkthrough
+
+Take `s = "xyxyxy"`. Doubling it produces `"xyxyxyxyxyxy"`, and slicing off the first and last characters produces `"yxyxyxyxyx"`.
+
+The membership check finds `"xyxyxy"` at index 1 in that trimmed string. In the doubled string this is a two-character shift from the original start, matching the repeat unit `"xy"`. The function returns `true`.
+
+## Common mistakes
+
+- Trim both endpoints of the doubled string to exclude the unshifted copies.
+- Use the entire original string as the membership test so a partial match cannot trigger a positive result.
