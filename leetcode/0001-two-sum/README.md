@@ -43,10 +43,10 @@ i=1  x=2  need 4  seen={3:0}        miss, store 2 -> 1
 i=2  x=4  need 2  seen={3:0, 2:1}   hit -> [1, 2]
 ```
 
-## Pitfalls
+## Common mistakes
 
-- Check the map **before** inserting `x`. Insert first and `3` pairs with itself, returning `[0, 0]` here.
-- Duplicates are fine: in `[3, 3]` the second `3` finds the first one before overwriting anything.
+- Look up the complement before storing the current value. In `[3, 2, 4]`, storing the first `3` immediately would let it pair with itself.
+- Keep a value-to-index map so the result gives positions. In `[3, 3]`, the second occurrence finds the first before it can overwrite its index.
 
 ## Follow-ups
 
