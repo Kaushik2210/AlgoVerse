@@ -43,9 +43,10 @@ stack top is a list      replace it with its items, reversed
 stack top is a number    ready to return
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Do the expansion in `hasNext`: an empty nested list holds no values.
+- Push nested elements in reverse order so the stack returns the original left-to-right order.
 
 ## Follow-ups
 
