@@ -44,3 +44,18 @@ Because the search stops as soon as a value mismatches, it never explores subtre
 **Time complexity:** O(n) where n is the number of nodes in the tree — each node is visited at most once.
 
 **Space complexity:** O(h) for the recursion stack, where h is the height of the tree (worst case O(n) for a skewed tree).
+
+**Python limitation.** A valid 5,000-node chain of `1` values with `arr = [1] * 5000` should return `true`. The checked-in recursive DFS raises `RecursionError` on that input when Python's recursion limit is 1,000.
+
+## Walkthrough
+
+1. Use the level-order tree `[4, 2, 2, 7, null, null, 9]` and `arr = [4, 2, 9]`.
+2. Match `4` at the root. Both children have value `2`, so either branch can match the second entry.
+3. Try the left `2` first. Its child has value `7`, so that branch fails to match `9`.
+4. Try the right `2`. Its right child matches `9` and has no children. The result is `true`.
+
+## Common mistakes
+
+- Check that both children are missing when you match the final array entry.
+- Continue to the other child if a matching child leads to a dead end.
+- For an implementation that handles the full depth range in Python, use an explicit stack of nodes and array indices.
