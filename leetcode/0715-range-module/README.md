@@ -37,12 +37,12 @@ The state that matters here is exactly a set of disjoint, non-adjacent intervals
 
 **`addRange(left, right)`**: walk through the existing sorted intervals in one pass, splitting them into three groups —
 1. Intervals ending strictly before `left` (`end < left`, a real gap): copy them over unchanged.
-2. Intervals that overlap or touch `[left, right]` (`start <= right`): absorb every one of them by expanding `left`/`right` to also cover their bounds — this is the merge step, handling both overlapping and touching ranges in one condition.
+2. Intervals that overlap or touch `[left, right)` (`start <= right`): absorb every one of them by expanding `left`/`right` to also cover their bounds — this is the merge step, handling both overlapping and touching ranges in one condition.
 3. Intervals starting strictly after the (possibly now-expanded) `right`: copy them over unchanged.
 
-The merged `[left, right]` from step 2 gets inserted between groups 1 and 3, producing a new sorted, still-disjoint list.
+The merged `[left, right)` from step 2 gets inserted between groups 1 and 3, producing a new sorted, still-disjoint list.
 
-**`queryRange(left, right)`**: since the intervals are sorted and disjoint, a queried range can only be fully covered by a single interval (if it spanned two, there'd be an untracked gap between them by definition). Scan until finding an interval whose start is `<= left` — if that interval also reaches at least `right`, the query range is fully tracked; otherwise it's not, and once an interval's start passes `left` there's no point scanning further since intervals only get later from there.
+**`queryRange(left, right)`**: since the intervals are sorted and disjoint, a queried range can only be fully covered by a single interval (if it spanned two, there'd be an untracked gap between them by definition). Scan until an interval satisfies `start <= left` and `right <= end`. If an interval starts after `left` before a match is found, return false because every later interval starts after `left` too.
 
 **`removeRange(left, right)`**: walk every existing interval and compare it against `[left, right)`. If there's no overlap at all (the interval is fully before or fully after), keep it unchanged. Otherwise, whatever part of the interval sticks out on the left of the removed range survives as `[s, left)`, and whatever sticks out on the right survives as `[right, e)` — either, both, or neither can apply depending on how much of the interval the removed range actually eats. This naturally handles the case of an interval getting split into two pieces when the removed range falls strictly inside it.
 
@@ -51,3 +51,17 @@ Given the modest constraint (at most 10^4 calls), rebuilding the interval list w
 **Time complexity:** O(n) per call for `addRange` and `removeRange`, where n is the current number of tracked intervals (each does a single linear pass). O(n) worst case for `queryRange`, though it exits as soon as it passes `left`.
 
 **Space complexity:** O(n) for the interval list, where n is at most the number of `addRange`/`removeRange` calls made so far.
+
+## Walkthrough
+
+Start with an empty `RangeModule`.
+
+1. Call `addRange(3, 8)` and then `addRange(8, 12)`. The ranges touch at `8), so store one interval, `[3, 12)`.
+2. Call `removeRange(5, 9)`. Keep `[3, 5)` and `[9, 12)`.
+3. Call `queryRange(3, 5)`, `queryRange(4, 10)`, and `queryRange(9, 12)`. The middle query crosses the gap `[5, 9)`. The three results are `[true, false, true]`.
+
+## Common mistakes
+
+- Merge touching tracked intervals during insertion so a query can span their shared boundary.
+- Use exclusive right endpoints when removing coverage. An interval that begins at the removal's right endpoint survives.
+- Check that one stored interval covers both query bounds. A covered start and end can still enclose an untracked gap.
