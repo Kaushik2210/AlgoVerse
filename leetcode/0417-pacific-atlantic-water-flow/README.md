@@ -43,7 +43,7 @@ Atlantic search starts on the bottom and right edges reaches 2, 4, 3
 answer: cells with heights 2, 4, 3
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Searching from the ocean means moving to **equal or higher** neighbours. The comparison is the reverse of real water flow.
 - Use a separate visited grid for each ocean.
