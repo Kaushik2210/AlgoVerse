@@ -36,3 +36,12 @@ If the largest of the three regions exceeds `n // 2`, player two wins by claimin
 **Time complexity:** O(n) — one DFS pass over the tree.
 
 **Space complexity:** O(h) for the recursion stack, where h is the tree's height (up to O(n) for a skewed tree).
+
+## Walkthrough
+
+Use `root = [1, 2, 3, 4, 5, null, null, 6, 7]` in level order, with `n = 7` and `x = 4`. Removing node `4` leaves one node on each child side, `6` and `7`, and `7 - 1 - 1 - 1 = 4` nodes on the parent side. Starting at node `2` gives player two access to `2`, `5`, `1`, and `3`, while player two's starting node `2` blocks player one from entering that region. Four nodes form a majority, so the output is `true`.
+
+## Common mistakes
+
+- Count the component reached through the parent as well as both child subtrees. The winning region can include the root.
+- Subtract the first player's starting node from the parent-side count and require a strict majority.
