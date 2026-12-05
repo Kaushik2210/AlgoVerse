@@ -32,14 +32,16 @@ Brute force would be generating every permutation, sorting them, and finding the
 
 Think about how you'd count up in permutations by hand. To get the *next* arrangement, you want to change the smallest possible suffix of the array, and change it by the smallest possible amount. Concretely:
 
-1. Scan from the right and find the first index `i` where `nums[i] < nums[i + 1]` — this is the first place (from the right) where the sequence stops being non-increasing. Everything to the right of `i` is already the largest arrangement of that suffix (strictly decreasing), so it can't be bumped up further on its own — `i` is the "pivot" that needs to grow.
-2. If no such `i` exists, the whole array is strictly decreasing — it's the last permutation, so just reverse it to get the first one and stop.
+1. Scan from the right and find the first index `i` where `nums[i] < nums[i + 1]` — this is the first place (from the right) where the sequence stops being non-increasing. Everything to the right of `i` is already the largest arrangement of that suffix (non-increasing), so it can't be bumped up further on its own — `i` is the "pivot" that needs to grow.
+2. If no such `i` exists, the whole array is non-increasing — it's the last permutation, so just reverse it to get the first one and stop.
 3. Otherwise, scan from the right again to find the smallest value in the suffix that's still greater than `nums[i]` (there's guaranteed to be one, since `nums[i+1] > nums[i]`), and swap it with `nums[i]`. This bumps the pivot up to the next possible value.
-4. The suffix after index `i` is still in decreasing order (swapping didn't change that), but we want the *smallest* arrangement of it to keep the overall increase minimal — so reverse that suffix to make it ascending.
+4. The suffix after index `i` is still in non-increasing order (swapping didn't change that), but we want the *smallest* arrangement of it to keep the overall increase minimal — so reverse that suffix to make it ascending.
+
+Python and Java reverse the suffix in place by swapping from both ends toward the middle. C++ uses `std::reverse` on the same range.
 
 **Time complexity:** O(n) — each step is a single linear scan or reversal over the array.
 
-**Space complexity:** O(n) in Python because the suffix reversal copies a slice. An in-place reversal with two pointers uses O(1) auxiliary space.
+**Space complexity:** O(1) auxiliary space in all three implementations.
 
 ## Walkthrough
 
