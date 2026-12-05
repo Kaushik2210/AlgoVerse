@@ -32,3 +32,13 @@ The DP version is easier to trust for correctness (it doesn't rely on the number
 **Time complexity:** O(n^2) for the DP with the double loop over i and its splits.
 
 **Space complexity:** O(n) for the dp array.
+
+## Walkthrough
+
+Use `n = 8`. Filling the table in increasing order gives `dp[2:8] = [1, 2, 4, 6, 9, 12]`. At `i = 8`, choosing `j = 2` compares `2 * 6 = 12` with `2 * dp[6] = 18`. Choosing `j = 3` compares `3 * 5 = 15` with `3 * dp[5] = 18`. These splits reach the maximum, using the parts 2, 3, and 3. The method stores and returns `dp[8] = 18`.
+
+## Common mistakes
+
+- Start each split at `j = 1` and stop before `j = i` to keep both pieces positive.
+- Compare keeping the remainder whole with using its precomputed best split.
+- Keep `dp[1]` at zero because there is no valid split of 1.
