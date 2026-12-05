@@ -25,15 +25,15 @@ Explanation: course 1 needs course 0, and course 0 needs course 1 — impossible
 
 ## Approach
 
-This is really a question about a directed graph: draw an edge from each course to its prerequisite, and ask whether that graph has a cycle. If it does, some group of courses depends on itself and none of them can ever be scheduled first; if it doesn't, you can always find a valid order.
+Python uses Kahn's topological sort. For each pair `[course, prereq]`, add an edge from `prereq` to `course` and count one unmet prerequisite for `course`. Start a queue with every course whose count is zero. Each time a course leaves the queue, count it as completed and decrement the counts of its dependents. Enqueue a dependent when its count reaches zero.
 
-Trying to brute-force an actual ordering (repeatedly picking any course with no unmet prerequisite) works too, but the cleanest way to directly answer "is there a cycle" is a DFS with three-coloring. Every node starts **unvisited**. When you start exploring a node, mark it **visiting** — meaning it's an ancestor on the current DFS path. If your DFS ever reaches a neighbor that's already marked **visiting**, that's a back edge to something on the current path, which means a cycle. If a node's neighbors all get explored without hitting a **visiting** node, mark it **visited** (fully processed, guaranteed cycle-free below it) so future DFS calls can skip it immediately instead of re-walking that subgraph.
+Return true if the queue processes all courses. If the queue empties with courses still pending, those courses depend on a cycle and cannot be completed.
 
-Run this DFS from every course that hasn't been visited yet. If any of those searches finds a cycle, finishing all courses is impossible; if none do, it's possible.
+Java and C++ use recursive three-state DFS with edges from each course to its prerequisites. Reaching a course marked **visiting** detects a cycle. Reaching a **finished** course allows the traversal to reuse work from an earlier branch.
 
-**Time complexity:** O(V + E) — every course and every prerequisite edge is visited once, thanks to the "visited" state short-circuiting repeat work.
+**Time complexity:** O(V + E) for V courses and E prerequisite pairs.
 
-**Space complexity:** O(V + E) — the adjacency list plus the recursion stack and state array.
+**Space complexity:** O(V + E) for the graph and O(V) additional space for Python's counts and queue or the Java and C++ state array and call stack.
 
 ## Walkthrough
 
@@ -45,13 +45,13 @@ visit 1   state[1] = visiting
 back to 0, still visiting -> cycle -> false
 ```
 
+The trace above shows the Java and C++ DFS. In Python, both courses start with one unmet prerequisite, so the queue starts empty and zero courses are completed.
+
 ## Common mistakes
 
-- Two states are not enough. Reaching a **finished** node is normal; only a node still on the current path means a cycle.
-- Very long prerequisite chains can exceed Python's recursion limit.
-
-> **Python implementation note.** The checked-in recursive Python DFS exceeds a recursion limit of 1,000 on an acyclic chain of 2,000 courses. Iterative topological sorting avoids that depth limit.
+- In Kahn's algorithm, count prerequisites on the course that requires them and put the reverse lookup in the adjacency list so finishing a prerequisite releases its dependents.
+- In three-state DFS, only a node still on the current path signals a cycle. Reaching a **finished** node is normal.
 
 ## Follow-ups
 
-- *Return a valid order* (LeetCode 210): append each node when it finishes, or use Kahn's algorithm.
+- *Return a valid order* (LeetCode 210): record the order in which courses leave Kahn's queue, or append each course when the prerequisite-first DFS finishes it.
