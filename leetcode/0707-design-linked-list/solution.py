@@ -44,6 +44,9 @@ class MyLinkedList:
         if index <= 0:
             self.addAtHead(val)
             return
+        if index == self.size:
+            self.addAtTail(val)
+            return
         self._insert_before(self._node_at(index), val)
 
     def deleteAtIndex(self, index: int) -> None:
