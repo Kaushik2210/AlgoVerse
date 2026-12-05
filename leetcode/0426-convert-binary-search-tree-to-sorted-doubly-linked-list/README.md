@@ -46,3 +46,16 @@ This reuses the tree's own `left`/`right` fields as the list's `prev`/`next` fie
 **Time complexity:** O(n) — every node is visited exactly once.
 
 **Space complexity:** O(h) for the recursion stack, where h is the tree height (O(log n) balanced, O(n) worst case skewed).
+
+## Walkthrough
+
+Use the BST `[8,3,11,null,6]` in level order. The in-order traversal visits `3, 6, 8, 11`.
+
+Node 3 becomes `first`. On visiting 6, the code sets `3.right` to 6 and `6.left` to 3. The next two visits link 6 with 8 and 8 with 11, leaving `last` at 11. After traversal, setting `11.right` to 3 and `3.left` to 11 closes both ends.
+
+The returned node is 3. Following its `right` pointers gives `3 → 6 → 8 → 11 → 3`.
+
+## Common mistakes
+
+- Update both pointers whenever you link the previous node to the current one.
+- Close the circle after traversal. For a single node, both pointers should refer back to that same node.
