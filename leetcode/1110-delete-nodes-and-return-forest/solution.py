@@ -11,24 +11,25 @@ class TreeNode:
 
 class Solution:
     def delNodes(self, root: Optional[TreeNode], to_delete: List[int]) -> List[TreeNode]:
-        to_delete_set = set(to_delete)
-        result = []
+        if root is None:
+            return []
 
-        def dfs(node, is_root):
-            if node is None:
-                return None
-
-            deleted = node.val in to_delete_set
-            # a node becomes a new tree root if it survives and its parent link
-            # is about to be cut off (either it's the overall root, or its
-            # parent was deleted)
+        deleted_values = set(to_delete)
+        forest = []
+        stack = [(root, True)]
+        while stack:
+            node, is_root = stack.pop()
+            deleted = node.val in deleted_values
             if is_root and not deleted:
-                result.append(node)
+                forest.append(node)
 
-            node.left = dfs(node.left, deleted)
-            node.right = dfs(node.right, deleted)
+            if node.right is not None:
+                stack.append((node.right, deleted))
+                if node.right.val in deleted_values:
+                    node.right = None
+            if node.left is not None:
+                stack.append((node.left, deleted))
+                if node.left.val in deleted_values:
+                    node.left = None
 
-            return None if deleted else node
-
-        dfs(root, True)
-        return result
+        return forest

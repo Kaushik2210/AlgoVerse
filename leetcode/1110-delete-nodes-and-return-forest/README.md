@@ -25,15 +25,13 @@ Output: [[1,2,4]]
 
 ## Approach
 
-A node becomes the root of a new tree in the output whenever it survives (isn't itself deleted) but its connection to its parent is gone — either because it's the original root, or because its actual parent just got deleted. So the collection process just needs to track, for each node visited, "is my parent link about to be severed" (i.e., is this node's parent either nonexistent or deleted).
+A node starts a tree in the forest if it survives and either has no parent or its parent is deleted. Python uses a stack of nodes paired with that root-candidate flag. The original root starts as a candidate.
 
-Do a DFS passing down a flag: `is_root`, meaning "this node's parent is gone, so if this node survives, it belongs in the result." At each node: check whether it's in the `to_delete` set. If it's not deleted and `is_root` is true, add it to the results. Then recurse into both children, passing `deleted` (whether *this* node was deleted) as their new `is_root` flag — because if this node gets deleted, both its children lose their parent and become new roots (if they themselves survive).
+When processing a node, add it to the forest if it is a surviving candidate. Schedule its children with a flag that indicates whether this node is deleted. Save each child on the stack before detaching its link if the child is scheduled for deletion. That keeps the descendants reachable for inspection even after a parent link is severed.
 
-The recursion also has to actually detach deleted nodes from the tree structure, not just record them: each call reattaches `node.left`/`node.right` to whatever its recursive call returns, and returns `None` for itself if it was deleted (so its parent stops pointing at it) or the (possibly mutated) node itself otherwise.
+**Time complexity:** O(n + k) for visiting the n nodes and building the set of k deletion values.
 
-**Time complexity:** O(n) — each node is visited once.
-
-**Space complexity:** O(h) for the recursion stack, plus O(k) for the delete-lookup set where k is `to_delete.length`.
+**Space complexity:** O(h + k) for the Python stack and the deletion set, excluding the returned forest. Here h is the tree height.
 
 ## Walkthrough
 
@@ -41,6 +39,6 @@ Start with the level-order tree `[1, 2, 3, 4, 5, 6, 7]` and delete `[1, 3, 6]`. 
 
 ## Common mistakes
 
-- Add a potential root only if it survives. Node `3` qualifies by parent status but is itself deleted.
-- Recurse through deleted nodes to find surviving descendants that become roots.
-- Assign the recursive return value back to each child link. A deleted child returns null so it detaches from any surviving parent.
+- Add a potential root only if it survives.
+- Keep traversing through deleted nodes. Their surviving descendants can become separate trees.
+- Save a child on the traversal stack before removing its link. Otherwise its surviving descendants can be lost.
