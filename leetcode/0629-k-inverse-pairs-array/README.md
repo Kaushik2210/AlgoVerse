@@ -57,9 +57,10 @@ n = 3   1  2  2  1
 
 Inserting the new largest value adds between `0` and `n - 1` inversions, so each entry is a sliding-window sum of the row above.
 
-## Pitfalls
+## Common mistakes
 
 - Subtraction can go negative before the modulus in C++ or Java. Add the modulus back.
+- Include the zero-inversion state when building each row. Adding a new largest value at the end adds zero inversions.
 
 ## Follow-ups
 
