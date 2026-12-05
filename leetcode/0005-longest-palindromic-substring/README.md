@@ -42,10 +42,11 @@ centre on 'a' (index 1)    expands to "bab"
 centre on 'b' (index 2)    finds "aba", same length, not replaced
 ```
 
-## Pitfalls
+## Common mistakes
 
-- Try both odd and even centres, or `"abba"` is missed.
-- The expand helper overshoots by one on each side before returning.
+- Try both odd and even centers. A search centered only on characters misses `"abba"`.
+- After expansion stops, move both indices back inside the valid palindrome before slicing. The first mismatching or out-of-range pair sits outside it.
+- Include the rightmost matched character when slicing. Python's upper slice bound is exclusive.
 
 ## Follow-ups
 
