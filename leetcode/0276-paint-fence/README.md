@@ -34,3 +34,13 @@ Base case: for a single post, there's no previous post to compare against, so tr
 **Time complexity:** O(n) — one pass building up `same` and `diff` post by post.
 
 **Space complexity:** O(1) — only the previous post's `same`/`diff` values are needed at each step.
+
+## Walkthrough
+
+For `n = 4` and `k = 2`, the first post initializes `(same, diff)` to `(0, 2)`. At post `2`, the update gives `(2, 2)`. At post `3`, only the `2` colorings ending in different colors can extend with a repeat, and all `4` can extend with the other color, giving `(2, 4)`. At post `4`, the update gives `(4, 6)`. Adding the two final counts returns `10`.
+
+## Common mistakes
+
+- Use only the old `diff` count when extending with the same color.
+- Multiply the full previous total by `k - 1` when extending with a different color.
+- Compute both new counts before overwriting either previous count.
