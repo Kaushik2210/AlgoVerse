@@ -40,7 +40,7 @@ cells on the other share       row + col
 n = 4: starting in column 0 dead-ends; column 1 gives a solution
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Remove all three markers when backtracking.
 - One queen per row means rows need no set.
