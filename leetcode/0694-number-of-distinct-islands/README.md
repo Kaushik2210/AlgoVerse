@@ -32,6 +32,25 @@ The trick is to record each cell's position *relative to the island's starting c
 
 Collect the sorted list (or tuple) of offsets for each island into a set of "shape signatures". The size of that set at the end is the number of distinct island shapes.
 
-**Time complexity:** O(m * n) — every cell is visited by the outer scan once and by a flood fill at most once, and building/hashing each shape signature is proportional to that island's size, so the total is still bounded by the grid size.
+**Time complexity:** O(m * n + Σ aᵢ log aᵢ), where aᵢ is the size of island i. The grid scan and flood fills take O(m * n) total, and each island's offsets are sorted to create its signature. The worst-case bound is O(m * n log(m * n)).
 
 **Space complexity:** O(m * n) for the visited tracking and the shape signatures.
+
+## Walkthrough
+
+Use the grid below with zero-based row and column indices.
+
+```text
+1 1 0 1 1 0 1 1
+1 0 0 1 0 0 0 1
+```
+
+1. The first island starts at `(0, 0)` and has sorted offsets `[(0, 0), (0, 1), (1, 0)]`.
+2. The island starting at `(0, 3)` has the same offsets after subtracting its anchor, so both islands share a signature.
+3. The last island starts at `(0, 6)` and has sorted offsets `[(0, 0), (0, 1), (1, 1)]`. The lower land cell is on its right side, giving a different signature. The answer is `2`.
+
+## Common mistakes
+
+- Use only horizontal and vertical neighbors during the flood fill.
+- Subtract the row and column of one consistent anchor for each island and preserve the signs of the offsets.
+- Keep the orientation when comparing signatures. Translation preserves the side that contains the lower cell.
