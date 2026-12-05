@@ -53,7 +53,7 @@ left pair  2 vs None  -> false
 
 Both trees hold the same values, but their shapes differ.
 
-## Pitfalls
+## Common mistakes
 
 - Handle "both empty" before "one empty", or two matching leaves report `false`.
 - Comparing in-order value lists is not enough, because different shapes can produce the same list.
