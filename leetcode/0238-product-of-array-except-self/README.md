@@ -46,7 +46,7 @@ right to left  (multiply by product after i)
 result                                          [24, 12, 8, 6]
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Write `answer[i]` before folding `nums[i]` into the running product. The other order includes the element you meant to exclude.
 - Zeros need no special case: one zero leaves a single non-zero slot, two zeros make everything zero.
