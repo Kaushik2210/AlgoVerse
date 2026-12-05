@@ -44,9 +44,10 @@ min       7  1  1  1  1  1
 best      0  0  4  4  5  5
 ```
 
-## Pitfalls
+## Common mistakes
 
 - `max(prices) - min(prices)` is wrong: the maximum may come before the minimum.
+- Track the lowest price seen so far. A later low price cannot serve as the purchase for an earlier sale.
 
 ## Follow-ups
 
