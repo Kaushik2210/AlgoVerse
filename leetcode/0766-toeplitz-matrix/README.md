@@ -32,3 +32,18 @@ Scan every cell `(r, c)` that has such a neighbor in bounds (i.e. skip the last 
 **Time complexity:** O(m * n) — every cell (except the last row/column) is checked once.
 
 **Space complexity:** O(1) — no extra structures beyond the input.
+
+## Walkthrough
+
+Use `matrix = [[4, 9, 2], [7, 4, 9], [6, 7, 5]]`.
+
+1. Compare each cell that has a southeast neighbor with that neighbor. The first row gives `4 == 4` and `9 == 9`.
+2. In the second row, the first comparison gives `7 == 7`.
+3. The next comparison is `matrix[1][1] = 4` against `matrix[2][2] = 5`, which fails.
+
+The output is `false`.
+
+## Common mistakes
+
+- Move one row down and one column right to check a diagonal neighbor.
+- Stop the loops one row and one column before the boundary when looking southeast. A one-row or one-column matrix has no such pairs.
