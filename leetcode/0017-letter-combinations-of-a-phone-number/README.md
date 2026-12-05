@@ -46,7 +46,7 @@ b -> bd be bf
 c -> cd ce cf
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Empty input must return `[]`, not `[""]`.
 - `7` and `9` have four letters.
