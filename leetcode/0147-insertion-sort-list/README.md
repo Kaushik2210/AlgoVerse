@@ -26,7 +26,7 @@ Output: [-1,0,3,4,5]
 
 Keep a separate sorted list (starting empty, tracked with a dummy head) and repeatedly pull the next node off the front of the original unsorted list, then insert it into the correct spot in the sorted list.
 
-- Detach the current node from the input list first (`cur.next` moves on before we touch the node's own `next`, otherwise we'd lose our place).
+- Save the next unsorted node in `nxt` before changing `cur.next`, then continue with `nxt` after inserting the current node.
 - Walk the sorted list from its dummy head to find the first node whose value is greater than the one being inserted (or reach the end) — that's where the new node goes, spliced in between the node before it and that point.
 - Because the sorted list is always genuinely sorted going in, this "walk from the front to find the insertion point" is correct every time, even though it means each insertion can take O(k) where k is how many sorted elements come before it.
 
@@ -35,3 +35,17 @@ This mirrors doing insertion sort on an array, just with pointer relinking inste
 **Time complexity:** O(n^2) worst case — each of the n insertions can require scanning up to n sorted nodes.
 
 **Space complexity:** O(1) extra — nodes are relinked in place, no new nodes are allocated (aside from the dummy head).
+
+## Walkthrough
+
+Use `head = [3, 1, 3, 2]`. Call the two nodes with value `3` A and B in input order. The sorted chain starts empty after `dummy`. The method inserts A first, then inserts `1` in front of A.
+
+When inserting B, the scan moves past both `1` and A because their values are at most `3`. B goes after A. For the last node, the scan stops after `1` because A's value is greater than `2`. The method links the new `2` to A and then links `1` to `2`.
+
+Returning `dummy.next` gives `[1, 2, 3, 3]`, with A still before B.
+
+## Common mistakes
+
+- Save `cur.next` in `nxt` before relinking so the unsorted successor stays reachable.
+- Use `<=` in the insertion scan to keep equal-valued nodes in input order.
+- Set `cur.next` to the sorted successor before assigning `prev.next = cur` so the rest of the sorted chain stays linked.
