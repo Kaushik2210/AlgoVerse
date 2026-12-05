@@ -11,17 +11,18 @@ class TreeNode:
 
 class Solution:
     def getMinimumDifference(self, root: Optional[TreeNode]) -> int:
-        self.prev = None
-        self.min_diff = float('inf')
+        prev = None
+        min_diff = float('inf')
+        stack = []
+        node = root
+        while stack or node is not None:
+            while node is not None:
+                stack.append(node)
+                node = node.left
 
-        def inorder(node: Optional[TreeNode]) -> None:
-            if node is None:
-                return
-            inorder(node.left)
-            if self.prev is not None:
-                self.min_diff = min(self.min_diff, node.val - self.prev)
-            self.prev = node.val
-            inorder(node.right)
-
-        inorder(root)
-        return self.min_diff
+            node = stack.pop()
+            if prev is not None:
+                min_diff = min(min_diff, node.val - prev)
+            prev = node.val
+            node = node.right
+        return min_diff
