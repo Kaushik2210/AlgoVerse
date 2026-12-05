@@ -48,9 +48,10 @@ overlaps           [1,3] -> merged [1,5]
 everything after   [6,9]
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Touching intervals merge, so the overlap test uses `<=`.
+- Append the merged new interval exactly once before copying the untouched intervals on its right.
 
 ## Follow-ups
 
