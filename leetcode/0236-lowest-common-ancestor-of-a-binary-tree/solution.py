@@ -1,6 +1,3 @@
-from typing import Optional
-
-
 # Definition for a binary tree node.
 class TreeNode:
     def __init__(self, x):
@@ -16,9 +13,27 @@ class Solution:
         if root is None or root is p or root is q:
             return root
 
-        left = self.lowestCommonAncestor(root.left, p, q)
-        right = self.lowestCommonAncestor(root.right, p, q)
+        parents = {id(root): None}
+        stack = [root]
+        while stack and (id(p) not in parents or id(q) not in parents):
+            node = stack.pop()
+            for child in (node.left, node.right):
+                if child is not None:
+                    parents[id(child)] = node
+                    stack.append(child)
 
-        if left is not None and right is not None:
-            return root
-        return left if left is not None else right
+        if id(p) not in parents:
+            return q if id(q) in parents else None
+        if id(q) not in parents:
+            return p
+
+        ancestors = set()
+        node = p
+        while node is not None:
+            ancestors.add(id(node))
+            node = parents[id(node)]
+
+        node = q
+        while id(node) not in ancestors:
+            node = parents[id(node)]
+        return node
