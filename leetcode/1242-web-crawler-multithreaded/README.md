@@ -54,3 +54,15 @@ The `visited` set is what guarantees no URL is crawled twice even if multiple pa
 **Time complexity:** O(V + E) where V is the number of same-hostname URLs reachable from `startUrl` and E is the total number of links examined across all `getUrls` calls made on those pages.
 
 **Space complexity:** O(V) for the `visited` set and the queue.
+
+## Walkthrough
+
+Start at `http://notes.test/start`. The parser returns `http://notes.test/a`, `http://notes.test/b`, and `http://notes.test.example/b` from that page. Add the first two links and discard the third because its hostname differs. Page `/a` links back to `/start` and across to `/b`, both already discovered. Page `/b` has no outgoing links. One valid output order is `["http://notes.test/start", "http://notes.test/a", "http://notes.test/b"]`.
+
+## Common mistakes
+
+- Compare full hostnames. A URL prefix check can accept `notes.test.example` as if it belonged to `notes.test`.
+- In a concurrent implementation, make the visited check and insertion atomic before scheduling the fetch. Multiple workers can discover the same link.
+- Wait for in-flight fetches to finish and process their links before declaring the crawl complete. An empty queue can be temporary.
+
+> **Implementation note.** The listed Python solution visits the expected URLs in this walkthrough using sequential fetches. It does not satisfy the problem's multithreading requirement.
