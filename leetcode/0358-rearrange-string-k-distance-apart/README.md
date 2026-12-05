@@ -60,9 +60,10 @@ k = 2    a b a c a     works
 k = 3    a b c a, then nothing is ready -> ""
 ```
 
-## Pitfalls
+## Common mistakes
 
 - A used letter must wait in the queue before returning to the heap.
+- Keep track of when each used letter is eligible again. An empty heap with an unfinished result signals that no valid next letter is available.
 
 ## Follow-ups
 
