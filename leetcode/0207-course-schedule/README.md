@@ -45,10 +45,12 @@ visit 1   state[1] = visiting
 back to 0, still visiting -> cycle -> false
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Two states are not enough. Reaching a **finished** node is normal; only a node still on the current path means a cycle.
 - Very long prerequisite chains can exceed Python's recursion limit.
+
+> **Python implementation note.** The checked-in recursive Python DFS exceeds a recursion limit of 1,000 on an acyclic chain of 2,000 courses. Iterative topological sorting avoids that depth limit.
 
 ## Follow-ups
 
