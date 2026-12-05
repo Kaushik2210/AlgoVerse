@@ -42,7 +42,7 @@ Board rows `ABCE / SFCS / ADEE`, word `ABCCED`
 A(0,0) B(0,1) C(0,2) C(1,2) E(2,2) D(2,1)
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Test `i == len(word)` before the bounds check, or a match ending on the board edge can be missed.
 - Restore the cell even when the branch succeeds, so the board is left unchanged.
