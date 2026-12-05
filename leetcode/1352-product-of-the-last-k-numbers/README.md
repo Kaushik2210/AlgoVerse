@@ -46,3 +46,21 @@ The fix is to reset the prefix list whenever a 0 is added. Since any window span
 **Time complexity:** O(1) amortized per `add` and O(1) per `getProduct`.
 
 **Space complexity:** O(n) in the worst case (a stream with no zeros keeps every prefix product).
+
+## Walkthrough
+
+Add `2, 3, 0, 4, 5` in order. Before zero, the prefix list is `[1, 2, 6]`. Zero resets it to `[1]`, and the next two adds grow it to `[1, 4, 20]`.
+
+| Query | Calculation | Result |
+| --- | --- | --- |
+| `getProduct(1)` | `20 / 4` | 5 |
+| `getProduct(2)` | `20 / 1` | 20 |
+| `getProduct(3)` | Includes zero | 0 |
+
+The sentinel product `1` makes it possible to divide out an empty prefix.
+
+## Common mistakes
+
+- Reset the prefix list when a zero arrives to keep later divisors nonzero.
+- Compare `k` with the number of values since the zero. Exactly two recent values are available here even though the list has three entries.
+- Divide by the product just before the last `k` values. For `k = 1`, that prefix ends at the `4`.
