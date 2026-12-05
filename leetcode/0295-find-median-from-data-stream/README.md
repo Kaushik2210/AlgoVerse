@@ -54,7 +54,7 @@ add   small (max-heap)  large (min-heap)  median
 8     {5, 2}            {8}               5
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Push through one heap into the other before rebalancing. That keeps every value in `small` no larger than every value in `large`.
 - Python only has a min-heap, so negate values on the way in **and** out.
