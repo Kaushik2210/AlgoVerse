@@ -47,7 +47,7 @@ swap first pair     2,1,3,4     prev moves to 1
 swap second pair    2,1,4,3
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Relink in order: `first.next`, then `second.next`, then `prev.next`.
 - A trailing single node stays where it is.
