@@ -33,3 +33,13 @@ Because only one modification is ever allowed, the moment a second dip is found 
 **Time complexity:** O(n) — a single pass, with O(1) work at each dip.
 
 **Space complexity:** O(1) — the array is modified in place, no extra structures.
+
+## Walkthrough
+
+For `nums = [2, 5, 1, 6]`, the first descending pair is `5, 1`. Lowering `5` to `1` would introduce a drop from the preceding `2`. Raise the current `1` to `5`, producing `[2, 5, 5, 6]`. The remaining comparison succeeds, so one modification is enough.
+
+## Common mistakes
+
+- Inspect the value before the descending pair before lowering its left entry.
+- Continue scanning after the first repair. Another descent requires a second change.
+- Allow equal neighbors. The result only needs to be non-decreasing.
