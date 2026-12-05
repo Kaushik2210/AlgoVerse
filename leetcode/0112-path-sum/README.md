@@ -32,15 +32,13 @@ Output: false
 
 ## Approach
 
-This is a straightforward DFS, but the detail that trips people up is that it has to be a *root-to-leaf* path — matching the target sum at some internal node with children doesn't count, only at an actual leaf (both `left` and `right` are `null`).
+The Python solution uses an explicit stack for depth-first search. Each entry contains a node and the amount still needed when reaching it. Start with the root and `targetSum`. Pop a node, subtract its value, and return true if the remainder is zero at a leaf.
 
-Carry the remaining amount needed down the recursion: start with `targetSum`, and at each node subtract that node's value from it before passing it to the children. When you reach a leaf, check whether the remaining amount exactly equals that leaf's value (equivalently, whether subtracting the leaf's value too brings the remainder to zero) — if so, a valid path was found. If a node is `null`, there's no path through it, so return false immediately without checking anything. For an internal node (has at least one child), just recurse into whichever children exist and return true if either side finds a valid path.
+Push each existing child with the updated remainder. An empty tree returns false immediately, and exhausting the stack also returns false.
 
-An empty tree is handled as a base case returning false directly, since the problem defines an empty tree as having no root-to-leaf paths at all — even if targetSum happens to be 0.
+**Time complexity:** O(n) in the worst case, where n is the number of nodes.
 
-**Time complexity:** O(n) — every node is visited at most once in the worst case (no matching path exists anywhere).
-
-**Space complexity:** O(h) for the recursion stack, where h is the tree's height.
+**Space complexity:** O(h) for the stack, where h is the tree's height.
 
 ## Walkthrough
 

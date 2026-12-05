@@ -14,8 +14,16 @@ class Solution:
         if root is None:
             return False
 
-        if root.left is None and root.right is None:
-            return targetSum == root.val
+        stack = [(root, targetSum)]
+        while stack:
+            node, remaining = stack.pop()
+            remaining -= node.val
+            if node.left is None and node.right is None and remaining == 0:
+                return True
 
-        remaining = targetSum - root.val
-        return self.hasPathSum(root.left, remaining) or self.hasPathSum(root.right, remaining)
+            if node.right is not None:
+                stack.append((node.right, remaining))
+            if node.left is not None:
+                stack.append((node.left, remaining))
+
+        return False
