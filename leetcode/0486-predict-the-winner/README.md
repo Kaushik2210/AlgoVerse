@@ -45,7 +45,7 @@ The answer is `dp[0][n-1] >= 0` — note the `>=` rather than strictly `>`, sinc
 [1,5,2]    max(1 - 3, 2 - 4) = -2  -> player 1 loses
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Subtract the sub-result: it belongs to the opponent.
 - A tie counts as a win for player 1, so the test is `>= 0`.
