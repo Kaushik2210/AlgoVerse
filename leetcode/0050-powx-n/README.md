@@ -34,10 +34,22 @@ Explanation: 2^-2 = 1/2^2 = 1/4 = 0.25
 
 Multiplying `x` by itself `n` times one at a time is O(n), which is far too slow for `n` near 2^31. Fast exponentiation ("exponentiation by squaring") gets this down to O(log n) by exploiting that `x^n = (x^(n/2))^2` when `n` is even, and `x^n = x * (x^(n-1))` (or equivalently `x * (x^((n-1)/2))^2`) when `n` is odd.
 
-Handle negative `n` by computing the result for `abs(n)` and then taking the reciprocal at the end — watch out for `n = INT_MIN`, whose absolute value doesn't fit in a 32-bit int, so widen to a 64-bit type (or in Python just let it be, since ints don't overflow) before negating.
+Handle negative `n` by replacing `x` with `1 / x` before computing the result for `abs(n)` — watch out for `n = INT_MIN`, whose absolute value doesn't fit in a 32-bit int, so widen to a 64-bit type (or in Python just let it be, since ints don't overflow) before negating.
 
 Iteratively: keep a running `result` (starting at 1) and a running `base` (starting at `x`). Walk through the bits of `n`: whenever the current bit is 1, multiply `result` by the current `base`; then square `base` and shift to the next bit, regardless of whether that bit was set. This is the same doubling idea as binary exponentiation done bottom-up instead of recursively, and it avoids the recursion-depth concern entirely.
 
 **Time complexity:** O(log n) — the base is squared once per bit of `n`.
 
 **Space complexity:** O(1) with the iterative version (a recursive version would be O(log n) for the call stack).
+
+## Walkthrough
+
+Calculate `myPow(4.0, -3)`. The method takes the reciprocal first, so `base = 0.25`, `n = 3`, and `result = 1.0`.
+
+The low bit of 3 is set, so `result` becomes `0.25`. Squaring the base gives `0.0625` and shifting the exponent gives 1. This bit is also set, so multiplying by the current base gives `0.015625`. The next shift makes `n = 0`, and the method returns `0.015625`.
+
+## Common mistakes
+
+- Convert a negative exponent to its magnitude before entering the bit loop and start with the reciprocal base.
+- Square the base on every iteration, including iterations whose exponent bit is zero.
+- Start the accumulator at 1.0 so an exponent of zero returns the multiplicative identity.
