@@ -57,7 +57,7 @@ The final length of `tails` is the answer. It's worth noting `tails` itself isn'
 18         [2,3,7,18]     length 4
 ```
 
-## Pitfalls
+## Common mistakes
 
 - `tails` gives the length, but is not always an actual subsequence of the input.
 - `bisect_left` keeps the sequence **strictly** increasing. `bisect_right` allows equal values.
