@@ -31,3 +31,16 @@ Each recursive call re-scans its sublist to find its own middle, so the total wo
 **Time complexity:** O(n log n) — at each of the O(log n) levels of recursion, finding the middle of a sublist of length k costs O(k), and the sublist lengths at each level sum to n.
 
 **Space complexity:** O(log n) for the recursion stack (height-balanced tree), not counting the output tree itself.
+
+## Walkthrough
+
+Use the list `[-8, -1, 3, 7]`. After the first pointer advance, `slow` is on `-1` and `fast` is on `3`. After the second advance, `slow` is on `3`, `prev` is on `-1`, and `fast` is `None`.
+
+The method cuts the link after `-1`. It makes `3` the root and recurses on `[-8, -1]` and `[7]`. The two-node list splits again, giving `-1` a left child of `-8`. The singleton `7` becomes a leaf.
+
+The tree in level order is `[3, -1, 7, -8]`.
+
+## Common mistakes
+
+- Handle an empty list and a singleton before looking for a split point. A singleton has no predecessor to cut.
+- Set `prev.next` to `None` before recursing on the original head so the left input ends before the midpoint.
