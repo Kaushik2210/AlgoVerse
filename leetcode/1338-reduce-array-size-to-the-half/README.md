@@ -29,3 +29,13 @@ Concretely: count the frequency of each distinct value with a hash map, then sor
 **Time complexity:** O(n log n) — dominated by sorting the up-to-n distinct frequencies (counting itself is O(n)).
 
 **Space complexity:** O(n) for the frequency map and the sorted list of counts.
+
+## Walkthrough
+
+Take `arr = [8, 8, 8, 8, 6, 6, 6, 4, 4, 4, 2, 2, 1, 1]`. Half the length is seven. Choosing `8` removes four entries, which is insufficient. Choose either `6` or `4` next, removing another three. Exactly seven entries are now gone, so the minimum set size is `2`.
+
+## Common mistakes
+
+- Sort by frequency. The numeric size of a value tells you nothing about how many entries its removal saves.
+- Count one selected value per distinct key. Removing it deletes every occurrence.
+- Stop once at least half the entries are gone. Reaching exactly half already satisfies the condition.
