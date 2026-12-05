@@ -32,3 +32,15 @@ DFS from the root with `number_so_far` starting at 0. At each node, compute `cur
 **Time complexity:** O(n) — every node is visited exactly once.
 
 **Space complexity:** O(h) — for the recursion stack, where h is the tree's height.
+
+## Walkthrough
+
+Use the level-order tree `[7, 0, 2, null, 4]`. The root creates the prefix `7`. Its left child extends that prefix to `70`, then the leaf `4` extends it to `704`. The missing left child of `0` contributes zero to the sum returned by that subtree.
+
+The right child of the root receives the prefix `7` and returns `72` as a leaf. The root adds `704 + 72` and the method returns `776`.
+
+## Common mistakes
+
+- Multiply the prefix by ten for every node, including a node whose digit is zero.
+- Pass the same parent prefix to both child calls so digits from one branch stay out of its sibling's number.
+- Return the accumulated number only at a leaf. A missing child contributes zero.
