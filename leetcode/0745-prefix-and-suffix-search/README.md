@@ -28,3 +28,18 @@ A query `f(prefix, suffix)` just builds the string `suffix + "#" + prefix` and w
 **Time complexity:** Building the trie is O(sum over words of L^2) since each word of length L contributes L+1 suffix combos each of length up to 2L+1. Each `f` query is O(P + S) for prefix length P and suffix length S.
 
 **Space complexity:** O(sum of L^2) for the trie nodes, matching the insertion cost.
+
+## Walkthrough
+
+Build `WordFilter(["crane", "crate", "plane"])` and query `f("cr", "e")`, `f("pla", "ne")`, and `f("pl", "te")`.
+
+1. The insertions `e#crane` and `e#crate` both pass through `e#cr`, first recording index 0 and then index 1.
+2. Inserting `ne#plane` records index 2 at `ne#pla`.
+3. The query path `te#pl` fails. The trie has `te#crate`, whose word portion begins with `cr`.
+
+The three queries return `[1, 2, -1]`.
+
+## Common mistakes
+
+- Include a separator between the suffix and the word so the query crosses the same boundary during lookup.
+- Record the largest index at every visited trie node. A query can finish before the end of the inserted word.
