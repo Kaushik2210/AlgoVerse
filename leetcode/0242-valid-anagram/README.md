@@ -24,9 +24,9 @@ Output: false
 
 One obvious approach: sort both strings and compare — if they're anagrams, sorting both will produce identical strings. That works and is easy to write, but it costs O(n log n) because of the sort, when this problem doesn't actually need any ordering at all.
 
-A faster way: anagram just means "same multiset of characters." So count how many times each letter appears in `s`, then walk through `t` and decrement those same counts. If `t` uses a letter more times than `s` did, or uses a letter `s` never had, the counts go negative or missing — not an anagram. If you make it through `t` and every count lands back at exactly zero, they matched perfectly (and since both strings are checked to be the same length first, there's no way `s` has leftover letters `t` didn't touch).
+Check the lengths first. The Python solution builds a frequency map for each string and compares the maps. A single mutable count map that increments one string and decrements the other is another linear-time implementation.
 
-**Time complexity:** O(n) — one pass to count, one pass to decrement, both linear in string length.
+**Time complexity:** O(n) for the two frequency passes and comparison.
 
 **Space complexity:** O(1) — the count table has at most 26 entries (lowercase English letters), which is constant regardless of input size.
 
@@ -36,12 +36,14 @@ A faster way: anagram just means "same multiset of characters." So count how man
 
 ```
 count s        r:1  a:1  t:1
-consume 'c'    c was never counted -> not an anagram
+count t        c:1  a:1  r:1
+compare maps   different -> false
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Compare lengths first. It is the cheapest rejection, and a hand-rolled decrement loop depends on it.
+- Compare multiplicities, since strings can contain the same set of letters and still differ in their counts.
 
 ## Follow-ups
 
