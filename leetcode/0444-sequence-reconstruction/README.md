@@ -37,7 +37,7 @@ Output: true
 
 ## Approach
 
-Each subsequence in `sequences` only tells us relative order between consecutive elements — `a` must come directly before `b` in the final ordering. That's exactly a directed edge `a -> b` in a graph over the values `1..n`. If we build that graph from every consecutive pair across every array in `sequences`, then any valid reconstruction is a topological sort of that graph, and `nums` matches the *unique* correct reconstruction only if the topological sort itself is forced at every step — never a tie between two available next values.
+Each subsequence in `sequences` only tells us relative order between consecutive elements — `a` must come somewhere before `b` in the final ordering. That's exactly a directed edge `a -> b` in a graph over the values `1..n`. If we build that graph from every consecutive pair across every array in `sequences`, then any valid reconstruction is a topological sort of that graph, and `nums` matches the *unique* correct reconstruction only if the topological sort itself is forced at every step — never a tie between two available next values.
 
 So: build the graph with an edge for every adjacent pair in each sequence (dedupe edges so in-degrees aren't double counted), and compute in-degree per node. Run Kahn's algorithm with a queue of zero-in-degree nodes. At each step, check that the queue holds exactly one node — if it ever holds zero or more than one, there's no unique topological order at that point, so return false immediately. Pop that one node, append it to the built order, and decrement the in-degree of its neighbors, queuing any that drop to zero.
 
@@ -48,3 +48,15 @@ At the end, the built order has to equal `nums` exactly — matching lengths (al
 **Time complexity:** O(V + E), where V = n and E is the total number of consecutive pairs across all of `sequences` — each edge and node is processed a constant number of times.
 
 **Space complexity:** O(V + E) for the graph, in-degree array, and queue.
+
+## Walkthrough
+
+Use `nums = [2,1,4,3]` and `sequences = [[2,1,4],[1,4,3],[2,4]]`. The code adds edges `2 → 1`, `1 → 4`, `4 → 3`, and `2 → 4`. The repeated `1 → 4` adds only one to the in-degree of 4.
+
+The queue starts with just 2. Removing 2 frees 1 and drops the in-degree of 4 from two to one. Removing 1 frees 4, and removing 4 frees 3. The queue has one option at every step. The built order is `[2,1,4,3]`, so the function returns `true`.
+
+## Common mistakes
+
+- Increment in-degree only when inserting a new edge into the adjacency set.
+- Check that the zero-in-degree queue contains exactly one node before each removal.
+- Compare the completed order with `nums` to catch an incomplete traversal or a different order.
