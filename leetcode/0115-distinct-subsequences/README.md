@@ -53,6 +53,11 @@ source prefix    ""    "a"    "aa"
 
 The last cell adds one way that skips the third `a` and two ways that use it. With zero-based indices, the choices are `(0,1)`, `(0,2)`, and `(1,2)`.
 
+## Common mistakes
+
+- Count one way to form an empty target from any prefix. Count zero ways to form a nonempty target from an empty source.
+- When characters match, count both using and skipping the current source character. Distinct index choices count separately.
+
 ## Pitfall
 
 If you compress the table to one row, update the target indices from right to left. Updating left to right can count the same source character twice by reading a value already updated on the current row.
