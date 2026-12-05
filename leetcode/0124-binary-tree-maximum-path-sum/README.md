@@ -24,20 +24,18 @@ Explanation: The path 15 -> 20 -> 7 has sum 42 (it doesn't touch the root at all
 
 ## Approach
 
-The tricky part is distinguishing two related but different quantities at every node:
+At each node, compute two sums after processing its children. A missing child contributes zero, and a negative child gain can be dropped.
 
-1. **The best path *through* this node, usable by the node's parent** — if the parent wants to extend a path down into this subtree, it can only continue along *one* branch (left or right), because a path can't branch twice. So this value is `node.val + max(0, best_left, best_right)` — take the node itself plus whichever single child branch (if positive) helps more; ignore a branch if it would only hurt (contributes 0, i.e. don't take it).
-2. **The best path sum *rooted at* this node used as a bend point** — a path can use *both* children simultaneously if it terminates at this node (goes up from the left subtree, through this node, back down into the right subtree). This is `node.val + max(0, best_left) + max(0, best_right)`. This can never be returned upward (the parent can't use both branches), but it's a valid candidate for the overall answer.
+1. **The gain available to the parent** is `node.val + max(0, left_gain, right_gain)`. An extending path can take at most one child branch.
+2. **The best path whose highest node is the current node** is `node.val + max(0, left_gain) + max(0, right_gain)`. This path can take both branches and is a candidate for the overall answer.
 
-So the recursion computes quantity (1) to return to the caller (for building the "carry up" chain), while separately updating a global running maximum with quantity (2) at every node visited. Negative subtree contributions are clipped to 0 via `max(0, ...)` since a path is always free to stop early rather than drag down its sum.
+Python uses a postorder work stack to revisit each node after its children. A second stack holds the completed child gains until the parent consumes them. At each node, update the running maximum with the second sum and push the first sum, clipped to zero, for its parent. Initialize the maximum to negative infinity so an all-negative tree returns its largest node value.
 
-Post-order DFS: recurse into left and right children first to get their "best extendable path" values, then compute both quantities for the current node, update the global max with (2), and return (1) to the parent.
+Java and C++ compute the same two sums with recursive postorder traversal.
 
-Since node values can be as low as -1000, the initial global max must start at negative infinity (or the first node's value), not 0 — a tree of all-negative values still has an answer (the single largest node).
+**Time complexity:** O(n), with constant work per node.
 
-**Time complexity:** O(n) — each node visited once in the post-order traversal.
-
-**Space complexity:** O(h) for the recursion stack, where h is the tree height (O(n) worst case for a skewed tree, O(log n) for a balanced one).
+**Auxiliary space:** O(h), where h is the tree height. Python's stacks hold pending work and child gains along the active traversal path. Java and C++ use the call stack.
 
 ## Walkthrough
 
@@ -57,8 +55,6 @@ answer 42
 
 - A parent can extend only **one** side. Returning both children would make a path that forks.
 - Start `best` at negative infinity, since every value may be negative.
-
-> **Python implementation note.** The checked-in Python recursion exceeds a limit of 1,000 frames on a 1,500-node chain of ones. An iterative postorder traversal can compute the same downward gains.
 
 ## Follow-ups
 
