@@ -46,7 +46,7 @@ process 0   ancestors[1] = {0}
 process 1   ancestors[2] = {1} plus {0} = {0, 1}
 ```
 
-## Pitfalls
+## Common mistakes
 
 - A node is processed only after all its parents, so its set is complete when passed on.
 - Use sets: two paths can bring the same ancestor.
