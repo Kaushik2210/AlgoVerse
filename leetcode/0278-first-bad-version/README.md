@@ -32,3 +32,13 @@ Keep `lo = 1` and `hi = n`. At each step check the midpoint: if it's bad, the an
 **Time complexity:** O(log n) — each step halves the search space.
 
 **Space complexity:** O(1) — just a couple of pointers.
+
+## Walkthrough
+
+For `n = 9` with version `6` as the first bad version, the search starts with bounds `[1, 9]`. Version `5` is good, so the lower bound becomes `6`. With bounds `[6, 9]`, version `7` is bad and the upper bound becomes `7`. With bounds `[6, 7]`, version `6` is bad and the upper bound becomes `6`. The bounds meet and the method returns `6`.
+
+## Common mistakes
+
+- Start the search at version `1` so every queried midpoint is a valid version.
+- Keep a bad midpoint in the search range by assigning `hi = mid`.
+- Move past a good midpoint by assigning `lo = mid + 1`.
