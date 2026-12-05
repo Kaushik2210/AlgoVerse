@@ -50,7 +50,7 @@ next after shrink    "CODEBA"   length 6
 next after shrink    "BANC"     length 4  -> answer
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Count duplicates: `t = "aa"` needs two `a`s, so a set of required letters is not enough.
 - Increase `formed` only when a count **reaches** the requirement, not every time it goes past it.
