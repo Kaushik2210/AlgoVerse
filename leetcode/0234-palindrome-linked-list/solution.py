@@ -13,27 +13,33 @@ class Solution:
         if not head or not head.next:
             return True
 
+        def reverse(node: Optional[ListNode]) -> Optional[ListNode]:
+            prev = None
+            while node:
+                next_node = node.next
+                node.next = prev
+                prev = node
+                node = next_node
+            return prev
+
         # find the middle
         slow, fast = head, head
         while fast and fast.next:
             slow = slow.next
             fast = fast.next.next
 
-        # reverse the second half
-        prev = None
-        curr = slow
-        while curr:
-            next_node = curr.next
-            curr.next = prev
-            prev = curr
-            curr = next_node
+        reversed_head = reverse(slow)
 
         # compare first half against reversed second half
-        left, right = head, prev
+        is_palindrome = True
+        left, right = head, reversed_head
         while right:
             if left.val != right.val:
-                return False
+                is_palindrome = False
+                break
             left = left.next
             right = right.next
 
-        return True
+        # The prefix still points to slow, which is the head again after reversal.
+        reverse(reversed_head)
+        return is_palindrome

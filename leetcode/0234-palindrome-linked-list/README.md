@@ -26,9 +26,9 @@ Copying every value into an array and checking it against its reverse works and 
 
 The plan: find the middle of the list with the classic slow/fast pointer trick (fast moves two steps for every one the slow pointer takes, so when fast runs out, slow is at the midpoint). Then reverse the second half of the list in place, the same way you'd reverse any linked list. Now there are two halves starting from the original head and from the new reversed-half head, both running toward the middle — walk them together and compare values; any mismatch means it's not a palindrome. Since the second half was physically reversed, walking it forward reads the original list's back half in reverse order, which is exactly what's needed to compare against the front half.
 
-The checked-in Python solution leaves the second half reversed. Reverse it back and reconnect it if the caller needs the original list.
+Python saves the reversed half's head before comparing. On a mismatch, it records `False` and stops comparing. It reverses that half again before returning either result. The prefix still points to the original midpoint, so reversing back restores every original link. The Java and C++ variants leave the second half reversed.
 
-**Time complexity:** O(n) — finding the middle, reversing half the list, and comparing are each a linear pass.
+**Time complexity:** O(n) — finding the middle, reversing and restoring the second half, and comparing each take linear time.
 
 **Space complexity:** O(1) — only a constant number of pointers, no extra data structure.
 
@@ -43,9 +43,5 @@ compare             1=1, 2=2   -> true
 
 ## Common mistakes
 
-- Loop while the reversed half has nodes; it is never the longer side.
-- Compare corresponding nodes after the reversal. Restore the links afterward if the caller needs the original list shape.
-
-## Follow-ups
-
-- *Leave the input unchanged:* reverse the second half again before returning.
+- Stop when the reversed half runs out of nodes. In an odd-length list, the middle node is compared with itself.
+- In Python, keep the reversed head separate from the comparison pointer so both outcomes can restore the links.
