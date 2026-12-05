@@ -42,7 +42,7 @@ before = node 2      after = node 5
 result   0 1 2 x y z 5
 ```
 
-## Pitfalls
+## Common mistakes
 
 - `before` takes `a - 1` steps and `after` takes a further `b - a + 2`. Check both with a one-node removal (`a == b`).
 - Find the tail of `list2` before linking it to `after`.
