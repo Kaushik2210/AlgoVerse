@@ -35,3 +35,12 @@ Tally `row_count[i]` and `col_count[j]` by scanning `indices` once. Then count h
 **Time complexity:** O(indices.length + m + n) — one pass to tally, one pass each over rows and columns to count parities.
 
 **Space complexity:** O(m + n) for the row and column counters.
+
+## Walkthrough
+
+Use `m = 3`, `n = 4`, and `indices = [[0, 1], [0, 3], [2, 1]]`. The row hit counts become `[2, 0, 1]` and the column hit counts become `[0, 2, 0, 1]`. Row `2` contributes three odd cells at even columns. Column `3` contributes two odd cells at even rows. Their intersection `(2, 3)` has two odd hit counts whose sum is even. The output is `5`.
+
+## Common mistakes
+
+- Count both increments at the intersection of the targeted row and column. The two increments cancel in parity.
+- Multiply odd rows by even columns and even rows by odd columns. Pairing an odd row with an odd column gives an even cell.
