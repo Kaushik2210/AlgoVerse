@@ -48,7 +48,7 @@ people crossing  1  2  3  1  2  1
 cars needed      1  1  2  1  1  1     total 7
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Round up per road: three people with two seats need two cars.
 - The capital has no parent edge.
