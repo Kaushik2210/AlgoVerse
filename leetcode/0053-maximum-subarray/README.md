@@ -31,7 +31,7 @@ So: keep a running sum. At each element, set running sum = max(current element a
 
 **Time complexity:** O(n) — single pass through the array.
 
-**Space complexity:** O(1) — just two running variables (current sum and best sum so far).
+**Space complexity:** O(n) in Python because the loop copies nums[1:]. The running-sum recurrence itself needs O(1) state.
 
 ## Walkthrough
 
@@ -45,9 +45,10 @@ best     -2   1   1   4   4   5   6   6   6
 
 `current` restarts at `1` and at `4`, exactly where the sum carried in was negative.
 
-## Pitfalls
+## Common mistakes
 
 - Do not initialise `best` or `current` to `0`. An all-negative array such as `[-3, -1]` must return `-1`.
+- Preserve the overall best separately from the best sum ending at the current position. A negative suffix can make the ending sum fall.
 
 ## Follow-ups
 
