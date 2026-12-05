@@ -57,3 +57,19 @@ Every step here — moving a key to an adjacent bucket, creating/deleting a buck
 **Time complexity:** O(1) average for `inc`, `dec`, `getMaxKey`, and `getMinKey`.
 
 **Space complexity:** O(n) where n is the number of distinct keys stored, across the hashmaps and the bucket list.
+
+## Walkthrough
+
+Start with an empty `AllOne` and call `inc("oak")`, `inc("elm")`, `inc("oak")`, `dec("elm")`, and `dec("oak")` in order.
+
+1. The first two calls put both keys in the count-1 bucket. The third moves `oak` into a new count-2 bucket, so `getMinKey()` returns `"elm"` and `getMaxKey()` returns `"oak"`.
+2. Decrementing `elm` removes it from both lookup maps and unlinks its empty bucket.
+3. Decrementing `oak` then creates a count-1 bucket immediately before its old bucket, moves `oak`, and unlinks the empty count-2 bucket.
+
+Both getters now return `"oak"`.
+
+## Common mistakes
+
+- Update the key-to-bucket map whenever a key moves to a different count.
+- Unlink a bucket as soon as its last key leaves. Each getter expects the bucket next to its sentinel to contain a key.
+- When several keys share an extreme count, accept any key in that bucket in tests.
