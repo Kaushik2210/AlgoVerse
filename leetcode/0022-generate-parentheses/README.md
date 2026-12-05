@@ -42,7 +42,7 @@ This naturally only ever explores valid prefixes, so no post-hoc validity check 
    └─ "()"  -> "()(" -> "()()"
 ```
 
-## Pitfalls
+## Common mistakes
 
 - The rule for `)` is `close < open`, not `close < n`. The second one produces strings such as `")("`.
 - Pop after each recursive call, or one branch leaks into the next.
