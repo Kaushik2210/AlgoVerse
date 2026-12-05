@@ -32,3 +32,15 @@ Because the array is already sorted, all duplicates of any value are consecutive
 **Time complexity:** O(n) — one pass with `read`, constant work per element.
 
 **Space complexity:** O(1) — everything is done in place.
+
+## Walkthrough
+
+Start with `nums = [-2, -2, -2, 0, 0, 0, 4]`. The first two reads are accepted, leaving `write = 2`. The third `-2` matches `nums[write - 2]` at index 0, so it is skipped.
+
+The first two zeroes are written to indices 2 and 3. The third zero now matches index `4 - 2 = 2` and is skipped. The 4 differs from the zero at index 2, so it is written at index 4. The method returns `5`, with valid prefix `[-2, -2, 0, 0, 4]`.
+
+## Common mistakes
+
+- Compare against two positions before write in the compacted prefix.
+- Advance write only after keeping an element so it stays equal to the valid prefix length.
+- Use the returned length when verifying the prefix because slots after it can still contain old values.
