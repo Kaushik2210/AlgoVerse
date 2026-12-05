@@ -40,7 +40,7 @@ divmod(10, 3) = (3, 1)
 part sizes      4, 3, 3
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Cut each part with `curr.next = None`, after saving the next head.
 - When `k` exceeds the length, the trailing parts are empty, not missing.
