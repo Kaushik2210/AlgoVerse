@@ -24,15 +24,13 @@ Output: 3
 
 ## Approach
 
-The brute force is to root a fresh downward-sum search at every single node, checking O(n) starting points each with an O(n) walk, giving O(n^2). Since paths can start anywhere, this works but doesn't scale.
+Track the running sum from the root to the current node. A downward path ending at the node sums to `targetSum` when the prefix immediately before that path equals `running_sum - targetSum`. Store the frequencies of prefixes on the current branch, starting with one occurrence of zero for paths that begin at the root.
 
-There's a cleaner way that borrows the "prefix sum" idea from subarray sum problems. Do one DFS from the root, tracking the running sum from the root down to the current node. A path from some ancestor `a` down to the current node `c` sums to `targetSum` exactly when `runningSum(c) - runningSum(a) == targetSum`, i.e. `runningSum(a) == runningSum(c) - targetSum`. So at each node, instead of searching for ancestors explicitly, keep a hash map of how many times each prefix sum has occurred among the current node's ancestors (including a base case of prefix sum 0 occurring once, for paths that start at the root itself). Look up `runningSum(c) - targetSum` in that map — however many times it appears is how many valid paths end at the current node.
+Use a DFS stack with entries for arriving at a node and leaving its subtree. On arrival, look up the needed prefix before adding the node's own prefix to the map. Push the exit entry before the children so it runs after both children. On exit, decrement the prefix frequency and remove the entry when its count reaches zero. Each sibling branch then sees only the prefixes from its own ancestors.
 
-The map has to be scoped to the current root-to-node chain, not the whole tree, since a path can only use nodes on one straight downward line. That's handled by incrementing the current running sum's count before recursing into children, then decrementing it again after both children return (backtracking) — so sibling subtrees never see each other's prefix sums.
+**Time complexity:** O(n) on average. Each node has one arrival and one exit with constant-time average map operations.
 
-**Time complexity:** O(n) — one DFS pass, O(1) average hash map operations per node.
-
-**Space complexity:** O(n) — the prefix sum map can hold one entry per node on the current root-to-leaf chain, plus O(h) recursion stack.
+**Space complexity:** O(h) for the DFS stack and active prefix map, where h is the tree height.
 
 ## Walkthrough
 

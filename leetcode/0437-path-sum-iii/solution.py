@@ -1,4 +1,3 @@
-from collections import defaultdict
 from typing import Optional
 
 
@@ -12,20 +11,28 @@ class TreeNode:
 
 class Solution:
     def pathSum(self, root: Optional[TreeNode], targetSum: int) -> int:
-        prefix_counts = defaultdict(int)
-        prefix_counts[0] = 1
+        if root is None:
+            return 0
+
+        prefix_counts = {0: 1}
         count = 0
-
-        def dfs(node: Optional[TreeNode], running_sum: int) -> None:
-            nonlocal count
+        # A None node marks the end of a subtree and removes its prefix.
+        stack = [(root, 0)]
+        while stack:
+            node, running_sum = stack.pop()
             if node is None:
-                return
-            running_sum += node.val
-            count += prefix_counts[running_sum - targetSum]
-            prefix_counts[running_sum] += 1
-            dfs(node.left, running_sum)
-            dfs(node.right, running_sum)
-            prefix_counts[running_sum] -= 1
+                prefix_counts[running_sum] -= 1
+                if prefix_counts[running_sum] == 0:
+                    del prefix_counts[running_sum]
+                continue
 
-        dfs(root, 0)
+            running_sum += node.val
+            count += prefix_counts.get(running_sum - targetSum, 0)
+            prefix_counts[running_sum] = prefix_counts.get(running_sum, 0) + 1
+
+            stack.append((None, running_sum))
+            if node.right is not None:
+                stack.append((node.right, running_sum))
+            if node.left is not None:
+                stack.append((node.left, running_sum))
         return count
