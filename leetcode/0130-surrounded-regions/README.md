@@ -45,7 +45,7 @@ This is the same insight as "count islands not touching the edge" — it's cheap
 3. turn # back into O
 ```
 
-## Pitfalls
+## Common mistakes
 
 - An `O` connected to the border through other `O`s is safe, even far inside.
 - Do the relabelling only after all floods finish.
