@@ -41,7 +41,7 @@ longest 4   2 + 3 > 4 -> every i from here works: +2
 longest 3   2 + 2 > 3 -> +1                total 3
 ```
 
-## Pitfalls
+## Common mistakes
 
 - With sides sorted, only `a + b > c` needs checking.
 - Zeros never form a triangle, and the strict inequality already rejects them.
