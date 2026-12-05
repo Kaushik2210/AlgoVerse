@@ -44,7 +44,7 @@ at height 2 (index 4)
 sentinel 0 empties the stack; best stays 10
 ```
 
-## Pitfalls
+## Common mistakes
 
 - The width runs back to the element **below** the popped one, not to the popped index.
 - The trailing zero forces every bar to be measured.
