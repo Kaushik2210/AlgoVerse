@@ -2,7 +2,7 @@
 
 **Commonly asked at:** Amazon, Google, Microsoft, Airbnb
 
-> **Note:** This is a LeetCode premium problem, so it can't be opened or submitted on a free account. Solved and verified independently, including a chained-formula test (A1 feeds a `sum` formula in B2, which feeds another `sum` formula in C3, and changing A1 correctly propagates all the way through to C3).
+> **Local verification:** The walkthrough and a chained formula (A1 → B2 → C3) were checked through the public API. Changing A1 updates the next read of C3.
 
 Design the basic functionality of Excel and implement a sum formula:
 
@@ -45,22 +45,17 @@ excel.get(3, "C");                            // C3 recomputes: A1(2) + sum(A1:B
 
 ## Approach
 
-The core design decision is what a formula cell should actually *store*. It's tempting to compute and cache the sum immediately, but that breaks the moment any of the referenced cells changes later — the problem explicitly requires the formula to stay "live," recomputing whenever a dependency changes (that's exactly what happens to C3 in the example when B2 is set after the formula was created).
+A formula stores a list of cell coordinates. Each single-cell token contributes one coordinate, and each range contributes every coordinate inside its rectangle. Duplicate references and overlapping ranges contribute once per occurrence.
 
-So a formula cell stores not a value but a **list of cell references it depends on** — a small dependency graph, essentially, expressed as an adjacency list keyed by `(row, col)`. `get` on any cell is a small recursive evaluator:
+- **Python `get(row, column)`** starts a fresh memo and evaluates the requested cell with depth-first recursion. A raw cell contributes its stored value. A formula adds the value of each reference, reusing the memo whenever a cell appears again. The acyclic dependency graph lets each reachable cell be evaluated once per call.
+- **`set(row, column, val)`** removes any existing formula and writes the raw value. Each later evaluation reads the current sheet because its memo starts empty.
+- **`sum(row, column, numbers)`** expands the references, replaces the stored formula, and calls `get` to return the current result.
 
-- If the cell has a stored formula, its value is the sum of `get()` on every cell it references — which recurses further if any of *those* cells are themselves formulas (this is what makes chained formulas like A1 -> B2 -> C3 work correctly without any extra bookkeeping).
-- If the cell has no formula, it's just a raw value sitting in the sheet matrix.
+**Python time complexity:** `set` takes O(1), `get` takes O(V + E), and `sum` takes O(R + V + E). V is the number of reachable cells, E counts their reference occurrences, and R counts the references expanded when installing a formula.
 
-**`set(row, col, val)`** does two things: writes the raw value, and — critically — deletes any formula that cell used to have, since a plain `set` overwrites a formula entirely per the problem statement (this is exactly why `set` isn't just "assign a raw value," it also has to un-formula-ify the cell).
+**Python space complexity:** O(height × width + F) for the sheet and stored formulas, where F counts all stored reference occurrences. Each evaluation uses O(V + D) auxiliary space for its memo and recursion stack, where D is the maximum dependency depth.
 
-**`sum(row, col, numbers)`** parses each token in `numbers` into a flat list of individual `(row, col)` cell coordinates — a single `"F7"` token becomes one coordinate, while a range token `"B3:F7"` gets expanded into every coordinate in that rectangle by iterating rows and columns between the two corners. That flattened list becomes the new formula stored for `(row, col)`, replacing whatever was there before (including if it was a formula that referenced a completely different set of cells). It then returns `get(row, col)` to report the freshly (re)computed value.
-
-Because the problem guarantees no circular references, the recursive `get` always terminates — there's no cycle-detection needed.
-
-**Time complexity:** Setting a raw value is O(1). Installing a formula takes O(R + V), where R counts its expanded cell references and V counts all calls in recursive evaluation. A get operation takes O(V). Repeated references can make V much larger than the number of distinct cells.
-
-**Space complexity:** O(height × width + F + D), where F counts stored reference occurrences across all formulas and D is the maximum dependency depth during evaluation.
+**Java and C++ variants:** Both store the same expanded reference lists and recursively evaluate every occurrence. A shared dependency can therefore be evaluated multiple times within one call.
 
 ## Walkthrough
 
@@ -75,8 +70,6 @@ get C3                    -> 6
 
 - `set` must delete any formula on that cell.
 - Repeated references count every time, so keep a list, not a set.
-
-> **Python implementation note.** The checked-in Python code expands repeated dependency references on every read. A 15-cell acyclic test with each formula referencing the preceding cell twice made 32,767 recursive evaluations.
 
 ## Follow-ups
 

@@ -36,19 +36,29 @@ class Excel:
 
     def get(self, row: int, column: str) -> int:
         col = ord(column) - ord('A')
-        return self._get(row, col)
+        return self._get(row, col, {})
 
-    def _get(self, row: int, col: int) -> int:
-        # recompute from scratch every time, following formula chains as they go
-        if (row, col) in self.formulas:
-            return sum(self._get(r, c) for r, c in self.formulas[(row, col)])
-        return self.mat[row][col]
+    def _get(self, row: int, col: int, values: dict[tuple[int, int], int]) -> int:
+        cell = (row, col)
+        if cell in values:
+            return values[cell]
+
+        formula = self.formulas.get(cell)
+        if formula is None:
+            value = self.mat[row][col]
+        else:
+            value = 0
+            for ref_row, ref_col in formula:
+                value += self._get(ref_row, ref_col, values)
+
+        values[cell] = value
+        return value
 
     def sum(self, row: int, column: str, numbers: List[str]) -> int:
         col = ord(column) - ord('A')
         cells = self._parse_numbers(numbers)
         self.formulas[(row, col)] = cells
-        return self._get(row, col)
+        return self.get(row, column)
 
 
 # Your Excel object will be instantiated and called as such:
