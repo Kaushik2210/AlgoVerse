@@ -67,7 +67,7 @@ start  2016:01:01:23:59:59  ->  2016:01:01
 log    2016:01:01:00:00:00  ->  2016:01:01   included
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Truncate the start, the end and each log to the same precision.
 - Both ends are inclusive.
