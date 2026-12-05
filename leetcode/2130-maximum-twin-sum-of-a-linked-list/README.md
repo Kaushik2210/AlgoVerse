@@ -26,9 +26,11 @@ Explanation: Twin pairs are (4,3) and (2,2), sums 7 and 4. Max is 7.
 
 The easy version is to copy every value into an array first, then just add `arr[i] + arr[n-1-i]` for each `i` up to the middle — O(n) time, but O(n) extra space for the array. The list only has forward pointers, so pairing a node with its mirror from the other end normally requires either that array or recursion depth O(n).
 
-To do it in O(1) extra space, restructure the list itself. First, find the middle node with the classic slow/fast pointer technique (fast moves two steps for every one of slow's, so when fast reaches the end, slow is at the midpoint). Then reverse the second half of the list in place, starting from that midpoint — this is exactly the same in-place reversal as problem 206, just applied to a sublist. Once reversed, twins are no longer at mirrored ends of the list; they're sitting right next to each other in position, one node in from `head` and one node in from the reversed second half's head. Walk both halves forward together, adding corresponding values and tracking the max as you go.
+To do it in O(1) extra space, restructure the list itself. First, find the middle node with the classic slow/fast pointer technique (fast moves two steps for every one of slow's, so when fast reaches the end, slow is at the midpoint). Then reverse the second half of the list in place, starting from that midpoint — this is exactly the same in-place reversal as problem 206, just applied to a sublist. Twins are now the same distance from the heads of their respective halves. Walk both halves forward together, adding corresponding values and tracking the max as you go.
 
-**Time complexity:** O(n) — finding the middle, reversing the second half, and pairing values are each a single linear pass.
+Python saves the head of the reversed half and reverses it again after computing the maximum. The first half still points to the original midpoint, so reversing back restores every original link. The Java and C++ variants leave the second half reversed.
+
+**Time complexity:** O(n) — finding the middle, reversing and restoring the second half, and pairing values each take linear time.
 
 **Space complexity:** O(1) — the reversal is done in place with just a few pointers, no extra data structure.
 
@@ -45,10 +47,8 @@ twin sums      7, 4     -> 7
 ## Common mistakes
 
 - The method relies on an even length, which the problem guarantees.
-- Advance the slow and fast pointers to locate the second half before reversing. If the caller needs the old order, restore the changed links after computing the result.
-
-> **Python implementation note.** The checked-in Python solution reverses the second half in place and leaves the links changed. For the caller to retain the original list, reverse that half back before returning.
+- In Python, keep the reversed head separate from the pairing pointer so you can restore the links after the scan.
 
 ## Follow-ups
 
-- *Do not modify the list:* copy the values to an array, using O(n) space.
+- *Avoid temporary link changes:* copy the values to an array, using O(n) space.
