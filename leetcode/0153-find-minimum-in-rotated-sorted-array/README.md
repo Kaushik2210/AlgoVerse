@@ -55,7 +55,7 @@ left right mid  nums[mid] vs nums[right]
 answer nums[4] = 0
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Compare with `nums[right]`. Comparing with `nums[left]` gives the wrong direction on an array that was not rotated.
 - Use `right = mid`, not `mid - 1`: `mid` may be the minimum.
