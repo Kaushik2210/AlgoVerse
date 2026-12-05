@@ -53,7 +53,7 @@ read 72   pops 69 (waited 1), pops 71 (waited 2)   stack: 75 72
 read 76   pops 72 (waited 1), pops 75 (waited 4)   stack: 76
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Compare with `>`, not `>=`. An equal temperature is not a warmer day.
 - Indices left on the stack keep their default `0`.
