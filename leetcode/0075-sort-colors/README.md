@@ -43,7 +43,7 @@ swap 2 to the end      [0,0,1,1,2,2]
 two ones pass          done
 ```
 
-## Pitfalls
+## Common mistakes
 
 - After swapping with `high`, do not advance `mid`: the incoming value is unchecked.
 - Loop while `mid <= high`.
