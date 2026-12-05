@@ -33,3 +33,15 @@ Walk through the array once, tracking `current_end` (the farthest index reachabl
 **Time complexity:** O(n) — a single pass through the array.
 
 **Space complexity:** O(1) — just a few running variables.
+
+## Walkthrough
+
+Take `nums = [2, 0, 3, 1, 0, 0]`. At index 0, `farthest` becomes 2. Since index 0 is the current boundary, the method records jump 1 and sets `current_end = 2`.
+
+Index 1 contributes reach 1, so `farthest` remains 2. Index 2 extends it to 5. This completes the current range, so the method records jump 2 and sets `current_end = 5`. The scan ends at index 4 and returns `2`. An optimal route is `0 -> 2 -> 5`.
+
+## Common mistakes
+
+- Update the running maximum reach for every scanned index, including indices before the boundary.
+- Increment the jump count only when the scan reaches the current boundary.
+- End the scan before the destination so reaching it does not count as another jump.
