@@ -52,9 +52,10 @@ rows   ABA   ABC   total
 
 `ABA` rows reuse the outer colour; `ABC` rows use all three.
 
-## Pitfalls
+## Common mistakes
 
 - Compute both new values from the old pair before overwriting either.
+- Accumulate both row types in the answer. A valid row can either repeat its outer color or use three distinct colors.
 
 ## Follow-ups
 
