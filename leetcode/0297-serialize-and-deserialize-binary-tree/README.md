@@ -45,10 +45,12 @@ preorder with '#' for empty:  1,2,#,#,3,4,#,#,5,#,#
 
 Decoding reads the tokens in the same order, so each call knows which subtree it is building.
 
-## Pitfalls
+## Common mistakes
 
 - Without the `#` markers, preorder alone cannot recover the shape.
 - Keep the separator: values can be negative or have several digits.
+
+> **Python implementation note.** The checked-in Python serializer and deserializer both exceed a recursion limit of 1,000 on a 2,000-node chain. Explicit traversal stacks can represent the same preorder format.
 
 ## Follow-ups
 
