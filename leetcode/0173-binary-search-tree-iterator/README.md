@@ -45,9 +45,10 @@ next -> 7  stack: 15 9
 next -> 9  stack: 15
 ```
 
-## Pitfalls
+## Common mistakes
 
 - After popping a node, push the left spine of its **right** child.
+- Seed the iterator with the root's left spine so the smallest value is available first.
 
 ## Follow-ups
 
