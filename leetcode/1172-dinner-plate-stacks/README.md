@@ -43,13 +43,13 @@ D.pop();           // returns -1, everything empty
 
 The obvious brute force — scanning left to right on every `push` to find the first non-full stack — is O(number of stacks) per push, and with up to 2*10^5 calls that's too slow if there end up being many stacks.
 
-The trick is to track candidacy instead of re-deriving it every time. Keep a list of stacks (each just a small array/list bounded by `capacity`), plus a **min-heap of stack indices that might currently have room**. "Might" is the important word: an index can sit in the heap even after it's been filled up or emptied out from under it — cleanup is lazy, done only when that entry actually surfaces as the candidate. `push` peeks the smallest index in the heap, and if it turns out to be stale (index no longer exists, or that stack is already full), it's simply popped off and discarded, repeating until either a genuinely available index is found or the heap runs dry, in which case a brand new stack is appended at the end. After pushing into the chosen index, if that stack still has room, its index goes back on the heap so it can be reused.
+Keep a list of stacks and a min-heap with one index per non-full stack. `push` first discards heap entries for stacks already trimmed from the right. Then it removes the smallest available index and pushes the plate there. If the heap is empty, it appends a new stack. It puts the chosen index back on the heap only if the stack still has room.
 
-`popAtStack(index)` pops the value if present and unconditionally pushes `index` back onto the available-heap (it now definitely has room) — no harm if it was already there or later becomes stale itself; the next `push` sorts that out. `pop()` needs the rightmost *non-empty* stack, which is handled by just trimming empty stacks off the tail of the stack list before delegating to `popAtStack` on whatever new last index remains — since a stack only grows by appending at the very end, each stack is trimmed at most once ever, so this trimming costs O(1) amortized across all calls, not O(n) per call.
+`popAtStack(index)` removes the top value if present. It adds the index to the heap only when the stack was full before the pop. A stack that already had room already has a heap entry. `pop()` trims empty stacks from the right and delegates to `popAtStack` on the rightmost remaining stack. A trimmed index can stay in the heap until it reaches the top. Appending a new stack requires an empty heap, so every stale entry is discarded before its index can be reused.
 
-**Time complexity:** O(log n) amortized per operation, where n is the number of stacks created — heap push/pop dominate; the lazy trimming and lazy heap-cleanup are each O(1) amortized since every index is added to / removed from the structures a bounded number of times overall.
+**Time complexity:** O(log(n + 1)) amortized per operation, where n is the maximum number of stack slots held at once. Each operation adds at most one heap entry, and a stale entry can be removed only once. Each tail trim is paid for by an earlier stack creation.
 
-**Space complexity:** O(n * capacity) for the stacks themselves, plus O(n) for the heap in the worst case (stale entries can pile up before being cleaned).
+**Space complexity:** O(n + p), where p is the number of stored plates. Stack slots and heap entries use O(n) space, and the heap has at most one entry per index, including trimmed indices awaiting cleanup.
 
 ## Walkthrough
 
@@ -69,4 +69,5 @@ The push fills the newly opened slot at stack 0 even though stack 2 also has roo
 ## Common mistakes
 
 - Push into the leftmost stack with capacity. Appending to the right would leave a usable gap.
-- Discard stale available indices as they reach the heap top. A listed stack may have filled up or been trimmed from the right.
+- Add a popped stack's index only when the stack was previously full. Repeated pushes and pops on one stack can otherwise accumulate duplicate heap entries.
+- Discard trimmed indices when they reach the heap top, before appending a new stack.
