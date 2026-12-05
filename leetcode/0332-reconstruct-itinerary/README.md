@@ -47,6 +47,11 @@ Reversed result     JFK, NRT, JFK, KUL
 
 The complete itinerary starts with the round trip through `NRT` and takes the dead-end ticket last.
 
+## Common mistakes
+
+- Consume each ticket as its own edge. Two identical tickets can both be part of the itinerary.
+- Add a stop to the route when it has no unused outgoing tickets, then reverse the collected route. Appending immediately can leave an unfinished cycle stranded.
+
 ## Pitfall
 
 Two tickets with identical endpoints are still two edges. Keep both in the heap so each can be consumed separately.
