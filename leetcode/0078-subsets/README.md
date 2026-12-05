@@ -44,9 +44,10 @@ Unlike Combination Sum, there's no target to check against and no reuse of eleme
 └─ [3]
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Append a **copy** (`path[:]`). Appending `path` itself leaves a list of references that all end up empty.
+- Advance the start index after taking a value. Each input position contributes at most once to a subset.
 
 ## Follow-ups
 
