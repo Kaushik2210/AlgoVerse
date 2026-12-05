@@ -49,7 +49,7 @@ A small but real efficiency bonus: once a trie leaf's word has been found and it
 
 For `words = ["oath", "oat"]`, one path `o -> a -> t -> h` finds both: `oat` is recorded at the third letter and the search simply continues to `h`.
 
-## Pitfalls
+## Common mistakes
 
 - Clear `child.word` after recording it, or the same word is reported once per path.
 - Restore the board cell on the way out.
