@@ -48,9 +48,10 @@ level [2,3]    see 3
 level [5,4]    see 4
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Following only right children fails when the left subtree is deeper.
+- In the level-order implementation, capture the level size before queuing its children. Record the last node from that fixed-size group.
 
 ## Follow-ups
 
