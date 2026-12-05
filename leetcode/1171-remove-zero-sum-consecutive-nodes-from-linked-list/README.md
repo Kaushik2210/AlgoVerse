@@ -49,7 +49,7 @@ prefix 0 last appears at -3  -> dummy links straight to 3
 result                       3, 1
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Put prefix `0` on a dummy node so a run starting at the head can be removed.
 - Record the **last** node for each prefix, which removes nested runs in one go.
