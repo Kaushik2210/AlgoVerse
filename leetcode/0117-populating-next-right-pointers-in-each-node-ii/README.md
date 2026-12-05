@@ -44,7 +44,7 @@ walking level 1    link 2 -> 3
 walking level 2    link 4 -> 5 -> 7
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Create a fresh dummy for each level.
 - The missing child between `5` and `7` needs no special case.
