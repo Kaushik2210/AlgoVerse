@@ -31,15 +31,13 @@ Output: false
 
 ## Approach
 
-This is really just "can I reach a target node in a graph," where each index is a node with up to two outgoing edges: `i + arr[i]` and `i - arr[i]`. That's a plain reachability search — depth-first or breadth-first both work fine.
+Treat each index as a graph node with up to two outgoing edges, one in each jump direction. The Python solution explores with an explicit stack so a long chain of valid jumps does not consume Python call frames.
 
-Do a DFS from `start`. At each index, first bounds-check it and make sure it hasn't been visited yet (arr[i] can be 0 while arr itself isn't all zero, and jump lengths can send you back and forth, so an unguarded search could loop forever). If the current index holds a 0, success — return true immediately. Otherwise mark it visited and recurse into both possible jumps, succeeding if either one does.
+Mark the start visited and put it on the stack. Whenever a popped index holds zero, return true. Otherwise push each valid unseen destination onto the stack and mark it visited immediately. If the stack empties, every reachable index has been examined.
 
-Marking indices visited before recursing is what keeps this from doing exponential redundant work or spinning in a cycle (e.g. bouncing back and forth between two indices with nonzero jump lengths).
+**Time complexity:** O(n), since each index enters the stack at most once.
 
-**Time complexity:** O(n) — each index is visited and expanded at most once thanks to the visited array.
-
-**Space complexity:** O(n) — the visited array plus recursion stack depth in the worst case.
+**Space complexity:** O(n) for the visited array and the stack.
 
 ## Walkthrough
 

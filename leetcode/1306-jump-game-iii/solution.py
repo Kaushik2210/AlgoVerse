@@ -5,13 +5,19 @@ class Solution:
     def canReach(self, arr: List[int], start: int) -> bool:
         n = len(arr)
         visited = [False] * n
+        visited[start] = True
+        stack = [start]
 
-        def dfs(i: int) -> bool:
-            if i < 0 or i >= n or visited[i]:
-                return False
-            if arr[i] == 0:
+        while stack:
+            i = stack.pop()
+            jump = arr[i]
+            if jump == 0:
                 return True
-            visited[i] = True
-            return dfs(i + arr[i]) or dfs(i - arr[i])
 
-        return dfs(start)
+            # Push the backward jump first so the forward jump is tried next.
+            for j in (i - jump, i + jump):
+                if 0 <= j < n and not visited[j]:
+                    visited[j] = True
+                    stack.append(j)
+
+        return False
