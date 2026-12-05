@@ -37,14 +37,28 @@ Typing "#" finishes "i a" as a new sentence with frequency 1, and returns [].
 
 ## Approach
 
-The core structure is a **trie** built from the historical sentences, where each node additionally stores the set of `(sentence, frequency)` pairs reachable through it — or more simply, each trie node just needs to know, among all complete sentences that pass through it, which ones exist and with what frequency, so a lookup at any prefix node can rank its candidates on demand.
+The core structure is a **trie** built from the historical sentences. Each prefix node stores a map from complete sentences that pass through it to their frequencies.
 
-Build the trie once in the constructor: insert every historical sentence character by character, and at the node marking the *end* of each sentence, record its frequency in a small map living at that node (so re-inserting a duplicate sentence just bumps the count). Also keep a global `sentence -> frequency` map for O(1) frequency updates on `#`.
+Build the trie once in the constructor. Insert every historical sentence character by character and record its frequency at each prefix node along the path. Also keep a global sentence-to-frequency map for updates on `#`.
 
-For `input(c)`: maintain a running "current typed prefix" and a pointer that walks down the trie one node per character as the user types (this pointer only needs to move forward — no need to re-walk the whole prefix from the root on every keystroke). If `c == '#'`, finalize the currently-typed sentence: increment its frequency in the global map, reset the prefix and pointer back to the trie root, and return an empty list. If the pointer ever falls off the trie (the typed prefix matches no historical sentence), stay "off the trie" for the remainder of this sentence and just keep returning an empty list until the next `#`.
+For `input(c)`, keep the current typed prefix and a pointer that advances one trie node per character. If the pointer falls off the trie, keep buffering characters and return an empty list until the next `#`. On `#`, increment the full sentence's frequency in the global map, write the new count along its trie path, reset the prefix and pointer, and return an empty list.
 
-Otherwise, from the current trie node, collect every complete sentence reachable in its subtree (a DFS gathering `(sentence, frequency)` pairs), sort by frequency descending then lexicographically ascending as a tie-break, and return the top 3.
+For a matching prefix, take the candidates from the current node's map and sort them by frequency descending, then lexicographically ascending. Return the first three entries.
 
-**Time complexity:** Building the trie is O(S) where S is the total length of all historical sentences. Each `input` call is O(L + K log K) where L is the prefix length walked and K is the number of matching sentences in the current subtree (for the sort) — acceptable since sentence counts and lengths are small.
+**Time complexity:** Building the trie takes O(S) prefix-map updates for S total characters across the historical sentences. A matching keystroke takes O(K log K) candidate comparisons for K matches. A tied comparison can scan up to M characters, where M is the longest candidate length. Saving a sentence of length L on `#` takes O(L) prefix-map updates. These counts exclude string copy and hash costs.
 
-**Space complexity:** O(S) for the trie plus the frequency maps.
+**Space complexity:** O(S) trie nodes and map entries for the stored sentences. Implementations with string copies in each prefix map also pay for those copies.
+
+## Walkthrough
+
+Start with sentences `["tea", "team", "teal", "tent"]` and frequencies `[3, 2, 2, 2]`. Enter the characters in `team#t` in order.
+
+1. Enter `t`, then `e`. All four sentences match both prefixes. Frequency puts `tea` first, and alphabetical order puts `teal` and `team` ahead of `tent`. Each query returns `["tea", "teal", "team"]`.
+2. Enter `a`. Prefix `tea` drops `tent`, so the suggestions stay the same. Enter `m` next. Only `team` matches, so the result is `["team"]`.
+3. Enter `#` to save the sentence. It returns `[]`, raises the frequency of `team` to three, and clears the prefix. Enter `t` again to get `["tea", "team", "teal"]`.
+
+## Common mistakes
+
+- Update the frequency at every prefix node on `#` so shorter prefixes see the new ranking.
+- Keep buffering after the first failed trie lookup so `#` can save the full sentence.
+- Apply the lexicographic tie-break before taking the first three suggestions.
