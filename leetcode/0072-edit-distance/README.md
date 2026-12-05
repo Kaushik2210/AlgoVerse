@@ -56,9 +56,10 @@ Since each row only depends on the row above and the current row so far, this ca
   e   4  4  3
 ```
 
-## Pitfalls
+## Common mistakes
 
 - The first row and column are not zero: turning an empty string into `k` letters costs `k`.
+- On a mismatch, compare all three operations. Insertions and deletions can give a lower cost than replacement.
 
 ## Follow-ups
 
