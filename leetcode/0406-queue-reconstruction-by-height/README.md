@@ -30,3 +30,18 @@ So sort everyone by height descending, and among equal heights, by `k` ascending
 **Time complexity:** O(n^2) — sorting is O(n log n), but each of the n insertions into a list can shift up to O(n) elements, giving O(n^2) overall (using a more advanced structure like a balanced BIT could improve insertion, but a plain array is standard and sufficient here).
 
 **Space complexity:** O(n) for the result list.
+
+## Walkthrough
+
+Use `people = [[6,1],[5,0],[6,0],[5,2]]`. Sorting by descending height and ascending `k` produces `[[6,0],[6,1],[5,0],[5,2]]`.
+
+1. Insert `[6,0]` at index 0 and `[6,1]` at index 1. The second person now has one person of height 6 ahead.
+2. Insert `[5,0]` at index 0, shifting both taller people right. Their counts stay the same because the newcomer is shorter.
+3. Insert `[5,2]` at index 2, after `[5,0]` and `[6,0]`. Both predecessors qualify for its count.
+
+The reconstructed queue is `[[5,0],[6,0],[5,2],[6,1]]`.
+
+## Common mistakes
+
+- Sort equal heights by increasing `k` so the qualifying predecessors are available at insertion time.
+- Insert into the growing result at zero-based index `k` and let the existing entries shift right.
