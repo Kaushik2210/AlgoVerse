@@ -35,3 +35,13 @@ The one constraint layered on top: a number can't have a leading zero (unless th
 **Time complexity:** O(5^(n/2)) — each of the roughly n/2 wrapping layers has up to 5 choices, and every valid combination is eventually emitted (the output size itself is exponential in n, so this is close to optimal).
 
 **Space complexity:** O(5^(n/2)) for the output list, plus O(n) recursion depth.
+
+## Walkthrough
+
+For `n = 3`, `build(3, 3)` asks `build(1, 3)` for the center digits `"0"`, `"1"`, and `"8"`. The outer loop skips the `0` pair because the current length equals the total length. Wrapping the centers with `1` and `1` gives `"101"`, `"111"`, and `"181"`. The remaining three pairs extend the result to `["101", "111", "181", "609", "619", "689", "808", "818", "888", "906", "916", "986"]`.
+
+## Common mistakes
+
+- Keep `"0"` in the one-digit base case so it can appear in the middle.
+- Use `[""]` for an empty core so an even-length number can wrap that core with a pair.
+- Skip the `0` pair only at the outermost layer.
