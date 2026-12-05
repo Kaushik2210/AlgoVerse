@@ -34,3 +34,13 @@ Start with `red = costs[0][0]`, `blue = costs[0][1]`, `green = costs[0][2]` for 
 **Time complexity:** O(n) — one pass over the houses, O(1) work per house.
 
 **Space complexity:** O(1) — only the three running totals for the previous house are kept at any time.
+
+## Walkthrough
+
+For `costs = [[2, 7, 5], [3, 6, 1], [4, 2, 8]]`, the first row initializes the red, blue, and green totals to `(2, 7, 5)`. The second row gives `(3 + 5, 6 + 2, 1 + 2) = (8, 8, 3)`. The third row gives `(4 + 3, 2 + 3, 8 + 8) = (7, 5, 16)`. The method returns the smallest final total, `5`, achieved with red, green, then blue.
+
+## Common mistakes
+
+- Exclude the current color when choosing the previous house's total.
+- Compute all three new totals from the previous row before updating `red`, `blue`, and `green`.
+- Take the minimum of the final running totals, which include the earlier houses.
