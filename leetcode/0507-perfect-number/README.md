@@ -42,7 +42,7 @@ i = 2        add 2 and 14
 i = 4        add 4 and 7      total 28 -> true
 ```
 
-## Pitfalls
+## Common mistakes
 
 - `1` is not perfect: its only divisor is itself, which is excluded.
 - Add a square root divisor once, not twice.
