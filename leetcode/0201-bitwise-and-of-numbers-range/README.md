@@ -48,9 +48,10 @@ So the problem reduces to: find the common binary prefix of `left` and `right`, 
 1,   1      equal  -> 1 << 2 = 4
 ```
 
-## Pitfalls
+## Common mistakes
 
 - ANDing every number in the range is far too slow for wide ranges.
+- Remove changing low bits until both endpoints share a prefix. Restore the removed positions as zeros.
 
 ## Follow-ups
 
