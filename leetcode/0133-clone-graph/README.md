@@ -39,9 +39,10 @@ clone 1, store it
     neighbour 1 is already stored -> reuse that copy
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Store the copy **before** visiting its neighbours, or a cycle recurses forever.
+- Build each clone's neighbor list from cloned nodes. Holding an original neighbor reference leaks part of the input graph into the copy.
 
 ## Follow-ups
 
