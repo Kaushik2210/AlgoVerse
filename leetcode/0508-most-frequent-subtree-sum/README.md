@@ -26,13 +26,13 @@ Explanation: Subtree sums are 2, -5, and 5+2-5=2. The sum 2 occurs twice (the le
 
 ## Approach
 
-A post-order DFS naturally computes the subtree sum at every node: the sum rooted at a node is its own value plus the sums of its left and right subtrees, which are only known once those subtrees have already been visited. So recurse into both children first, add up `node.val + leftSum + rightSum`, and that's the sum for this subtree.
+Use an iterative postorder traversal to finish both children before computing the current node's sum. The first time a node is popped, push it back with a marker and then push its children, right before left. When the marked node is popped, take the completed child sums from a second stack. If the right child exists, its sum is on top. A missing child contributes zero.
 
-While computing each subtree sum, tally it in a hash map counting how many times each sum value has appeared across the whole tree. Once every node's subtree sum has been counted, find the maximum frequency in the map, then collect every sum whose frequency matches that maximum — there can be ties, which is why the answer is a list rather than a single value.
+Add the node's value to its child sums and push the total for its parent to consume. Count each total in a frequency map. After traversal, find the highest frequency and return all sums with that frequency.
 
-**Time complexity:** O(n) — one post-order pass to compute all subtree sums, plus a linear pass over the frequency map (which has at most n distinct entries).
+**Time complexity:** O(n) on average for traversal and frequency map operations.
 
-**Space complexity:** O(n) for the frequency map and the recursion stack.
+**Space complexity:** O(h + k), where h is the tree height and k is the number of distinct subtree sums. The two stacks use O(h) and the frequency map uses O(k), giving O(n) worst-case space.
 
 ## Walkthrough
 
