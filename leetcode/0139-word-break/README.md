@@ -53,9 +53,10 @@ length 8           + "pen"
 length 13          + "apple" -> true
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Matching the longest word greedily fails. Words may also be reused.
+- Require the prefix before each matching dictionary word to be segmentable. Finding a valid suffix alone leaves the earlier characters unresolved.
 
 ## Follow-ups
 
