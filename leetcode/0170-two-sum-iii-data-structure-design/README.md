@@ -33,3 +33,13 @@ This trades doing more work per `find` (proportional to the number of distinct v
 **Time complexity:** O(1) for `add`. O(n) for `find`, where n is the number of distinct values added.
 
 **Space complexity:** O(n) for the map of counts.
+
+## Walkthrough
+
+Start with an empty `TwoSum` and call `add(4)` and `add(9)`. The count map is `{4: 1, 9: 1}`. On `find(8)`, key `4` needs a second `4` and key `9` needs `-1`, so the call returns `False`. After another `add(4)`, the count for `4` becomes `2`. Now `find(8)` returns `True` as soon as it checks key `4`.
+
+## Common mistakes
+
+- Increment the stored count on every `add`, including repeated values.
+- When a key equals its complement, require at least two occurrences.
+- Keep scanning after a complement check fails. A later key can still form a pair.
