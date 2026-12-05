@@ -33,3 +33,15 @@ Walk a pointer `curr` forward `m - 1` steps to land on the last node of a "keep"
 **Time complexity:** O(n_total) — every node in the list is visited a constant number of times across the keep/delete walks.
 
 **Space complexity:** O(1) — only a couple of pointers, modifying the list in place.
+
+## Walkthrough
+
+1. Use `head = [8, 3, 5, 1, 9, 2, 7, 4]`, `m = 3`, and `n = 2`.
+2. Keep `8`, `3`, and `5`. Skip `1` and `9`, then set the `next` pointer of `5` to `2`.
+3. Start the next keep group at `2` and keep `2`, `7`, and `4`. The list ends at `4`, so the output is `[8, 3, 5, 2, 7, 4]`.
+
+## Common mistakes
+
+- Count the current node as the first kept node, so moving `m - 1` steps reaches the last node to keep.
+- Reconnect the last kept node to the first survivor after skipping up to `n` nodes. Set its `next` to `None` if the skip reaches the end.
+- Leave a short final keep group linked and end the traversal when it runs out of nodes.
