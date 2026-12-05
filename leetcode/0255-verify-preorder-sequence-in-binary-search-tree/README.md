@@ -47,9 +47,10 @@ If the loop finishes without ever violating the bound, the sequence is a valid B
 1        1 < 5 -> false
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Popping means the walk has moved into a right subtree, so nothing smaller may follow.
+- Keep the most recent popped value as a lower bound. Values smaller than that bound would revisit a closed left subtree.
 
 ## Follow-ups
 
