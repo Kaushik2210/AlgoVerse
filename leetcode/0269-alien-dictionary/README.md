@@ -54,7 +54,7 @@ ett / rftt   e before r
 order        wertf
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Only the **first** differing letter of two neighbours tells you anything.
 - `["abc","ab"]` is impossible: a longer word cannot come before its own prefix.
