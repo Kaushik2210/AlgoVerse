@@ -42,3 +42,12 @@ Scan all `n` scores after processing every trust pair; if exactly one person's s
 **Time complexity:** O(n + t) where t is the number of trust pairs — one pass to build scores, one pass to scan them.
 
 **Space complexity:** O(n) for the score array.
+
+## Walkthrough
+
+Take `n = 4` and `trust = [[1, 4], [2, 4], [3, 4], [1, 2]]`. Starting from zeroes, the first three pairs give people `1` through `4` scores `[-1, -1, -1, 3]`. The last pair subtracts one from person `1` and adds one to person `2`, leaving `[-2, 0, -1, 3]`. Person `4` reaches the required score `n - 1 = 3`. The output is `4`.
+
+## Common mistakes
+
+- Subtract from the trust giver and add to the receiver. Checking only incoming trust can accept someone who also trusts another person.
+- Scan every label from `1` through `n`, even when the trust list is empty. The sole resident qualifies when `n = 1`.
