@@ -32,3 +32,18 @@ Walk the spiral cell by cell, and each time the current position lands inside th
 **Time complexity:** O(max(rows, cols)^2) — the spiral has to expand far enough past the grid's corners to guarantee every cell is covered, and that outer bound is quadratic in the larger dimension.
 
 **Space complexity:** O(rows * cols) for the output list (excluding it, the walk itself uses O(1) extra state).
+
+## Walkthrough
+
+Use `rows = 2`, `cols = 3`, `rStart = 1`, and `cStart = 1`.
+
+1. Record `[1, 1]`, then go east one step and record `[1, 2]`. The next step south reaches the out-of-bounds position `[2, 2]`.
+2. Go west twice along row 2. Both positions are outside the grid. Turn north from `[2, 0]` and record `[1, 0]` and `[0, 0]`.
+3. Start the three-step east leg. Its first two steps reach `[0, 1]` and `[0, 2]`, completing the six required cells.
+
+The output is `[[1, 1], [1, 2], [1, 0], [0, 0], [0, 1], [0, 2]]`.
+
+## Common mistakes
+
+- Update the current coordinates even when a step leaves the grid. Apply the bounds check only when appending to the result.
+- Reuse each leg length twice. The lengths begin `1, 1, 2, 2, 3, 3`.
