@@ -42,3 +42,13 @@ Because insertion happens at the back and eviction happens at the front, and the
 **Time complexity:** O(1) per `next` call.
 
 **Space complexity:** O(size) for the queue.
+
+## Walkthrough
+
+Create `MovingAverage(2)` and call `next` with `4`, `-2`, and `6` in that order. After `4`, the queue has one value and the average is `4.0`. Adding `-2` gives `[4, -2]` with total 2 and average `1.0`. Adding `6` first raises the total to 8. The queue is over capacity, so the code removes `4`, leaving `[-2, 6]` with total 4. The third call returns `2.0`.
+
+## Common mistakes
+
+- Divide by the current queue length while the window is filling.
+- Evict the oldest value from the front only when the queue exceeds capacity.
+- Subtract the evicted value from the running sum before computing the average.
