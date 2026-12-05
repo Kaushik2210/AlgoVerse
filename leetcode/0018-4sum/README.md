@@ -29,3 +29,13 @@ A useful early-exit: if the four smallest remaining values already sum to more t
 **Time complexity:** O(n^3) — two nested loops (O(n^2)) times an O(n) two-pointer scan, plus O(n log n) for the sort.
 
 **Space complexity:** O(1) extra beyond the output (ignoring the O(log n) or O(n) sort's own space).
+
+## Walkthrough
+
+For `nums = [-3, -1, -1, 0, 1, 2, 2, 4]` and `target = 0`, first fix `-3` and the first `-1`. The pair `(-1, 4)` makes the total too small. Advance left to `0`, which gives `[-3, -1, 0, 4]`. Move both pointers and continue to find `[-3, -1, 2, 2]`. The second copy of `-1` is skipped as an anchor at this depth. The remaining anchor pairs add `[-3, 0, 1, 2]` and `[-1, -1, 0, 2]`.
+
+## Common mistakes
+
+- Skip duplicate anchors at the same depth. Two equal values can still appear in different positions within one valid quadruplet.
+- Move both pointers after recording a match, then skip repeats of the values just used.
+- Use a wide integer for the sum in fixed-width languages. Four individually valid values can exceed the 32-bit range.
