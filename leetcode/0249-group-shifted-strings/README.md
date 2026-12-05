@@ -29,8 +29,18 @@ Two strings are in the same group exactly when the offset from the first charact
 
 So the brute-force idea of comparing every pair of strings directly (checking all 26 possible shifts against each other) is O(n^2 * 26 * L), which is wasteful. Instead, build a canonical key per string: the tuple of `(char - first_char) mod 26` for every character. Two strings produce the identical key if and only if they're shift-equivalent. Bucket strings into a hash map keyed by this tuple, one pass over the input, and the map's values are the answer.
 
-The `mod 26` (rather than a plain subtraction) matters for wraparound cases like `"az"` and `"ba"`: shifting `'a'` -> `'b'` is +1, and `'z'` -> `'a'` wrapping is also +1, so both produce key `(0, 1)`.
+The `mod 26` (rather than a plain subtraction) matters for wraparound cases like `"az"` and `"ba"`: shifting `'a'` -> `'b'` is +1, and `'z'` -> `'a'` wrapping is also +1, so both produce key `(0, 25)`.
 
 **Time complexity:** O(n * L) — one pass building an O(L) key per string.
 
 **Space complexity:** O(n * L) — storing every string's key and the grouped output.
+
+## Walkthrough
+
+Use `strings = ["cb", "az", "ce", "eg"]`. The second letter of `"cb"` has offset `-1`, which becomes `25` modulo `26`. The second letter of `"az"` has offset `25` already, so both strings use key `(0, 25)`. The last two strings both use key `(0, 2)`. Appending to each bucket in input order gives `[["cb", "az"], ["ce", "eg"]]`.
+
+## Common mistakes
+
+- Subtract the first character's code point from each character's code point in the tuple.
+- Apply modulo `26` to each difference so wrapped offsets share the same key.
+- Append to an existing bucket so repeated strings remain in the output.
