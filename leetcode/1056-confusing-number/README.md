@@ -39,3 +39,12 @@ The subtle part is digit order. Rotating a number 180 degrees doesn't just subst
 **Time complexity:** O(log n) — proportional to the number of digits in n.
 
 **Space complexity:** O(1) — a fixed-size lookup table and a couple of integers.
+
+## Walkthrough
+
+For `n = 610`, peel digits in the order `0`, `1`, `6`. The rotation map sends them to `0`, `1`, and `9`, and the integer accumulator progresses through `0`, `1`, and `19`. The rotated digits read `019`, whose numeric value is `19`. Since `19` differs from `610`, the output is `true`.
+
+## Common mistakes
+
+- Read the source digits from right to left as you append to the accumulator. Rotation reverses their order.
+- Compare numeric values after rotating, so leading zeroes in the rotated digits drop out. An unchanged value such as `0` returns `false`.
