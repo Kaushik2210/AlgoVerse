@@ -33,3 +33,15 @@ The classic trap is `dividend = INT_MIN, divisor = -1`: the mathematical answer 
 **Time complexity:** O(log^2 n) — outer loop runs O(log n) times (each iteration removes at least one bit's worth of value), and each iteration's inner doubling loop is also O(log n).
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+Take `dividend = -29` and `divisor = 4`. The sign flag is negative, and the loop starts with `remaining = 29`. It doubles the chunk from `4` to `8` to `16`, with corresponding multiples `1`, `2`, and `4`.
+
+Subtracting `16` leaves `13` and adds `4` to the quotient. The next two rounds subtract `8` and `4`, adding `2` and `1`. The remainder `1` is too small for another round. Applying the sign to `7` gives `-7`, which is within the clamp bounds.
+
+## Common mistakes
+
+- Track the multiple alongside the chunk so subtracting 16 contributes 4 to the quotient in this example.
+- Apply the sign after the magnitude loop to truncate toward zero.
+- Handle the minimum 32-bit integer divided by -1 with the maximum 32-bit result.
