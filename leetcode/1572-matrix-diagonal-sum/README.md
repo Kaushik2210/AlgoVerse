@@ -29,3 +29,18 @@ For an `n x n` matrix, row `i` contributes `mat[i][i]` to the primary diagonal a
 **Time complexity:** O(n) — a single pass over the rows, touching at most two cells per row.
 
 **Space complexity:** O(1) — just a running total.
+
+## Walkthrough
+
+Use `mat = [[2, 8, 4], [9, 6, 3], [5, 7, 1]]`.
+
+1. Row 0 contributes `2 + 4 = 6`.
+2. Row 1 contributes the shared center `6` once, bringing the total to `12`.
+3. Row 2 contributes `1 + 5 = 6`, bringing the total to `18`.
+
+The output is `18`.
+
+## Common mistakes
+
+- Compute the secondary column as `n - 1 - i` in zero-based row `i`.
+- Check whether the two column indices coincide. Equal values in different cells still contribute separately.
