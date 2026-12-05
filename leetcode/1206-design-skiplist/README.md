@@ -54,3 +54,12 @@ A skiplist is a probabilistic alternative to a balanced BST: instead of rotation
 **Time complexity:** O(log n) expected for `search`, `add`, and `erase`, since each level roughly halves the number of nodes to scan, same intuition as a balanced tree — though unlike a tree this is a probabilistic guarantee, not a worst-case one.
 
 **Space complexity:** O(n) expected total pointers across all nodes, since each node's expected number of levels is a small constant (geometric series with ratio 0.5 sums to 2).
+
+## Walkthrough
+
+Start with an empty `Skiplist`. After `add(9)`, `add(3)`, and `add(9)`, level zero contains `[3, 9, 9]` in sorted order. The first `erase(9)` disconnects one copy at its participating levels, leaving `[3, 9]`, so `search(9)` succeeds. The second erase leaves `[3]`, making `search(9)` fail while `search(3)` succeeds. The outputs for the three adds, first erase, first search for `9`, second erase, second search for `9`, and search for `3` are `[null, null, null, true, true, true, false, true]`.
+
+## Common mistakes
+
+- Stop the predecessor scan before the first key greater than or equal to the target. Advancing through equal keys can skip the entry you need.
+- Erase a single node even when several nodes share its value. Update only pointers that reference that exact node.
