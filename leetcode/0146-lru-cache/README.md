@@ -63,7 +63,7 @@ put(3,3)   [3, 1]    evicts 2
 get(2)     -1
 ```
 
-## Pitfalls
+## Common mistakes
 
 - A `get` is a use. Forgetting to move the node to the front evicts the wrong key.
 - Store the key inside the node, or you cannot delete the map entry on eviction.
