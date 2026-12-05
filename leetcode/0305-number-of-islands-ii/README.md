@@ -38,3 +38,13 @@ Because union-find's `find` uses path compression and `union` uses union-by-rank
 **Time complexity:** O((m*n) + k * α(m*n)) where k is the number of positions — O(m*n) to initialize the union-find and land grid, then O(α(m*n)) amortized per position for its find/union calls.
 
 **Space complexity:** O(m*n) for the union-find parent/rank arrays and the land grid.
+
+## Walkthrough
+
+Use a `1 x 3` grid and `positions = [[0, 0], [0, 2], [0, 1], [0, 1]]`. The two end cells get IDs 0 and 2 and produce counts 1 and 2. Adding the middle cell (ID 1) briefly raises the count to 3. Its union with ID 0 lowers the count to 2, and its union with ID 2 lowers it to 1. The repeated middle cell is already land, so the method appends 1 again and returns `[1, 2, 1, 1]`.
+
+## Common mistakes
+
+- Use the column count as the stride in `row * n + col`.
+- Decrease the count only when a union succeeds. Two neighboring cells may already belong to the same island.
+- Append the current count even when an addition repeats an existing land cell.
