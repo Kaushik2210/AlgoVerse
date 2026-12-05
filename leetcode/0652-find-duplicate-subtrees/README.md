@@ -29,30 +29,28 @@ Output: [[2,3],[3]]
 
 ## Approach
 
-Comparing subtrees pairwise directly would be quadratic and awkward — the natural move is to turn every subtree into a comparable string, then let a hashmap do the duplicate detection.
+Traverse the tree in postorder with an explicit stack. First schedule each node to be processed after its children, then use the children's integer IDs to form the key `(node.val, left_id, right_id)`. Reserve ID 0 for a missing child. Reuse the same ID whenever a key repeats and assign a fresh positive ID to each new key.
 
-Do a postorder traversal (children fully processed before the parent) and, at every node, build a serialized string representing that entire subtree's structure — something like `val,leftSerialization,rightSerialization`, using an explicit marker (e.g. `#`) for null children so that structurally different trees never accidentally produce the same string. Postorder is essential here because a subtree's serialization needs its children's serializations already computed before it can build its own.
+Count occurrences by ID and append the current node when its count reaches two. Each key contains a fixed number of integers, and the parent consumes the IDs saved for its children.
 
-Keep a hashmap from serialization string to occurrence count. Every time a node's serialization is computed, look it up: if the count for that string is exactly `1` before incrementing (i.e. this is the *second* time this exact subtree shape has been seen), add this node to the answer list. If the count is `0` or already `2+`, don't add it — `0` means it's the first occurrence (not yet a duplicate), and `2+` would mean it's already been added once and adding it again would create a duplicate entry in the output. Then increment the count regardless.
+**Time complexity:** O(n) expected. Each node uses a fixed number of hash table operations on constant-size keys.
 
-**Time complexity:** O(n^2) worst case in the strictest sense (building each serialization string can take time proportional to the subtree's size, and there are n subtrees), though in practice with hashing of strings it behaves close to O(n) for typical trees; using a hashmap keeps the lookup itself O(1) average per node.
-
-**Space complexity:** O(n^2) worst case for storing all the serialized strings (each up to O(n) long in a skewed tree), O(n) more typically.
+**Space complexity:** O(n) for the interned keys and occurrence counts, plus O(h) auxiliary space for the stack and pending child IDs, where h is the tree height.
 
 ## Walkthrough
 
 Consider a root with value 0 and two children with value 2. The left 2 has only a left leaf of value 4. The right 2 has only a right leaf of value 4.
 
 ```text
-subtree       signature
-leaf 4        4,#,#
-left 2        2,4,#,#,#
-right 2       2,#,4,#,#
+subtree       key       ID
+leaf 4        (4, 0, 0)  1
+left 2        (2, 1, 0)  2
+right 2       (2, 0, 1)  3
 ```
 
-Both leaves have the same signature, so one leaf 4 is returned. The two nodes valued 2 have different shapes and do not form a duplicate pair.
+Both leaves receive ID 1, so the second leaf 4 is returned. The two nodes valued 2 have different shapes and do not form a duplicate pair.
 
 ## Common mistakes
 
-- Include markers for missing children and preserve left-right order. Without those markers, the two larger subtrees could appear identical.
+- Use ID 0 for missing children and keep the left and right IDs in their own positions. The two larger subtrees then receive different IDs.
 - Add a representative only when its count reaches two. A third occurrence should not add another result.
