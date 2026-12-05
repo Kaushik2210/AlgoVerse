@@ -48,9 +48,10 @@ Root 6 with `p = 2`, `q = 8`
 
 For `p = 2`, `q = 4`: go left to 2, which is `p` itself.
 
-## Pitfalls
+## Common mistakes
 
 - A node can be its own ancestor.
+- Continue to one side only when both targets are on that side of the current node. A split marks their lowest shared ancestor.
 
 ## Follow-ups
 
