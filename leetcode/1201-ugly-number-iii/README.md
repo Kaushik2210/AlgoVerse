@@ -27,7 +27,7 @@ Output: 10
 **Constraints:**
 - 1 <= n, a, b, c <= 10^9
 - 1 <= a * b * c <= 10^18
-- The result will satisfy n, a, b, c <= 2 * 10^9
+- The result is at most `2 * 10^9`.
 
 ## Approach
 
@@ -41,8 +41,17 @@ count(x) = x/a + x/b + x/c - x/lcm(a,b) - x/lcm(a,c) - x/lcm(b,c) + x/lcm(a,b,c)
 
 This count is monotonically non-decreasing in `x` (a bigger `x` never has fewer qualifying multiples below it), so binary search on `x` to find the smallest value whose count reaches `n` — that value is guaranteed to itself be a multiple of `a`, `b`, or `c` (otherwise the count wouldn't have just increased to reach `n` at exactly that point), so it *is* the `n`-th ugly number.
 
-Search bounds: `lo = 1`, and `hi` needs to be safely above the true answer — `min(a, b, c) * n` is always enough since even the sparsest of the three sequences alone reaches its `n`-th multiple by then, and using `long`/64-bit arithmetic throughout avoids overflow since `lcm(a,b,c)` and `x/a` type computations can get large as `a, b, c` approach 10^9.
+Search bounds: `lo = 1`, and `hi` needs to be safely above the true answer — `min(a, b, c) * n` is always enough since the multiples of the smallest divisor alone supply `n` qualifying numbers by then, and using `long`/64-bit arithmetic throughout avoids overflow since `lcm(a,b,c)` and `x/a` type computations can get large as `a, b, c` approach 10^9.
 
 **Time complexity:** O(log(min(a,b,c) * n)) for the binary search, O(1) per feasibility check plus O(log(max value)) for the gcd computations (done once up front).
 
 **Space complexity:** O(1) extra space.
+
+## Walkthrough
+
+Take `n = 7` with `(a, b, c) = (3, 4, 6)`. The pairwise LCMs are `12`, `6`, and `12`, and the triple LCM is `12`. For `x = 14`, inclusion-exclusion gives `4 + 3 + 2 - 1 - 2 - 1 + 1 = 6`. At `x = 15`, the count increases to `5 + 3 + 2 - 1 - 2 - 1 + 1 = 7`. Since the count is monotone, `15` is the first number with seven qualifying multiples through it. The output is `15`.
+
+## Common mistakes
+
+- Include the triple intersection after subtracting all three pairwise intersections. A multiple of all three divisors needs to count once.
+- Find the first value whose count reaches `n`. A count of exactly `n` can hold across several consecutive values.
