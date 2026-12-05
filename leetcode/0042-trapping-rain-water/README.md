@@ -47,7 +47,7 @@ leftMax  4   4   4   4   5
 water    2   4   1   2   0   -> total 9
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Update the running max **before** adding water, so the amount can never be negative.
 - Always advance the side with the smaller max. Only that side's water level is already certain.
