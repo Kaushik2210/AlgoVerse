@@ -43,9 +43,10 @@ house   2  7  9   3   1
 best    2  7  11  11  12
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Taking all even or all odd positions is not enough: `[2,1,1,2]` needs the two ends, for 4.
+- Compute the take and skip options before overwriting either running result. The take option needs the best total from two houses back.
 
 ## Follow-ups
 
