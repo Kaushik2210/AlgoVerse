@@ -46,9 +46,10 @@ step   slow  fast
 3      -4    -4   met -> true
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Compare node identity (`is`), not values. Different nodes can hold the same value.
+- Check that the fast pointer and its next node exist before advancing two links.
 
 ## Follow-ups
 
