@@ -53,7 +53,7 @@ heap {2,3,4}   pop 2, push 6
 heap {3,4,6}   pop 3, push 4   ... and so on
 ```
 
-## Pitfalls
+## Common mistakes
 
 - In Python, equal values would force a comparison between nodes and raise `TypeError`. The counter breaks the tie.
 - Skip empty lists when seeding the heap.
