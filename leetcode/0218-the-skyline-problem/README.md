@@ -60,7 +60,7 @@ x = 7   15 expires  record [7,10]
 x = 9   nothing     record [9,0]
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Record a point only when the height changes.
 - Expired buildings are removed lazily, only when they reach the top of the heap.
