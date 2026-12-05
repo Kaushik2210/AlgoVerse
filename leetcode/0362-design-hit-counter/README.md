@@ -45,7 +45,7 @@ counter.getHits(301);   // window is [2,301], hit at 1 is now outside, return 3
 The simplest structure that works well here is a **queue of timestamps**, one entry per hit (or `(timestamp, count)` pairs if hits at the same instant are batched, which matters for the follow-up).
 
 - `hit(timestamp)`: enqueue the timestamp.
-- `getHits(timestamp)`: before counting, evict everything from the *front* of the queue whose timestamp is older than `timestamp - 300` (i.e., falls outside `[timestamp - 299, timestamp]`) — since timestamps only ever increase, the queue is naturally sorted, so anything that needs evicting is always at the front, never buried in the middle. After evicting, the queue's length is the answer.
+- `getHits(timestamp)`: before counting, evict everything from the *front* of the queue whose timestamp is at or before `timestamp - 300` (i.e., falls outside `[timestamp - 299, timestamp]`) — since timestamps only ever increase, the queue is naturally sorted, so anything that needs evicting is always at the front, never buried in the middle. After evicting, the queue's length is the answer.
 
 Because timestamps across calls are non-decreasing, once a timestamp is evicted from the front it will never need to be checked again — each hit is enqueued once and dequeued at most once, so the total eviction work across all calls is bounded by the total number of hits, not the number of `getHits` calls times the window size.
 
@@ -54,3 +54,13 @@ Because timestamps across calls are non-decreasing, once a timestamp is evicted 
 **Time complexity:** O(1) amortized for `hit` (O(1) always) and `getHits` (each timestamp is evicted at most once across all calls, so total eviction work is O(n) over n hits).
 
 **Space complexity:** O(n) in the worst case, where n is the number of hits within any 300-second window (or O(1) amortized per distinct timestamp with the counted-pair variant).
+
+## Walkthrough
+
+Create a `HitCounter` and record hits at `10`, `11`, and `12`. At `getHits(309)`, the cutoff is 9, so all three entries stay. At `getHits(310)`, the cutoff becomes 10, and the loop pops the hit at exactly 10. At `getHits(312)`, the cutoff is 12 and both remaining entries are popped. The queries return `[3, 2, 0]`.
+
+## Common mistakes
+
+- Evict timestamps less than or equal to `timestamp - 300` so hits exactly 300 seconds old expire.
+- Use a loop because a query can expire multiple hits at once.
+- Check whether the queue is empty before reading its front.
