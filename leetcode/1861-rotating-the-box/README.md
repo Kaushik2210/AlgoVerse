@@ -45,7 +45,7 @@ after falling  .  #  *  .
 
 Apply gravity along each row first, then rotate 90 degrees clockwise.
 
-## Pitfalls
+## Common mistakes
 
 - An obstacle resets the landing position to the cell on its left.
 - The rotated box is `n x m`.
