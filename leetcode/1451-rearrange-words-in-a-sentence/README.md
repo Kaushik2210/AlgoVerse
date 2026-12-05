@@ -27,6 +27,18 @@ Split the sentence into words, then sort by length — using a stable sort (Pyth
 
 The only wrinkle is capitalization: the original first word is capitalized only because it happens to be first, not because of what the word is. Lowercase it before sorting so its capital letter doesn't end up stuck in the middle of the rebuilt sentence. After sorting by length, capitalize whichever word landed first and make sure every other word is lowercase, then join everything with spaces.
 
-**Time complexity:** O(n log n) where n is the number of words — dominated by the sort.
+**Time complexity:** O(L + w log w), where L is the sentence length and w is the number of words. Splitting and joining take O(L) time.
 
-**Space complexity:** O(n) for the list of words and the output string.
+**Space complexity:** O(L) for the words, sort workspace, and output string.
+
+## Walkthrough
+
+1. Use `text = "Bright cats nap near us"`.
+2. Split into words and lowercase `Bright`. The lengths of `bright`, `cats`, `nap`, `near`, and `us` are `6`, `4`, `3`, `4`, and `2`.
+3. Sort by length to get `["us", "nap", "cats", "near", "bright"]`. The stable sort keeps `cats` ahead of `near`.
+4. Capitalize `us` and join the words with single spaces. The output is `"Us nap cats near bright"`.
+
+## Common mistakes
+
+- Use a stable sort with word length as its only key to preserve the order of ties.
+- Lowercase the original first word before sorting and capitalize the new first word after sorting.
