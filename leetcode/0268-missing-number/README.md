@@ -50,9 +50,10 @@ actual   3+0+1   = 4
 missing  2
 ```
 
-## Pitfalls
+## Common mistakes
 
 - In fixed-width languages the sum can overflow for large `n`.
+- Compute the expected total using values from zero through n inclusive. The array length equals n even when n itself is missing.
 
 ## Follow-ups
 
