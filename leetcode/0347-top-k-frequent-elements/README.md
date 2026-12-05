@@ -42,9 +42,10 @@ buckets   1:[3]  2:[2]  3:[1]
 scan from high to low: take 1, then 2 -> [1, 2]
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Make `n + 1` buckets. A value can appear `n` times, so index `n` has to exist.
+- Read frequency buckets from high counts to low counts. The bucket index is the count, while its contents are the values to return.
 
 ## Follow-ups
 
