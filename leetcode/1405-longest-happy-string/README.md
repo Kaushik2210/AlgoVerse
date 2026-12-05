@@ -33,3 +33,13 @@ This greedy is correct because at every point we're using the character we can l
 **Time complexity:** O((a+b+c) log 3) = O(a+b+c) — one heap operation (constant-size heap) per character placed.
 
 **Space complexity:** O(a+b+c) for the output string; O(1) for the heap itself.
+
+## Walkthrough
+
+With `a = 6`, `b = 1`, and `c = 0`, start by placing `aa`. Another `a` would form a forbidden triple, so use the only `b` and return the unused `a` count to the heap. Add two more copies of `a` to get `"aabaa"`. No separator remains. With one `b`, there can be at most two runs of `a` with at most two letters in each, so length `5` is optimal.
+
+## Common mistakes
+
+- Check the last two output characters before adding the candidate letter.
+- Keep the blocked letter's count unchanged while using a different letter.
+- Stop when the only remaining letter would make a triple. A longest valid answer can leave letters unused.
