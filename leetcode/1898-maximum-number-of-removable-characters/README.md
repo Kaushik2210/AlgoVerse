@@ -20,7 +20,7 @@ Output: 1
 
 **Example 3:**
 ```
-Input: s = "abcab", p = "abc", removable = [0,1,2,3,4]
+Input: s = "abcab", p = "abc", removable = [0,1,2,3]
 Output: 0
 ```
 
@@ -42,3 +42,20 @@ Binary search `k` between 0 and `len(removable)`. For a candidate `k`, mark the 
 **Time complexity:** O(n log n) — O(log n) binary search steps, each doing an O(n) subsequence check (building the removed-set and scanning `s`).
 
 **Space complexity:** O(n) for the removed-index set.
+
+## Walkthrough
+
+```text
+Input: s = "abacbde", p = "abd", removable = [2, 3, 1, 0, 6]
+Output: 3
+```
+
+1. Start with bounds `lo = 0` and `hi = 5`. The upper midpoint is `3`.
+2. Skip original indices `2, 3, 1`. The remaining characters are `"abde"`. Match `a`, `b`, and `d` at original indices `0, 4, 5`, then set `lo = 3`.
+3. Try the new midpoint `4`. Skipping index `0` as well leaves `"bde"`, which has no `a`. Set `hi = 3`. Both bounds now equal `3`.
+
+## Common mistakes
+
+- Take exactly the first `k` entries of `removable` in their given order.
+- Skip marked positions during a scan of the original string so every index keeps its original meaning.
+- Use the upper midpoint with `lo = mid` on success so the bounds converge when they are one apart.
