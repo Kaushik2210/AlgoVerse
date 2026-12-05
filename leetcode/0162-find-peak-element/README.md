@@ -48,7 +48,7 @@ mid 5    6 > 4   -> right = 5
 mid 4    5 < 6   -> left = 5     answer 5
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Any peak is accepted, not necessarily the highest.
 - `mid + 1` is always valid because `mid < right`.
