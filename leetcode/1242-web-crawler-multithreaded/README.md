@@ -2,7 +2,7 @@
 
 **Commonly asked at:** Google, Meta, Amazon
 
-> **Note:** This is a LeetCode premium problem, so it can't be opened or submitted on a free account. It's normally framed around building a *concurrent* crawler with a thread pool, but here it's solved and verified as a correct sequential BFS crawler (a mock `HtmlParser` built from a directed edge list reproduces the official example exactly), since correctness of the traversal logic is what's actually testable without a live multithreaded judge. See the note at the bottom on how this would be parallelized.
+> **Local verification:** A mock `HtmlParser` checks overlapping calls, duplicate links, exact hostname matching, and the examples.
 
 Given a `startUrl` and an `HtmlParser` interface, crawl every URL reachable from `startUrl` that shares the same hostname, and return them all (in any order). Your crawler should:
 
@@ -40,20 +40,18 @@ it also has a different hostname than the rest.
 
 ## Approach
 
-Strip away the "multithreaded" framing for a moment: at its core this is graph reachability — find every node reachable from a start node, subject to a same-hostname filter, without revisiting a node twice. That's a standard **BFS (or DFS) with a visited set**, nothing more exotic.
+Python crawls the reachable graph with a thread pool and one coordinator:
 
-- Extract the hostname of `startUrl` once up front (split the URL on `/` and take the third token — `"http:", "", "hostname", "rest..."` — which works whether or not there's a path after the hostname).
-- Seed a queue and a `visited` set with `startUrl`.
-- Repeatedly pop a URL, call `getUrls` on it, and for each returned link: if it hasn't been visited yet **and** its hostname matches, mark it visited and enqueue it.
-- Once the queue drains, `visited` holds exactly the answer.
+1. Extract the hostname from `startUrl` and put the URL in the queue and the visited set.
+2. Submit queued URLs to the pool while fewer than eight fetches are outstanding. Each worker calls the judge's `HtmlParser.getUrls` for one URL.
+3. Wait for at least one fetch to finish. For each returned link, compare the full parsed hostname and check the visited set. The coordinator marks each eligible URL visited before enqueuing it, so several pages can discover the same URL without scheduling duplicate fetches.
+4. Continue until the queue and the set of outstanding fetches are both empty. Return the visited URLs in any order.
 
-The `visited` set is what guarantees no URL is crawled twice even if multiple pages link to it, and checking the hostname on every candidate (not just the start) is what keeps the crawl from wandering off-site.
+**Python time complexity:** O(V + E) traversal work, counting each URL and examined link as a unit. V is the number of same-host URLs reached, and E is the number of links returned by their parser calls. Fetch latency can overlap across up to eight workers.
 
-**On the "multithreaded" part:** the interesting real version of this problem asks you to dispatch `getUrls` calls to a thread pool so multiple pages are fetched concurrently instead of one at a time, while still avoiding duplicate visits and correctly waiting for all in-flight work before deciding the crawl is done. That requires a thread-safe `visited` set (a lock or a concurrent set), a way to track "how many crawls are currently in flight" so the coordinator knows when to stop waiting (a counter guarded by a condition variable, or a bounded thread pool with a join/shutdown at the end), and care that adding a URL to `visited` and dispatching a worker for it happens atomically so two threads can't both decide to crawl the same URL at once. The BFS/reachability logic above is exactly what runs inside each worker — the concurrency machinery around it is what actually makes it "multithreaded," and none of it changes which URLs end up in the final answer.
+**Python space complexity:** O(V) for the visited set and queue, plus O(W) for futures and O(B) for buffered parser results. W is the worker limit (eight), and B counts links in results held while the coordinator processes them.
 
-**Time complexity:** O(V + E) where V is the number of same-hostname URLs reachable from `startUrl` and E is the total number of links examined across all `getUrls` calls made on those pages.
-
-**Space complexity:** O(V) for the `visited` set and the queue.
+**Java and C++ variants:** Both use sequential BFS with a queue and visited set. They demonstrate the same reachability and hostname checks.
 
 ## Walkthrough
 
@@ -62,7 +60,5 @@ Start at `http://notes.test/start`. The parser returns `http://notes.test/a`, `h
 ## Common mistakes
 
 - Compare full hostnames. A URL prefix check can accept `notes.test.example` as if it belonged to `notes.test`.
-- In a concurrent implementation, make the visited check and insertion atomic before scheduling the fetch. Multiple workers can discover the same link.
-- Wait for in-flight fetches to finish and process their links before declaring the crawl complete. An empty queue can be temporary.
-
-> **Implementation note.** The listed Python solution visits the expected URLs in this walkthrough using sequential fetches. It does not satisfy the problem's multithreading requirement.
+- Mark each URL visited when it enters the queue. Several fetched pages may link to the same URL.
+- Process the links from all outstanding fetches before declaring the crawl complete. An empty queue can be temporary.
