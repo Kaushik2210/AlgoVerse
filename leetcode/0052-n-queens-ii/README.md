@@ -31,3 +31,15 @@ Recurse row by row: if `row == n`, a complete valid placement has been found, so
 **Time complexity:** O(n!) worst case — the branching factor shrinks with each row due to pruning, but the search space is still factorial in the worst case, same as the standard N-Queens search.
 
 **Space complexity:** O(n) for the three tracking sets and the recursion stack depth.
+
+## Walkthrough
+
+Use `n = 5` with zero-based rows and columns. Placing the first queen at `(0, 0)` records 0 in the column set and in both diagonal sets. In row 1, column 0 repeats the column and column 1 repeats the `row - col` diagonal. Column 2 is available, so the method adds column 2 and diagonal keys `-1` and `3`.
+
+Continuing down this branch, columns `4, 1, 3` in rows 2 through 4 complete the placement. The call for row 5 adds one to the count. On the way back, the method removes each placement's three keys before looking for more. After all branches have been explored, it returns `10`.
+
+## Common mistakes
+
+- Keep the sum and difference diagonal keys in separate sets because their numeric values can overlap.
+- Count a solution once the row index reaches n, after all n queens have been placed.
+- Remove all three keys after each recursive call so sibling placements start with the correct state.
