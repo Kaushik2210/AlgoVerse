@@ -41,7 +41,7 @@ Accumulate a running product (`unique_count`) that carries the length-`(k-1)` co
 3 digits   9 * 9 * 8 = 648    total 739
 ```
 
-## Pitfalls
+## Common mistakes
 
 - The first digit has 9 choices, not 10, because it cannot be zero.
 - There are only 10 digits, so lengths above 10 add nothing.
