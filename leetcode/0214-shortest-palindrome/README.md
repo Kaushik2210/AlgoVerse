@@ -31,3 +31,13 @@ The efficient way reuses the KMP failure function. Build the string `s + '#' + r
 **Time complexity:** O(n) — building the combined string and computing the KMP failure array are both linear.
 
 **Space complexity:** O(n) for the combined string and the failure array.
+
+## Walkthrough
+
+For `s = "abacde"`, the code builds `abacde#edcaba`. The prefix match first reaches length `1` at the `a` in `aba`, then falls to `0` on the following `c` because it expected `b`. After the separator, the final `aba` grows the match from `1` to `3`, so `fail[-1]` gives a palindromic prefix of length `3`. The method reverses the remaining `cde` to `edc`, prepends it, and returns `"edcabacde"`.
+
+## Common mistakes
+
+- Keep a separator outside the input alphabet to prevent a match from crossing the boundary.
+- On a mismatch, follow `fail[length - 1]` while a shorter candidate prefix exists.
+- Slice from `fail[-1]` to get the suffix, then reverse that slice before prepending it.
