@@ -43,7 +43,7 @@ read   first  second
 2      5      4     (5-1) * (4-1) = 12
 ```
 
-## Pitfalls
+## Common mistakes
 
 - When `first` changes, the old value must move down to `second`.
 - Equal maxima are fine: `[5,5]` gives 16.
