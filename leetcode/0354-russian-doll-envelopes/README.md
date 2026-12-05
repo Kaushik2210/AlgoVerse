@@ -36,4 +36,14 @@ Run standard patience-sorting LIS on the height sequence: maintain a list `tails
 
 **Time complexity:** O(n log n) — sorting is O(n log n), and each of the n heights does an O(log n) binary search.
 
-**Space complexity:** O(n) for the `tails` array (and the sorted copy of envelopes).
+**Space complexity:** O(n) for the `tails` array and sorting workspace. Python sorts the input list in place.
+
+## Walkthrough
+
+Use `envelopes = [[3, 4], [2, 2], [2, 5], [4, 6], [3, 3]]`. Sorting in place gives `[[2, 5], [2, 2], [3, 4], [3, 3], [4, 6]]`. The first height starts `tails = [5]`, and the second replaces it with `[2]`. Height 4 appends to give `[2, 4]`. Height 3 then replaces the second entry, leaving `[2, 3]`. Height 6 appends to make `[2, 3, 6]`, so the method returns `3`.
+
+## Common mistakes
+
+- Sort equal-width envelopes by descending height so the height search cannot extend a chain within that group.
+- Use `bisect_left` so equal heights replace an existing tail.
+- Return `len(tails)`, which is the length of the best chain.
