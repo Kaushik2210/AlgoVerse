@@ -25,10 +25,19 @@ Output: 2
 
 This is a "widest path" / bottleneck-shortest-path problem, and it's solved the same way Dijkstra's algorithm solves shortest paths — just swapping the aggregation rule. Instead of tracking the smallest *sum* along a path and always expanding the currently cheapest frontier node, track the largest possible *minimum* along a path and always expand the currently most-promising frontier cell.
 
-Use a max-heap keyed on "the bottleneck value achievable along the best known path to this cell so far." Start by pushing `(grid[0][0], 0, 0)`. Repeatedly pop the cell with the highest bottleneck score — because it's a max-heap, this cell's stored score is guaranteed to be its true final best-possible score, the same greedy-finality argument that makes Dijkstra correct (any not-yet-visited path can only be *worse or equal*, since scores never increase for later, less-promising pops). If that popped cell is the destination, its score is the answer — return immediately. Otherwise, mark it visited and push each unvisited neighbor with a score of `min(current cell's score, neighbor's grid value)`, since walking onto that neighbor caps the path's bottleneck at whichever is smaller.
+Use a max-heap keyed on "the bottleneck value achievable along the best known path to this cell so far." Start by pushing `(grid[0][0], 0, 0)`. Repeatedly pop the cell with the highest bottleneck score — because it's a max-heap, this cell's stored score is guaranteed to be its true final best-possible score, the same greedy-finality argument that makes Dijkstra correct (any not-yet-visited path can only be *worse or equal*, since scores never increase for later, less-promising pops). If that popped cell is the destination, its score is the answer — return immediately. Otherwise, mark each unvisited neighbor as visited and push it with a score of `min(current cell's score, neighbor's grid value)`, since walking onto that neighbor caps the path's bottleneck at whichever is smaller.
 
-Marking cells visited the moment they're popped (matching standard Dijkstra) avoids ever reprocessing a cell with a stale, lower score after its true best score has already been finalized.
+The Python solution marks each cell visited when it is pushed. The heap pops predecessor scores in nonincreasing order, and the destination cell value caps every entry into that cell by the same amount. The first push therefore gives the cell its best possible score.
 
-**Time complexity:** O(rows * cols * log(rows * cols)) — each cell is pushed and popped from the heap a bounded number of times (at most once per neighbor edge into it, so O(4) pushes per cell), each heap operation costing O(log(rows*cols)).
+**Time complexity:** O(rows * cols * log(rows * cols)) — each cell is pushed and popped at most once, each heap operation costing O(log(rows*cols)).
 
 **Space complexity:** O(rows * cols) for the visited grid and the heap.
+
+## Walkthrough
+
+Use `grid = [[8, 2, 9], [7, 6, 5]]`. From cell `(0, 0)` with score `8`, push `(1, 0)` with score `7` and `(0, 1)` with score `2`. Popping `(1, 0)` adds `(1, 1)` with score `6`, and popping that cell adds `(1, 2)` with score `5`. The destination is popped ahead of `(0, 1)`, so the output is `5`.
+
+## Common mistakes
+
+- Store the minimum over the full path so far. Stepping onto a larger grid value cannot raise an existing bottleneck.
+- Seed the first score with the start cell's value and include the destination value in the final minimum.
