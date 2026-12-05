@@ -32,8 +32,20 @@ The boundary is really three separate pieces glued together, and the trick is de
 3. **All leaves**, left to right: a straightforward DFS (order matters — visit left subtree before right) collecting any node with no children, wherever it sits in the tree, not just on the boundary.
 4. **The right boundary**, excluding leaves, but added in *reverse*: starting from `root.right`, keep going — prefer the right child if it exists, otherwise the left child — appending each node visited (again stopping before a leaf), then reverse this collected list before appending it, since the right boundary is walked top-down but reported bottom-up.
 
-Concatenating root + left-boundary + leaves + reversed-right-boundary gives the full anticlockwise boundary. The one edge case worth calling out: if the root has no children at all, it's handled entirely by the "root" step and the leaves step would otherwise re-add it — so skip the left/right boundary walks entirely when a child is missing (an empty walk naturally handles this), and make sure the leaf pass only adds the root as a leaf when the root truly has no children (single-node tree), not when it has at least one child.
+Concatenating root + left-boundary + leaves + reversed-right-boundary gives the full anticlockwise boundary. The one edge case worth calling out: if the root has no children at all, the root step skips it and the leaf traversal adds it once — so skip the left/right boundary walks entirely when a child is missing (an empty walk naturally handles this), and make sure the leaf pass only adds the root as a leaf when the root truly has no children (single-node tree), not when it has at least one child.
 
 **Time complexity:** O(n) — each of the three passes (left boundary, leaves, right boundary) visits at most all n nodes.
 
 **Space complexity:** O(n) for the output list and O(h) recursion stack for the leaf DFS.
+
+## Walkthrough
+
+Use `root = [10,4,17,null,6,15,null,5,null,null,16]` in level order. The code starts the result with 10, then walks the left boundary from 4. It takes the right child 6 when the left child is missing and stops adding boundary values when it reaches leaf 5.
+
+The leaf traversal visits 5 and then 16. The right boundary starts at 17, falls back to its left child 15, and reaches leaf 16. It collects `[17,15]` and appends that list in reverse. The result is `[10,4,6,5,16,15,17]`.
+
+## Common mistakes
+
+- Use the other child when the preferred boundary child is missing, and exclude leaves from both boundary lists.
+- Collect leaves from left to right and reverse only the collected right boundary.
+- For a single-node tree, let the leaf traversal add the root once.
