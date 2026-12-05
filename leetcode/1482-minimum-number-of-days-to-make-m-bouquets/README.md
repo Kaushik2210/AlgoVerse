@@ -42,3 +42,13 @@ This is monotonic: waiting longer (larger `day`) only ever makes more flowers av
 **Time complexity:** O(n log(max(bloomDay) - min(bloomDay))) — each binary search step does one O(n) pass.
 
 **Space complexity:** O(1) extra space.
+
+## Walkthrough
+
+For `bloomDay = [1, 6, 2, 3, 7, 4, 5]`, take `m = 2` and `k = 2`. On day `4`, the available runs have lengths `1, 2, 1`, so only one bouquet is possible. On day `5`, the runs have lengths `1, 2, 2`. Make bouquets from indices `2, 3` and `5, 6`. Earlier days can only have fewer available flowers, so return `5`.
+
+## Common mistakes
+
+- Reset the run when an unbloomed flower interrupts it. Blooms on either side cannot be combined into one bouquet.
+- Reset the run after forming a bouquet so its flowers cannot be reused.
+- Check `m * k` against the array length before searching. If demand exceeds supply, even the last bloom day fails.
