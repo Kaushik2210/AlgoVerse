@@ -57,7 +57,7 @@ line "example of text"  13 letters, 3 spaces, 2 gaps  -> 2 and 1
 last line               left aligned, padded on the right
 ```
 
-## Pitfalls
+## Common mistakes
 
 - A line with one word has no gaps, so handle it before dividing.
 - Extra spaces go to the leftmost gaps.
