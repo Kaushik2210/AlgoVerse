@@ -14,9 +14,15 @@ class Solution:
         if root is None:
             return TreeNode(val)
 
-        if val < root.val:
-            root.left = self.insertIntoBST(root.left, val)
-        else:
-            root.right = self.insertIntoBST(root.right, val)
-
-        return root
+        node = root
+        while True:
+            if val < node.val:
+                if node.left is None:
+                    node.left = TreeNode(val)
+                    return root
+                node = node.left
+            else:
+                if node.right is None:
+                    node.right = TreeNode(val)
+                    return root
+                node = node.right

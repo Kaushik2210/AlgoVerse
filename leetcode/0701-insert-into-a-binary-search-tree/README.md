@@ -29,15 +29,11 @@ Output: [5]
 
 ## Approach
 
-Since a new value only needs to land *somewhere* that keeps the BST property valid — not in any particular spot — the simplest place to put it is wherever a search for it would "fall off" the tree.
+The Python solution searches for the insertion point with a loop. From each node, follow the left child when the new value is smaller and the right child when it is larger. When that child is missing, attach the new node there and return the original root. For an empty tree, create and return the root directly.
 
-Walk down from the root the same way a BST lookup would: if `val` is less than the current node's value, go left; if greater, go right. Because all values are guaranteed unique, `val` will never equal an existing node, so this walk always terminates by reaching a `null` child slot rather than finding a match. That null slot is exactly the correct place to attach a new leaf node holding `val`, since everything in the path down to it already confirms it belongs there relative to every ancestor.
+**Time complexity:** O(h), where h is the tree height.
 
-If the tree is empty to begin with, the new node just becomes the root.
-
-**Time complexity:** O(h) where h is the tree height — one walk down from the root to find the insertion point.
-
-**Space complexity:** O(h) for the recursion stack (O(1) if done iteratively).
+**Space complexity:** O(1) auxiliary space in Python. A recursive version uses O(h) stack space.
 
 ## Walkthrough
 
@@ -45,6 +41,6 @@ For `root = [8, 4, 12, 2, 6, 10, 14]`, insert `5`. Move left at `8`, right at `4
 
 ## Common mistakes
 
-- Assign the recursive result back to the child you visited. Otherwise, when the call creates the new leaf, its parent keeps the old null reference.
-- Return the subtree root from each nonempty recursive call. Returning the inserted leaf at every level would discard ancestors.
-- When the starting tree is empty, return the new node directly.
+- Attach the leaf to the correct child of the last existing node. Changing only the traversal variable leaves the tree untouched.
+- Return the original root after insertion into a nonempty tree.
+- When the starting tree is empty, the newly created node itself becomes the root.
