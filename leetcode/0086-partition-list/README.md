@@ -27,8 +27,20 @@ Trying to do this by shuffling nodes around within a single list gets messy fast
 
 Walk the original list once, and for each node, decide which of two buckets it belongs in based on `node.val < x`: a "less" chain or a "greater-or-equal" chain. Use a dummy head for each chain plus a tail pointer, so appending a node is just `tail.next = node; tail = tail.next` — no special-casing the first node. Since you're just re-pointing `next` on the existing nodes (not creating new ones), the relative order within each chain is naturally preserved, because you visit the original list left to right.
 
-Once the scan is done, splice the two chains together: `less_tail.next = greater_dummy.next` connects the end of the "less" chain to the start of the "greater" chain. The one trap here is that the last node of the original list still has its old `next` pointer dangling from wherever it used to point — so `greater_tail.next` must be explicitly set to `None` before splicing, otherwise you can end up with a cycle or a dangling reference to a node that got moved to the other chain.
+Once the scan is done, splice the two chains together: `less_tail.next = greater_dummy.next` connects the end of the "less" chain to the start of the "greater" chain. The one trap here is that the last node of the greater-or-equal chain can still point to its old successor in the original list — so `greater_tail.next` must be explicitly set to `None` before splicing, otherwise you can end up with a cycle or a dangling reference to a node that got moved to the other chain.
 
 **Time complexity:** O(n) — one pass through the list.
 
 **Space complexity:** O(1) — nodes are relinked in place, no new nodes are allocated.
+
+## Walkthrough
+
+Partition `head = [5, 1, 3, 2]` around `x = 3`. During the scan, nodes 5 and 3 are appended to the greater-or-equal chain, and nodes 1 and 2 are appended to the less chain. The two chains, followed up to their respective tail pointers, are `5 -> 3` and `1 -> 2`.
+
+Node 3 still points to node 2 from the original list. The method clears that link before connecting node 2 to node 5. It returns the head of the joined list, which reads `[1, 2, 5, 3]`.
+
+## Common mistakes
+
+- Append values equal to x to the greater-or-equal chain.
+- Append at each chain's tail to preserve the original order within that chain.
+- Clear the greater-or-equal tail's next pointer before the splice so a stale link cannot close a cycle.
