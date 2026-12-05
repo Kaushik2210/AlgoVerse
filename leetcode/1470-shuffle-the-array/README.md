@@ -37,3 +37,15 @@ No extra bookkeeping is needed — the two halves are already contiguous and in 
 **Time complexity:** O(n) — one pass building the 2n-length result.
 
 **Space complexity:** O(n) for the output array (O(1) extra beyond that).
+
+## Walkthrough
+
+1. Use `nums = [8, 3, 6, 5, 2, 9]` and `n = 3`. The two halves are `[8, 3, 6]` and `[5, 2, 9]`.
+2. At offset `0`, append `8` and `5`. At offset `1`, append `3` and `2`, giving `[8, 5, 3, 2]`.
+3. At offset `2`, append `6` and `9`. The output is `[8, 5, 3, 2, 6, 9]`.
+
+## Common mistakes
+
+- Start the second half at index `n` and pair `nums[i]` with `nums[i + n]`.
+- Append the first-half value before the second-half value for each offset.
+- Stop after `n` pairs so the result contains exactly `2 * n` values.
