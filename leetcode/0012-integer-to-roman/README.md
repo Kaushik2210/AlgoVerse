@@ -37,3 +37,13 @@ This works because Roman numerals are inherently a greedy representation — alw
 **Time complexity:** O(1) — the value list has a fixed size (13 entries) and `num` is bounded by 3999, so the loop runs a constant number of times regardless of input.
 
 **Space complexity:** O(1) — aside from the fixed-size value table, the output string length is bounded by a constant (at most 15 characters for numbers up to 3999).
+
+## Walkthrough
+
+Convert `2464` by taking the largest available token that fits the remaining value. Two copies of `M` leave `464`. Then `CD` leaves `64`, `L` leaves `14`, `X` leaves `4`, and `IV` finishes the conversion. The tokens join to make `"MMCDLXIV"`.
+
+## Common mistakes
+
+- Include subtractive tokens such as `CD` and `IV` in the descending table so they are chosen before smaller pieces.
+- Keep taking a token while it fits. A single pass that takes each token at most once would lose the second `M`.
+- Subtract the full value of a token when appending it. `CD` accounts for `400`.
