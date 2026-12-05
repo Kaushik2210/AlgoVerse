@@ -26,12 +26,13 @@ Output: [4,4,4]
 
 **Constraints:**
 - 1 <= heights.length <= 100
-- 0 <= heights[i], k < heights.length
+- 0 <= k < heights.length
+- Column heights are nonnegative.
 - 0 <= volume <= 2000
 
 ## Approach
 
-Each drop is simulated independently and greedily, exactly the way water actually behaves: it prefers to keep flowing downhill, and between two equally good directions it checks left first.
+Each drop is simulated independently and greedily, exactly the way water actually behaves: it flows left whenever a lower column is reachable on that side and checks right only when the left scan finds no lower column.
 
 For one drop starting at column `k`: scan leftward as long as each next column's height is `<=` the current one (water can rest on a flat column but won't climb). While scanning, track the lowest column seen so far (`best`) — since a descending-then-flat run should settle at its lowest point, not just wherever the scan happens to stop. If that leftward scan found anywhere lower than `k` itself, the drop settles there (raise that column by 1) and move to the next drop. Otherwise (left offered nothing lower), repeat the same scan to the right. If neither side has anywhere lower, the drop just stacks on top of column `k`.
 
@@ -42,3 +43,19 @@ Verified against all three official examples: `[2,1,1,2,1,2,2], volume=4, k=3` -
 **Time complexity:** O(volume * n) — each of the `volume` drops does an O(n) scan in the worst case.
 
 **Space complexity:** O(1) extra, modifying `heights` in place.
+
+## Walkthrough
+
+Use `heights = [1, 1, 3, 1, 1]`, `volume = 3`, and `k = 2`.
+
+1. The first drop reaches the left plateau. Index 1 is the first position at the minimum height, so the heights become `[1, 2, 3, 1, 1]`.
+2. The second drop descends through index 1 to the lower index 0, giving `[2, 2, 3, 1, 1]`.
+3. The left scan now first reaches its minimum at index 1. It still finds a lower position than `k`, so the drop settles there before the right scan is needed.
+
+The output is `[2, 3, 3, 1, 1]`.
+
+## Common mistakes
+
+- Update the best position only when the scan finds a strictly lower height. This keeps the first position reached on a lowest plateau.
+- Check the right side only when the left scan finds no height below the pour column.
+- Update the terrain after each drop so the next scan sees the filled column.
