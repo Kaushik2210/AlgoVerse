@@ -51,9 +51,10 @@ one optimal split   a, b, ab, c, cc     -> 5
 
 A branch stops when even one piece per remaining character cannot beat `best`.
 
-## Pitfalls
+## Common mistakes
 
 - Remove each piece from the set when backtracking.
+- Only update the best count after consuming the whole string. A promising partial split still needs a valid suffix.
 
 ## Follow-ups
 
