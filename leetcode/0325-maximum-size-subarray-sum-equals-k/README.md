@@ -36,3 +36,13 @@ The map should only ever store the *first* index each prefix sum was seen at, si
 **Time complexity:** O(n) — one pass, O(1) average map operations per element.
 
 **Space complexity:** O(n) — the map can hold up to n+1 distinct prefix sums.
+
+## Walkthrough
+
+Use `nums = [2, -2, 2, 1]` and `k = 3`. The map starts with `{0: -1}`. The running sums at indices 0, 1, and 2 are `2`, `0`, and `2`. The code records the first `2` at index 0 and keeps the original entries when `0` and `2` recur. At index 3 the prefix is `3`, so the needed prefix is `0`. Its saved index of `-1` gives length `3 - (-1) = 4`, which the method returns.
+
+## Common mistakes
+
+- Seed the map with prefix 0 at index -1 to include subarrays that start at index 0.
+- Save each prefix only on its first occurrence to preserve the longest future candidate.
+- Look up `prefix - k` before inserting the current prefix.
