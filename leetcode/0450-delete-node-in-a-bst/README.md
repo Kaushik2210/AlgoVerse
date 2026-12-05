@@ -43,3 +43,16 @@ All of this is naturally expressed as a recursive function that returns the (pos
 **Time complexity:** O(h) where h is the tree height — one pass down to find the node, and (in the two-child case) one more pass down the right subtree to find and remove the successor.
 
 **Space complexity:** O(h) for the recursion stack.
+
+## Walkthrough
+
+Use `root = [8,3,13,null,null,10,15,null,11]` and `key = 8`. The matching node has two children, so the code starts at its right child 13 and follows the left pointer to 10.
+
+The code copies 10 into the root, then recursively deletes the original 10 from the subtree rooted at 13. That call goes left and finds a node whose left child is empty. It returns the right child 11, which becomes `13.left`.
+
+The returned tree is `[10,3,13,null,null,11,15]` in level order.
+
+## Common mistakes
+
+- Find the successor by following left pointers from the right child until there are none.
+- Assign each recursive return value back to its child pointer so a successor's surviving child stays attached.
