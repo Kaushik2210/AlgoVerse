@@ -32,3 +32,13 @@ Binary search for the smallest index `i` where `citations[i] >= n - i`. If such 
 **Time complexity:** O(log n) — binary search over the sorted array.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+For `citations = [0, 2, 2, 4, 7, 9]`, the search starts at `lo = 0`, `hi = 6`. At `mid = 3`, the citation count `4` meets the suffix size `3`, so `hi` moves to `3`. At `mid = 1`, `2` falls short of `5`, so `lo` moves to `2`. At `mid = 2`, `2` falls short of `4`, so `lo` becomes `3`. The bounds meet at `3` and the method returns `6 - 3 = 3`.
+
+## Common mistakes
+
+- Use `n - mid` for the suffix size, including the paper at `mid`.
+- Set `hi = mid` when the test passes so the midpoint remains a possible answer.
+- Allow the bounds to meet at `n` so an array with no qualifying paper returns `0`.
