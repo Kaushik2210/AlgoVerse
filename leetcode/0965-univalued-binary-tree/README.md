@@ -30,3 +30,12 @@ Recurse: an empty subtree (`None`) is vacuously fine and contributes nothing to 
 **Time complexity:** O(n) — every node is visited once, with the DFS short-circuiting as soon as a mismatch is found.
 
 **Space complexity:** O(h) for the recursion stack, where h is the tree's height.
+
+## Walkthrough
+
+Take the level-order tree `root = [7, 7, 7, null, 4]`. The root sets the target to `7`. DFS checks the left child `7`, accepts its empty left subtree, then finds `4` in its right subtree. That mismatch short-circuits the remaining traversal. The output is `false`.
+
+## Common mistakes
+
+- Check both child subtrees even when the root and its immediate children agree. A deeper descendant can still differ.
+- Treat a missing child as a successful subtree check. Sparse trees can be univalued.
