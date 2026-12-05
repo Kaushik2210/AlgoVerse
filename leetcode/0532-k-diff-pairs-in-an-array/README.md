@@ -2,7 +2,7 @@
 
 **Commonly asked at:** Facebook
 
-Given an array of integers `nums` and an integer `k`, return the number of unique `(i, j)` pairs where `|nums[i] - nums[j]| == k`. A pair is counted once regardless of how many times its values repeat in `nums`.
+Given an array of integers `nums` and an integer `k`, return the number of unique value pairs formed from distinct indices `i` and `j` where `|nums[i] - nums[j]| == k`. A pair is counted once regardless of how many times its values repeat in `nums`.
 
 **Example 1:**
 ```
@@ -36,3 +36,14 @@ Verified against `nums = [3,1,4,1,5], k = 2` -> 2, `nums = [1,2,3,4,5], k = 1` -
 **Time complexity:** O(n) — building the frequency map and scanning its keys are both linear in the number of elements.
 
 **Space complexity:** O(n) for the frequency map.
+
+## Walkthrough
+
+Use `nums = [4,2,4,0,2,7]` and `k = 2`. The frequency map has 4 and 2 twice each, and 0 and 7 once each.
+
+The code checks `value + 2` once per key. Key 4 looks for 6 and misses. Key 2 finds 4, key 0 finds 2, and key 7 misses 9. The two hits represent `(2,4)` and `(0,2)`, so the function returns `2`.
+
+## Common mistakes
+
+- For positive `k`, iterate distinct keys and look only for `value + k` so each value pair is counted once.
+- Handle `k = 0` by checking for a frequency of at least two before counting a value.
