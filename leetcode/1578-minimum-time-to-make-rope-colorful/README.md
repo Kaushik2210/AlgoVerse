@@ -33,3 +33,18 @@ So scan through `colors` once, identifying maximal runs of the same character. F
 **Time complexity:** O(n) — a single linear scan through the string, where each balloon is visited exactly once as part of whichever run it belongs to.
 
 **Space complexity:** O(1) extra space beyond the input arrays.
+
+## Walkthrough
+
+Use `colors = "bbbaabb"` and `neededTime = [2, 7, 4, 6, 1, 3, 5]`.
+
+1. The first `bbb` run costs `2 + 7 + 4 - 7 = 6` to fix.
+2. The `aa` run costs `6 + 1 - 6 = 1` to fix.
+3. The final `bb` run costs `3 + 5 - 5 = 3` to fix. The survivors form `"bab"`.
+
+The output is `10`.
+
+## Common mistakes
+
+- Reset the sum and maximum when the color changes. Separated runs of the same color get their own survivor.
+- Keep the balloon with the highest removal cost in each run. A run of three or more still needs just one survivor.
