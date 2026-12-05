@@ -49,7 +49,7 @@ fix -1   same value as before -> skip
 fix  0   1 + 2 > 0, no hit
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Skip a repeated first value with `nums[i] == nums[i-1]`, not `nums[i+1]`. Looking forward would lose `[-1,-1,2]`.
 - After a hit, move **both** pointers before skipping duplicates.
