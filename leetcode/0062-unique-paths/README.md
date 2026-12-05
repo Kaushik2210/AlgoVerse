@@ -42,9 +42,10 @@ row 1   1 2 3  4  5  6  7
 row 2   1 3 6 10 15 21 28
 ```
 
-## Pitfalls
+## Common mistakes
 
 - The first row and column each have exactly one path.
+- Add paths from the upper and left neighbors. Those are the two ways to enter an interior cell.
 
 ## Follow-ups
 
