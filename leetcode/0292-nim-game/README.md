@@ -35,3 +35,12 @@ So losing positions are exactly the multiples of 4. The reasoning generalizes: f
 **Time complexity:** O(1) — a single modulo check.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+With `n = 10`, the method computes `10 % 4 = 2` and returns `True`. Removing two stones leaves 8. If your opponent removes `x` stones, remove `4 - x` on your turn. This brings the pile from 8 to 4 and then from 4 to 0, with you taking the last stone.
+
+## Common mistakes
+
+- Use modulo 4 because a move can remove 1 through 3 stones.
+- Treat a zero remainder as a losing position for the player about to move.
