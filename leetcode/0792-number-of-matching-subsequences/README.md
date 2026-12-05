@@ -29,10 +29,25 @@ Checking each word against `s` independently with the standard two-pointer subse
 
 Instead, do one single pass over `s` and let it drive progress on every word simultaneously. For each word, all we ever need to know is which single character it's currently waiting to match next. Group words into 26 buckets keyed by that next-needed character (using each word's own progress pointer, not its full content).
 
-Then scan `s` once. At character `ch`, grab the entire bucket of words currently waiting on `ch` — every one of them just got its next character satisfied. Advance each of those words' pointers by one: if a word's pointer reaches its end, it's fully matched, so count it; otherwise, re-file it into the bucket for whatever character it needs next. Empty out the bucket for `ch` as you process it, since none of those words are waiting on `ch` any more.
+Then scan `s` once. At character `ch`, grab the entire bucket of words currently waiting on `ch` — every one of them just got its next character satisfied. Advance each of those words' pointers by one: if a word's pointer reaches its end, it's fully matched, so count it; otherwise, re-file it into the bucket for whatever character it needs next. Detach the old bucket for `ch` before processing it. An advanced word can join the new bucket for `ch` when it needs the same letter again.
 
 Because each word only ever gets touched from a bucket when the current `s` character happens to be exactly what it needs, and it gets touched at most once per character of the word, the total work across all words is proportional to the total length of `words`, not len(s) times the number of words.
 
-**Time complexity:** O(len(s) + sum of len(words[i])) — each character of `s` does O(1) work amortized per word currently pending on it, and each word gets advanced exactly as many times as its own length.
+**Time complexity:** O(len(s) + sum of len(words[i])) — each character of `s` does O(1) work amortized per word currently pending on it, and each word gets advanced at most as many times as its own length.
 
-**Space complexity:** O(sum of len(words[i])) for the buckets holding word/pointer pairs, plus O(1) extra buckets (26 of them).
+**Space complexity:** O(w) for the bucket entries, where w is the number of words. Each unfinished entry holds a reference to one input word and its next index.
+
+## Walkthrough
+
+Use `s = "abab"` and `words = ["aa", "ab", "ba", "aa", "aaa"]`. The word `"aa"` has two separate entries.
+
+1. The first `a` advances both copies of `"aa"` and the entry for `"aaa"` back into the `a` bucket. It moves `"ab"` to the `b` bucket.
+2. The first `b` completes `"ab"` and moves `"ba"` to the `a` bucket. The count is 1.
+3. The second `a` completes both copies of `"aa"` and `"ba"`. The entry for `"aaa"` still needs one more `a`, and the final `b` leaves it waiting.
+
+The output is `4`.
+
+## Common mistakes
+
+- Detach the current bucket before advancing its entries. A word that needs the same letter again must wait for a later position in `s`.
+- Keep a separate entry or a frequency for each duplicate word. Every copy that finishes contributes to the count.
