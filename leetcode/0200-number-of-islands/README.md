@@ -52,7 +52,7 @@ Because every cell is only ever flood-filled once (once visited, it's excluded f
 
 `(2,2)` touches `(1,1)` only diagonally, so it is a separate island.
 
-## Pitfalls
+## Common mistakes
 
 - Mark a cell when you **push** it, not when you pop it, or it can be queued twice.
 - The grid holds strings, so compare with `'1'`, not `1`.
