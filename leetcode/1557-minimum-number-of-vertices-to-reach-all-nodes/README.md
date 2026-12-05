@@ -36,3 +36,18 @@ Why this is both necessary and sufficient: it's necessary because a 0-in-degree 
 **Time complexity:** O(n + e) — one pass to compute in-degrees, one pass to collect the zero-in-degree nodes.
 
 **Space complexity:** O(n) for the in-degree array (and the output).
+
+## Walkthrough
+
+With `n = 7` and `edges = [[0, 2], [1, 2], [2, 4], [3, 5], [5, 4]]`, node 6 is isolated.
+
+1. Count each edge at its destination. The in-degrees for nodes 0 through 6 are `[0, 0, 2, 0, 2, 1, 0]`.
+2. Start at nodes 0, 1, 3, and 6 because their in-degrees are zero.
+3. From 0 or 1, follow node 2 to node 4. From 3, follow node 5 to node 4. Node 6 is reached by starting there.
+
+The output is `[0, 1, 3, 6]`.
+
+## Common mistakes
+
+- Increment the destination's in-degree for each directed edge.
+- Scan all labels from `0` through `n - 1` so isolated vertices are included.
