@@ -50,7 +50,7 @@ mask    111
 xor     010  -> 2
 ```
 
-## Pitfalls
+## Common mistakes
 
 - `n = 0` is one bit wide and its complement is `1`.
 - A plain `~n` flips the leading zeros too.
