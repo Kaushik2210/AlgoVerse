@@ -34,3 +34,15 @@ The key insight is that a BST's **in-order traversal** (left, node, right) visit
 **Time complexity:** O(H + k) where H is the tree's height — in the worst case (a skewed tree, or k close to n) this is O(n), but the traversal stops as soon as the kth node is found rather than always visiting every node.
 
 **Space complexity:** O(H) for the recursion stack, where H is the height of the tree (O(log n) for a balanced tree, O(n) for a skewed one).
+
+## Walkthrough
+
+Use `root = [8, 4, 12, 2, 6]` in level order and `k = 3`. The recursion descends to `2` and counts it first. It returns to `4` for count `2`, then visits `6` for count `3` and saves `6`. When control returns to the call for `8`, the check after its left recursion sees that the count reached `k`. The method skips the rest of the traversal and returns `6`.
+
+## Common mistakes
+
+- Count the current node after visiting its left subtree.
+- Start the counter at zero and save the value when the incremented count equals `k`.
+- Check the counter again after the left recursion to stop immediately when that subtree found the answer.
+
+> **Python implementation note.** A long left-skewed tree can exceed the recursion limit before the first node is counted. An iterative in-order traversal with an explicit stack avoids that limit.
