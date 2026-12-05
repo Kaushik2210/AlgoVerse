@@ -29,6 +29,16 @@ Start by assuming the first string is the answer, then narrow it down against ev
 
 An equivalent way to picture it: line the strings up vertically and scan down column by column across all of them simultaneously; stop at the first column where not every string has the same character, or where a string runs out of characters.
 
-**Time complexity:** O(S) where S is the sum of all characters across all strings — in the worst case every character gets compared once.
+**Time complexity:** O(S + L²) worst case for the repeated-trimming implementations, where S is the total length and L is the length of the first string. Successful checks are bounded by S. Up to L failed checks or substring copies can each cost O(L). A column scan gives O(S).
 
-**Space complexity:** O(1) extra, not counting the output string.
+**Space complexity:** O(L) for the working prefix, plus O(m) temporary references in Python because it slices the list of m strings before iterating.
+
+## Walkthrough
+
+For `strs = ["flight", "flip", "flute"]`, use `"flight"` as the first candidate. When checking `"flip"`, shorten the candidate to `"fligh"`, then `"flig"`, then `"fli"`, which fits. Checking `"flute"` removes one more character. The answer is `"fl"`.
+
+## Common mistakes
+
+- Carry the shortened candidate into the next comparison. A mismatch found earlier rules out that longer prefix permanently.
+- Compare from the beginning of each string. A sequence occurring later is a substring and cannot extend the common prefix.
+- Stop if the candidate becomes empty. An empty input word forces that result for the whole list.
