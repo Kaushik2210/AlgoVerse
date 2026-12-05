@@ -63,9 +63,10 @@ read   deque          output
 7      [7]            7
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Store indices, not values, or you cannot tell when the front has left the window.
+- Expire indices at the front before reading the current maximum. Remove dominated values from the back when adding a new index.
 
 ## Follow-ups
 
