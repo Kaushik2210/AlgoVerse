@@ -39,7 +39,7 @@ Verified against both example ranges, plus `left = 10, right = 10` (10 has a 0 d
 26    26 % 6 = 2                    -> reject
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Test for a zero digit before taking the remainder.
 - Divide the **original** number, not the shrinking copy.
