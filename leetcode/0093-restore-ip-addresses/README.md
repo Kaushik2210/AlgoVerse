@@ -50,3 +50,15 @@ left), bail out of that branch immediately instead of exploring it.
   bounded by a small constant — roughly O(3^4) branches explored in the worst case.
 - **Space:** O(1) extra beyond the output itself (a handful of segments on the
   recursion stack at any time), plus whatever space the result list itself needs.
+
+## Walkthrough
+
+Try `s = "12005"`. The search chooses segment lengths from 1 through 3. Starting with `1` and then `2`, it can take the next `0` as a segment. The remaining `05` cannot form the last segment because of its leading zero. Using just `0` there would reach four segments with `5` still unused.
+
+Backtracking to the second segment lets the method take `20`, then `0`, then `5`, saving `"1.20.0.5"`. Starting with `12` yields `"12.0.0.5"`. The remaining first-segment choice `120` leaves too few digits for three more segments, so that branch yields nothing. The method returns `["1.20.0.5", "12.0.0.5"]`.
+
+## Common mistakes
+
+- Allow the single digit 0 and reject every longer segment that starts with 0.
+- Check the numeric value against 255 even for segments with three digits.
+- Save a candidate only when it has four segments and the start index has reached the end of the string.
