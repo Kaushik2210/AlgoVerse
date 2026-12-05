@@ -11,11 +11,17 @@ class TreeNode:
 
 class Solution:
     def isValidBST(self, root: Optional[TreeNode]) -> bool:
-        def valid(node: Optional[TreeNode], low: float, high: float) -> bool:
-            if node is None:
-                return True
-            if not (low < node.val < high):
-                return False
-            return valid(node.left, low, node.val) and valid(node.right, node.val, high)
+        if root is None:
+            return True
 
-        return valid(root, float('-inf'), float('inf'))
+        stack = [(root, float("-inf"), float("inf"))]
+        while stack:
+            node, low, high = stack.pop()
+            if not low < node.val < high:
+                return False
+            if node.right is not None:
+                stack.append((node.right, node.val, high))
+            if node.left is not None:
+                stack.append((node.left, low, node.val))
+
+        return True
