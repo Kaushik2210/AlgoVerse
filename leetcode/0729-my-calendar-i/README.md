@@ -36,3 +36,13 @@ With up to 1000 calls, the O(n) scan per booking (O(n^2) total) is fast enough a
 **Time complexity:** O(n) per `book` call, O(n^2) for n total calls.
 
 **Space complexity:** O(n) to store the booked intervals.
+
+## Walkthrough
+
+Book `[3, 8)` and `[8, 11)`. Both succeed because the first event excludes its end time `8`. Booking `[7, 9)` fails because it covers time already booked. The request `[0, 3)` then succeeds, so the call results are `[true, true, false, true]`.
+
+## Common mistakes
+
+- Use strict overlap comparisons for half-open intervals. Equal end and start times are compatible.
+- Leave stored events untouched when rejecting a request.
+- Check all existing bookings before accepting an event.
