@@ -41,9 +41,10 @@ x=3  not seen  -> {1, 2, 3}
 x=1  seen      -> return true
 ```
 
-## Pitfalls
+## Common mistakes
 
 - `len(set(nums)) != len(nums)` is correct and short, but it always processes the whole array. The loop can stop at the first repeat.
+- Check whether the current number is already in the seen set before adding it. A post-insertion check also finds every first occurrence.
 
 ## Follow-ups
 
