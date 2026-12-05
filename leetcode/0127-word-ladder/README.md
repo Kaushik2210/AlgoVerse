@@ -46,7 +46,7 @@ level 4   dog  log
 level 5   cog      -> 5
 ```
 
-## Pitfalls
+## Common mistakes
 
 - The answer counts words, not changes.
 - Remove a word when it is queued, so it is not added twice.
