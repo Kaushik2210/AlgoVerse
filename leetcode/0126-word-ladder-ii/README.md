@@ -57,6 +57,13 @@ layer 4    cog
 
 While expanding layer 3, both `dog` and `log` reach `cog`. Record both parents before removing `cog` from the candidates. Backtracking then yields `hit -> hot -> dot -> dog -> cog` and `hit -> hot -> lot -> log -> cog`.
 
+## Common mistakes
+
+- Finish the entire BFS layer where the target is found. Another parent in that layer can contribute a second shortest path.
+- Keep all parent edges that lead to a word at its earliest distance. Reconstruct paths from those edges.
+
+> **Python implementation note.** The checked-in Python backtracking exceeded a recursion limit of 1,000 on a stress test with one 1,351-word shortest ladder. An explicit stack can enumerate parent paths without that depth limit.
+
 ## Pitfall
 
 Finishing as soon as the first edge reaches the target loses shortest paths. Finish expanding the current layer, then stop the BFS.
