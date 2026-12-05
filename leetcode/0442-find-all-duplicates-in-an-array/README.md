@@ -38,3 +38,15 @@ Using `abs(x)` at every step matters, since by the time you reach the second occ
 **Time complexity:** O(n) — one pass, with O(1) work per element.
 
 **Space complexity:** O(1) extra, not counting the output array — duplicates are detected by mutating the input in place.
+
+## Walkthrough
+
+Use `nums = [3,1,3,2,2]`. Reading 3 marks slot 2, producing `[3,1,-3,2,2]`. Reading 1 marks slot 0 and produces `[-3,1,-3,2,2]`.
+
+The third value is now `-3`. Its absolute value still targets slot 2, whose negative entry makes the code record 3. The first 2 marks slot 1, and the second 2 hits the same negative slot and records 2. The returned list is `[3,2]`.
+
+## Common mistakes
+
+- Take the absolute value of each element as you read it, since an earlier iteration can have changed its sign.
+- Map value `v` to index `v - 1` and append `v` when that slot is already negative.
+- Pass a copy when the caller still needs the original array values after the call.
