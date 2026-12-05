@@ -31,4 +31,18 @@ At each index, compute both candidates before overwriting anything: `current_max
 
 **Time complexity:** O(n) — a single pass, constant work per element.
 
-**Space complexity:** O(1) — only a few running variables are kept.
+**Space complexity:** The running products use O(1) state. The Python version also copies the remaining elements with nums[1:] and therefore uses O(n) auxiliary space.
+
+## Walkthrough
+
+Use `nums = [3, -2, 4, -3]`. The method initializes both ending products and the overall best to `3`. At `-2`, the candidates are `(-2, -6, -6)`, so the ending maximum becomes `-2` and the ending minimum becomes `-6`.
+
+At `4`, the candidates are `(4, -8, -24)`. The maximum starts fresh at `4`, while the minimum extends to `-24`. At the final `-3`, the candidates are `(-3, -12, 72)`. Extending the previous minimum now gives the largest product.
+
+The method returns `72`, the product of all four entries.
+
+## Common mistakes
+
+- Build all three candidates before changing either running product so both extensions use the previous position's state.
+- Include the current number on its own so a subarray can start at any position.
+- Keep the overall best separately so a later position with a smaller ending maximum cannot erase it.
