@@ -39,3 +39,12 @@ If every course ends up processed by the end, return the semester count. If the 
 **Time complexity:** O(n + e) where e is the number of prerequisite relations — every node and edge is processed once.
 
 **Space complexity:** O(n + e) for the adjacency list, in-degree array, and queue.
+
+## Walkthrough
+
+Take `n = 6` and `relations = [[1, 3], [2, 3], [3, 4], [2, 5]]`. Semester `1` starts with courses `1`, `2`, and `6`. Completing `1` drops course `3`'s in-degree from `2` to `1`. Completing `2` drops it to zero and also unlocks course `5`. Semester `2` takes courses `3` and `5`, and completing `3` unlocks course `4`. Semester `3` takes course `4`. All six courses are complete, so the output is `3`.
+
+## Common mistakes
+
+- Freeze the queue length at the start of each semester. Courses unlocked during that semester belong to the next one.
+- Check how many courses completed when the queue empties. A cycle can coexist with a component that finishes normally.
