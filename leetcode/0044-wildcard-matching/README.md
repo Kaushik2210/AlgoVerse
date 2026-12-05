@@ -66,6 +66,11 @@ Match `s = "abc"` against `p = "a*c"`. Rows are text prefixes and columns are pa
 
 At `("a", "a*")`, the star can consume zero characters, so copy the cell to the left. At `("ab", "a*")`, copy the cell above because the same star now consumes the `b`. The final `c` consumes exactly one character, so the bottom-right cell reads diagonally from `("ab", "a*")`.
 
+## Common mistakes
+
+- Use the same pattern column when a star absorbs an input character. Skipping to the previous column models a star that consumes nothing.
+- Initialize the empty-input row so only a leading run of stars can match it.
+
 ## Pitfall
 
 An empty text can match `"*"` or `"**"`, but it cannot match `"a*"`. The leading literal still needs a character.
