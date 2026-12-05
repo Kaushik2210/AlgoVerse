@@ -2,7 +2,7 @@
 
 **Commonly asked at:** Amazon, Google
 
-Design your own implementation of a linked list, supporting both singly and doubly linked list operations transparently. Implement the `MyLinkedList` class:
+Design your own implementation of a linked list, using a singly or doubly linked representation. Implement the `MyLinkedList` class:
 
 - `MyLinkedList()` — initializes an empty linked list.
 - `int get(index)` — returns the value at `index`, or -1 if the index is invalid.
@@ -38,8 +38,24 @@ list.get(1);              // returns 3
 
 The most literal way to build this is with plain singly linked nodes: a `head` pointer, walk forward to reach an index, splice a node in by rewiring one `next` pointer. That works and is enough to pass, but `addAtTail` then costs O(n) every time since you'd have to walk to the end, and there's no cheap way to approach an index from the back.
 
-Doing it as a **doubly linked list with dummy head/tail sentinels** removes both of those rough edges. Two sentinel nodes bookend the real data (`head.next` is the first real node, `tail.prev` is the last), so head and tail insertion are trivially "insert before `head.next`" / "insert before `tail`" — no empty-list special case needed since the sentinels are always there. Keeping an explicit `size` counter lets `get`/`addAtIndex`/`deleteAtIndex` pick whichever end is closer (`index` vs. `size - index`) and walk from there, halving the average traversal distance compared to always starting from the head. Every insert/delete is then just relinking four pointers around the target node.
+Doing it as a **doubly linked list with dummy head/tail sentinels** removes both of those rough edges. Two sentinel nodes bookend the real data (`head.next` is the first real node, `tail.prev` is the last), so head and tail insertion are trivially "insert before `head.next`" / "insert before `tail`" — no empty-list special case needed since the sentinels are always there. Keeping an explicit `size` counter lets `get`/`addAtIndex`/`deleteAtIndex` pick whichever end is closer (`index` vs. `size - index`) and walk from there, halving the average traversal distance compared to always starting from the head. Insertion updates four links and deletion reconnects the two neighbors. An insertion at `index == size` goes immediately before the tail sentinel. The checked-in implementations instead pass that index to the data-node lookup on nonempty lists, which inserts before the last element.
 
-**Time complexity:** O(min(index, n - index)) for `get`, `addAtIndex`, and `deleteAtIndex`; O(1) for `addAtHead` and `addAtTail`.
+**Time complexity:** O(1 + min(index, n - 1 - index)) to locate and process an existing data node. Inserting directly at the head or tail takes O(1).
 
 **Space complexity:** O(n) to hold the n stored nodes, plus O(1) for the two sentinels.
+
+## Walkthrough
+
+Start with an empty `MyLinkedList`. Follow the stored values after each call.
+
+1. Call `addAtIndex(0, 8)`, `addAtTail(12)`, and `addAtHead(4)`. The list grows from `[8]` to `[8, 12]` to `[4, 8, 12]`.
+2. Call `get(1)` to read `8`. Then call `deleteAtIndex(2)` to remove `12`. The list becomes `[4, 8]`.
+3. Call `get(2)` to read `-1` because index two is now out of bounds. Calling `get(1)` still returns `8`.
+
+When deleting `12`, link `8` directly to the tail sentinel in both directions and reduce the size from 3 to 2. The three reads return `8`, `-1`, and `8` in order.
+
+## Common mistakes
+
+- Handle `addAtIndex(size, val)` through tail insertion. The index at `size` has no data node to look up.
+- Update both neighboring links when deleting a node so traversal works from either end.
+- Validate a read or deletion with `0 <= index < size` so a sentinel stays outside the data range.
