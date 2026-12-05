@@ -42,7 +42,7 @@ inside    9
 
 For a 3x3 grid of ones with a zero in the middle, a corner is `3 // 4 = 0`.
 
-## Pitfalls
+## Common mistakes
 
 - Divide by the number of cells that exist, not always 9.
 - Write into a new grid, or later cells average already smoothed values.
