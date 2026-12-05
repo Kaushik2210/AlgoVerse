@@ -35,3 +35,13 @@ The more elegant approach — since we're guaranteed a majority element exists �
 **Time complexity:** O(n) — one pass through the array (the hashmap approach is also O(n) but with extra space).
 
 **Space complexity:** O(1) for Boyer-Moore voting — just the candidate and a counter, no auxiliary structures.
+
+## Walkthrough
+
+For `nums = [4, 7, 7, 4, 7]`, the first `4` becomes the candidate with count `1`. The first `7` cancels that vote and takes the count to `0`. The next `7` becomes the candidate with count `1`. The following `4` takes the count to `0` again, and the final `7` restores candidate `7` with count `1`. The method returns `7`.
+
+## Common mistakes
+
+- Choose the candidate whenever the count is zero, before scoring the current value.
+- Subtract exactly one vote for each value that differs from the candidate.
+- Use the guaranteed majority when interpreting the returned candidate. The final count tracks uncancelled votes.
