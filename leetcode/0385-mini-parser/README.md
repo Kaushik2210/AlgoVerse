@@ -52,7 +52,7 @@ By the end, `current` holds the fully assembled top-level `NestedInteger`.
 ]      done
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Flush the pending number on both `,` and `]`.
 - Keep the minus sign as part of the number text.
