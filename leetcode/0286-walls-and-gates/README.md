@@ -40,3 +40,13 @@ Seed a queue with every gate's coordinates (distance 0). Run standard level-by-l
 **Time complexity:** O(m*n) — each cell is enqueued and processed at most once.
 
 **Space complexity:** O(m*n) for the BFS queue in the worst case (e.g. every cell is a gate).
+
+## Walkthrough
+
+Use `rooms = [[0, INF, INF], [-1, INF, 0]]`, where `INF` is `2147483647`. Scanning the grid puts `(0, 0)` and `(1, 2)` in the queue. The first gate assigns distance 1 to `(0, 1)`. The second assigns distance 1 to `(0, 2)` and `(1, 1)`. When the queued rooms are processed, every reachable room already has a distance. The grid becomes `[[0, 1, 1], [-1, 1, 0]]`.
+
+## Common mistakes
+
+- Enqueue every gate before taking the first BFS step.
+- Write the distance when enqueuing a room so another neighbor cannot enqueue it again.
+- Check bounds and require `INF` before writing to a neighbor.
