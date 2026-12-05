@@ -29,9 +29,11 @@ The key insight (this is the classic "Kadane's algorithm" pattern): as you walk 
 
 So: keep a running sum. At each element, set running sum = max(current element alone, running sum + current element). Track the best running sum you've seen across the whole walk — that's your answer.
 
+Python, Java, and C++ initialize both sums to the first value, then scan the remaining elements by index.
+
 **Time complexity:** O(n) — single pass through the array.
 
-**Space complexity:** O(n) in Python because the loop copies nums[1:]. The running-sum recurrence itself needs O(1) state.
+**Space complexity:** O(1) auxiliary space for the running sum and the overall best.
 
 ## Walkthrough
 
