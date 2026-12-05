@@ -26,7 +26,7 @@ Copying every value into an array and checking it against its reverse works and 
 
 The plan: find the middle of the list with the classic slow/fast pointer trick (fast moves two steps for every one the slow pointer takes, so when fast runs out, slow is at the midpoint). Then reverse the second half of the list in place, the same way you'd reverse any linked list. Now there are two halves starting from the original head and from the new reversed-half head, both running toward the middle — walk them together and compare values; any mismatch means it's not a palindrome. Since the second half was physically reversed, walking it forward reads the original list's back half in reverse order, which is exactly what's needed to compare against the front half.
 
-Optionally reverse the second half back afterward to restore the original list, though that's not required by the problem.
+The checked-in Python solution leaves the second half reversed. Reverse it back and reconnect it if the caller needs the original list.
 
 **Time complexity:** O(n) — finding the middle, reversing half the list, and comparing are each a linear pass.
 
@@ -41,9 +41,10 @@ reverse from there  1,2
 compare             1=1, 2=2   -> true
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Loop while the reversed half has nodes; it is never the longer side.
+- Compare corresponding nodes after the reversal. Restore the links afterward if the caller needs the original list shape.
 
 ## Follow-ups
 
