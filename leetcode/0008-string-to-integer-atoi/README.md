@@ -62,10 +62,11 @@ read digits       0, 4, 2
 stop at 'a'       result -42
 ```
 
-## Pitfalls
+## Common mistakes
 
-- Only one sign is allowed: `"+-12"` gives 0.
-- Clamp **during** the loop in fixed-width languages, before the value overflows.
+- Read at most one sign immediately after the leading spaces. A second sign ends digit scanning, so `"+-12"` returns zero.
+- Stop at the first non-digit after the optional sign. Digits appearing later in the string do not extend the number.
+- Clamp against the bound for the sign being parsed. A negative result can have magnitude `2147483648`, while a positive result tops out at `2147483647`.
 
 ## Follow-ups
 
