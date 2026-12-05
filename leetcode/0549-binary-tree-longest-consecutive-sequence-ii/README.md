@@ -26,7 +26,7 @@ Explanation: The longest consecutive path is 1 -> 2 -> 3, bending at the root: u
 
 ## Approach
 
-This builds on the "longest consecutive path going strictly downward" idea, but now a path can turn at a node. So for each node, compute two things via post-order DFS:
+This builds on the "longest consecutive path going strictly downward" idea, but now a path can turn at a node. So for each node, compute two run lengths via iterative postorder DFS:
 
 - `incr`: the length of the longest run **starting at this node and increasing** as it goes down (i.e. this node's value, then a child one greater, then a grandchild one greater than that, ...).
 - `decr`: the length of the longest run **starting at this node and decreasing** as it goes down.
@@ -35,9 +35,11 @@ For each child, check its value against the parent: if `child.val == node.val + 
 
 The key insight for allowing bends: the best path *through* this node combines an increasing run down one side with a decreasing run down the other — e.g. go up from a child that's one less than the node (part of a decreasing run ending here) then back down into a child that's one more (continuing as an increasing run). That combined length is `incr + decr - 1` (subtracting 1 because the node itself is shared, not counted twice). Track this as the running global maximum at every node, since the winning path doesn't have to touch the root.
 
+Use an explicit stack to schedule each node after its children. The parent reads and removes each child's saved run lengths as it combines them.
+
 **Time complexity:** O(n) — a single post-order pass, each node processed once.
 
-**Space complexity:** O(h) for the recursion stack, where h is the tree height (worst case O(n) for a skewed tree).
+**Space complexity:** O(h) for the stack and pending child results, where h is the tree height.
 
 ## Walkthrough
 
