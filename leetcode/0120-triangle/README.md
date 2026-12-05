@@ -32,10 +32,21 @@ At the last row, `dp[j]` is just `triangle[last][j]` itself — there's nowhere 
 dp[j] = triangle[i][j] + min(dp[j], dp[j+1])
 ```
 
-using the dp values from the row below (dp[j] and dp[j+1] refer to the not-yet-overwritten row-below values when updated in place from right to left, or a fresh row otherwise). After processing row 0, `dp[0]` holds the minimum total path sum from the top to the bottom.
+Update the columns from left to right so both `dp[j]` and `dp[j+1]` still hold values from the row below when they are read. After processing row 0, `dp[0]` holds the minimum total path sum from the top to the bottom.
 
-Doing this in place, reusing a single array sized to the last row and updating left-to-right or right-to-left carefully, keeps the space down to a single row instead of the full triangle.
+Reusing one array sized to the last row keeps the extra space down to a single row.
 
 **Time complexity:** O(n^2) where n is the number of rows — every cell in the triangle is visited once.
 
 **Space complexity:** O(n) for the one-row dp array (the input itself can also be reused in place for O(1) extra space).
+
+## Walkthrough
+
+Use `triangle = [[3], [2, -1], [4, 6, 1]]`. The method copies the bottom row into `dp = [4, 6, 1]`.
+
+At the middle row, column `0` becomes `2 + min(4, 6) = 6`. Column `1` becomes `-1 + min(6, 1) = 0`. The active prefix is now `[6, 0]`. At the top, the method returns `3 + min(6, 0) = 3`, the sum along `3 -> -1 -> 1`.
+
+## Common mistakes
+
+- Update columns left to right so `dp[j + 1]` still holds the value from the row below.
+- Use only columns `j` and `j + 1` as children of column `j`.
