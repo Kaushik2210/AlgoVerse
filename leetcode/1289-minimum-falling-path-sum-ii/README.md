@@ -44,9 +44,10 @@ row 1    6   6   7
 row 2   13  14  15     answer 13
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Only the column holding the smallest value uses the second smallest.
+- Track the indices of the minima. Two equal smallest values in different columns can both be valid predecessors.
 
 ## Follow-ups
 
