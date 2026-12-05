@@ -38,21 +38,27 @@ class QuickSortSolution:
         return nums
 
     def _quicksort(self, nums: List[int], lo: int, hi: int) -> None:
-        if lo >= hi:
-            return
-        p = self._partition(nums, lo, hi)
-        self._quicksort(nums, lo, p - 1)
-        self._quicksort(nums, p + 1, hi)
+        while lo < hi:
+            equal_start, equal_end = self._partition(nums, lo, hi)
+            # Recurse only on the smaller side to bound stack depth.
+            if equal_start - lo < hi - equal_end:
+                self._quicksort(nums, lo, equal_start - 1)
+                lo = equal_end + 1
+            else:
+                self._quicksort(nums, equal_end + 1, hi)
+                hi = equal_start - 1
 
-    def _partition(self, nums: List[int], lo: int, hi: int) -> int:
-        pivot_idx = random.randint(lo, hi)
-        nums[pivot_idx], nums[hi] = nums[hi], nums[pivot_idx]
-        pivot = nums[hi]
-
-        i = lo
-        for j in range(lo, hi):
-            if nums[j] < pivot:
-                nums[i], nums[j] = nums[j], nums[i]
-                i += 1
-        nums[i], nums[hi] = nums[hi], nums[i]
-        return i
+    def _partition(self, nums: List[int], lo: int, hi: int) -> tuple[int, int]:
+        pivot = nums[random.randint(lo, hi)]
+        equal_start, current, equal_end = lo, lo, hi
+        while current <= equal_end:
+            if nums[current] < pivot:
+                nums[equal_start], nums[current] = nums[current], nums[equal_start]
+                equal_start += 1
+                current += 1
+            elif nums[current] > pivot:
+                nums[current], nums[equal_end] = nums[equal_end], nums[current]
+                equal_end -= 1
+            else:
+                current += 1
+        return equal_start, equal_end
