@@ -30,6 +30,21 @@ Letter-logs need a real sort, but the sort key is directly stated by the problem
 
 Finally, concatenate the sorted letter-logs followed by the digit-logs (in their original relative order) for the answer.
 
-**Time complexity:** O(n log n * k) where n is the number of logs and k is the average log length — dominated by the sort, and string comparisons themselves cost up to O(k).
+**Time complexity:** O(n log n * k) where n is the number of logs and k is the maximum log length — dominated by the sort, and string comparisons themselves cost up to O(k).
 
-**Space complexity:** O(n) for the two buckets and the output.
+**Space complexity:** O(n * k) for the buckets, copied letter-log keys, and output references in Python, where k is the maximum log length.
+
+## Walkthrough
+
+Use `logs = ["d9 9 0", "z2 red moon", "b1 blue sky", "a7 red moon", "d2 1 2"]`.
+
+1. Collect the digit-logs in arrival order, giving `["d9 9 0", "d2 1 2"]`.
+2. The letter-log keys are `("red moon", "z2")`, `("blue sky", "b1")`, and `("red moon", "a7")`. Sorting puts `"blue sky"` first, then breaks the `"red moon"` tie with `"a7"` ahead of `"z2"`.
+3. Append the digit-logs after the sorted letter-logs.
+
+The output is `["b1 blue sky", "a7 red moon", "z2 red moon", "d9 9 0", "d2 1 2"]`.
+
+## Common mistakes
+
+- Split only at the first space to retain the full content as the primary sort key.
+- Keep digit-logs in encounter order. Sorting them by identifier or numeric content can change the result.
