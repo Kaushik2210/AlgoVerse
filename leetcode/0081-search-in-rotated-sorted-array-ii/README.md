@@ -33,3 +33,15 @@ Outside that ambiguous case, the logic is the same as the clean rotated-search p
 **Time complexity:** O(log n) average case; O(n) worst case when many duplicates force the linear shrink.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+Search for `target = 5` in `nums = [2, 4, 5, 2, 2, 2, 2]`. The initial left, middle, and right values are all 2. The middle misses the target, so the method moves both bounds inward to indices 1 and 5.
+
+The next middle is still index 3, with value 2. The left value is now 4, so the method checks the sorted right half. Its endpoint value is 2, which rules out 5 there, and the new right bound is 2. On the interval from 1 to 2, the middle value is 4 and the method raises the left bound to 2. That final midpoint contains 5, so the method returns `True`.
+
+## Common mistakes
+
+- Test the midpoint for the target before trimming equal endpoints.
+- Trim both endpoints when the left, middle, and right values all tie after a midpoint miss.
+- Include both endpoints in the search loop so the final single candidate is checked.
