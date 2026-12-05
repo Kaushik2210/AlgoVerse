@@ -39,3 +39,21 @@ Edge cells (`i == 0` or `j == 0`) simply have `dp[i][j] = matrix[i][j]`, since n
 **Time complexity:** O(m*n) — each cell is processed once with O(1) work.
 
 **Space complexity:** O(m*n) for the dp table (can be reduced to O(n) with a rolling row, or O(1) by overwriting the input in place).
+
+## Walkthrough
+
+Take `matrix = [[1, 1, 0], [1, 1, 1], [0, 1, 1]]`. The DP value is the largest all-one square that ends at each cell.
+
+```text
+1 1 0
+1 2 1
+0 1 2
+```
+
+The center cell ends both a `1 × 1` and a `2 × 2` square, so it contributes two. The bottom-right cell contributes two more. The table sums to `9`, made up of seven `1 × 1` squares and two `2 × 2` squares.
+
+## Common mistakes
+
+- Use the minimum of the top, left, and diagonal values. All three directions must support an expansion.
+- Add the whole DP value to the total. A largest side of two contributes one square of each side length from one to two.
+- Keep a zero cell at zero, even if larger squares end at nearby cells.
