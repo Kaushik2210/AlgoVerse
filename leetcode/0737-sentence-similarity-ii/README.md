@@ -36,6 +36,21 @@ Transitive similarity is exactly what union-find (disjoint set union) is built f
 
 After processing all pairs, every group of mutually similar words shares the same root. First check the lengths of the two sentences match — different lengths can never be similar. Then walk both sentences index by index: for each position, if the words are identical, it's fine. Otherwise, look up both words' roots (a word with no recorded parent is its own root, i.e. it was never mentioned in `similarPairs` and only matches itself) — if the roots differ, the sentences aren't similar, so return `false`. If every index passes, return `true`.
 
-**Time complexity:** O((p + n) * alpha(p)) where p is the number of similar pairs and n is the sentence length, alpha being the inverse Ackermann function from path compression — effectively linear.
+**Time complexity:** O((p + n) log(u + 1)) amortized time with path halving alone, where p is the pair count, n is the sentence length, and u is the number of distinct words entered in the parent map.
 
-**Space complexity:** O(p) for the union-find parent map.
+**Space complexity:** O(p + n) for the parent map, which can also record words encountered during sentence comparison.
+
+## Walkthrough
+
+Use `sentence1 = ["quick", "fox"]`, `sentence2 = ["swift", "fox"]`, and `similarPairs = [["quick", "fast"], ["fast", "swift"]]`.
+
+1. Union `"quick"` with `"fast"`, making `"fast"` the parent of `"quick"` in this implementation.
+2. Union `"fast"` with `"swift"`. The chain from `"quick"` now reaches `"swift"` through `"fast"`.
+3. Looking up both words at index 0 gives root `"swift"`. At index 1, the two copies of `"fox"` match directly.
+
+The output is `true`.
+
+## Common mistakes
+
+- Call find before comparing words from the pair list. Immediate parents can differ within the same component.
+- Check for identical words before requiring a pair-list entry. A word can match itself outside the union-find map.
