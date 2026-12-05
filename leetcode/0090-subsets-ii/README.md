@@ -29,3 +29,15 @@ Sort the array first so equal values are adjacent. Then, within a single call's 
 **Time complexity:** O(2^n) in the worst case — the power set of n elements has up to 2^n subsets, though duplicate-skipping prunes actual duplicate branches.
 
 **Space complexity:** O(n) for the recursion depth and path, on top of the O(n * 2^n) needed to store the output subsets.
+
+## Walkthrough
+
+Use `nums = [3, 1, 3]`. Sorting puts the equal values together as `[1, 3, 3]`. The first call saves the empty path, then the branch starting with 1 saves `[1]`. Choosing the first 3 saves `[1, 3]`. Its recursive call starts at the second 3, so that 3 is eligible and produces `[1, 3, 3]`.
+
+Back at path `[1]`, the second 3 is skipped because it duplicates the previous choice at that depth. At the root, choosing the first 3 produces `[3]` and `[3, 3]`. The root also skips its second 3. The method returns `[[], [1], [1, 3], [1, 3, 3], [3], [3, 3]]`.
+
+## Common mistakes
+
+- Sort before comparing neighbors so equal values are adjacent.
+- Use i greater than start in the skip condition so equal values can still be chosen at deeper levels.
+- Save a copy of each path because later pops mutate the working list.
