@@ -46,10 +46,12 @@ a node returns 1 + the taller child
 a gap above 1 returns -1, which passes straight up
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Checking heights separately at every node costs O(n^2) on skewed trees.
 - Every node must be balanced, not only the root.
+
+> **Python implementation note.** A 1,500-node chain exceeds a Python recursion limit of 1,000 before the recursive height check can report the imbalance. An explicit postorder stack can compute the same child heights.
 
 ## Follow-ups
 
