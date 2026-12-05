@@ -43,7 +43,7 @@ key "ant" -> ["tan", "nat"]
 key "abt" -> ["bat"]
 ```
 
-## Pitfalls
+## Common mistakes
 
 - A list cannot be a dictionary key in Python. Join the sorted characters or use a tuple.
 - With a count-based key, keep the counts separated (a tuple, not concatenated digits), or `1,11` and `11,1` collide.
