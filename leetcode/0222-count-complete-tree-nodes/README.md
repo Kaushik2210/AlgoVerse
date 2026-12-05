@@ -39,3 +39,13 @@ Computing a spine height is O(log n) (just walking down one path), and it's done
 **Time complexity:** O(log^2 n) — O(log n) levels of recursion, each doing O(log n) work to compute the two spine heights.
 
 **Space complexity:** O(log n) for the recursion stack.
+
+## Walkthrough
+
+Use `root = [10, 20, 30, 40, 50]` in level order. The left spine `10 → 20 → 40` has height `3` and the right spine `10 → 30` has height `2`, so the method recurses into both children. At `20`, the two spine heights are `2`, giving `(1 << 2) - 1 = 3`. At `30`, both heights are `1`, giving `1`. Adding the root yields `1 + 3 + 1 = 5`.
+
+## Common mistakes
+
+- Count nodes along each spine, so a leaf has height `1`.
+- Use the perfect-subtree formula only when both spine heights agree under the complete-tree guarantee.
+- Include the current root once when adding the two recursive counts.
