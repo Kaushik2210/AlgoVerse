@@ -42,7 +42,7 @@ queue [9, 20]   level [9, 20]
 queue [15, 7]   level [15, 7]
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Read the queue length **before** the inner loop. It grows while you add children.
 - Use a real queue. Removing from the front of a Python list is O(n).
