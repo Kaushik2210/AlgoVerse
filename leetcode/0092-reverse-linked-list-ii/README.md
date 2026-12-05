@@ -33,3 +33,15 @@ This avoids a second pass to relink the head/tail of the reversed segment back i
 **Time complexity:** O(n) — one pass to reach `left`, one pass of length `right - left` to reverse.
 
 **Space complexity:** O(1) — only a constant number of pointers are used.
+
+## Walkthrough
+
+Reverse positions `left = 1` through `right = 3` in `head = [8, 6, 4, 2]`. The dummy points at 8. Since `left - 1 = 0`, `prev` stays at the dummy and `cur` starts at 8.
+
+The first iteration detaches 6 from after 8 and inserts it after the dummy, giving `6 -> 8 -> 4 -> 2`. The second detaches 4 from after 8 and inserts it after the dummy, giving `4 -> 6 -> 8 -> 2`. Node 8 stays connected to the untouched suffix at node 2. The method returns the dummy's successor, yielding `[4, 6, 8, 2]`.
+
+## Common mistakes
+
+- Keep cur on the original first node of the segment during every insertion.
+- Reconnect cur to the successor of the moved node before inserting that node at the front.
+- Return the dummy's successor because a reversal starting at position 1 can change the head.
