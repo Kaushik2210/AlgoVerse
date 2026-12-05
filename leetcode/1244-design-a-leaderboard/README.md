@@ -47,6 +47,15 @@ Given the constraints here are tiny (at most 1000 calls total, so at most ~1000 
 
 This keeps `addScore` and `reset` at true O(1) (just a hashmap write/delete), and pushes all the cost into `top(K)`, which only runs when actually queried. For larger constraints where `top` is called far more often than players change, a self-balancing BST or an ordered multiset keyed by score would let `top(K)` be answered faster by walking the highest K entries directly — but for this problem's scale, streaming through a min-heap of size K per query is simple, correct, and fast enough.
 
-**Time complexity:** O(1) for `addScore` and `reset`. O(n log K) for `top(K)`, where n is the number of players — each of n scores does one heap push, with an occasional pop, and the heap never holds more than K elements.
+**Time complexity:** O(1) for `addScore` and `reset`. O(n log(K + 1)) for `top(K)`, where n is the number of players — each of n scores does one heap push, with an occasional pop, and the heap never holds more than K elements.
 
 **Space complexity:** O(n) for the scores hashmap, plus O(K) for the temporary heap used inside `top`.
+
+## Walkthrough
+
+Create a `Leaderboard` and call `addScore(7, 18)`, `addScore(2, 25)`, `addScore(9, 22)`, and `addScore(7, 12)`. Player `7` now has `30`, so `top(2)` takes `30` and `25` for a sum of `55`. After `reset(7)`, the remaining scores are `25` and `22`, so the next `top(2)` returns `47`. The outputs after construction are `[null, null, null, null, 55, null, 47]`.
+
+## Common mistakes
+
+- Accumulate new points on the player's stored total. Overwriting player `7` with `12` would select the wrong top two.
+- Remove the player's entry on reset so a later score starts a fresh total.
