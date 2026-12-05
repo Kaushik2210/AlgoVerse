@@ -49,3 +49,13 @@ After the scan, concatenate the row buckets in order to get the final string.
 **Time complexity:** O(n) — every character is visited and appended exactly once.
 
 **Space complexity:** O(n) — the row buffers together hold every character of `s` plus O(numRows) for the buffer list itself.
+
+## Walkthrough
+
+With `s = "ABCDEFGHI"` and `numRows = 3`, send the characters to zero-based rows `0, 1, 2, 1, 0, 1, 2, 1, 0`. The row buffers become `"AEI"`, `"BDFH"`, and `"CG"`. Reading the buffers from top to bottom gives `"AEIBDFHCG"`.
+
+## Common mistakes
+
+- Reverse direction only at the top and bottom rows. The middle row keeps the current direction.
+- Append each character before moving the row cursor.
+- Return the original string when there is only one row. The cursor has nowhere else to go.
