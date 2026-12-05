@@ -52,7 +52,7 @@ pass 2   copy.next   = map[original.next]
          copy.random = map[original.random]
 ```
 
-## Pitfalls
+## Common mistakes
 
 - One pass fails when `random` points at a node that has not been copied yet.
 - `clones.get(None)` gives `None`, which handles the ends.
