@@ -68,7 +68,7 @@ left subtree moves to the right
 step down and repeat
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Set `node.left = None`, or the result is not a list.
 - Attach the old right subtree before overwriting `node.right`.
