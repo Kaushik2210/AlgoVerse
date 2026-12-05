@@ -47,7 +47,7 @@ take 2, 3, 4 (list1)
 list1 empty -> attach the remaining 4
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Without a dummy node you need a special case to pick the head.
 - Attach the leftover list once. Looping over it node by node is wasted work.
