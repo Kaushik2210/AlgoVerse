@@ -32,4 +32,13 @@ Verified against both example arrays, plus a vertical line `[[0,0],[0,1],[0,5]]`
 
 **Time complexity:** O(n) — one pass over the points after fixing the first two.
 
-**Space complexity:** O(1).
+**Space complexity:** O(n) in the checked-in Python solution because `coordinates[2:]` copies the remaining references. Iterating by index can use O(1) auxiliary space.
+
+## Walkthrough
+
+Take `coordinates = [[4, -2], [4, 1], [4, 7], [5, 9]]`. The first two points give a direction of `(0, 3)`. The third point gives an offset of `(0, 9)` from the first point and a cross product of `0 * 9 - 3 * 0 = 0`. The fourth point gives `(1, 11)` and `0 * 11 - 3 * 1 = -3`. The fourth point breaks collinearity, so the output is `false`.
+
+## Common mistakes
+
+- Check every point after the first two. Three aligned points can be followed by one that breaks the line.
+- Use differences from the same anchor in both vectors. Integer cross products handle a zero horizontal difference directly.
