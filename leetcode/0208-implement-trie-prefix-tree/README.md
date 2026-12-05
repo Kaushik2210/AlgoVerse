@@ -59,9 +59,10 @@ a ─ p ─ p* ─ l ─ e*
 
 `search("ap")` is false, `startsWith("ap")` is true.
 
-## Pitfalls
+## Common mistakes
 
 - Reaching the last node is not enough for `search`; it must also be marked as a word end.
+- Use the same path lookup for membership and prefix checks. Only membership also requires the terminal flag.
 
 ## Follow-ups
 
