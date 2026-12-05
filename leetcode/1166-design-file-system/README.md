@@ -47,3 +47,12 @@ For `get(path)`: split into components and walk the trie the same way. If the wa
 **Time complexity:** O(L) per call, where L is the number of components in the path (splitting the string and walking the trie are both linear in path length).
 
 **Space complexity:** O(N) where N is the total length of all created paths, for the trie nodes.
+
+## Walkthrough
+
+Start with a new `FileSystem`. `createPath("/lab/logs", 8)` returns `false` because the trie has no `lab` child at the root. `createPath("/lab", 3)` adds that child, so retrying `createPath("/lab/logs", 8)` now adds `logs` below it. The requests `get("/lab/logs")` and `get("/lab")` read the two stored values. The outputs after construction are `[false, true, true, 8, 3]`.
+
+## Common mistakes
+
+- Require each parent component to exist before creating the leaf. A rejected creation must leave the trie as it was.
+- Reject duplicate paths before writing a value. A later `get` should still see the original value.
