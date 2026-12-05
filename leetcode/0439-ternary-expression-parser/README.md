@@ -43,3 +43,14 @@ Because everything nested resolves before its enclosing group is reached (right-
 **Time complexity:** O(n) where n is the length of `expression` — each character is pushed and popped a constant number of times.
 
 **Space complexity:** O(n) for the stack in the worst case.
+
+## Walkthrough
+
+Evaluate `"T?F?7:8:9"`. Reading from right to left, the code first pushes `9`, `:`, `8`, `:`, `7`, and `?`. The next character is `F`, with `?` at the stack top, so the code pops the marker and the two branches, choosing `8`.
+
+The stack now holds `9`, `:`, and `8` from bottom to top. The scan pushes the outer `?` and then reads `T`, which selects `8` from the branches `8` and `9`. The sole remaining character is the result `"8"`.
+
+## Common mistakes
+
+- Scan from the right so nested branches have already collapsed when their enclosing condition is processed.
+- After popping `?`, take the true branch first, discard `:`, and then take the false branch.
