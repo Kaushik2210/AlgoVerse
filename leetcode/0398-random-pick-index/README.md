@@ -22,3 +22,13 @@ This means `pick(target)` scans the whole array each time (no precomputed index 
 **Time complexity:** O(n) per `pick` call (a full scan), O(1) for construction.
 
 **Space complexity:** O(1) extra per `pick` (besides the input array itself).
+
+## Walkthrough
+
+Create `Solution([8, 3, 8, 4, 8])` and call `pick(8)`. At index 0, the only possible draw is 1, so the code stores index 0. At index 2 the match count reaches 2. If the draw is 1, the code keeps index 0. At index 4 the match count reaches 3. If the draw is 3, the code replaces its stored index with 4 and returns `4` for this call.
+
+## Common mistakes
+
+- Increment the count and draw only when the current value matches the target.
+- Save the index of a selected match so the return value identifies its position.
+- Reset the candidate and match count at the start of every `pick` call.
