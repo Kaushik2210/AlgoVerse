@@ -25,15 +25,17 @@ Explanation: intervals touching at an endpoint count as overlapping.
 
 ## Approach
 
-Comparing every pair of intervals to check for overlap is O(n^2), and it's unnecessary work — the moment you sort the intervals by start time, overlapping intervals are guaranteed to sit next to each other, so you only ever need to compare an interval to the one immediately before it.
+Comparing every pair of intervals costs O(n^2). Sorting by start lets you check each interval against the last merged range.
 
 Sort by start, then walk through once, keeping a `merged` list. For each interval, compare it against the last one already placed in `merged`. If the current interval's start is less than or equal to the last interval's end, they overlap (or touch) — so extend the last interval's end to cover whichever end is further out, `max(last.end, current.end)`. Otherwise, there's a gap, so the current interval starts a fresh entry in `merged`.
 
 Because everything is sorted by start, once you've moved past an interval you'll never need to reconsider merging it with something further down the line — the only interval that could ever still be "open" for merging is the last one you placed.
 
-**Time complexity:** O(n log n) — dominated by the sort; the single pass after that is O(n).
+Python iterates over a sorted copy of the outer list and creates a fresh `[start, end]` list for every output range. This preserves the input order and endpoints, and callers can edit the output without changing the input. Java and C++ sort the input in place. Java also reuses and extends input interval arrays, while C++ copies intervals into the output.
 
-**Space complexity:** O(n) for the output and O(n) auxiliary space in Python for the copied interval slice. The Python solution also sorts the input and extends some of its interval objects in place.
+**Time complexity:** O(n log n) for sorting and O(n) for the sweep.
+
+**Space complexity:** Python uses O(n) auxiliary space for the sorted copy and sort workspace, plus O(n) for the output.
 
 ## Walkthrough
 
