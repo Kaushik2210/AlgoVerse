@@ -42,3 +42,12 @@ An equivalent and slightly simpler-to-code version does two independent depth-fi
 **Time complexity:** O(n) — every node is visited at most once across the traversal.
 
 **Space complexity:** O(n) for the BFS queue in the worst case (a wide tree).
+
+## Walkthrough
+
+Use the level-order tree `root = [10, 4, 15, 2, null, 12, 18]` with `x = 2` and `y = 12`. Depth `0` contains `(10, null)`, and depth `1` contains `(4, 10)` and `(15, 10)` as `(node, parent)` pairs. Neither level contains a target. At depth `2`, the pairs are `(2, 4)`, `(12, 15)`, and `(18, 15)`. Both targets appear there with distinct parents, so the output is `true`.
+
+## Common mistakes
+
+- Finish scanning the current level before deciding that only one target occurs there.
+- Keep the parent with each queued node. Two targets on the same level can share a parent.
