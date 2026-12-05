@@ -45,9 +45,10 @@ Either approach is correct and runs in effectively constant time for a fixed-wid
 1011 -> 1010 -> 1000 -> 0000     3 steps, so 3 set bits
 ```
 
-## Pitfalls
+## Common mistakes
 
 - In languages with signed shifts, shifting a negative number right never reaches zero. This method avoids shifting.
+- Clear one set bit at a time and count the iterations. The expression with n minus one clears only the lowest set bit.
 
 ## Follow-ups
 
