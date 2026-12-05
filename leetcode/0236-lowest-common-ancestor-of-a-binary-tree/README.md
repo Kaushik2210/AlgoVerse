@@ -48,10 +48,12 @@ other side of root    returns None
 root passes up 5      -> answer 5
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Compare nodes, not values.
 - Returning early at `p` is only safe because both nodes are guaranteed to exist.
+
+> **Python implementation note.** The checked-in Python recursion exceeds a limit of 1,000 frames on a 2,000-node chain. An iterative traversal can record parent links before looking for the shared ancestor.
 
 ## Follow-ups
 
