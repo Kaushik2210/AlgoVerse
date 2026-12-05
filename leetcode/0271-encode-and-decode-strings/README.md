@@ -45,7 +45,7 @@ decode  read 3, take "a#b"
 
 The `#` inside `a#b` is never mistaken for a delimiter, because the decoder jumps over it by length.
 
-## Pitfalls
+## Common mistakes
 
 - Search for `#` only from the current position, never with a global split.
 - An empty list encodes to `""`, while `[""]` encodes to `"0#"`. The two stay distinct.
