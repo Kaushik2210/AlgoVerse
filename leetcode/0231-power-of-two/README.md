@@ -38,3 +38,13 @@ So the whole check is just `n > 0 and (n & (n - 1)) == 0`. The `n > 0` guard mat
 **Time complexity:** O(1) — a couple of bitwise operations regardless of the input's size.
 
 **Space complexity:** O(1).
+
+## Walkthrough
+
+For `n = 12`, the positivity check passes. In binary, `n` is `1100` and `n - 1` is `1011`. Their bitwise AND is `1000`, so one set bit survives. The comparison with zero fails and the method returns `False`.
+
+## Common mistakes
+
+- Keep the positivity check so zero fails before the bitwise test.
+- Subtract `1` from `n` before taking the bitwise AND.
+- Compare the entire AND result to zero to detect whether any bit survives.
