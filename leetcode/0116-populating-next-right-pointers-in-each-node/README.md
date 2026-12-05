@@ -42,9 +42,10 @@ different parents   head.right.next = head.next.left
 
 The level above is already linked, so it serves as the list to walk.
 
-## Pitfalls
+## Common mistakes
 
 - This shortcut needs a perfect tree.
+- Connect a right child to the left child of its parent's next neighbor when that neighbor exists.
 
 ## Follow-ups
 
