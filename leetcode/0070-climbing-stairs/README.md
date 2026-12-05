@@ -42,9 +42,10 @@ ways   1  2  3  5  8
 
 The last move is one step (from `n-1`) or two (from `n-2`), so the counts add.
 
-## Pitfalls
+## Common mistakes
 
 - Plain recursion recomputes the same values and takes exponential time.
+- Use one way for a one-step staircase and two for a two-step staircase. The recurrence needs both base counts.
 
 ## Follow-ups
 
