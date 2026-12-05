@@ -28,8 +28,17 @@ Checking every number from 1 to `n` for the confusing property doesn't work here
 
 Build candidates digit by digit starting from nothing: at each step, try appending each of the five valid digits (skipping a leading 0, since that would either change the number's length or just re-produce 0 itself) to the current partial number. If appending would exceed `n`, stop extending that branch — since digits are only ever appended (never removed), any deeper extension would be even larger. If the current partial number (once non-zero) is itself a fully valid candidate in range, check whether it's confusing: build its rotation by peeling digits off the end and reassembling them in reverse order with the rotation mapping applied (same technique as problem 1056), then compare to the original — if they differ, count it. Recurse to extend the current number with one more digit regardless (a number and its extensions are independent checks; a valid 2-digit number doesn't block checking its 3-digit extensions).
 
-Because the search only ever explores numbers made of the 5 valid digits, and cuts off any branch the moment it exceeds `n`, the whole search tree stays proportional to the actual digit-count of `n`, not to `n` itself.
+The search visits at most `5^d - 1` positive candidates for a bound with `d` digits. The upper bound can prune whole branches of that search.
 
-**Time complexity:** O(5^d) where d is the number of digits in n — the backtracking tree has branching factor 5 and depth bounded by n's digit count (at most 10 for n up to 10^9), so this is a small constant in practice, not exponential in any meaningful sense for the given constraints.
+**Time complexity:** O(d × 5^d) for up to O(5^d) candidates and up to O(d) digit work per rotation, where d is the number of digits in n.
 
 **Space complexity:** O(d) for the recursion depth.
+
+## Walkthrough
+
+Set `n = 18`. The single-digit candidates `1`, `6`, `8`, and `9` contribute `6` and `9`, which rotate to each other. Extending prefix `1` produces `10`, `11`, `16`, and `18` within the bound. These rotate to `1`, `11`, `91`, and `81`, so `10`, `16`, and `18` add three more. Every extension of `6`, `8`, or `9` exceeds `18`. The output is `5`.
+
+## Common mistakes
+
+- Apply the upper bound to the original candidate. `18` counts even though its rotation is `81`.
+- Check each positive prefix as a candidate as soon as it is built. Counting only leaves would miss valid numbers such as `6`.
