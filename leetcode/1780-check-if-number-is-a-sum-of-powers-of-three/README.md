@@ -48,9 +48,10 @@ Verified against `n = 12` -> true (ternary 110), `n = 91` -> true (ternary 10101
 21 in base 3 = 210    contains a 2   -> false
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Each power may be used once, which is why a digit of 2 fails.
+- Process all ternary digits. A remainder of zero at one step only skips the current power, while higher powers may still be needed.
 
 ## Follow-ups
 
