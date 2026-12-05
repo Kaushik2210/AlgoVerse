@@ -60,7 +60,7 @@ The stack push/pop around `(`/`)` is what correctly propagates a leading minus s
 )           2 + (-1)(-1) = 3
 ```
 
-## Pitfalls
+## Common mistakes
 
 - Read all digits of a number before applying the sign.
 - A leading minus works because the result starts at 0.
