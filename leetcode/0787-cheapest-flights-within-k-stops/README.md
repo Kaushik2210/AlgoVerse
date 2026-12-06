@@ -29,11 +29,11 @@ Explanation: 0 -> 1 -> 2 costs 200 with exactly 1 stop.
 
 The tempting move is plain Dijkstra, but that's actually wrong here: Dijkstra finalizes the cheapest distance to each node the first time it's popped, with no regard for how many edges (stops) it took to get there. A route that's cheap but uses too many stops could get finalized first and block a slightly pricier route that fits within `k` stops from ever being considered. The stop-count limit means this isn't a pure shortest-path problem anymore — it's shortest path *bounded by hop count*, which calls for a Bellman-Ford-style relaxation instead.
 
-Run Bellman-Ford for exactly `k + 1` rounds (at most `k` stops means at most `k + 1` edges in the route). Keep a `dist` array of the cheapest known cost to reach each city, initialized to infinity except `dist[src] = 0`. In each round, relax every edge using a **snapshot of `dist` from the start of that round** (not the array being updated live) — this is the key detail: if you update `dist` in place while relaxing, you might let a route sneak in more hops than the current round allows, because a node's distance from *this same round* could feed into another edge relaxation *in the same round*, silently giving that route one extra stop for free. Using a copy of the previous round's distances forces each round to correspond to exactly one more edge used.
+Run up to `k + 1` relaxation rounds because a route with at most `k` stops uses at most `k + 1` flights. Initialize the cost to reach the source to zero and every other cost to infinity. In each round, read from the previous distance array and write improvements to a copy. The copy preserves routes using fewer flights, and reading only the previous array allows each round to add at most one flight.
 
-After `k + 1` rounds, `dist[dst]` holds the cheapest price reachable within `k` stops, or infinity if unreachable.
+Python stops early if a complete round finds no improvement anywhere. The next round would start with the same costs and run the same relaxations, so every later round would leave the costs unchanged. The final cost at the destination is the answer, or `-1` if the destination is still unreachable.
 
-**Time complexity:** O(k * E) — k+1 rounds, each relaxing every edge once.
+**Time complexity:** O((k + 1) · (n + E)) worst case. Each round copies `n` distances and scans `E` flights.
 
 **Space complexity:** O(n) for the distance arrays.
 
@@ -55,3 +55,4 @@ The cheaper route that goes through 1 and 2 costs 6 but requires three flights. 
 
 - Translate `k` stops into a budget of `k + 1` flights. Zero stops still allows one direct flight.
 - Read costs from the previous round while writing the next. In-place updates could chain several edges during one round and exceed the budget.
+- Check for an improvement at any city before stopping early. An unchanged destination cost can still drop after a cheaper route reaches an intermediate city.
