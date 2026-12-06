@@ -25,27 +25,30 @@ Output: [[0,1],[1,0]]
 
 ## Approach
 
-Checking every pair directly is O(n^2 * L) and too slow. The key insight is that whether `words[i] + words[j]` can be a palindrome is really a question about **splitting `words[i]` itself** — for it to combine into a palindrome with some other word, one side of some split of `words[i]` has to already be a palindrome, and the other side's reverse has to be sitting in the word list.
+The Python solution inserts each word backward into a trie. During insertion, a node records the word if its unused prefix is a palindrome. Each terminal node also records the indices of the words that end there.
 
-Concretely, split `word = words[i]` at every possible position `k` into `left = word[:k]` and `right = word[k:]`:
+To find partners for a word, read it forward through the trie. There are two ways to finish a pair.
 
-- **Case A** — if `left` is a palindrome, then gluing `reverse(right)` onto the front of `word` produces `reverse(right) + left + right`. Since `left` is a palindrome, this whole thing mirrors perfectly as long as `reverse(right)` exists as another word `j` in the list — giving the pair `(j, i)`.
-- **Case B** — symmetrically, if `right` is a palindrome, then `word + reverse(left)` gives `left + right + reverse(left)`, which mirrors around the palindromic `right` as long as `reverse(left)` exists as another word `j` — giving the pair `(i, j)`.
+- If the trie reaches a terminal node before the query ends, the remaining query suffix must be a palindrome.
+- If the query finishes at a trie node, use the indices recorded there for palindromic remainders. This also covers partners of the same length.
 
-Running both checks at every split point `k` from `0` to `len(word)` covers every way `word` could pair with something else. At `k == len(word)`, skip case B. It would append the reverse of the entire word, a pair already emitted by case A at split 0 of that reverse word.
+Compute palindromic prefix lengths with the KMP prefix function. The borders of a word, a separator, and the reversed word are exactly its palindromic prefixes. Apply the same calculation to the reversed word to find palindromic suffixes. Each edge lookup checks at most 26 labels because the alphabet is fixed. The Python trie stores edges in compact arrays.
 
-A hash map from word to its index (using a list of indices to be safe against duplicate words) gives O(1) lookups for the reversed pieces. Checking `is_palindrome` on a slice up to length L costs O(L), and there are O(L) splits per word, so the whole thing runs in O(L^2) per word instead of comparing against every other word.
+**Time complexity:** O(S + P) for the Python solution, where S is the total input length and P is the number of returned pairs. The Java and C++ versions check palindrome slices at each split and take O(sum of squared word lengths + P).
 
-**Time complexity:** O(n * L^2) where n is the number of words and L is the max word length — for each word, O(L) splits, each doing an O(L) palindrome check and slice/reverse.
-
-**Space complexity:** O(n * L) for the hash map of words to indices, plus O(k) for the output where k is the number of valid pairs.
+**Space complexity:** O(S + P) for the trie, index lists, prefix-function workspace, and output.
 
 ## Walkthrough
 
-Use `words = ["ab", "a", "b"]`. At split index 1 of `"ab"`, the left side `"a"` is a palindrome, so the code finds the reverse of the right side `"b"` at index 2 and emits `[2, 0]` for `"bab"`. The right side `"b"` is also a palindrome, so the code finds `"a"` at index 1 and emits `[0, 1]` for `"aba"`. The remaining splits yield no pairs, so the method returns `[[2, 0], [0, 1]]`.
+Use `words = ["ab", "a", "b"]`. The trie stores reversed paths `ba`, `a`, and `b`.
+
+1. Query `"ab"`. After reading `a`, the node for `"a"` is terminal and the unused suffix `b` is a palindrome. This yields `[0, 1]` for `"aba"`.
+2. Query `"b"`. The query ends at the first node on the reversed path for `"ab"`. The unused original prefix `a` is palindromic, so this yields `[2, 0]` for `"bab"`.
+
+Those are the two pairs. Their output order can vary.
 
 ## Common mistakes
 
-- Keep the pair order aligned with the side whose reverse you look up. A palindromic left piece puts the matching word first.
-- Reject matches where both indices refer to the same word.
-- Skip the second check at the final split to avoid generating a pair twice, including when the empty string is present.
+- Check terminals during traversal as well as palindromic remainders at the end. These cases find shorter and longer partners, respectively.
+- Allow an empty remainder so that exact reverse matches are included.
+- Exclude the current index from both cases. An empty string or a palindrome can otherwise match itself.
