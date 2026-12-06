@@ -43,11 +43,13 @@ dp[i][j] = dp[i+1][j] + dp[i][j-1] - dp[i+1][j-1]
 - If there's exactly one `c` inside (`lo == hi`): the inner interval already contributes `c`, so only `cc` adds a distinct palindrome: `dp[i][j] = 2*dp[i+1][j-1] + 1`.
 - If there are two or more `c`s inside (`lo < hi`): both `c` and `cc` already occur in the inner interval. A wrapped palindrome `c + p + c` also occurs there exactly when its non-empty middle `p` fits between `lo` and `hi`. Subtract the number of such middles: `dp[i][j] = 2*dp[i+1][j-1] - dp[lo+1][hi-1]`.
 
+Before filling `dp`, the Python version links each occurrence of a character to the previous and next occurrences of that same character. This takes one pass through the input. For equal endpoints, `next_same[i]` gives `lo` and `previous_same[j]` gives `hi`. If there are no interior matches, these indices are the opposite endpoints and `lo > hi`.
+
 Fill `dp` by increasing interval length. Single-character intervals contribute 1 and empty intervals contribute 0. Reduce each result modulo `10^9 + 7`.
 
-**Time complexity:** O(n^2) for the four-character alphabet. An individual transition can scan O(n) positions. For each character, the gaps between consecutive occurrences sum to O(n). The left and right scans each cross one such gap at most per transition, and each gap is scanned for at most O(n) choices of the opposite endpoint.
+**Python time complexity:** O(n²) for the interval table. Preprocessing takes O(n), and every interval uses constant-time lookups.
 
-**Space complexity:** O(n^2) for the `dp` table.
+**Python space complexity:** O(n²) for the `dp` table, plus O(n) for the links between occurrences.
 
 ## Walkthrough
 
@@ -56,6 +58,8 @@ Use `s = "aabaa"` and number the characters from 0 through 4.
 1. The interval `s[1..3] = "aba"` has four distinct non-empty palindromic subsequences, `a`, `b`, `aa`, and `aba`.
 2. The outer endpoints are both `a`, with inner occurrences at indices 1 and 3. The interval between those inner occurrences is `s[2..2] = "b"`, which contributes one to the overlap in the recurrence.
 3. Compute `dp[0][4] = 2 * 4 - 1 = 7`. The seven strings are `a`, `b`, `aa`, `aaa`, `aaaa`, `aba`, and `aabaa`. The answer is `7`.
+
+On `"aa"`, the same lookups give `lo = 1` and `hi = 0`. The interval has no interior match, so only the two new strings `a` and `aa` contribute.
 
 ## Common mistakes
 

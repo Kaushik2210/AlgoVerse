@@ -3,18 +3,23 @@ class Solution:
         n = len(s)
         MOD = 10**9 + 7
         dp = [[0] * n for _ in range(n)]
-        for i in range(n):
+        previous_same = [-1] * n
+        next_same = [n] * n
+        last_seen = {}
+        for i, char in enumerate(s):
             dp[i][i] = 1
+            if char in last_seen:
+                previous = last_seen[char]
+                previous_same[i] = previous
+                next_same[previous] = i
+            last_seen[char] = i
 
         for length in range(2, n + 1):
             for i in range(0, n - length + 1):
                 j = i + length - 1
                 if s[i] == s[j]:
-                    lo, hi = i + 1, j - 1
-                    while lo <= hi and s[lo] != s[i]:
-                        lo += 1
-                    while lo <= hi and s[hi] != s[i]:
-                        hi -= 1
+                    # The endpoints match, so these lookups also cover an empty interior.
+                    lo, hi = next_same[i], previous_same[j]
                     if lo > hi:
                         dp[i][j] = 2 * dp[i + 1][j - 1] + 2
                     elif lo == hi:
