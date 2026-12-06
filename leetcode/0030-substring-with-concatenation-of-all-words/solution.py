@@ -8,33 +8,31 @@ class Solution:
             return []
 
         word_len = len(words[0])
-        num_words = len(words)
-        window_len = word_len * num_words
-
+        window_len = word_len * len(words)
         if window_len > len(s):
             return []
 
-        word_count = Counter(words)
+        required = Counter(words)
         result = []
 
-        for start in range(0, len(s) - window_len + 1):
+        for offset in range(word_len):
             seen = Counter()
-            ok = True
-
-            for i in range(num_words):
-                chunk_start = start + i * word_len
-                chunk = s[chunk_start:chunk_start + word_len]
-
-                if chunk not in word_count:
-                    ok = False
-                    break
+            left = offset
+            for right in range(offset, len(s) - word_len + 1, word_len):
+                end = right + word_len
+                chunk = s[right:end]
+                if chunk not in required:
+                    seen.clear()
+                    left = end
+                    continue
 
                 seen[chunk] += 1
-                if seen[chunk] > word_count[chunk]:
-                    ok = False
-                    break
+                while seen[chunk] > required[chunk]:
+                    outgoing = s[left:left + word_len]
+                    seen[outgoing] -= 1
+                    left += word_len
 
-            if ok:
-                result.append(start)
+                if end - left == window_len:
+                    result.append(left)
 
         return result

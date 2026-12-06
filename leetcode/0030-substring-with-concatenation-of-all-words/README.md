@@ -33,24 +33,32 @@ Output: [0]
 
 ## Approach
 
-Since every word has the same fixed length `wordLen`, a valid window has a fixed total length `windowLen = wordLen * len(words)`. The brute-force idea is: for every possible starting index, chop the next `windowLen` characters into `wordLen`-sized chunks and check whether that multiset of chunks exactly matches the multiset of `words`. That's already reasonably direct, just needs to be efficient.
+Build a frequency map for the required words. A match spans exactly `word_len * len(words)` characters. The words inside any match start at indices with the same remainder modulo `word_len`, so Python runs one sliding window per remainder.
 
-Build a frequency map (Counter) of `words` once up front. Then for each candidate start index from 0 to `len(s) - windowLen`, walk through the window in `wordLen` steps, incrementing each chunk's count in a fresh seen counter. If a chunk isn't a needed word, or its seen count exceeds the required count, abandon that start index immediately — no need to check the rest of the window. If every chunk in the window gets accounted for, this start index is a match.
+Read one word-sized chunk at a time. An unknown chunk breaks the current window, so clear the counts and restart just after it. For a known chunk, increment its count. If the count exceeds its quota, remove chunks from the left until all counts fit again. Once the window reaches the target length, every required count must be filled, so record the left index. Keep scanning so overlapping matches can count too.
 
-There's a smarter O(n) sliding-window variant (offset by `wordLen` positions and slide by one word at a time, using two pointers to shrink the window when a word's count is exceeded), but given the constraints (`s` up to 10^4, so at most a few hundred starting positions times `words.length` chunk checks), the more direct chunk-matching approach is simple, correct, and fast enough.
+Each chunk enters its window once and leaves at most once. Java and C++ rebuild the chunk counts at each candidate start.
 
-**Time complexity:** O(n * m) where n is the number of valid start positions to try (~`len(s)`) and m is `len(words)` (window is checked chunk by chunk, m chunks per window, each chunk lookup/slice is O(wordLen), which is folded into the constant here for simplicity — precisely O((len(s) - windowLen) * len(words) * wordLen)).
+**Python time complexity:** O((n + m) * w) expected for string slicing and hashing, where `n` is the text length, `m` is the number of words, and `w` is their common length. Across all offsets there are at most `n` chunk positions.
 
-**Space complexity:** O(len(words)) for the required counts and the fresh seen counter for the current start.
+**Python space complexity:** O(d * w) auxiliary space, where `d` is the number of distinct required words, excluding the returned indices.
 
 ## Walkthrough
 
-Use `s = "abababcdab"` and `words = ["ab", "ab", "cd"]`. Each candidate spans six characters, and the required counts are two for `ab` and one for `cd`.
+Use `s = "abababcdab"` and `words = ["ab", "ab", "cd"]`. Scan remainder 0 in two-character steps.
 
-At index 0, the three chunks are all `ab`, so the third occurrence exceeds its allowance. Starts 1 and 3 begin with `ba`, which is absent from the required counts. Start 2 sees `ab, ab, cd` and start 4 sees `ab, cd, ab`. Both stay within the required counts, so the method returns `[2, 4]`.
+| Chunk start | Chunk | Window after adjustment |
+| --- | --- | --- |
+| 0 | `ab` | `ab` |
+| 2 | `ab` | `ab, ab` |
+| 4 | `ab` | The quota is two, so remove the first `ab` and move the left edge to 2. |
+| 6 | `cd` | `ab, ab, cd` matches at index 2. |
+| 8 | `ab` | Remove the `ab` at index 2. The remaining `ab, cd, ab` matches at index 4. |
+
+Remainder 1 finds no match. The result is `[2, 4]`.
 
 ## Common mistakes
 
-- Store counts for repeated words so the third copy of a word can be rejected even if the first two are valid.
-- Create a fresh seen counter at each candidate start.
-- Advance candidate starts one character at a time and chunks within a candidate one word at a time.
+- Track counts, including duplicate words. A set alone loses their quotas.
+- Check every remainder. A match can start between the chunk boundaries used by the first window.
+- Shrink until the excess count is gone, then keep scanning for overlaps.
