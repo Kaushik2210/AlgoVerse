@@ -26,22 +26,22 @@ from typing import List
 
 class Solution:
     def depthSumInverse(self, nestedList: List['NestedInteger']) -> int:
-        def max_depth(items, depth):
-            deepest = depth
-            for item in items:
-                if not item.isInteger():
-                    deepest = max(deepest, max_depth(item.getList(), depth + 1))
-            return deepest
+        total = 0
+        depth_weighted_total = 0
+        deepest = 0
+        stack = [iter(nestedList)]
 
-        bottom = max_depth(nestedList, 1)
+        while stack:
+            item = next(stack[-1], None)
+            if item is None:
+                stack.pop()
+            elif item.isInteger():
+                depth = len(stack)
+                value = item.getInteger()
+                deepest = max(deepest, depth)
+                total += value
+                depth_weighted_total += value * depth
+            else:
+                stack.append(iter(item.getList()))
 
-        def helper(items, depth):
-            total = 0
-            for item in items:
-                if item.isInteger():
-                    total += item.getInteger() * (bottom - depth + 1)
-                else:
-                    total += helper(item.getList(), depth + 1)
-            return total
-
-        return helper(nestedList, 1)
+        return (deepest + 1) * total - depth_weighted_total

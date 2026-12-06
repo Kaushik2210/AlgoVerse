@@ -4,7 +4,7 @@
 
 *Note: this is a LeetCode Premium (subscriber-only) problem, not freely accessible on LeetCode. It's included here anyway since it's the natural inverse-weight follow-up to "Nested List Weight Sum" (339).*
 
-You're given a nested list of integers `nestedList`, structured the same way as in problem 339. This time the weight is flipped: an integer at the deepest level gets weight 1, and every level closer to the top gets one more. In other words, an integer's weight is `maxDepth - depth + 1`, where `depth` is its own nesting depth and `maxDepth` is the deepest level anything in the whole structure reaches. Return the sum of every integer times its weight.
+You're given a nested list of integers `nestedList`, structured the same way as in problem 339. This time the weight is flipped: an integer at the deepest level gets weight 1, and every level closer to the top gets one more. In other words, an integer's weight is `maxDepth - depth + 1`, where `depth` is its own nesting depth and `maxDepth` is the deepest level containing an integer. Return the sum of every integer times its weight.
 
 **Example 1:**
 ```
@@ -27,24 +27,20 @@ Explanation: maxDepth = 3. 1 is at depth 1 (weight 3), 4 is at depth 2 (weight 2
 
 ## Approach
 
-The catch versus problem 339 is that the weight of an integer depends on `maxDepth`, which you don't know until you've seen the whole structure — so this needs two passes instead of one.
+In Python, traverse the structure with one iterator per active list. The stack size gives the current depth. Whenever you encounter an integer, add it to the total, add its value times its depth to a second total, and update the deepest integer depth.
 
-First pass: a DFS that just tracks the deepest nesting level reached anywhere in the structure, ignoring integer values entirely — only descending into nested lists updates the answer.
+After the traversal, multiply the unweighted total by the deepest integer depth plus one, then subtract the depth-weighted total. This applies the inverse weight to every integer in the sum. Empty branches never update the deepest integer depth.
 
-Second pass: the same DFS shape as problem 339, but instead of weighting by `depth`, weight by `maxDepth - depth + 1`, which is exactly the reverse — the shallowest integers now get the biggest multiplier and the deepest ones get 1.
+**Time complexity:** O(n), where n is the total number of integers and list entries.
 
-An alternative single-pass trick exists (accumulate a running "level sum" and add it to the total once per level, so shallow levels naturally get counted more times), but the two-pass version is more directly readable and costs nothing extra asymptotically since both passes are linear.
-
-**Time complexity:** O(n) for each of the two passes, so O(n) overall, where n is the total count of integers and lists.
-
-**Space complexity:** O(d) for the recursion stack on each pass, where d is the maximum nesting depth.
+**Space complexity:** O(d) for the iterator stack, where d is the maximum nesting depth.
 
 ## Walkthrough
 
-Use `nestedList = [2, [3, [1]], 4]`. On the first pass, the outer list starts at depth 1 and the recursion reaches depth 3 at `[1]`, setting `bottom` to 3. The second pass gives weight 3 to the top-level integers `2` and `4`, weight 2 to `3`, and weight 1 to the innermost `1`. The inner branch contributes `3 * 2 + 1 * 1 = 7`, so the outer call returns `2 * 3 + 7 + 4 * 3 = 25`.
+Use `nestedList = [2, [3, [1]], 4]`. The integers sum to `2 + 3 + 1 + 4 = 10`. Multiplying each by its own depth and summing gives `2 + 6 + 3 + 4 = 15`. The deepest integer is at depth 3, so the method returns `(3 + 1) × 10 - 15 = 25`.
 
 ## Common mistakes
 
-- Finish computing the maximum depth before assigning any weights.
-- Add 1 in `bottom - depth + 1` so the deepest integer contributes its own value.
-- Pass `depth + 1` only when recursing into a nested list.
+- Track the deepest integer even if its value is zero. It still contributes to the depth used to weight shallower integers.
+- Count the outer list's integers at depth 1. Descending into a nested list increases the depth by one.
+- Update the maximum depth only when you encounter an integer. Empty branches carry no weight.
