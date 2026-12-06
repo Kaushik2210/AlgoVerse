@@ -36,9 +36,9 @@ The naive version of that recursion re-solves the same suffix over and over (e.g
 
 Base case: an empty suffix produces one sentence — the empty sentence `[""]`, which lets the "glue a word onto the front" logic work uniformly even for the last word (avoids special-casing joining with a space at the boundary). For a non-empty suffix starting at index `i`, try every dictionary word that matches as a prefix starting at `i`; for each match, recursively get the sentences for the rest of the string, and for each of those sentences prepend the matched word (with a space if the rest of the sentence isn't empty). Memoize on `i` and return the final list for `i = 0`.
 
-**Time complexity:** Bounded by the number of valid segmentations produced, which can itself be exponential in the worst case (this is inherent to the problem, not the algorithm) — but memoization guarantees each starting index is expanded only once, so no suffix's work is repeated needlessly. For inputs where the answer set is small/moderate this runs comfortably fast; the given constraints (`s.length <= 20`) keep worst case manageable.
+**Python time complexity:** O(W + n³ + C) expected, where `W` is the total dictionary length, `n` is the input string length, and `C` is the total number of characters in all the sentences built for memoized suffixes, including the returned sentences. Memoization expands each start index once. Trying every end index can still cost O(n³) for slicing and hashing candidate words, even when no full sentence exists.
 
-**Space complexity:** O(2^n) in the worst case, dominated by storing all the generated sentences and the memoization cache.
+**Python space complexity:** O(d + n + C) including the output, where `d` is the number of dictionary entries. The dictionary set references the input strings, each of at most `n + 1` suffix states stores a result list, and each cached sentence uses space proportional to its length. The recursion can reach O(n) frames.
 
 ## Walkthrough
 
