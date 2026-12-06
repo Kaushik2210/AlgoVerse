@@ -36,11 +36,11 @@ The brute-force instinct is to try every way of cutting the string into pieces a
 
 The key insight: whether the string starting at some position can be fully broken up doesn't depend on how you got there, only on where you are. So define `dp[i]` as "can the prefix `s[0:i]` be fully broken into dictionary words?" `dp[0]` is `True` — the empty prefix needs no words at all. For every later position `i`, `dp[i]` is `True` if there's some earlier cut point `j` where `dp[j]` is already `True` *and* the chunk `s[j:i]` is a word in the dictionary. That means you found a valid word ending exactly at `i`, glued onto an already-valid prefix ending at `j`.
 
-Build this up left to right: for each `i` from 1 to `n`, scan every possible starting point `j` before it, and if `dp[j]` holds and `s[j:i]` is in the dictionary, mark `dp[i] = True`. The answer is `dp[n]` — can the entire string be broken up. Putting `wordDict` into a set first makes each membership check O(1) instead of O(k) per word.
+Build this up left to right. The Python version tries only lengths present in the dictionary. For each end index `i` and candidate length `L`, the only possible start is `i - L`. If that start is reachable and the slice belongs to the dictionary set, mark `dp[i]` and move on. Java and C++ check every earlier cut point. All three versions return `dp[n]`.
 
-**Time complexity:** O(n^2) for the double loop over cut points, times O(n) for slicing/hashing each substring, so O(n^3) worst case (n up to 300, so this is fine in practice).
+**Python time complexity:** O(W + n · ΣL) expected, where `W` is the total dictionary length and `ΣL` sums the distinct positive word lengths. Each attempted slice and its first hash can cost O(L). For example, a one-letter dictionary requires at most one slice per text character.
 
-**Space complexity:** O(n) for the dp array, plus O(sum of word lengths) for the word set.
+**Python auxiliary space:** O(n + d + u + M), where `d` is the number of distinct dictionary words, `u` is the number of distinct word lengths, and `M` is the maximum word length. The set references the input strings and each membership check can create a temporary slice of up to `M` characters.
 
 ## Walkthrough
 
@@ -60,5 +60,5 @@ length 13          + "apple" -> true
 
 ## Follow-ups
 
-- *Skip hopeless splits:* only try `j` within the longest word length of `i`.
+- *Avoid building slices:* use a trie to walk forward from each reachable cut and stop when a prefix has no matching edge.
 - *Return every sentence* (LeetCode 140): memoised backtracking, with possibly exponential output.
