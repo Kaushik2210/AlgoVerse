@@ -10,7 +10,8 @@ class Solution:
         sold = float("-inf")
         rest = 0
 
-        for price in prices[1:]:
+        for day in range(1, len(prices)):
+            price = prices[day]
             prev_hold, prev_sold, prev_rest = hold, sold, rest
             hold = max(prev_hold, prev_rest - price)
             sold = prev_hold + price

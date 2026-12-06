@@ -35,7 +35,7 @@ Initialize day 0 with `hold = -prices[0]` (bought immediately), `sold = -infinit
 
 **Time complexity:** O(n) — one pass over the prices array.
 
-**Space complexity:** O(1) — only the three running state values are kept.
+**Space complexity:** The Python scan advances by index so it retains only the three running states.
 
 ## Walkthrough
 
