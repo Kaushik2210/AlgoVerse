@@ -1,4 +1,4 @@
-# 432. All O`one Data Structure
+# 432. All Oone Data Structure
 
 **Commonly asked at:** Amazon, Google
 
@@ -38,38 +38,28 @@ obj.getMinKey();          // "leet" (count 1 is lower than hello's count 2)
 
 ## Approach
 
-The hard requirement is O(1) for *every* operation, including finding the max and min count keys. A plain hashmap of key -> count gives O(1) inc/dec, but `getMaxKey`/`getMinKey` would need a scan unless the counts are kept in some ordered structure that's still O(1) to update.
+Keep a doubly linked list of count buckets, ordered from lowest to highest. Incrementing or decrementing a key moves it by one count, so its destination is an adjacent bucket. Create that bucket if necessary and unlink the old bucket when it becomes empty.
 
-The structure that makes this work is a **doubly linked list of "bucket" nodes**, where each bucket holds a single count value and the *set* of all keys currently sitting at that count. The list is kept sorted by count from lowest (right after the head sentinel) to highest (right before the tail sentinel). Because buckets are linked, moving a key from count `c` to count `c+1` or `c-1` only ever touches its immediate neighboring bucket — no scanning.
+The Python implementation stores each bucket's keys in a dense list and maps every key to its bucket and list index. To remove a key, pop the list's last key. If the removed position was earlier, move the popped key there and update its index. Adding a key appends it to the destination list. This lets either getter read the last key directly without scanning deleted entries.
 
-Two hashmaps ride alongside the list:
-- `key_count`: key -> its current count (just for bookkeeping).
-- `key_node`: key -> the bucket node it currently lives in.
+The minimum bucket is immediately after the head sentinel. The maximum bucket is immediately before the tail sentinel. When there are no buckets between the sentinels, both getters return an empty string.
 
-**`inc(key)`:** If the key is new, it belongs in a bucket with count 1. Check whether `head.next` already is that bucket (reuse it), otherwise create a fresh count-1 bucket right after `head`. If the key already exists, look at its current bucket, remove the key from it, and check whether the *next* bucket in the list already has count+1 — if so, drop the key into that existing bucket; if not, splice a brand new bucket in between with the right count. If removing the key emptied its old bucket, unlink that bucket from the list.
+**Time complexity:** O(1) average amortized time per update and O(1) time per getter in Python.
 
-**`dec(key)`** is the mirror image: move the key one bucket to the left (toward lower counts) instead of right, creating a new bucket before the current one if none already has count-1. If the count would hit 0, just delete the key from both maps entirely instead of parking it in a count-0 bucket.
-
-**`getMaxKey`/`getMinKey`:** Since the list is sorted by count, the maximum-count bucket is always `tail.prev` and the minimum-count bucket is always `head.next`. Grab any key out of that bucket's key set — O(1). If the list is empty (only sentinels), return `""`.
-
-Every step here — moving a key to an adjacent bucket, creating/deleting a bucket, and reading the head/tail bucket — is O(1), because linked list splicing needs no traversal once you're holding the right node reference, and the hashmaps give that reference immediately.
-
-**Time complexity:** O(1) average for `inc`, `dec`, `getMaxKey`, and `getMinKey`.
-
-**Space complexity:** O(n) where n is the number of distinct keys stored, across the hashmaps and the bucket list.
+**Space complexity:** O(n), where n is the number of keys.
 
 ## Walkthrough
 
 Start with an empty `AllOne` and call `inc("oak")`, `inc("elm")`, `inc("oak")`, `dec("elm")`, and `dec("oak")` in order.
 
 1. The first two calls put both keys in the count-1 bucket. The third moves `oak` into a new count-2 bucket, so `getMinKey()` returns `"elm"` and `getMaxKey()` returns `"oak"`.
-2. Decrementing `elm` removes it from both lookup maps and unlinks its empty bucket.
+2. Decrementing `elm` removes it from the position map and unlinks its empty bucket.
 3. Decrementing `oak` then creates a count-1 bucket immediately before its old bucket, moves `oak`, and unlinks the empty count-2 bucket.
 
 Both getters now return `"oak"`.
 
 ## Common mistakes
 
-- Update the key-to-bucket map whenever a key moves to a different count.
+- Update the position map when a key changes buckets and when a swap moves another key into its slot.
 - Unlink a bucket as soon as its last key leaves. Each getter expects the bucket next to its sentinel to contain a key.
 - When several keys share an extreme count, accept any key in that bucket in tests.

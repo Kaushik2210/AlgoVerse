@@ -1,102 +1,78 @@
-class _Node:
+class _Bucket:
     __slots__ = ("count", "keys", "prev", "next")
 
     def __init__(self, count=0):
         self.count = count
-        self.keys = set()
+        self.keys = []
         self.prev = None
         self.next = None
 
 
 class AllOne:
     def __init__(self):
-        # sentinels: head.next is the lowest-count bucket, tail.prev is the highest-count bucket
-        self.head = _Node()
-        self.tail = _Node()
+        self.head = _Bucket()
+        self.tail = _Bucket()
         self.head.next = self.tail
         self.tail.prev = self.head
-        self.key_count = {}  # key -> current count
-        self.key_node = {}   # key -> bucket node currently holding it
+        self.positions = {}  # key -> (bucket, index in bucket)
 
-    def _insert_after(self, node, count):
-        new_node = _Node(count)
-        new_node.prev = node
-        new_node.next = node.next
-        node.next.prev = new_node
-        node.next = new_node
-        return new_node
+    def _insert_after(self, bucket, count):
+        new_bucket = _Bucket(count)
+        new_bucket.prev = bucket
+        new_bucket.next = bucket.next
+        bucket.next.prev = new_bucket
+        bucket.next = new_bucket
+        return new_bucket
 
-    def _insert_before(self, node, count):
-        new_node = _Node(count)
-        new_node.next = node
-        new_node.prev = node.prev
-        node.prev.next = new_node
-        node.prev = new_node
-        return new_node
+    def _add_key(self, key, bucket):
+        self.positions[key] = (bucket, len(bucket.keys))
+        bucket.keys.append(key)
 
-    def _remove(self, node):
-        node.prev.next = node.next
-        node.next.prev = node.prev
+    def _remove_key(self, key, bucket, index):
+        last_key = bucket.keys.pop()
+        if index < len(bucket.keys):
+            bucket.keys[index] = last_key
+            self.positions[last_key] = (bucket, index)
+        del self.positions[key]
+        if not bucket.keys:
+            bucket.prev.next = bucket.next
+            bucket.next.prev = bucket.prev
 
     def inc(self, key: str) -> None:
-        if key not in self.key_count:
-            self.key_count[key] = 1
-            if self.head.next is self.tail or self.head.next.count != 1:
-                node = self._insert_after(self.head, 1)
-            else:
-                node = self.head.next
-            node.keys.add(key)
-            self.key_node[key] = node
-            return
+        position = self.positions.get(key)
+        bucket = self.head if position is None else position[0]
+        count = bucket.count + 1
+        target = bucket.next
+        if target is self.tail or target.count != count:
+            target = self._insert_after(bucket, count)
 
-        cur_node = self.key_node[key]
-        new_count = self.key_count[key] + 1
-        self.key_count[key] = new_count
-        cur_node.keys.remove(key)
-
-        if cur_node.next is self.tail or cur_node.next.count != new_count:
-            new_node = self._insert_after(cur_node, new_count)
-        else:
-            new_node = cur_node.next
-        new_node.keys.add(key)
-        self.key_node[key] = new_node
-
-        if not cur_node.keys:
-            self._remove(cur_node)
+        if position is not None:
+            self._remove_key(key, bucket, position[1])
+        self._add_key(key, target)
 
     def dec(self, key: str) -> None:
-        if key not in self.key_count:
+        position = self.positions.get(key)
+        if position is None:
             return
 
-        cur_node = self.key_node[key]
-        cur_count = self.key_count[key]
-        cur_node.keys.remove(key)
+        bucket, index = position
+        if bucket.count == 1:
+            self._remove_key(key, bucket, index)
+            return
 
-        if cur_count == 1:
-            del self.key_count[key]
-            del self.key_node[key]
-        else:
-            new_count = cur_count - 1
-            self.key_count[key] = new_count
-            if cur_node.prev is self.head or cur_node.prev.count != new_count:
-                new_node = self._insert_before(cur_node, new_count)
-            else:
-                new_node = cur_node.prev
-            new_node.keys.add(key)
-            self.key_node[key] = new_node
-
-        if not cur_node.keys:
-            self._remove(cur_node)
+        target = bucket.prev
+        if target is self.head or target.count != bucket.count - 1:
+            target = self._insert_after(target, bucket.count - 1)
+        self._remove_key(key, bucket, index)
+        self._add_key(key, target)
 
     def getMaxKey(self) -> str:
-        if self.tail.prev is self.head:
-            return ""
-        return next(iter(self.tail.prev.keys))
+        bucket = self.tail.prev
+        return bucket.keys[-1] if bucket is not self.head else ""
 
     def getMinKey(self) -> str:
-        if self.head.next is self.tail:
-            return ""
-        return next(iter(self.head.next.keys))
+        bucket = self.head.next
+        return bucket.keys[-1] if bucket is not self.tail else ""
 
 
 # Your AllOne object will be instantiated and called as such:
