@@ -31,7 +31,7 @@ Initialize `hold = -prices[0]` (bought on day 0) and `cash = 0` (no transactions
 
 **Time complexity:** O(n) — one pass over the prices array.
 
-**Space complexity:** O(1) — only the two running state values are kept.
+**Space complexity:** The Python scan advances by index so it retains only the two running states.
 
 ## Walkthrough
 
