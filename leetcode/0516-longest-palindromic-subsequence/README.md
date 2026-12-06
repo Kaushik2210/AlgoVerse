@@ -30,9 +30,11 @@ The clean way to think about it: the longest palindromic subsequence of `s` is e
 
 Base case: a single character is a palindrome of length 1, so `dp[i][i] = 1`. Fill the table by increasing substring length (or equivalently iterate `i` from the end of the string backward and `j` from `i` forward), since `dp[i][j]` depends on strictly smaller subproblems. The final answer is `dp[0][n-1]`.
 
-**Time complexity:** O(n^2) — the dp table has O(n^2) cells, each filled in O(1).
+Python keeps one row of the interval table. As `right` moves forward, `dp[right]` still holds the previous row's value, `dp[right - 1]` already holds the current row's value, and `inner` holds the previous row's diagonal entry. Save the old `dp[right]` before writing to it so it can become `inner` at the next column. Java and C++ keep the full table.
 
-**Space complexity:** O(n^2) for the dp table (reducible to O(n) with careful diagonal-by-diagonal rolling, but the 2D table is clearer).
+**Time complexity:** O(n²) because all implementations evaluate O(n²) intervals in constant time each.
+
+**Space complexity:** O(n) for the Python row and O(n²) for the Java and C++ tables.
 
 ## Walkthrough
 
@@ -48,7 +50,10 @@ agba        match outer a's around the inner  3
 
 The two outer `a` characters add 2 to the inner optimum. Both `"aga"` and `"aba"` attain length 3 as subsequences.
 
+In Python, the row changes from `[0, 1, 1, 1]` for intervals starting at `g` to `[1, 1, 1, 3]` for intervals starting at the first `a`. Just before writing the final 3, `inner` is the saved length for `"gb"`.
+
 ## Common mistakes
 
 - Skip either endpoint when they differ. The best palindrome may keep the characters between them.
 - Treat an empty inner interval as length zero. Adjacent equal characters can therefore contribute a palindrome of length two.
+- Save the old value at the current column before overwriting it. Otherwise the next matching pair can use the wrong inner interval.

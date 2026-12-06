@@ -1,16 +1,20 @@
 class Solution:
     def longestPalindromeSubseq(self, s: str) -> int:
         n = len(s)
-        dp = [[0] * n for _ in range(n)]
+        if n == 0:
+            return 0
 
-        for i in range(n):
-            dp[i][i] = 1
-
-        for i in range(n - 2, -1, -1):
-            for j in range(i + 1, n):
-                if s[i] == s[j]:
-                    dp[i][j] = dp[i + 1][j - 1] + 2
+        dp = [0] * n
+        for left in range(n - 1, -1, -1):
+            dp[left] = 1
+            inner = 0
+            for right in range(left + 1, n):
+                below = dp[right]
+                if s[left] == s[right]:
+                    dp[right] = inner + 2
                 else:
-                    dp[i][j] = max(dp[i + 1][j], dp[i][j - 1])
+                    dp[right] = max(below, dp[right - 1])
+                # This value becomes the inner interval at the next column.
+                inner = below
 
-        return dp[0][n - 1]
+        return dp[-1]
