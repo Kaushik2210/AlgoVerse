@@ -30,11 +30,11 @@ A tree with n nodes has exactly n-1 edges and no cycles; adding any one more edg
 
 Union-find is the natural tool: start with every node as its own component. Process edges in given order — for each `[u, v]`, check whether `u` and `v` are already in the same component (find(u) == find(v)). If they are, this edge connects two already-connected nodes, so it's the one closing the cycle — return it immediately. Otherwise, union their components and move to the next edge.
 
-Path compression and union by rank/size keep this close to O(1) amortized per edge.
+The Python solution uses path halving during each find and attaches the smaller component to the larger one during each union. The Java and C++ versions use path halving with arbitrary attachment.
 
-**Time complexity:** O(n * alpha(n)) — n union-find operations, each near-constant time with path compression.
+**Python time complexity:** O(n * alpha(n)) for n edges, using both path halving and union by size.
 
-**Space complexity:** O(n) for the union-find parent array.
+**Space complexity:** O(n) for the union-find arrays.
 
 ## Walkthrough
 
@@ -52,4 +52,5 @@ Edge `[1,3]` closes the cycle because the path `1 -> 2 -> 3` already exists. Edg
 ## Common mistakes
 
 - Compare the endpoints' representatives. Immediate parent pointers can differ for nodes in the same component.
+- Update the size of the surviving root after each union. Later unions rely on that size to choose which component to attach.
 - Keep the input edge order. The task chooses the last edge on the cycle in that order, which is the one that first closes the cycle during the scan.
