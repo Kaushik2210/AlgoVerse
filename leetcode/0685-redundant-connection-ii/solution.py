@@ -18,6 +18,7 @@ class Solution:
                 node_parent[v] = u
 
         uf_parent = list(range(n + 1))
+        size = [1] * (n + 1)
 
         def find(x: int) -> int:
             while uf_parent[x] != x:
@@ -31,6 +32,10 @@ class Solution:
             ru, rv = find(u), find(v)
             if ru == rv:
                 return candidate1 if candidate1 else [u, v]
-            uf_parent[ru] = rv
+            # Attach the smaller component to keep parent paths short.
+            if size[ru] < size[rv]:
+                ru, rv = rv, ru
+            uf_parent[rv] = ru
+            size[ru] += size[rv]
 
         return candidate2

@@ -40,7 +40,9 @@ The algorithm handles all three together:
   - If a two-parent conflict *was* found, this means removing `candidate2` wasn't enough — a cycle still exists elsewhere, so the answer must be `candidate1` instead (removing the first conflicting edge breaks both problems at once).
 - If the union-find pass completes with no cycle, and a two-parent conflict was found, then removing `candidate2` alone was sufficient — return `candidate2`.
 
-**Time complexity:** O(n * alpha(n)) — two passes over the edges, with near-constant union-find operations.
+The Python cycle check uses path halving and attaches the smaller component to the larger one. This changes the choice of union-find representative only. The two candidate incoming edges still come from the original directed graph. The Java and C++ versions use path halving with arbitrary attachment.
+
+**Python time complexity:** O(n * alpha(n)) for the two passes, using both path halving and union by size.
 
 **Space complexity:** O(n) for the parent-tracking array and the union-find structure.
 
@@ -59,4 +61,5 @@ The cycle `1 -> 4 -> 2 -> 1` survives without `3 -> 1`, so remove the earlier in
 ## Common mistakes
 
 - Check for a cycle after setting aside the later incoming edge. Removing the later edge unconditionally fails on this example.
+- Keep the input graph's parent records separate from union-find representatives. Choosing a representative during a union has no effect on which directed edge enters a node.
 - Track incoming edges before using union-find. Union-find detects a cycle without telling you which node has two directed parents.
