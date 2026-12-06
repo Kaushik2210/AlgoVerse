@@ -11,7 +11,8 @@ class Solution:
         arrows = 1
         arrow_pos = points[0][1]
 
-        for start, end in points[1:]:
+        for i in range(1, len(points)):
+            start, end = points[i]
             if start > arrow_pos:
                 arrows += 1
                 arrow_pos = end

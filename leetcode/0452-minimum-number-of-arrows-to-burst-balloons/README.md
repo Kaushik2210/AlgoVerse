@@ -32,7 +32,7 @@ Walk through the sorted balloons keeping track of the current arrow's position, 
 
 **Time complexity:** O(n log n) for the sort; the single pass afterward is O(n).
 
-**Space complexity:** O(1) extra (ignoring the space used by the sort itself, or O(log n) to O(n) depending on the sort implementation).
+**Space complexity:** The Python scan advances by index and uses constant space after sorting. Sorting can use O(n) auxiliary space.
 
 ## Walkthrough
 
