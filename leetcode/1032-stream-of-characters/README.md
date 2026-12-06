@@ -28,11 +28,11 @@ Explanation: after 'd', the stream ends "...cd" -> true. After 'f', it ends "...
 
 The natural question — "does the stream so far end with one of these words?" — is really "does the *reverse* of the recent stream start with one of these *reversed* words?" That reframing is what makes a trie useful here: insert every word into the trie **reversed**, so each trie path spells a word backward from its last letter to its first.
 
-Then keep a running buffer of the most recently seen stream characters (newest at the end), capped at the length of the longest word — nothing older than that could ever complete a match. On each `query`, append the new letter to the buffer, trim it if it's grown past the max word length, then walk the trie starting from the root, consuming buffer characters from the newest backward. If at any point the current trie node is marked as the end of a word, some suffix of the stream matches — return true immediately. If a character isn't found among the current node's children, no word matches — return false.
+Then keep a running buffer of the most recently seen stream characters (newest at the end), capped at the length of the longest word — nothing older than that could ever complete a match. On each `query`, append the new letter to the bounded buffer, then walk the trie starting from the root, consuming buffer characters from the newest backward. If at any point the current trie node is marked as the end of a word, some suffix of the stream matches — return true immediately. If a character isn't found among the current node's children, no word matches — return false.
 
-Capping the buffer at `max_len` (the longest word length) keeps each query's walk bounded regardless of how long the stream has run so far.
+Python uses a bounded deque so appending a letter discards the oldest letter in O(1) time when the buffer is full. Capping the buffer at `max_len` (the longest word length) keeps each query's walk bounded regardless of how long the stream has run so far.
 
-**Time complexity:** Building the trie is O(sum of word lengths). Each `query` call is O(max_len) — walking back through at most the longest word's length of trie nodes.
+**Time complexity:** Building the trie is O(sum of word lengths). Python updates the buffer in O(1) and visits at most max_len trie nodes per query.
 
 **Space complexity:** O(sum of word lengths) for the trie, plus O(max_len) for the stream buffer.
 

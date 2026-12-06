@@ -1,3 +1,4 @@
+from collections import deque
 from typing import List
 
 
@@ -22,13 +23,10 @@ class StreamChecker:
                     node.children[ch] = TrieNode()
                 node = node.children[ch]
             node.is_word = True
-        self.max_len = max_len
-        self.stream = []  # recent characters, newest last
+        self.stream = deque(maxlen=max_len)  # newest character at the right
 
     def query(self, letter: str) -> bool:
         self.stream.append(letter)
-        if len(self.stream) > self.max_len:
-            self.stream.pop(0)
 
         node = self.root
         for ch in reversed(self.stream):
