@@ -11,9 +11,15 @@ class SnapshotArray:
 
     def set(self, index: int, val: int) -> None:
         hist = self.history[index]
+        if hist[-1][1] == val:
+            return
+
         if hist[-1][0] == self.snap_id:
-            # already have an entry for the current (not-yet-taken) snapshot, overwrite it
-            hist[-1][1] = val
+            if len(hist) > 1 and hist[-2][1] == val:
+                # This pending change was undone before the snapshot was taken.
+                hist.pop()
+            else:
+                hist[-1][1] = val
         else:
             hist.append([self.snap_id, val])
 

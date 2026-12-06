@@ -37,19 +37,21 @@ snapshotArr.get(0, 0);   // returns 5, the value at index 0 when snapshot 0 was 
 
 The naive way to support this is to physically copy the whole array on every `snap()` call — but with up to 5*10^4 snapshots on a 5*10^4-length array, that's O(n) per snapshot and blows up to O(n^2) total, way too slow, and also wasteful since in practice most indices barely ever change between snapshots.
 
-The key realization: instead of storing every index's value at every snapshot, only record a change **when a `set` actually happens**, tagged with the snapshot ID that's currently pending. Each index gets its own small sorted list of `(snap_id, value)` pairs — effectively "index i changed to value v as of snapshot s." If an index is never touched between two snapshots, no new entry is added at all, so the cost is proportional to the number of actual writes, not the number of snapshots times the array length.
+Keep a sorted history of `(snap_id, value)` pairs for each index. A write can add an entry tagged with the currently pending snapshot ID. Later snapshots inherit that value until another entry supersedes it. Taking a snapshot without any intervening writes adds no history entries.
 
-- **`set(index, val)`**: append `(current_snap_id, val)` to that index's history — unless the last entry already has the current (not-yet-taken) snapshot ID, in which case just overwrite its value in place, since only the last write before a snapshot matters.
+- **`set(index, val)`**: append `(current_snap_id, val)` or update an entry already tagged with the pending snapshot ID. Python skips a write if the value is already current. If several pending writes restore the last saved value, Python drops the pending entry because the earlier entry already covers the snapshot.
 - **`snap()`**: just increment and return a counter. No data is copied at all — O(1).
 - **`get(index, snap_id)`**: binary search that index's history for the last entry whose `snap_id` is `<=` the requested one (every history list is naturally sorted by snap_id since writes only append with an increasing counter). That's the value that was "current" at the time of that snapshot. If nothing was ever set before that snapshot, the initial `(0, 0)` entry covers it.
 
-**Time complexity:** O(1) for `set` and `snap`; O(log k) for `get`, where k is the number of times that specific index was set — bounded by the total number of `set` calls.
+**Time complexity:** O(1) amortized for `set` and O(1) for `snap`. A `get` costs O(log(h + 1)) for an index with `h` stored entries.
 
-**Space complexity:** O(n + m) where n is the array length (one initial entry per index) and m is the total number of `set` calls across all indices.
+**Space complexity:** O(n + m) in the worst case, where `n` is the array length and `m` is the total number of `set` calls. Python keeps one initial entry per index plus one entry for every later snapshot that changes that index, with at most one pending entry per index.
 
 ## Walkthrough
 
 Create `SnapshotArray(2)`. Set index `0` to `4`, then to `7` before calling `snap()`. The history for that index contains just `[0, 7]`, and the call returns snapshot ID `0`. Take another snapshot without changing index `0`, receiving ID `1`. Set index `0` to `9` and take snapshot `2`. Its history is now `[[0, 7], [2, 9]]`. Reading index `0` at snapshots `0`, `1`, and `2` gives `7`, `7`, and `9`. Reading untouched index `1` at snapshot `2` gives `0`.
+
+Before taking snapshot `3`, write `4` and then `9` to index `0`. Python drops the pending change and keeps the history at `[[0, 7], [2, 9]]`. After taking snapshot `3`, `get(0, 3)` still returns `9`.
 
 ## Common mistakes
 
