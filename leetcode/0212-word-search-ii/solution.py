@@ -15,7 +15,9 @@ class Solution:
         for word in words:
             node = root
             for ch in word:
-                node = node.children.setdefault(ch, TrieNode())
+                if ch not in node.children:
+                    node.children[ch] = TrieNode()
+                node = node.children[ch]
             node.word = word
 
         rows, cols = len(board), len(board[0])
@@ -31,11 +33,12 @@ class Solution:
                 result.append(child.word)
                 child.word = None  # avoid duplicate matches
 
-            board[r][c] = '#'
-            for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
-                if 0 <= nr < rows and 0 <= nc < cols and board[nr][nc] != '#':
-                    dfs(nr, nc, child)
-            board[r][c] = ch
+            if child.children:
+                board[r][c] = '#'
+                for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+                    if 0 <= nr < rows and 0 <= nc < cols and board[nr][nc] != '#':
+                        dfs(nr, nc, child)
+                board[r][c] = ch
 
             if not child.children:
                 del node.children[ch]

@@ -21,7 +21,7 @@ Input:
 board = [["a","b"],["c","d"]]
 words = ["abcb"]
 Output: []
-Explanation: "abcb" would need to reuse the cell containing 'b'
+Explanation: The only 'b' is diagonal from 'c', so the second and third letters cannot be consecutive.
 ```
 
 **Constraints:**
@@ -39,7 +39,7 @@ The fix is to flip the loop nesting inside out: instead of "for each word, searc
 
 Build the trie with each node carrying an optional `word` field, set at the node where a complete word ends (this lets a single DFS pass discover a complete word without needing a separate hash lookup on every step). DFS from every board cell: at each step, check whether the current trie node has a child for the current cell's letter. If not, backtrack. If yes, descend into that trie child, and if that child node's `word` field is set, add it to the result (then clear the field, so the same word can't be added twice if the board offers a second path to it). Mark the current cell visited (e.g. temporarily overwrite it) before recursing into all 4 neighbors, then restore it on backtrack — same in-place marking trick as the original word search.
 
-A small but real efficiency bonus: once a trie leaf's word has been found and its subtree has no other words below it, that leaf can be pruned from the trie (remove it from its parent) so future DFS calls don't bother descending into a dead end. This is optional but keeps things fast when words share long prefixes.
+In Python, create a trie node only when its edge is missing, so each shared prefix is allocated once. After recording a word at a leaf, skip the neighbor search and remove the exhausted edge. Keep searching from a terminal node that still has children because longer words may share the same prefix.
 
 **Time complexity:** O(m*n*4*3^(L-1)) worst case for the DFS itself (an outer loop over all m*n starting cells, each exploring up to 4 directions initially, then 3 directions thereafter since one direction is where it came from, to depth L = max word length), plus O(sum of word lengths) to build the trie up front — but the trie pruning in practice cuts the search space far below the naive per-word bound.
 
@@ -47,11 +47,12 @@ A small but real efficiency bonus: once a trie leaf's word has been found and it
 
 ## Walkthrough
 
-For `words = ["oath", "oat"]`, one path `o -> a -> t -> h` finds both: `oat` is recorded at the third letter and the search simply continues to `h`.
+Use the single-row board `[["o","a","t","h"]]` with `words = ["oath", "oat"]`. Both words share the trie path `o -> a -> t`. At `t`, record `oat` and follow the remaining child `h`. Record `oath` at that leaf, remove the exhausted edge, and restore the board as the search backtracks.
 
 ## Common mistakes
 
 - Clear `child.word` after recording it, or the same word is reported once per path.
+- Keep the children of an internal terminal node. Pruning the whole branch at `oat` would lose `oath`.
 - Restore the board cell on the way out.
 
 ## Follow-ups
