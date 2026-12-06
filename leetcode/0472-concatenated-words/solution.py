@@ -1,37 +1,47 @@
 from typing import List
 
 
+class TrieNode:
+    __slots__ = ("children", "is_word")
+
+    def __init__(self):
+        self.children: dict[str, TrieNode] = {}
+        self.is_word = False
+
+
 class Solution:
     def findAllConcatenatedWordsInADict(self, words: List[str]) -> List[str]:
-        word_set = set(words)
-        memo = {}
+        root = TrieNode()
+        for word in words:
+            node = root
+            for char in word:
+                child = node.children.get(char)
+                if child is None:
+                    child = TrieNode()
+                    node.children[char] = child
+                node = child
+            node.is_word = True
 
-        def canBuild(word: str) -> bool:
-            # can `word` be fully assembled from >= 2 other words in word_set?
-            if word in memo:
-                return memo[word]
-            memo[word] = False  # guard against reuse while computing (no cycles expected, but safe)
-            n = len(word)
-            dp = [False] * (n + 1)
-            dp[0] = True
-            for i in range(1, n + 1):
-                for j in range(0, i):
-                    if not dp[j]:
-                        continue
-                    piece = word[j:i]
-                    # piece must be a real word other than `word` itself when it spans the whole thing
-                    if piece == word:
-                        continue
-                    if piece in word_set:
-                        dp[i] = True
+        def can_build(word: str) -> bool:
+            length = len(word)
+            reachable = [False] * (length + 1)
+            reachable[0] = True
+
+            for start in range(length):
+                if not reachable[start]:
+                    continue
+                node = root
+                for end in range(start, length):
+                    child = node.children.get(word[end])
+                    if child is None:
                         break
-            memo[word] = dp[n]
-            return dp[n]
+                    node = child
+                    if node.is_word:
+                        next_start = end + 1
+                        if next_start == length and start != 0:
+                            return True
+                        reachable[next_start] = True
 
-        result = []
-        for w in words:
-            if len(w) == 0:
-                continue
-            if canBuild(w):
-                result.append(w)
-        return result
+            return False
+
+        return [word for word in words if can_build(word)]

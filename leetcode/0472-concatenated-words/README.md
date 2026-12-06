@@ -19,21 +19,24 @@ Output: ["catdog"]
 
 **Constraints:**
 - 1 <= words.length <= 10^4
-- 0 <= words[i].length <= 1000
+- Each word has 1 to 30 characters.
 - words[i] consists of only lowercase English letters
-- All words are unique
+- All words are unique.
+- The combined length of all words is at most 100,000.
+
+[LeetCode problem and constraints](https://leetcode.com/problems/concatenated-words/description/)
 
 ## Approach
 
-This is word-break, run once per word, against the dictionary of *all other* words. Put every word into a hash set for O(1) lookups, then for each candidate word run the standard word-break DP: `dp[i]` is true if the prefix `word[0:i]` can be split into pieces that are all present in the set. `dp[0] = True` (empty prefix), and `dp[i]` becomes true if there's some split point `j` where `dp[j]` is true and `word[j:i]` is a word in the set.
+Build a trie containing the dictionary. For each candidate word, mark position 0 reachable. A position is reachable when the prefix before it can be made from dictionary words. From each reachable position, follow trie edges one character at a time. Stop that scan when an edge is missing. Each terminal node marks another reachable position.
 
-The one twist versus plain word-break is the "at least two other words" requirement — a word can't just match itself whole. That's handled by explicitly rejecting the piece `word[0:n]` (the entire word) as a valid single piece when checking `dp[n]`; every other piece is strictly shorter than the full word, so if `dp[n]` becomes true through them it necessarily took two or more pieces to get there.
+Accept when a piece reaches the end from a start greater than 0. The prefix before that piece already consists of at least one dictionary word, so the candidate uses at least two pieces. A trie match from position 0 through the whole word is insufficient on its own.
 
-Memoizing results per word avoids redoing the DP if the same word gets used as a candidate more than once (not strictly needed since each word is only checked once as the "target", but it's cheap insurance and keeps the function reusable).
+**Python time complexity:** O(sum of L²) across the dictionary. For a word of length `L`, there are at most `L` starts and `L` trie lookups per start. This includes the linear cost of building the trie and assumes constant-time child lookups.
 
-**Time complexity:** O(sum of L^2) — for each word of length L, the DP is O(L^2) (an outer loop over end positions, an inner loop over split points, plus O(L) for the substring/hash lookup), summed across all words.
+**Python space complexity:** O(T + M), where `T` is the combined word length and `M` is the longest word length. The trie holds at most `T` character nodes and the reachability array holds at most `M + 1` entries.
 
-**Space complexity:** O(sum of L) for the hash set of words, plus O(L) for the DP array per word being checked.
+Java and C++ use the same reachability idea with a hash set and check candidate substrings directly. Copying and hashing the substrings can take O(L³) time per word.
 
 ## Walkthrough
 
