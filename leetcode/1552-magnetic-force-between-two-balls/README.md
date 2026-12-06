@@ -35,7 +35,7 @@ Feasibility here is monotonic in the opposite direction from before: a *smaller*
 
 **Time complexity:** O(n log n) to sort, plus O(n log(max - min)) for the binary search, each step an O(n) greedy scan.
 
-**Space complexity:** O(n) auxiliary space in the Python solution because `position[1:]` creates a slice during each feasibility check.
+**Space complexity:** The feasibility test uses O(1) auxiliary space and stops when it has placed m balls. Python's initial sort can use O(n) auxiliary space.
 
 ## Walkthrough
 

@@ -8,11 +8,14 @@ class Solution:
         def feasible(d: int) -> bool:
             count = 1
             last = position[0]
-            for p in position[1:]:
+            for i in range(1, len(position)):
+                p = position[i]
                 if p - last >= d:
                     count += 1
+                    if count == m:
+                        return True
                     last = p
-            return count >= m
+            return False
 
         lo, hi = 1, position[-1] - position[0]
         while lo < hi:
