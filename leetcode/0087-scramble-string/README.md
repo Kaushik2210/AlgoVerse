@@ -44,9 +44,9 @@ Try every split index `i` from 1 to `n-1`; if any split satisfies either the no-
 
 Memoize on the pair `(a, b)` since the same substring pair recurs constantly across different split points and recursion branches — without it this blows up exponentially, with it the state space collapses to substrings of `s1` paired with substrings of `s2` of the same length.
 
-**Time complexity:** Roughly O(n^4) — there are O(n^2) possible `(a, b)` substring pairs (bounded by their starting index and shared length), and each one does O(n) work trying every split point (plus the O(n log n) sort check, which is dominated by other factors here).
+**Time complexity:** O(n⁵) worst-case upper bound for this Python implementation. A state can be described by two starting indices and a shared length, so there are at most O(n³) states. Each state tries O(n) splits. Copying and hashing the substring arguments can take O(n) per split, and the initial sort check costs O(n log n) per state.
 
-**Space complexity:** O(n^4) in the worst case for the memoization cache (bounded in practice by the number of distinct substring pairs actually visited), plus O(n) recursion depth.
+**Space complexity:** O(n⁴) worst-case upper bound for the cache, because a key can hold two strings of length O(n). The recursion depth is O(n). Memoizing by the two starting indices and the shared length is a way to avoid storing string copies in the keys.
 
 ## Walkthrough
 
