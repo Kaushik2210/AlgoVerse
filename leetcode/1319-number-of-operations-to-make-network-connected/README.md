@@ -36,9 +36,11 @@ Two things determine the answer: whether there are even enough cables to do the 
 
 Return `k - 1`.
 
-**Time complexity:** O(n + e * alpha(n)) where e is the number of connections — near-linear thanks to union-find.
+Python starts a running component count at `n` and decrements it only when a cable joins two distinct roots. Attach the smaller component to the larger one and halve paths during lookups to keep the union-find trees shallow.
 
-**Space complexity:** O(n) for the union-find parent array.
+**Python time complexity:** O(n + e · α(n)), where `e` is the number of connections. The bound uses union by size and path halving together.
+
+**Space complexity:** O(n) for the union-find arrays.
 
 ## Walkthrough
 
@@ -56,4 +58,5 @@ There are five cables, enough for a spanning tree on six computers. Each move ca
 ## Common mistakes
 
 - Check that at least `n - 1` cables exist before using the component count. Rewiring cannot increase the number of cables.
+- Decrement the count only for a successful union. A cable within an existing component can be moved, but it changes no component count yet.
 - Compute moves as components minus one. The goal is to join the components, not to rewire every redundant edge.

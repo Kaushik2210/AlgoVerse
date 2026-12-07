@@ -7,6 +7,8 @@ class Solution:
             return -1
 
         parent = list(range(n))
+        size = [1] * n
+        components = n
 
         def find(x: int) -> int:
             while parent[x] != x:
@@ -14,13 +16,14 @@ class Solution:
                 x = parent[x]
             return x
 
-        def union(a: int, b: int) -> None:
-            ra, rb = find(a), find(b)
-            if ra != rb:
-                parent[ra] = rb
-
         for a, b in connections:
-            union(a, b)
+            ra, rb = find(a), find(b)
+            if ra == rb:
+                continue
+            if size[ra] < size[rb]:
+                ra, rb = rb, ra
+            parent[rb] = ra
+            size[ra] += size[rb]
+            components -= 1
 
-        components = sum(1 for i in range(n) if find(i) == i)
         return components - 1
