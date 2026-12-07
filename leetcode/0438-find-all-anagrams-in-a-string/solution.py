@@ -1,5 +1,6 @@
 from typing import List
 from collections import Counter
+from itertools import islice
 
 
 class Solution:
@@ -9,7 +10,7 @@ class Solution:
             return []
 
         need = Counter(p)
-        window = Counter(s[:n1])
+        window = Counter(islice(s, n1))
         result = []
 
         if window == need:

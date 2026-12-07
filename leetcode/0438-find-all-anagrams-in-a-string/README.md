@@ -31,7 +31,7 @@ Since anagram just means "same letter multiset," comparing frequency counters is
 
 **Time complexity:** O(n) where n = len(s) — each position enters and leaves the window once; counter comparisons are bounded by the 26-letter alphabet.
 
-**Space complexity:** O(1) for the counters (at most 26 entries each), plus O(k) for the output list of matched indices.
+**Python space complexity:** O(1) for the counters and prefix iterator, plus O(k) for the output indices. `islice` feeds the first window directly to the counter without copying a substring.
 
 ## Walkthrough
 
