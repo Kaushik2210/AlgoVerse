@@ -6,8 +6,11 @@ class NumArray:
         self.n = len(nums)
         self.nums = nums[:]
         self.tree = [0] * (self.n + 1)
-        for i, x in enumerate(nums):
-            self._add(i, x)
+        for i, value in enumerate(self.nums, start=1):
+            self.tree[i] += value
+            parent = i + (i & -i)
+            if parent <= self.n:
+                self.tree[parent] += self.tree[i]
 
     def _add(self, index: int, delta: int) -> None:
         i = index + 1
