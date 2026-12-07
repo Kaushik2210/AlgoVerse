@@ -42,6 +42,8 @@ The fix is to make the trie search itself recursive/backtracking instead of a si
 
 The base case: once every character of the search word has been consumed, the match succeeds only if the current trie node marks the end of a real added word (not just any node reachable along the path).
 
+Python creates a node only when a letter has no existing child. Adding another word with the same prefix reuses those nodes, and adding the same word again just keeps its terminal flag set.
+
 **Time complexity:** `addWord` is O(L) where L is the word length. `search` is O(L) in the best case (no dots), but can blow up to O(26^d * L) in the worst case where d is the number of dots, since each dot can branch into up to 26 children — bounded in practice here since the problem caps dots at 2 per search.
 
 **Space complexity:** O(total characters across all added words) for the trie.
@@ -56,6 +58,8 @@ b    follow a, d  -> word end, return true
 ```
 
 `any` stops at the first branch that succeeds.
+
+Adding `bad` again leaves the same three edges under the root. The wildcard query still returns true.
 
 ## Common mistakes
 

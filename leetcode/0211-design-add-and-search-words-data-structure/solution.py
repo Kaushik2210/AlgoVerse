@@ -13,7 +13,9 @@ class WordDictionary:
     def addWord(self, word: str) -> None:
         node = self.root
         for ch in word:
-            node = node.children.setdefault(ch, TrieNode())
+            if ch not in node.children:
+                node.children[ch] = TrieNode()
+            node = node.children[ch]
         node.is_end = True
 
     def search(self, word: str) -> bool:
