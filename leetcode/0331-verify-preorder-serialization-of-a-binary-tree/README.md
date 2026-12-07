@@ -30,13 +30,15 @@ Output: false
 
 Rather than building the tree, think in terms of open "slots": a binary tree, viewed as a sequence of node-placement decisions, always starts with exactly one available slot (the root's position). Every node consumed — real or `#` — fills one open slot. A `#` (null) opens no new slots, since it's a leaf placeholder. A real value node opens exactly two new slots, one for each of its children.
 
-Walk the tokens left to right, maintaining a running slot count starting at 1. For each token: if there are no slots left (`slots <= 0`) but there's still a token to place, the sequence is invalid — trying to place a node where none was expected (this catches cases like `"1,#"`, which finishes with an unfilled slot still needed, or `"9,#,#,1"`, where the extra `1` shows up after the tree already closed out). Consume one slot for the current node, then add 2 more if it's a real value.
+Walk the tokens left to right, starting with one slot. A value consumes one slot and opens two, while a null marker only consumes a slot. A token after the count reaches zero is an extra node, as in `"9,#,#,1"`. A positive count at the end means children are missing, as in `"1,#"`.
+
+Python reads the first character of each token to decide whether it represents a null marker or a value. It then skips the rest of that token up to the next comma. A negative sign or extra digit has no effect on the slot count.
 
 At the very end, a valid full binary tree must have used up every slot exactly — no dangling open slots and no negative overflow along the way. So the string is valid preorder serialization if and only if `slots == 0` after processing every token.
 
-**Time complexity:** O(n) — one pass over the comma-separated tokens.
+**Time complexity:** O(n) for a string of length `n`.
 
-**Space complexity:** O(n) for splitting the string into tokens (O(1) extra beyond that if streamed).
+**Python space complexity:** O(1) auxiliary space. Splitting the text into a list of tokens requires O(n) space.
 
 ## Walkthrough
 
@@ -57,3 +59,4 @@ Each real node uses one slot and opens two. Each null marker only uses a slot. T
 
 - Check that a slot exists before reading each token. Reaching zero in the middle means the tree is already complete.
 - Require zero remaining slots at the end. A positive count means one or more children are missing.
+- Count each token once. The string `"-23,#,#"` represents one value and two null children.
