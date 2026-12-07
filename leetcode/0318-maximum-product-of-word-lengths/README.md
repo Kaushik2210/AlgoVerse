@@ -36,11 +36,11 @@ The brute-force check for "do these two words share a letter" is comparing every
 
 Since the alphabet is fixed at 26 lowercase letters, each word's letter set fits in a single integer bitmask: bit `i` is set if the word contains the `i`-th letter. Building that mask for a word is O(L). Once every word has its mask precomputed, checking whether two words share any letter collapses to a single bitwise AND — `mask[i] & mask[j] == 0` means no shared letters, done in O(1) instead of O(L1*L2).
 
-With that, the algorithm is: compute all masks and lengths up front (O(total characters)), then check every pair of words (O(n^2) pairs), and for each pair whose masks AND to zero, track the best `len(words[i]) * len(words[j])`.
+Python keeps the longest word length for each mask, then checks pairs of distinct masks. Words sharing a mask are compatible with exactly the same partners, so a shorter word with that mask cannot improve the answer. For example, when comparing with `"bbbb"`, `"aaaa"` dominates `"a"`.
 
-**Time complexity:** O(n^2 + total characters) — building masks is linear in total input size, and the pairwise comparison is O(n^2) with O(1) work per pair thanks to the bitmask trick.
+**Python time complexity:** O(T + u²) expected, where `T` is the total number of characters and `u` is the number of distinct masks. Each pair needs one bitwise AND over the fixed alphabet.
 
-**Space complexity:** O(n) for the precomputed mask/length arrays.
+**Python space complexity:** O(u) for the mask-to-length map and the list of mask groups.
 
 ## Walkthrough
 
