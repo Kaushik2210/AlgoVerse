@@ -25,17 +25,17 @@ Output: ["the","is","sunny","day"]
 
 ## Approach
 
-The ordering rule is a direct tie-breaking sort key: primarily by frequency descending, and secondarily by the word itself ascending. Rather than reaching for a heap with a custom comparator, this maps cleanly onto Python's tuple sort — sort each unique word by `(-count, word)`, which naturally puts higher counts first and, among equal counts, alphabetically earlier words first.
+Count each word, then rank distinct words by `(-count, word)`. The smallest key has the highest count and, on a tie, the earliest alphabetical spelling.
 
-Count every word's frequency with a hash map, then sort the unique words by that key and take the first `k`.
+Python uses `heapq.nsmallest` to select the first `k` keys. When `k` is smaller than the number of distinct words, this keeps only the best candidates and returns them in order. Java and C++ sort all distinct words.
 
-**Time complexity:** O(u log u) where u is the number of unique words — dominated by the sort.
+**Python time complexity:** O(T + u · L · log(k + 1)) expected, where `T` is the total input length, `u` is the number of distinct words, and `L` is the maximum word length. Comparing two equally frequent words can take up to O(L).
 
-**Space complexity:** O(u) for the frequency map and the sorted list of unique words.
+**Python auxiliary space:** O(u + k) for the frequency map and the selection.
 
 ## Walkthrough
 
-Take `words = ["oak", "ash", "pine", "oak", "fir", "ash", "pine", "ash"]` with `k = 2`. The counts are `ash: 3`, `oak: 2`, `pine: 2`, and `fir: 1`. Sort the distinct words by decreasing count, using alphabetical order for ties. The resulting order is `ash, oak, pine, fir`, so return `["ash", "oak"]`.
+Take `words = ["oak", "ash", "pine", "oak", "fir", "ash", "pine", "ash"]` with `k = 2`. The first two candidates in Python are `oak` and `ash`. The key `(-2, "pine")` ranks after `(-2, "oak")`, and `fir` has only one occurrence. The two selected keys in order give `["ash", "oak"]`.
 
 ## Common mistakes
 
