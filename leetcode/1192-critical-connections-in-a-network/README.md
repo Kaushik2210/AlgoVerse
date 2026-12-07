@@ -32,11 +32,11 @@ Run a DFS from any node, assigning each node two numbers as it's discovered:
 - `disc[u]`: the order in which `u` was first visited (its discovery time).
 - `low[u]`: the smallest discovery time reachable from `u`'s DFS subtree, either through further tree edges or through a single "back edge" up to an ancestor.
 
-While exploring `u`'s neighbors, skip the specific edge back to `u`'s own parent (its tree edge), since that's not a genuine back edge — but still allow other edges that happen to point at the parent's *value* through a different edge if one existed (this problem's "no repeated connections" guarantee means that case doesn't arise here, so tracking the parent edge by index rather than by node value keeps this precise). For every other already-visited neighbor `v`, that's a genuine back edge, so pull `low[u]` down to `disc[v]`. For every unvisited neighbor, recurse into it as a new tree edge, then after it returns, fold its `low` value up: `low[u] = min(low[u], low[child])`.
+While exploring `u`'s neighbors, skip its parent. The problem rules out parallel edges, so the parent identifies the unique incoming tree edge. A previously discovered ancestor can lower `low[u]` to its discovery time. A discovered descendant has a later discovery time and cannot lower it. For an undiscovered neighbor, descend along the new tree edge, then fold its low value upward when it finishes.
 
 The key test: after fully exploring a child `v` of `u`, if `low[v] > disc[u]`, it means nothing in `v`'s subtree can reach back to `u` or anything earlier — there's no alternate path around the edge `u-v`, so it's a bridge.
 
-Because `n` can be up to 10^5, a plain recursive DFS risks overflowing the call stack on a long path, so the DFS here is done iteratively with an explicit stack, each frame tracking the current node, which of its edges leads back to its parent (so that one can be skipped), and how far through its adjacency list it's gotten so it can resume where it left off.
+Python uses an explicit DFS stack to handle paths with up to 100,000 nodes. Each frame stores the current node, its parent, and the index of the next neighbor. Skipping the parent takes a direct comparison during the adjacency scan.
 
 **Time complexity:** O(V + E), where V is the number of servers and E is the number of connections — standard DFS bound, each edge examined a constant number of times.
 

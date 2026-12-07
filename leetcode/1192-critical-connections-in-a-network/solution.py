@@ -15,10 +15,8 @@ class Solution:
 
         # Iterative DFS (Tarjan's bridge-finding) to avoid Python's recursion
         # limit on graphs with up to 10^5 nodes. Each stack frame tracks the
-        # node, the edge it arrived from (to skip the immediate parent edge,
-        # not just any edge to the parent value, since multi-edges could
-        # otherwise be mishandled), and an index into that node's adjacency
-        # list to resume iteration from.
+        # node, its parent, and the next neighbor to inspect. The graph has
+        # no parallel edges, so the parent identifies the incoming edge.
         for start in range(n):
             if disc[start] != -1:
                 continue
@@ -28,31 +26,26 @@ class Solution:
             timer += 1
 
             while stack:
-                u, parent_edge, idx = stack.pop()
+                u, parent, idx = stack.pop()
 
                 if idx < len(graph[u]):
-                    stack.append((u, parent_edge, idx + 1))
+                    stack.append((u, parent, idx + 1))
                     v = graph[u][idx]
 
-                    if idx == parent_edge:
-                        # this is the specific edge back to where we came from
+                    if v == parent:
                         continue
 
                     if disc[v] == -1:
                         disc[v] = low[v] = timer
                         timer += 1
-                        # find v's position of the edge back to u so it can
-                        # be skipped when v processes its own neighbors
-                        back_idx = graph[v].index(u)
-                        stack.append((v, back_idx, 0))
+                        stack.append((v, u, 0))
                     else:
                         low[u] = min(low[u], disc[v])
                 else:
                     # done with u's neighbors; propagate low[u] up to parent
-                    if stack:
-                        parent_u = stack[-1][0]
-                        low[parent_u] = min(low[parent_u], low[u])
-                        if low[u] > disc[parent_u]:
-                            bridges.append([parent_u, u])
+                    if parent != -1:
+                        low[parent] = min(low[parent], low[u])
+                        if low[u] > disc[parent]:
+                            bridges.append([parent, u])
 
         return bridges
