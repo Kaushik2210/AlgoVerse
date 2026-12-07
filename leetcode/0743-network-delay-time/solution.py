@@ -11,16 +11,19 @@ class Solution:
         dist = [float('inf')] * (n + 1)
         dist[k] = 0
         heap = [(0, k)]
+        remaining = n
 
         while heap:
             d, node = heapq.heappop(heap)
             if d > dist[node]:
                 continue
+            remaining -= 1
+            if remaining == 0:
+                return d
             for neighbor, weight in graph[node]:
                 new_dist = d + weight
                 if new_dist < dist[neighbor]:
                     dist[neighbor] = new_dist
                     heapq.heappush(heap, (new_dist, neighbor))
 
-        farthest = max(dist[1:])
-        return farthest if farthest != float('inf') else -1
+        return -1
