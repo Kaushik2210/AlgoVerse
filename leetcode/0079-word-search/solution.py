@@ -1,9 +1,15 @@
+from collections import Counter
 from typing import List
 
 
 class Solution:
     def exist(self, board: List[List[str]], word: str) -> bool:
         rows, cols = len(board), len(board[0])
+        if len(word) > rows * cols:
+            return False
+        available = Counter(char for row in board for char in row)
+        if any(count > available[char] for char, count in Counter(word).items()):
+            return False
 
         def dfs(r: int, c: int, i: int) -> bool:
             if i == len(word):
