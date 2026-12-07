@@ -36,7 +36,9 @@ Track the maximum `dp` value seen; the answer is that maximum squared (area of a
 
 **Time complexity:** O(m * n) — one pass filling in the dp table.
 
-**Space complexity:** O(m * n) for the dp table (reducible to O(n) with a rolling row, since each cell only needs the row above and the current row so far).
+Python keeps one DP row with a padded zero at the left. Before overwriting a column, save its previous-row value. That value becomes the upper-left neighbor for the next column. A zero in the input resets the current entry to zero.
+
+**Python space complexity:** O(n) for the rolling DP row, where `n` is the number of columns.
 
 ## Walkthrough
 
