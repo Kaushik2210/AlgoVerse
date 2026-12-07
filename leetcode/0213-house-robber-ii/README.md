@@ -35,9 +35,11 @@ The only new wrinkle over plain House Robber is the wraparound: house 0 and the 
 
 Any valid robbery plan either excludes house 0 or excludes the last house (it can't include both, since they're adjacent in the circle) — so the best circular answer is the better of "best linear robbery over houses 0 to n-2" (excluding the last house) and "best linear robbery over houses 1 to n-1" (excluding the first house). Run the standard House Robber DP on each of those two ranges and take the max. A single-house edge case needs its own check since slicing off "the rest" would leave an empty array in that case, and the answer is just that one house's value.
 
-**Time complexity:** O(n) — two linear passes over sub-arrays of size roughly n, each O(n).
+Python passes the bounds of each range and reads the original list by index.
 
-**Space complexity:** O(1) — the linear House Robber DP only needs two running variables, no arrays.
+**Time complexity:** O(n) for two passes over the houses.
+
+**Python auxiliary space:** O(1) for the range bounds and two rolling DP values.
 
 ## Walkthrough
 
@@ -51,9 +53,9 @@ answer 3 (not 4: the two 2s are neighbours)
 
 ## Common mistakes
 
-- Handle a single house first, since both slices would be empty.
+- Handle a single house first, since both ranges would be empty.
 - Solve two linear instances, excluding one endpoint each time. Including both endpoints violates the circular adjacency rule.
 
 ## Follow-ups
 
-- *Why two runs are enough:* no valid plan uses both the first and last house, so every plan fits inside one of the two slices.
+- *Why two runs are enough:* no valid plan uses both the first and last house, so every plan fits inside one of the two ranges.
