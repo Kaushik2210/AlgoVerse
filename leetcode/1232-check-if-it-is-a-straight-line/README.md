@@ -32,7 +32,7 @@ Verified against both example arrays, plus a vertical line `[[0,0],[0,1],[0,5]]`
 
 **Time complexity:** O(n) — one pass over the points after fixing the first two.
 
-**Space complexity:** O(n) in the checked-in Python solution because `coordinates[2:]` copies the remaining references. Iterating by index can use O(1) auxiliary space.
+**Python space complexity:** O(1) auxiliary space. The index loop reads the remaining points directly and can return on the first non-collinear point.
 
 ## Walkthrough
 

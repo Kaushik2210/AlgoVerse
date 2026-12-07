@@ -7,7 +7,8 @@ class Solution:
         x1, y1 = coordinates[1]
         dx, dy = x1 - x0, y1 - y0
 
-        for x, y in coordinates[2:]:
+        for i in range(2, len(coordinates)):
+            x, y = coordinates[i]
             if dx * (y - y0) - dy * (x - x0) != 0:
                 return False
 
