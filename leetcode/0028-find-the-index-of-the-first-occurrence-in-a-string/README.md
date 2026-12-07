@@ -29,7 +29,7 @@ KMP fixes that by never re-examining characters of `haystack` unnecessarily. The
 
 Building the LPS array is itself a two-pointer scan over `needle`: track the length of the current matching prefix/suffix as you extend a candidate pointer through `needle`, falling back within the LPS table itself on a mismatch. Then the main scan walks `haystack` once with a needle pointer that only ever moves forward or falls back via the table — the haystack pointer never moves backward, and a fallback can compare the current character again. The scan still takes O(n + m) including preprocessing.
 
-**Time complexity:** O(n + m) — building the LPS table is O(m), and the main scan is O(n), where n = len(haystack), m = len(needle).
+**Time complexity:** O(n + m), where `n = len(haystack)` and `m = len(needle)`. Python returns in O(1) if the needle is longer than the haystack, before building the LPS table.
 
 **Space complexity:** O(m) for the LPS table.
 

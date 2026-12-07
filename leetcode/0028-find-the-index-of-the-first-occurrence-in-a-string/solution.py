@@ -3,6 +3,8 @@ class Solution:
         n, m = len(haystack), len(needle)
         if m == 0:
             return 0
+        if m > n:
+            return -1
 
         # Build the LPS (longest proper prefix that is also a suffix) table.
         lps = [0] * m
