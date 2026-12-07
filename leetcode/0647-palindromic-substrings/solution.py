@@ -1,17 +1,26 @@
 class Solution:
     def countSubstrings(self, s: str) -> int:
-        n = len(s)
+        text = "#" + "#".join(s) + "#"
+        size = len(text)
+        radii = [0] * size
+        center = right = 0
         count = 0
 
-        def expand(left: int, right: int) -> None:
-            nonlocal count
-            while left >= 0 and right < n and s[left] == s[right]:
-                count += 1
-                left -= 1
-                right += 1
+        for i in range(size):
+            radius = 0
+            if i < right:
+                mirror = 2 * center - i
+                radius = min(radii[mirror], right - i)
 
-        for center in range(n):
-            expand(center, center)      # odd length, center is a character
-            expand(center, center + 1)  # even length, center is a gap
+            while i - radius > 0 and i + radius + 1 < size:
+                if text[i - radius - 1] != text[i + radius + 1]:
+                    break
+                radius += 1
+
+            radii[i] = radius
+            if i + radius > right:
+                center, right = i, i + radius
+
+            count += (radius + 1) // 2
 
         return count
