@@ -34,7 +34,7 @@ Walk both strings from the rightmost digit toward the front using two pointers, 
 
 **Time complexity:** O(max(n, m)) where n and m are the lengths of `num1` and `num2`.
 
-**Space complexity:** O(max(n, m)) for the result string.
+**Python space complexity:** O(max(n, m)) for the result and its byte buffer. Python stores one ASCII byte per digit while building the answer, reverses that buffer in place, then decodes it as text.
 
 ## Walkthrough
 
