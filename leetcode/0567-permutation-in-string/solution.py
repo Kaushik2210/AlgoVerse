@@ -1,4 +1,5 @@
 from collections import Counter
+from itertools import islice
 
 
 class Solution:
@@ -8,7 +9,7 @@ class Solution:
             return False
 
         need = Counter(s1)
-        window = Counter(s2[:n1])
+        window = Counter(islice(s2, n1))
 
         if window == need:
             return True

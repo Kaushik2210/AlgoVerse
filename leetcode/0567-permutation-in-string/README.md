@@ -31,7 +31,7 @@ Since the window size never changes, this is just "add one, remove one" at every
 
 **Time complexity:** O(n) where n = len(s2) — each position enters and leaves the window once, and counter comparisons are O(26).
 
-**Space complexity:** O(1) — the two frequency counters hold at most 26 entries each (lowercase letters).
+**Python space complexity:** O(1) for the two frequency counters, each holding at most 26 entries. The prefix iterator initializes the first window without copying it.
 
 ## Walkthrough
 
