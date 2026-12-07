@@ -42,7 +42,7 @@ The one subtlety that makes this efficient: without care, following every same-v
 Steps:
 1. Build `value_to_indices: {value: [indices]}`.
 2. Standard BFS from index 0, tracking `visited` indices and step count.
-3. At each index `i`, try the three moves: `i-1`, `i+1` (if in bounds and unvisited), and all indices in `value_to_indices[arr[i]]` (if that value group hasn't already been fully consumed). After processing a value group, delete it from the map so later BFS levels don't redundantly re-scan it.
+3. At each index `i`, try `i-1`, `i+1`, and the other indices with the same value. Python removes the value group from the map and iterates over that original list together with the two adjacent indices. This avoids allocating a second list for a potentially large group.
 4. Return the step count the moment index `len(arr) - 1` is dequeued/reached.
 
 **Time complexity:** O(n) — each index is visited once, and each value group is fully expanded exactly once total across the whole BFS.

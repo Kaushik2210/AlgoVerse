@@ -1,4 +1,5 @@
 from collections import defaultdict, deque
+from itertools import chain
 from typing import List
 
 
@@ -23,10 +24,8 @@ class Solution:
                 if i == n - 1:
                     return steps
 
-                neighbors = value_to_indices[arr[i]] + [i - 1, i + 1]
-                value_to_indices[arr[i]] = []  # consume the whole group once
-
-                for j in neighbors:
+                same_value = value_to_indices.pop(arr[i], ())
+                for j in chain(same_value, (i - 1, i + 1)):
                     if 0 <= j < n and not visited[j]:
                         visited[j] = True
                         queue.append(j)
