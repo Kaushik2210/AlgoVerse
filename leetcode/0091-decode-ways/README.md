@@ -30,6 +30,8 @@ Let `ways[i]` be the number of ways to decode the prefix `s[:i]`. `ways[i]` can 
 
 Since `ways[i]` only ever depends on the two values right before it, there's no need to keep the whole array — just carry `prev1` and `prev2` forward as you scan left to right.
 
+Python checks the digit characters directly. A pair beginning with `1` is valid from `10` through `19`. A pair beginning with `2` is valid only if its second digit is at most `6`. This avoids building and parsing a two-character substring at each position.
+
 **Time complexity:** O(n) — one pass through the string, constant work per position.
 
 **Space complexity:** O(1) — only the last two counts are kept at any time.
