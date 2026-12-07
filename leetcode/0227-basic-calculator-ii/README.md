@@ -38,28 +38,28 @@ Walk the string tracking the current number being built (digits accumulate into 
 - `-` → push the negated number (this converts subtraction into "adding a negative," so the final total is just a sum).
 - `*` or `/` → pop the last value off the stack, combine it with the current number, and push the result back — this resolves the higher-precedence operation immediately rather than deferring it, which is exactly what enforces precedence without needing a full expression-tree parser.
 
-At the very end, the stack contains only values meant to be added together (the sign already baked in via the `-` handling), so summing the stack gives the answer. Integer division needs to truncate toward zero, same trap as in Evaluate Reverse Polish Notation.
+At the end, summing the stack gives the answer. Python compresses that stack into two values. `total` holds all finished terms and `term` holds the latest signed term, which can still change under multiplication or division. Applying `+` or `-` adds the previous term to the total and begins a new term. Applying `*` or `/` updates the term in place. A final operator supplied by the iterator flushes the last operand without copying the string.
 
-**Time complexity:** O(n) — a single pass through the string, with amortized O(1) stack operations per number.
+**Time complexity:** O(n) for a single pass through the expression.
 
-**Space complexity:** O(n) — the stack can hold up to roughly n/2 values in the worst case (all `+`/`-` separated single-digit numbers).
+**Space complexity:** O(1) auxiliary space in Python. The stack-based versions can hold O(n) terms.
 
 ## Walkthrough
 
 Evaluate `"14-7/2*3+5"` by applying each operator as its right operand finishes.
 
 ```text
-operand    operator applied    stack
-14         initial +           [14]
-7          -                   [14, -7]
-2          /                   [14, -3]
-3          *                   [14, -9]
-5          +                   [14, -9, 5]
+operand    operator applied    total    term
+14         initial +               0      14
+7          -                      14      -7
+2          /                      14      -3
+3          *                      14      -9
+5          +                       5       5
 ```
 
-Division truncates `-7 / 2` toward zero, producing `-3`. The multiplication then replaces that top term with `-9`, and the stack sums to 10.
+Division truncates `-7 / 2` toward zero, producing `-3`. Multiplication gives a term of `-9`, which joins the total when the last `+` takes effect. Adding the final term gives `5 + 5 = 10`.
 
 ## Common mistakes
 
-- Truncate toward zero when dividing a signed stack entry. Python's `//` rounds `-7 / 2` down to `-4`.
+- Truncate toward zero when dividing a signed term. Divide its magnitude using integer division, then restore the sign.
 - Apply the last pending operator at the end of the string, including when the input has trailing spaces.

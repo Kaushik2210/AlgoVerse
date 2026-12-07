@@ -1,24 +1,27 @@
+from itertools import chain
+
+
 class Solution:
     def calculate(self, s: str) -> int:
-        stack = []
-        num = 0
+        total = term = num = 0
         op = "+"
-        n = len(s)
 
-        for i, ch in enumerate(s):
+        # The final operator flushes the last operand without copying the string.
+        for ch in chain(s, "+"):
+            if ch == " ":
+                continue
             if ch.isdigit():
                 num = num * 10 + int(ch)
+                continue
 
-            if (not ch.isdigit() and ch != " ") or i == n - 1:
-                if op == "+":
-                    stack.append(num)
-                elif op == "-":
-                    stack.append(-num)
-                elif op == "*":
-                    stack.append(stack.pop() * num)
-                elif op == "/":
-                    stack.append(int(stack.pop() / num))  # truncate toward zero
-                op = ch
-                num = 0
+            if op == "+" or op == "-":
+                total += term
+                term = num if op == "+" else -num
+            elif op == "*":
+                term *= num
+            else:
+                term = -(-term // num) if term < 0 else term // num
+            op = ch
+            num = 0
 
-        return sum(stack)
+        return total + term
