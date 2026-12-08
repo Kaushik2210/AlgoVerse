@@ -26,9 +26,9 @@ Output: [22,28,8,6,17,44]
 
 This is essentially a custom sort key problem, same shape as Custom Sort String but over numbers instead of letters. Count how many times each value appears in `arr1`. Then walk through `arr2` in order, and for each value, append that many copies to the result (since `arr2` gives the exact relative ordering desired for those values), removing it from the count map as it's used up.
 
-Whatever's left in the count map afterward is values from `arr1` that never appeared in `arr2` — expand those counts back into individual elements and sort them ascending, then append them to the end.
+The remaining keys are values that never appeared in `arr2`. Python sorts the distinct keys, then appends each value as many times as it occurred. This gives the same sorted tail without expanding repeated values before the sort.
 
-**Time complexity:** O(n + m log m) where n is the length of `arr1` and m is the number of leftover (unmatched) elements — counting and placing the `arr2`-ordered elements is linear, and only the leftovers need an actual sort.
+**Python time complexity:** O(n + u log(u + 1)) expected, where `n` is the length of `arr1` and `u` is the number of distinct leftover values.
 
 **Space complexity:** O(n) for the count map and the result array.
 
