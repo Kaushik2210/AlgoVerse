@@ -18,14 +18,12 @@ class Solution:
         # has been confirmed safe, i.e. its out-degree in the "still
         # unresolved" graph drops to 0.
         queue = deque(u for u in range(n) if out_degree[u] == 0)
-        safe = [False] * n
 
         while queue:
             u = queue.popleft()
-            safe[u] = True
             for p in reverse[u]:
                 out_degree[p] -= 1
                 if out_degree[p] == 0:
                     queue.append(p)
 
-        return [u for u in range(n) if safe[u]]
+        return [u for u, degree in enumerate(out_degree) if degree == 0]

@@ -38,7 +38,7 @@ Any node that's part of a cycle (or that can reach one) never gets its out-degre
 
 **Time complexity:** O(V + E), where V is the number of nodes and E is the total number of edges — each edge is examined once when building the reverse graph and once when propagating safety.
 
-**Space complexity:** O(V + E) for the reverse graph and the out-degree/queue bookkeeping.
+**Space complexity:** O(V + E) for the reverse graph and the unresolved counts and queue. In Python, scan the final counts in index order and return the nodes with zero unresolved edges. A separate safety array is unnecessary because only a terminal node or a node whose successors all resolved can reach zero.
 
 ## Walkthrough
 
