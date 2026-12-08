@@ -50,7 +50,7 @@ The key insight distinguishing this from problem 10 (Regular Expression Matching
 
 **Time complexity:** O(m * n) where m = len(s), n = len(p).
 
-**Space complexity:** O(m * n) for the table (rollable to O(n) with a 1D array, updated left to right, since each cell only depends on the row above and the current row's previous column).
+**Python space complexity:** O(n) for a single DP row. For `*`, read the new entry to the left for an empty match or the old entry above to consume another character. For a literal or `?`, read the old diagonal saved before the previous column was overwritten.
 
 ## Walkthrough
 
