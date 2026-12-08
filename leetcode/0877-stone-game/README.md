@@ -24,21 +24,27 @@ Output: true
 
 ## Approach
 
+Python uses a property specific to the input guarantees. At the start of each of Alice's turns, an even number of piles remains, so the left and right ends have opposite original index parity. Alice can take the end of her chosen parity. On Bob's turn the ends have the other parity, so he cannot take a pile she reserved. Alice chooses the parity with the larger sum. The odd total guarantees a strict winner, so Python can return true in O(1) time and O(1) auxiliary space without computing either sum.
+
+### General interval DP
+
 Tracking each player's absolute score separately gets messy fast, because whether a move is "good" depends on the opponent's best response, and that response depends on the game state left behind — a classic minimax structure. The clean simplification is to track *score differential* instead of absolute scores: define `dp[i][j]` as the best possible (my score - opponent's score) that the player currently *choosing* can achieve from the subarray `piles[i..j]`, playing optimally against an opponent who's also optimal.
 
 At state `(i, j)`, the current player picks either the left pile `piles[i]` or the right pile `piles[j]`. Whichever one they pick, they gain that many stones, but then it becomes the opponent's turn on the remaining subarray, and whatever differential the opponent achieves from there works *against* the current player (it's the opponent's score minus the current player's score for the rest of the game), so it gets subtracted: `dp[i][j] = max(piles[i] - dp[i+1][j], piles[j] - dp[i][j-1])`. This differential framing means every recursive call is from the perspective of "whoever moves next," so the same recurrence and the same dp table work no matter whose actual turn it is.
 
 Base case: a single pile trivially gives its own value as the differential (`dp[i][i] = piles[i]`), since there's no opponent response left. Fill by increasing interval length; the final answer is whether `dp[0][n-1] > 0` — Alice moves first, so a positive final differential means she comes out ahead.
 
-Note that for this specific problem (even length, odd total number of stones) there's actually a slick O(1) proof that Alice always wins by taking all evenly (or all oddly) indexed piles depending on which sum is larger, but the DP is the general technique that also solves the harder variant "Predict the Winner" (#486) which allows uneven splits.
+The DP also applies to Predict the Winner (#486), where the parity guarantees may be absent.
 
-**Time complexity:** O(n^2) — the dp table has O(n^2) cells, each filled in O(1).
+**DP time complexity:** O(n²), with constant work per interval.
 
-**Space complexity:** O(n^2) for the dp table (reducible to O(n) with rolling arrays).
+**DP space complexity:** O(n²) for the table.
 
 ## Walkthrough
 
 Use `piles = [4, 1, 7, 3]`.
+
+The even-indexed piles total 11 and the odd-indexed piles total 4. Alice takes the leftmost 4, Bob takes either end, and Alice can then take 7. This illustrates the parity strategy. The interval DP gives the same result:
 
 1. A single pile gives its own value as the score difference. For the adjacent pairs `[4, 1]`, `[1, 7]`, and `[7, 3]`, the best differences are 3, 6, and 4.
 2. For `[4, 1, 7]`, choosing 4 gives `4 - 6 = -2` and choosing 7 gives `7 - 3 = 4`. The best is 4. For `[1, 7, 3]`, both choices give `-3`.
