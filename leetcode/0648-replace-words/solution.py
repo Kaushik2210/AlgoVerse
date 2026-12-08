@@ -13,7 +13,9 @@ class Solution:
         for word in dictionary:
             node = root
             for ch in word:
-                node = node.children.setdefault(ch, TrieNode())
+                if ch not in node.children:
+                    node.children[ch] = TrieNode()
+                node = node.children[ch]
             node.is_end = True
 
         def find_root(word: str) -> str:

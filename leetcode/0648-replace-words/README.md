@@ -29,7 +29,7 @@ Output: "a a b c"
 
 ## Approach
 
-"Find the shortest root that's a prefix of this word" is exactly the kind of prefix-matching question a **trie** is built for. Insert every dictionary root into a trie, character by character, marking the node where each root ends. Because "shortest root wins" and no root is itself built from combining two dictionary roots in this problem, the *first* end-of-root marker hit while walking down the trie for any given word is automatically the shortest matching root — no need to keep searching further once one is found.
+"Find the shortest root that's a prefix of this word" is a natural fit for a trie. Insert each root character by character and mark its last node. The first terminal node reached while looking up a word is the shortest matching root, even when a longer root shares its prefix.
 
 For each word in the sentence, walk it character by character down the trie starting from the root. At each step, check if the current node marks the end of some dictionary root — if so, stop and use that root as the replacement (it's the shortest one, by construction, since we hit it first). If the trie path runs out before any root-end is found (either the word diverges from every root, or the word is shorter than any prefix), keep the original word unchanged.
 
@@ -37,7 +37,7 @@ Split the sentence into words, run this replacement on each, and join them back 
 
 **Time complexity:** O(D + S) where D is the total length of all dictionary roots (for building the trie) and S is the total length of the sentence (each word's trie walk is bounded by the word's own length, and finding a match short-circuits early).
 
-**Space complexity:** O(D) for the trie.
+**Python space complexity:** O(D + S), including the trie, split words, and result. Reuse existing trie edges and allocate a node only for a missing edge.
 
 ## Walkthrough
 
