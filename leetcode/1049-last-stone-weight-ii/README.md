@@ -29,9 +29,9 @@ That's exactly the shape of Partition Equal Subset Sum, except instead of asking
 
 Run a subset-sum DP: track the set of sums achievable using some subset of the stones seen so far, restricted to sums at most `total // 2` (going past the halfway point can never help, since the true minimum split is symmetric around it). After processing every stone, the largest achievable sum in that set, call it `best`, represents one group; the other group has `total - best`. The answer is `total - 2 * best`.
 
-**Time complexity:** O(n * total) where total is the sum of all stones — the subset-sum DP considers each stone against every achievable sum so far.
+Python stores the reachable sums as bits of one integer. Shifting left by a stone's weight adds that weight to each reachable sum. OR the shifted value with the old bits to retain sums that skip the stone, then mask off sums above half the total.
 
-**Space complexity:** O(total) for the set/array of achievable sums.
+**Python complexity:** O(nT) bit work and O(T) bits of auxiliary storage for total weight `T`. The integer shifts and bitwise operations process many sums together, and the highest remaining set bit gives `best`.
 
 ## Walkthrough
 

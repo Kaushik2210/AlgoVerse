@@ -6,12 +6,11 @@ class Solution:
         total = sum(stones)
         target = total // 2
 
-        # subset-sum: find the largest achievable sum <= target, then the
-        # remaining stones sum to total - that, and the answer is the
-        # difference between the two groups.
-        reachable = {0}
-        for s in stones:
-            reachable |= {s + r for r in reachable if s + r <= target}
+        # Bit j records whether some subset has total weight j.
+        reachable = 1
+        mask = (1 << (target + 1)) - 1
+        for weight in stones:
+            reachable = (reachable | (reachable << weight)) & mask
 
-        best = max(reachable)
+        best = reachable.bit_length() - 1
         return total - 2 * best
