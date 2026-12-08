@@ -41,7 +41,7 @@ The base case is that an empty prefix of either string gives an LCS of 0, which 
 
 **Time complexity:** O(m*n) — one pass filling an m+1 by n+1 table.
 
-**Space complexity:** O(m*n) for the table (can be reduced to O(min(m, n)) by keeping only two rows, but the full table is simpler to read).
+**Python space complexity:** O(min(m, n)) for one row spanning the shorter string. Save the old current entry before overwriting it. It is the cell above for this update and becomes the upper-left diagonal for the next column.
 
 ## Walkthrough
 
