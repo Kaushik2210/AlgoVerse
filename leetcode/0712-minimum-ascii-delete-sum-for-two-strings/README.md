@@ -36,7 +36,7 @@ The final answer sits at `dp[m][n]`.
 
 **Time complexity:** O(m*n) for the DP table, where m and n are the two string lengths.
 
-**Space complexity:** O(m*n) for the DP table.
+**Python auxiliary space:** O(min(m, n) + 1). Initialize the row with cumulative deletion costs for the shorter string, then save the old diagonal as you update each slot. A matching letter uses the diagonal without charging a deletion.
 
 ## Walkthrough
 
