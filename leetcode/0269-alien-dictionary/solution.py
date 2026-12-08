@@ -1,4 +1,5 @@
 from collections import deque, defaultdict
+from itertools import pairwise
 from typing import List
 
 
@@ -7,7 +8,7 @@ class Solution:
         graph = defaultdict(set)
         in_degree = {c: 0 for word in words for c in word}
 
-        for w1, w2 in zip(words, words[1:]):
+        for w1, w2 in pairwise(words):
             min_len = min(len(w1), len(w2))
             found_diff = False
             for i in range(min_len):

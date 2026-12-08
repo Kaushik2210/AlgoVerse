@@ -40,6 +40,8 @@ Once the graph is built (with every letter that appears anywhere as a node, even
 
 **Time complexity:** O(C) where C is the total number of characters across all words — building the graph is proportional to the total input size, and the topological sort itself is O(V + E) where V is at most 26 letters.
 
+Python uses `pairwise` to visit adjacent words in order without copying the input list. Repeated constraints still need only one edge each.
+
 **Space complexity:** O(1) effectively, since the alphabet is bounded at 26 letters, though technically O(V + E) for the graph.
 
 ## Walkthrough
