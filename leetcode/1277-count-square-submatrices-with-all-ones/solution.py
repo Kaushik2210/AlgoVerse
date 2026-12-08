@@ -3,16 +3,13 @@ from typing import List
 
 class Solution:
     def countSquares(self, matrix: List[List[int]]) -> int:
-        m, n = len(matrix), len(matrix[0])
-        dp = [[0] * n for _ in range(m)]
+        dp = [0] * (len(matrix[0]) + 1)
         total = 0
-        for i in range(m):
-            for j in range(n):
-                if matrix[i][j] == 0:
-                    dp[i][j] = 0
-                elif i == 0 or j == 0:
-                    dp[i][j] = 1
-                else:
-                    dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])
-                total += dp[i][j]
+        for row in matrix:
+            diagonal = 0
+            for j, value in enumerate(row, start=1):
+                above = dp[j]
+                dp[j] = 1 + min(above, dp[j - 1], diagonal) if value else 0
+                total += dp[j]
+                diagonal = above
         return total

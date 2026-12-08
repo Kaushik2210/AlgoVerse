@@ -38,7 +38,7 @@ Edge cells (`i == 0` or `j == 0`) simply have `dp[i][j] = matrix[i][j]`, since n
 
 **Time complexity:** O(m*n) — each cell is processed once with O(1) work.
 
-**Space complexity:** O(m*n) for the dp table (can be reduced to O(n) with a rolling row, or O(1) by overwriting the input in place).
+**Python auxiliary space:** O(n). Keep one padded row and the previous row's upper-left value. Add each updated side length to the total immediately. The input grid stays intact.
 
 ## Walkthrough
 
