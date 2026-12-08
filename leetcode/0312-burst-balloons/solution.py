@@ -3,7 +3,7 @@ from typing import List
 
 class Solution:
     def maxCoins(self, nums: List[int]) -> int:
-        balloons = [1] + nums + [1]
+        balloons = [1, *(value for value in nums if value > 0), 1]
         n = len(balloons)
         dp = [[0] * n for _ in range(n)]
 

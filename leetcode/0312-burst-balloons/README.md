@@ -31,9 +31,11 @@ The reframe that unlocks this: instead of asking "which balloon bursts first in 
 
 So pad `nums` with a 1 on each end (to represent the implicit boundary value when there's no real neighbor), and define `dp[i][j]` as the max coins obtainable from bursting every balloon strictly between padded indices `i` and `j` (exclusive on both ends), leaving `i` and `j` themselves untouched. For every `k` strictly between `i` and `j`, treat `k` as the last balloon burst in that interval: `dp[i][j] = max over k of dp[i][k] + dp[k][j] + nums[i]*nums[k]*nums[j]`. The two recursive terms `dp[i][k]` and `dp[k][j]` cover everything else inside the interval, already fully resolved on either side of `k`, before `k` itself is burst. Fill by increasing interval width; the answer is `dp[0][n+1]` on the padded array.
 
-**Time complexity:** O(n^3) — O(n^2) intervals, each trying O(n) choices of last-burst balloon.
+Python filters out zero-valued balloons before padding the list. Bursting a zero earns no coins. Moving all zero bursts to the start can only improve subsequent positive bursts, because any zero neighbor is replaced with a positive balloon or a boundary 1.
 
-**Space complexity:** O(n^2) for the dp table.
+**Python time complexity:** O(n + p³) for scanning the input and solving the intervals over `p` positive balloons.
+
+**Python auxiliary space:** O((p + 1)²) for the padded list and DP table.
 
 ## Walkthrough
 
