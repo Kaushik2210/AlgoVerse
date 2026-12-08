@@ -8,7 +8,9 @@ class Solution:
             return False
         target = total // k
 
-        nums.sort(reverse=True)
+        if k == 1:
+            return True
+        nums = sorted(nums, reverse=True)
         if nums[0] > target:
             return False
 

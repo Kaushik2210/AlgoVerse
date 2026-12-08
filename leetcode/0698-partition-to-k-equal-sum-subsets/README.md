@@ -39,7 +39,7 @@ Maintain a `buckets` array of size `k` and recurse over the sorted elements by i
 
 The recursion succeeds when every number has been placed. The bucket sums total `k * target` and each is at most `target`, so every bucket must reach `target` exactly.
 
-**Time complexity:** Sorting takes O(n log n). For k >= 2, the search takes O(k^n) in the worst case. With one bucket, placement takes O(n). Descending order and pruning equal bucket sums reduce the number of branches explored.
+**Time complexity:** Sorting takes O(n log n). For k >= 2, the search takes O(k^n) in the worst case. With one bucket, Python checks the total and returns without sorting or searching. For multiple buckets it sorts a copy, preserving the input order.
 
 **Space complexity:** O(nk + n + k) as an upper bound for the per-call sets of tried sums, recursion stack, and buckets.
 
