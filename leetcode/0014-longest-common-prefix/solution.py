@@ -6,11 +6,16 @@ class Solution:
         if not strs:
             return ""
 
-        prefix = strs[0]
-        for s in strs[1:]:
-            while not s.startswith(prefix):
-                prefix = prefix[:-1]
-                if not prefix:
-                    return ""
+        first = strs[0]
+        end = len(first)
+        for i in range(1, len(strs)):
+            word = strs[i]
+            limit = min(end, len(word))
+            matched = 0
+            while matched < limit and first[matched] == word[matched]:
+                matched += 1
+            end = matched
+            if end == 0:
+                return ""
 
-        return prefix
+        return first[:end]

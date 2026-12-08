@@ -29,13 +29,15 @@ Start by assuming the first string is the answer, then narrow it down against ev
 
 An equivalent way to picture it: line the strings up vertically and scan down column by column across all of them simultaneously; stop at the first column where not every string has the same character, or where a string runs out of characters.
 
-**Time complexity:** O(S + L²) worst case for the repeated-trimming implementations, where S is the total length and L is the length of the first string. Successful checks are bounded by S. Up to L failed checks or substring copies can each cost O(L). A column scan gives O(S).
+Python keeps an index into the first string. For each later word, compare characters only up to the current prefix limit and the length of that word. Set the limit to the number of characters that matched. Slice the first string once, after all comparisons.
 
-**Space complexity:** O(L) for the working prefix, plus O(m) temporary references in Python because it slices the list of m strings before iterating.
+**Python time complexity:** O(S + m) for `m` words with `S` total characters. Each comparison loop reads at most the length of the current word.
+
+**Python auxiliary space:** O(1) excluding the returned prefix.
 
 ## Walkthrough
 
-For `strs = ["flight", "flip", "flute"]`, use `"flight"` as the first candidate. When checking `"flip"`, shorten the candidate to `"fligh"`, then `"flig"`, then `"fli"`, which fits. Checking `"flute"` removes one more character. The answer is `"fl"`.
+For `strs = ["flight", "flip", "flute"]`, start with prefix limit 6. Comparing with `"flip"` matches three characters before `g` differs from `p`, so the limit becomes 3. Comparing with `"flute"` matches two before `i` differs from `u`. Return the first two characters of `"flight"`, giving `"fl"`.
 
 ## Common mistakes
 
