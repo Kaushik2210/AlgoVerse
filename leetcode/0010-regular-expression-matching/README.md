@@ -55,7 +55,7 @@ Tested carefully against tricky cases: `s="aa", p="a*"` (repeat expansion), `s="
 
 **Time complexity:** O(m * n) where m = len(s), n = len(p).
 
-**Space complexity:** O(m * n) for the table (rollable to O(n) with two 1D arrays, since each row only depends on the row above and the current row).
+**Python space complexity:** O(n) for one DP row. Save the old current entry before overwriting it. It supplies another repetition for `*` now and becomes the previous-row diagonal for the next column. The entry two columns to the left already belongs to the current row and represents zero repetitions.
 
 ## Walkthrough
 
