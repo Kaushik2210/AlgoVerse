@@ -28,11 +28,11 @@ There's no clever shortcut here — this is a "generate every valid combination"
 
 Build combinations one number at a time, tracking a running sum (or equivalently, how much of the target is still `remaining`). At each step, only consider candidates starting from the current index forward, never looking backward — that's what stops `[2,3]` and `[3,2]` from both being generated as separate paths. Since a number can be reused, when you pick `candidates[i]`, the next recursive call still starts from index `i` (not `i + 1`), so the same number is eligible again.
 
-Whenever `remaining` hits exactly 0, the current path is a valid combination — copy it into the results. If `remaining` drops below 0, this path overshot the target and can be abandoned immediately (prune it, don't keep recursing). Backtrack by popping the last number off the path after exploring it, so the next sibling branch starts clean.
+Python sorts a copy of the candidates. Once a candidate exceeds `remaining`, every later one also exceeds it, so stop before creating an impossible recursive call. When the remaining sum reaches zero, save a copy of the path. Pop each choice before trying the next one.
 
-**Time complexity:** O(2^target) in the worst case — the branching factor and depth both depend on how small the candidates are relative to the target, but it's bounded by the number of ways to partition the target using the candidates.
+**Python time complexity:** O(m log m + P + L), where `m` is the candidate count, `P` counts recursive calls, and `L` counts values copied into the output. Each viable loop iteration creates one child call, and each call has at most one failed cutoff check.
 
-**Space complexity:** O(target / min(candidates)) for the recursion depth and current path, plus the space needed to store all the output combinations.
+**Python auxiliary space:** O(m + target / min(candidates)) for the sorted copy, path, and recursion stack.
 
 ## Walkthrough
 
@@ -51,5 +51,4 @@ Whenever `remaining` hits exactly 0, the current path is a valid combination —
 
 ## Follow-ups
 
-- *Prune earlier:* sort the candidates and stop the loop once one exceeds `remaining`.
 - *Each number used once* (LeetCode 40): recurse with `i + 1` and skip duplicates at the same depth.
