@@ -37,7 +37,7 @@ The answer is `dp[len(s)][len(t)]`.
 
 **Time complexity:** O(m * n) where m = len(s), n = len(t).
 
-**Space complexity:** O(m * n) for the table (rollable to O(n) with a 1D array iterated right-to-left, since each row only reads from the row above).
+**Python space complexity:** O(n) DP entries. Traverse the target prefixes from right to left for each source character. This keeps `dp[j - 1]` at its previous-row value until it has been read, so a single source character cannot be used twice. Prefixes longer than the number of source characters processed still have zero matches.
 
 ## Walkthrough
 
