@@ -37,11 +37,11 @@ The core check — "is `p` still a subsequence of `s` after removing a specific 
 
 The trick is that "validity" of `k` is monotonic: if removing the first `k` indices still leaves `p` as a subsequence, then removing any smaller prefix (fewer removals) also leaves `p` as a subsequence, since removing fewer characters can only help, never hurt, `p`'s chances of surviving as a subsequence. So as `k` increases from 0, validity can only go from true to false, never back — a single flip point. That's exactly the structure binary search needs.
 
-Binary search `k` between 0 and `len(removable)`. For a candidate `k`, mark the first `k` indices of `removable` (put them in a set for O(1) lookup) as removed, then run the standard subsequence check: walk `s` left to right, skipping removed indices, advancing a pointer into `p` whenever the current character of `s` matches the next needed character of `p`; `k` is valid if that pointer reaches the end of `p`. Shrink the binary search toward the largest valid `k`.
+In Python, record the one-based removal step of each position in `s` once. Use a step greater than the length of `removable` for positions that never get removed. During a binary-search probe at `k`, skip positions with removal step at most `k`. Scan the remaining characters in place and return success as soon as the last character of `p` matches.
 
-**Time complexity:** O(n log n) — O(log n) binary search steps, each doing an O(n) subsequence check (building the removed-set and scanning `s`).
+**Python time complexity:** O(n · (1 + log(r + 1))) for text length `n` and `r` removable positions. The preprocessing takes O(n + r), and each probe scans at most `n` characters.
 
-**Space complexity:** O(n) for the removed-index set.
+**Python space complexity:** O(n) for the removal-step array, reused across probes.
 
 ## Walkthrough
 

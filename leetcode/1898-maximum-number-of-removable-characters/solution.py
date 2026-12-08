@@ -3,17 +3,23 @@ from typing import List
 
 class Solution:
     def maximumRemovals(self, s: str, p: str, removable: List[int]) -> int:
+        if not p:
+            return len(removable)
+
         n = len(s)
+        never_removed = len(removable) + 1
+        removed_at = [never_removed] * n
+        for step, index in enumerate(removable, start=1):
+            removed_at[index] = step
 
         def is_subsequence(k: int) -> bool:
-            removed = set(removable[:k])
             j = 0
-            for i in range(n):
-                if i in removed:
-                    continue
-                if j < len(p) and s[i] == p[j]:
+            for i, char in enumerate(s):
+                if removed_at[i] > k and char == p[j]:
                     j += 1
-            return j == len(p)
+                    if j == len(p):
+                        return True
+            return False
 
         lo, hi = 0, len(removable)
         while lo < hi:
