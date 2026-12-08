@@ -12,10 +12,15 @@ class Solution:
                     result.append(path[:])
                 return
 
-            if remaining_sum <= 0:
+            count = remaining_count
+            if start + count > 10:
+                return
+            smallest = count * (2 * start + count - 1) // 2
+            largest = count * (19 - count) // 2
+            if not smallest <= remaining_sum <= largest:
                 return
 
-            for candidate in range(start, 10):
+            for candidate in range(start, 11 - count):
                 if candidate > remaining_sum:
                     break
 

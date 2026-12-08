@@ -35,7 +35,9 @@ Backtrack through candidates 1 through 9 in increasing order, always trying to e
 
 At each step there are two things to check: how many numbers are still needed (`k - len(current)`) and how much sum is still needed (`n - current_sum`). If the current partial combination already has `k` numbers, it's a complete candidate — check whether its sum equals exactly `n`, and if so record it. If the remaining budget of numbers hits 0 before the sum matches, or the remaining sum goes negative, that branch is dead and should be abandoned immediately (this pruning keeps runtime small despite the small fixed universe of digits 1-9). Otherwise, try each next candidate from `start` up to 9, add it to the current path, recurse with an updated remaining count and remaining sum, then remove it (backtrack) before trying the next candidate.
 
-**Time complexity:** O(C(9, k)) in the size of the output, since there are at most `C(9, k)` ways to choose k distinct digits from 1-9 — a small, bounded search space regardless of pruning, since digits only go up to 9.
+Python first checks whether enough digits remain. For `count` picks, the minimum possible sum comes from the next `count` consecutive digits, and the maximum comes from the largest `count` digits ending at 9. Reject sums outside this range and leave enough larger digits after each choice.
+
+**Time complexity:** O(Σ C(9, i) + k · R) as an upper bound, with `i` from 0 through `k` and `R` returned combinations. The first term counts possible partial choices before pruning. The second covers copying results.
 
 **Space complexity:** O(k) for the recursion stack and the current combination path, not counting the output storage.
 
