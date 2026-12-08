@@ -1,29 +1,27 @@
 from typing import List
+from collections import Counter
 
 
 class Solution:
     def permuteUnique(self, nums: List[int]) -> List[List[int]]:
-        nums.sort()
+        counts = Counter(nums)
+        values = sorted(counts)
         result = []
         path = []
-        used = [False] * len(nums)
 
         def backtrack() -> None:
             if len(path) == len(nums):
                 result.append(path[:])
                 return
 
-            for i in range(len(nums)):
-                if used[i]:
+            for value in values:
+                if counts[value] == 0:
                     continue
-                if i > 0 and nums[i] == nums[i - 1] and not used[i - 1]:
-                    continue  # would produce a duplicate permutation
-
-                used[i] = True
-                path.append(nums[i])
+                counts[value] -= 1
+                path.append(value)
                 backtrack()
                 path.pop()
-                used[i] = False
+                counts[value] += 1
 
         backtrack()
         return result

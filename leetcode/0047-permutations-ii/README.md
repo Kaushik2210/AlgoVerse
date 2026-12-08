@@ -29,24 +29,25 @@ This is Permutations (46) with duplicate input values, which on its own would pr
 
 Sort the array first so equal values sit next to each other. Then, at each recursive call, when choosing what to place next, skip a candidate if it's equal to the previous element in the array AND that previous element hasn't been used yet at this point in the recursion. The "hasn't been used yet" condition is the key subtlety: it enforces that among a run of equal values, they only ever get placed in left-to-right order relative to each other within a single permutation — so the recursion only explores one canonical way to interleave a group of duplicates, and never both.
 
-**Time complexity:** O(n! * n) in the worst case (bounded by the number of permutations of distinct elements, less when duplicates prune branches) — each of the up to n! permutations takes O(n) to copy into the result.
+That is the index-based version. In Python, count each distinct value and choose directly from the values with copies remaining. Decrement a count before descending and restore it when returning. One branch per value prevents equivalent paths from being generated.
 
-**Space complexity:** O(n) for the recursion depth, the path, and the used array, on top of the O(n! * n) space for the output itself.
+**Time complexity:** O(n! · n) worst case including output copies. Python checks only distinct values at each node.
+
+**Python auxiliary space:** O(n) for the frequency map, path, and recursion stack.
 
 ## Walkthrough
 
-`[1a,1b,2]`
+`[1,1,2]`
 
 ```
-start with 1a    [1a,1b,2]  [1a,2,1b]
-start with 1b    skipped, 1a is unused
-start with 2     [2,1a,1b]
+pick 1 first     one 1 and one 2 left -> [1,1,2], [1,2,1]
+pick 2 first     two copies of 1 left -> [2,1,1]
 ```
 
 ## Common mistakes
 
-- Equal values must be used in left-to-right order. Without sorting, the neighbour test does not work.
-- Skip an equal value only while the preceding copy is still unused in the current path. This removes equivalent branches while allowing both copies in one result.
+- Allow a value at multiple depths when its count is still positive.
+- Restore the count on backtracking so the next branch sees the original multiset.
 
 ## Follow-ups
 
