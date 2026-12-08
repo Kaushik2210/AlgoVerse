@@ -28,6 +28,8 @@ Build combinations one number at a time, always picking the next number from som
 
 The `start` parameter is the whole trick: because you only ever move forward through the range, each set of `k` numbers gets generated exactly once, in increasing order, with no duplicate-checking needed.
 
+Python needs `k - len(combo)` more picks. The highest possible next number is `n - needed + 1`, inclusive. After that point too few larger numbers remain to complete the combination.
+
 **Time complexity:** O(k * C(n, k)) — there are C(n, k) combinations, and copying each one into the result costs O(k).
 
 **Space complexity:** O(k) for the recursion depth and the `combo` buffer, not counting the output.
@@ -36,7 +38,7 @@ The `start` parameter is the whole trick: because you only ever move forward thr
 
 Take `n = 4` and `k = 3`. The method first appends 1, then 2, then 3. At length 3 it saves a copy of `[1, 2, 3]`. Back at `[1, 2]`, it pops 3, tries 4, and saves `[1, 2, 4]`.
 
-Returning to `[1]`, it goes through the branch `[1, 3]` to get `[1, 3, 4]`. The branch `[1, 4]` runs out of candidates before reaching length 3. Starting next with 2 yields `[2, 3, 4]`, and starts 3 and 4 yield no full combinations. The method returns `[[1, 2, 3], [1, 2, 4], [1, 3, 4], [2, 3, 4]]`.
+Returning to `[1]`, try `[1, 3]` to get `[1, 3, 4]`. Python skips `[1, 4]` because there is no room for a third pick. Starting with 2 yields `[2, 3, 4]`, and the root loop skips starts 3 and 4. The result is `[[1, 2, 3], [1, 2, 4], [1, 3, 4], [2, 3, 4]]`.
 
 ## Common mistakes
 

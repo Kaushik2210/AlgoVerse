@@ -11,7 +11,8 @@ class Solution:
                 result.append(combo[:])
                 return
 
-            for num in range(start, n + 1):
+            needed = k - len(combo)
+            for num in range(start, n - needed + 2):
                 combo.append(num)
                 backtrack(num + 1)
                 combo.pop()
