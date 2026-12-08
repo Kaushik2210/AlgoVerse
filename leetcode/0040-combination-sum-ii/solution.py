@@ -3,13 +3,18 @@ from typing import List
 
 class Solution:
     def combinationSum2(self, candidates: List[int], target: int) -> List[List[int]]:
-        candidates.sort()
+        candidates = sorted(candidates)
+        suffix = [0] * (len(candidates) + 1)
+        for i in range(len(candidates) - 1, -1, -1):
+            suffix[i] = suffix[i + 1] + candidates[i]
         result = []
         path = []
 
         def backtrack(start: int, remaining: int) -> None:
             if remaining == 0:
                 result.append(path[:])
+                return
+            if suffix[start] < remaining:
                 return
 
             for i in range(start, len(candidates)):
