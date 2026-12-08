@@ -32,7 +32,7 @@ The answer is `dp[0][n-1] >= 0` — note the `>=` rather than strictly `>`, sinc
 
 **Time complexity:** O(n^2) — the dp table has O(n^2) cells, each filled in O(1).
 
-**Space complexity:** O(n^2) for the dp table (reducible to O(n) with rolling arrays).
+**Python auxiliary space:** O(n). For a fixed left endpoint, visit right endpoints in increasing order. The old right slot represents removing the left choice. The updated preceding slot represents removing the right choice.
 
 ## Walkthrough
 
@@ -52,4 +52,4 @@ The answer is `dp[0][n-1] >= 0` — note the `>=` rather than strictly `>`, sinc
 
 ## Follow-ups
 
-- *Save memory:* fill by increasing length in a single one-dimensional array.
+- *Recover the moves:* store the chosen endpoint per interval and replay the choices from the full interval.
