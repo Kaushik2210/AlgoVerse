@@ -1,31 +1,25 @@
 from typing import List
-from functools import lru_cache
 
 
 class Solution:
     def cherryPickup(self, grid: List[List[int]]) -> int:
-        rows = len(grid)
         cols = len(grid[0])
+        below = [[0] * (cols + 2) for _ in range(cols + 2)]
 
-        @lru_cache(maxsize=None)
-        def dp(row: int, c1: int, c2: int) -> int:
-            if c1 < 0 or c1 >= cols or c2 < 0 or c2 >= cols:
-                return float('-inf')
+        for row in reversed(grid):
+            current = [[-1] * (cols + 2) for _ in range(cols + 2)]
+            for a in range(1, cols + 1):
+                left, middle, right = below[a - 1], below[a], below[a + 1]
+                for b in range(a, cols + 1):
+                    best = max(
+                        left[b - 1], left[b], left[b + 1],
+                        middle[b - 1], middle[b], middle[b + 1],
+                        right[b - 1], right[b], right[b + 1],
+                    )
+                    cherries = row[a - 1]
+                    if a != b:
+                        cherries += row[b - 1]
+                    current[a][b] = current[b][a] = cherries + best
+            below = current
 
-            cherries = grid[row][c1]
-            if c1 != c2:
-                cherries += grid[row][c2]
-
-            if row == rows - 1:
-                return cherries
-
-            best = float('-inf')
-            for d1 in (-1, 0, 1):
-                for d2 in (-1, 0, 1):
-                    best = max(best, dp(row + 1, c1 + d1, c2 + d2))
-
-            return cherries + best
-
-        result = dp(0, 0, cols - 1)
-        dp.cache_clear()
-        return result
+        return below[1][cols]

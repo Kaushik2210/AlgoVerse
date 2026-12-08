@@ -27,11 +27,11 @@ The key observation that shrinks the state space: both robots move down exactly 
 
 Define `dp(row, col1, col2)` as the maximum cherries collectible from `row` onward, given robot 1 is at `col1` and robot 2 is at `col2` in the current row. Collect this row's cherries first — `grid[row][col1] + grid[row][col2]`, but only count a column once if `col1 == col2`, since the two robots occupy the same cell. If `row` is the last row, that's the whole answer for this state (no more moves possible). Otherwise, try all `3 x 3 = 9` combinations of each robot independently choosing `-1`, `0`, or `+1` for its next column, recurse into `dp(row + 1, ...)` for each, and take the best; add that to this row's cherry count. Any combination that would push a column out of `[0, cols - 1]` is invalid and excluded (treated as negative infinity so it never wins the max).
 
-The answer is `dp(0, 0, cols - 1)`, since that's exactly where the two robots begin. Memoize on `(row, col1, col2)` — there are `rows * cols * cols` such states, and each does O(9) work, so it's efficient even at the upper bound of 70x70.
+The answer is `dp(0, 0, cols - 1)`, where the robots begin. Python fills the states from the last row upward. Only the next row is needed, so keep two layers. Swapping the robots leaves the result unchanged, allowing each unordered pair of columns to be evaluated once. A padded border of `-1` rules out invalid next columns because valid continuations always collect a nonnegative number of cherries. A zero layer below the last row ends the recurrence.
 
 **Time complexity:** O(rows * cols^2) — that many states, each doing constant work (9 transitions).
 
-**Space complexity:** O(rows * cols^2) for the memo table.
+**Python auxiliary space:** O(cols²) for the two rolling layers.
 
 ## Walkthrough
 
