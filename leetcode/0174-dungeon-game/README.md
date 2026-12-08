@@ -34,7 +34,7 @@ So define `dp[i][j]` as the minimum health needed right before entering cell `(i
 
 **Time complexity:** O(m * n) — every cell is visited once in the backward pass.
 
-**Space complexity:** O(m * n) for the dp table (reducible to O(n) with a rolling row, but the straightforward table is clearer).
+**Python auxiliary space:** O(n) for one row and a right-hand sentinel. Update from right to left. The old entry at the current column represents the cell below, and the new entry immediately to its right represents the next cell on this row. A single virtual exit below the destination needs one health point.
 
 ## Walkthrough
 
