@@ -37,7 +37,7 @@ After processing all accounts, every email's "find" (root) identifies which merg
 
 Path compression and union by rank on the union-find keep both `union` and `find` close to O(1) amortized, so the total work is dominated by the number of email references across all accounts.
 
-**Time complexity:** O(N * alpha(N)) roughly, where N is the total number of email references — union-find operations are near-constant time with path compression, plus O(N log N) for sorting emails within groups at the end.
+**Python time complexity:** O(N · α(U)) expected for merging, plus O(U log U) comparisons to sort the groups, where `N` is the number of email occurrences and `U` is the number of distinct addresses. Python halves paths and attaches the smaller component to the larger one.
 
 **Space complexity:** O(N) for the union-find structure and the grouping map.
 
