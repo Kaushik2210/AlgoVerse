@@ -35,7 +35,7 @@ The fix is to merge from the **back** instead. `nums1` has exactly `m + n` slots
 
 At each step, compare `nums1[i]` and `nums2[j]`, place the bigger one at `nums1[k]`, and move that pointer (and `k`) back one. Keep going until `nums2` is fully placed (`j < 0`) — at that point, if there's still anything left in `nums1`, it's already in the correct spot and doesn't need to move. There's no need for a symmetric "while i >= 0" loop.
 
-**Time complexity:** O(m + n) — each element from both arrays is placed exactly once.
+**Time complexity:** O(m + n) worst case. Once the second array is exhausted, the remaining prefix of `nums1` is already in place. If `n = 0`, the loop performs no writes.
 
 **Space complexity:** O(1) — merged in place using only pointers, no auxiliary array.
 
@@ -46,6 +46,8 @@ At each step, compare `nums1[i]` and `nums2[j]`, place the bigger one at `nums1[
 place 6, then 5, then 3     [1,2,3,3,5,6]
 place 2 from nums2          [1,2,2,3,5,6]
 ```
+
+The leading `[1, 2]` stays in place after the last element of `nums2` is consumed.
 
 ## Common mistakes
 
