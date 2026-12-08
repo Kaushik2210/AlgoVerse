@@ -37,7 +37,7 @@ Placing every stick successfully means every side landed exactly on `side`, sinc
 
 **Time complexity:** Exponential in the worst case (roughly O(4^n)), but the descending sort and empty-side pruning keep it practical for the given constraints (n <= 15).
 
-**Space complexity:** O(n) for recursion depth plus O(1) for the four side sums.
+**Space complexity:** O(n) for recursion depth and the Python sorted copy. The four side sums take constant space.
 
 ## Walkthrough
 

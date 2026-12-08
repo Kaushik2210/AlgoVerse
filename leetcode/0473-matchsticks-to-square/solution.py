@@ -8,7 +8,7 @@ class Solution:
             return False
         side = total // 4
 
-        matchsticks.sort(reverse=True)
+        matchsticks = sorted(matchsticks, reverse=True)
         if matchsticks[0] > side:
             return False
 
