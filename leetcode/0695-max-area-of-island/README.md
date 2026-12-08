@@ -35,7 +35,7 @@ Marking visited cells can be done either with a separate visited set, or more si
 
 **Time complexity:** O(m*n) — every cell is visited a constant number of times: once by the outer scan, and once during whichever flood fill claims it.
 
-**Space complexity:** O(m*n) worst case for the DFS recursion stack (or BFS queue) if the entire grid is one connected island.
+**Python space complexity:** O(m*n) worst-case auxiliary space for the explicit DFS stack. The grid itself holds the visit marks.
 
 ## Walkthrough
 
@@ -48,6 +48,8 @@ Flood the first land cell in this grid. Coordinates are zero-based.
 ```
 
 From `(0,0)`, the flood reaches `(0,1)`, `(1,1)`, and `(1,2)`, for an area of 4. The two cells in the bottom row are isolated. Each touches the large island diagonally, which does not join them to it.
+
+Mark each cell as water when pushing it, then increment the current island's area when popping it. This makes the area equal to the number of distinct cells processed.
 
 ## Common mistakes
 
