@@ -7,9 +7,10 @@ class Solution:
         strs = list(map(str, nums))
 
         def compare(a: str, b: str) -> int:
-            if a + b > b + a:
+            forward, backward = a + b, b + a
+            if forward > backward:
                 return -1
-            if a + b < b + a:
+            if forward < backward:
                 return 1
             return 0
 

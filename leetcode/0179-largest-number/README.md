@@ -28,7 +28,9 @@ The trick is a custom comparator: given two numbers `a` and `b` as strings, comp
 
 So convert every number to a string, sort the list using that custom pairwise comparator (descending), then concatenate everything. One edge case: if the input is all zeros (like `[0, 0]`), naive concatenation gives `"00"`, but the answer should be `"0"` — so if the largest (first) piece after sorting is `"0"`, the whole answer collapses to `"0"`.
 
-**Time complexity:** O(n log n · k) where k is the max number of digits, since each comparison during the sort does O(k) string work.
+The Python comparator builds `a + b` and `b + a` once per comparison and reuses them for either ordering or a tie.
+
+**Time complexity:** O(n log n · k) where `k` is the maximum number of digits. Building and comparing the concatenations takes O(k) per comparison.
 
 **Space complexity:** O(n · k) to hold the string versions of all the numbers.
 
