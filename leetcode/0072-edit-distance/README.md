@@ -43,7 +43,7 @@ Since each row only depends on the row above and the current row so far, this ca
 
 **Time complexity:** O(m * n) where m, n are the lengths of `word1` and `word2` — one entry computed per cell.
 
-**Space complexity:** O(m * n) for the table (O(min(m, n)) if rolled down to one row).
+**Python auxiliary space:** O(min(m, n) + 1). Edit distance is symmetric, so use the shorter word for the columns. The old current entry is the cell above, the updated left entry is the current row's neighbor, and a saved scalar holds the previous row's diagonal.
 
 ## Walkthrough
 
