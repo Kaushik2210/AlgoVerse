@@ -30,7 +30,7 @@ But you don't actually need to track every reachable index individually — you 
 
 This greedy approach works because we don't care *how* we reach a farther index, only that some earlier position can get us there — so tracking the single best reach is exactly as good as tracking every reachable position.
 
-**Time complexity:** O(n) — a single left-to-right pass.
+**Time complexity:** O(n) worst case. Python returns immediately once a reachable position can jump to or beyond the last index.
 
 **Space complexity:** O(1) — just one running variable.
 
@@ -42,6 +42,8 @@ This greedy approach works because we don't care *how* we reach a farther index,
 index      0  1  2  3  4
 farthest   3  3  3  3  stop: index 4 > 3
 ```
+
+For `[2, 0, 0]`, the first jump already covers index 2. Python returns true after reading only the first element.
 
 ## Common mistakes
 
