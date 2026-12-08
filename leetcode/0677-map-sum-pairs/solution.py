@@ -14,12 +14,16 @@ class MapSum:
 
     def insert(self, key: str, val: int) -> None:
         delta = val - self.key_values.get(key, 0)
+        if key in self.key_values and delta == 0:
+            return
         self.key_values[key] = val
 
         node = self.root
         node.sum += delta
         for ch in key:
-            node = node.children.setdefault(ch, TrieNode())
+            if ch not in node.children:
+                node.children[ch] = TrieNode()
+            node = node.children[ch]
             node.sum += delta
 
     def sum(self, prefix: str) -> int:

@@ -41,7 +41,7 @@ For `sum(prefix)`: walk the trie one character at a time following `prefix`. If 
 
 **Time complexity:** O(L) per `insert` or `sum` call, where L is the length of the key/prefix — nothing scales with the number of stored keys.
 
-**Space complexity:** O(N) where N is the total length of all inserted keys, for the trie nodes.
+**Python space complexity:** O(N) for the trie and key-value map, where N is the total length of distinct keys. Overwriting a key reuses its path. Writing its current value again leaves all prefix totals unchanged and can return immediately.
 
 ## Walkthrough
 
