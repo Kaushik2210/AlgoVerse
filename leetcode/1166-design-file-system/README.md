@@ -44,15 +44,17 @@ For `createPath(path, value)`: split the path into its components. Walk the trie
 
 For `get(path)`: split into components and walk the trie the same way. If the walk falls off the trie at any point, the path doesn't exist, return `-1`. Otherwise return the value stored at the final node.
 
-**Time complexity:** O(L) per call, where L is the number of components in the path (splitting the string and walking the trie are both linear in path length).
+Python uses a map from complete paths to values. Split at the last slash to identify the immediate parent. If that path exists, all its ancestors already exist because the same rule applied when it was created. The empty prefix of a top-level path represents the implicit root. A lookup uses the entire path as its key.
 
-**Space complexity:** O(N) where N is the total length of all created paths, for the trie nodes.
+**Python time complexity:** O(L) expected per call for a path of `L` characters, including string scanning and hashing.
+
+**Python storage:** O(T) for the path keys and values, where `T` is the total length of stored paths. A component trie can share common prefixes in storage.
 
 ## Walkthrough
 
-Start with a new `FileSystem`. `createPath("/lab/logs", 8)` returns `false` because the trie has no `lab` child at the root. `createPath("/lab", 3)` adds that child, so retrying `createPath("/lab/logs", 8)` now adds `logs` below it. The requests `get("/lab/logs")` and `get("/lab")` read the two stored values. The outputs after construction are `[false, true, true, 8, 3]`.
+Start with a new `FileSystem`. Creating `"/lab/logs"` fails because its parent `"/lab"` is missing. Create `"/lab"` with value 3, then retry `"/lab/logs"` with value 8. Both writes succeed. The two paths can now be read independently, giving outputs `[false, true, true, 8, 3]` for the three writes and the two reads in child-then-parent order.
 
 ## Common mistakes
 
-- Require each parent component to exist before creating the leaf. A rejected creation must leave the trie as it was.
+- Require the parent path to exist before creating the child. A rejected creation leaves the filesystem unchanged.
 - Reject duplicate paths before writing a value. A later `get` should still see the original value.
