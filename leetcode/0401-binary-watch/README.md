@@ -23,7 +23,7 @@ Output: []
 
 There are only 12 possible hour values and 60 possible minute values, so brute force over the full space is cheap: just try every hour 0-11 and every minute 0-59, count the number of 1 bits across both, and keep the combination if that count equals `turnedOn`.
 
-Counting set bits is a call to a popcount / bit_count operation (or `bin(x).count('1')` in Python). No need to build LED combinations explicitly — the number of "LEDs lit" for a given hour/minute pair is exactly the total number of 1 bits in their binary representations, since hours and minutes are literally just read off their own independent LED sets.
+Python uses `int.bit_count()` to count set bits directly. Compute the hour's count once outside the minute loop. A time qualifies when the two counts add up to the requested number of LEDs.
 
 **Time complexity:** O(12 * 60) = O(1), a fixed small constant regardless of input.
 
