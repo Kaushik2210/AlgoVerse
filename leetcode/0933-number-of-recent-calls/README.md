@@ -26,7 +26,7 @@ Each timestamp is pushed once and popped at most once across the whole run, so t
 
 **Time complexity:** O(1) amortized per `ping` call, O(n) total across n calls.
 
-**Space complexity:** O(n) for the queue in the worst case (no timestamps ever expire within the 3000ms window).
+**Space complexity:** O(min(n, 3001)) retained timestamps after `n` calls. The inclusive window `[t - 3000, t]` contains 3001 integer timestamps, and calls arrive at strictly increasing times. A new call appends one timestamp before removing expired ones.
 
 ## Walkthrough
 
