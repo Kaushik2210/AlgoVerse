@@ -47,7 +47,7 @@ The base case is `dp[0][0][0] = grid[0][0]` (both paths start together at the or
 
 **Time complexity:** O(n^3) — `t` ranges over `2n-1` values, and for each, `r1` and `r2` each range over up to `n` values.
 
-**Space complexity:** O(n^2) if only the current and previous `t` layers are kept (or O(n^3) for a straightforward 3D table).
+**Space complexity:** O(n²) when keeping the current and previous step layers. Python evaluates one ordering of each pair of path positions and stores its score for both orderings. If a whole layer is unreachable, no later step can restore a path and the answer is zero.
 
 ## Walkthrough
 

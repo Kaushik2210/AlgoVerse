@@ -14,17 +14,16 @@ class Solution:
 
         for t in range(1, 2 * n - 1):
             new_dp = [[NEG] * n for _ in range(n)]
-            lo_r1 = max(0, t - n + 1)
-            hi_r1 = min(n - 1, t)
-            for r1 in range(lo_r1, hi_r1 + 1):
+            reachable = False
+            low = max(0, t - n + 1)
+            high = min(n - 1, t)
+            for r1 in range(low, high + 1):
                 c1 = t - r1
-                if c1 < 0 or c1 >= n or grid[r1][c1] == -1:
+                if grid[r1][c1] == -1:
                     continue
-                lo_r2 = max(0, t - n + 1)
-                hi_r2 = min(n - 1, t)
-                for r2 in range(lo_r2, hi_r2 + 1):
+                for r2 in range(r1, high + 1):
                     c2 = t - r2
-                    if c2 < 0 or c2 >= n or grid[r2][c2] == -1:
+                    if grid[r2][c2] == -1:
                         continue
 
                     best = NEG
@@ -41,8 +40,11 @@ class Solution:
                     value = grid[r1][c1]
                     if r1 != r2:
                         value += grid[r2][c2]
-                    new_dp[r1][r2] = best + value
+                    new_dp[r1][r2] = new_dp[r2][r1] = best + value
+                    reachable = True
 
+            if not reachable:
+                return 0
             dp = new_dp
 
         result = dp[n - 1][n - 1]
