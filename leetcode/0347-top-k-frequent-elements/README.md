@@ -30,7 +30,7 @@ This sidesteps the log factor entirely — no comparison-based sort is needed si
 
 **Time complexity:** O(n) — counting is linear, bucketing is linear, and scanning at most n+1 buckets is linear.
 
-**Space complexity:** O(n) — the frequency map and the buckets both scale with the number of distinct elements/array length.
+**Python space complexity:** O(u) auxiliary space for the counter and sparse buckets, where `u` is the number of distinct values. Python creates a bucket only for an observed frequency and skips missing frequencies while scanning downward.
 
 ## Walkthrough
 
@@ -44,7 +44,7 @@ scan from high to low: take 1, then 2 -> [1, 2]
 
 ## Common mistakes
 
-- Make `n + 1` buckets. A value can appear `n` times, so index `n` has to exist.
+- Allow frequency `n`. In an all-equal input it is the only occupied bucket.
 - Read frequency buckets from high counts to low counts. The bucket index is the count, while its contents are the values to return.
 
 ## Follow-ups
