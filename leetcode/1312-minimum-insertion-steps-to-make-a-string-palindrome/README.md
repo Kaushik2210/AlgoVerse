@@ -38,7 +38,7 @@ Base case: any single character or empty range needs 0 insertions (`dp[i][i] = 0
 
 **Time complexity:** O(n^2) — the dp table has O(n^2) cells, each filled in O(1).
 
-**Space complexity:** O(n^2) for the dp table (reducible to O(n) with diagonal rolling).
+**Python auxiliary space:** O(n). Visit left endpoints from right to left and right endpoints in increasing order. Before overwriting a slot, save it so the next column can use it as the inner interval.
 
 ## Walkthrough
 
