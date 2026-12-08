@@ -37,17 +37,15 @@ Typing "#" finishes "i a" as a new sentence with frequency 1, and returns [].
 
 ## Approach
 
-The core structure is a **trie** built from the historical sentences. Each prefix node stores a map from complete sentences that pass through it to their frequencies.
+Keep the sentence frequencies in one global map. In Python, each trie node keeps its three best sentences, ordered by descending frequency and then ascending spelling.
 
-Build the trie once in the constructor. Insert every historical sentence character by character and record its frequency at each prefix node along the path. Also keep a global sentence-to-frequency map for updates on `#`.
+Completing a sentence increases only its own frequency. At every prefix on its path, reconsider the old top three and that sentence. Every other sentence outside the old top three keeps the same rank relative to those three, so it cannot enter the new list. Sorting at most four candidates is enough. This also handles a previously unranked sentence gaining enough frequency to enter the top three.
 
-For `input(c)`, keep the current typed prefix and a pointer that advances one trie node per character. If the pointer falls off the trie, keep buffering characters and return an empty list until the next `#`. On `#`, increment the full sentence's frequency in the global map, write the new count along its trie path, reset the prefix and pointer, and return an empty list.
+For an ordinary character, append it to the current input buffer and advance one trie edge if possible. Return a copy of that node's suggestions. If there is no edge, continue buffering the remaining characters so that `#` can save the complete new sentence. On `#`, join the buffer, update the frequency and prefix nodes, and reset the search.
 
-For a matching prefix, take the candidates from the current node's map and sort them by frequency descending, then lexicographically ascending. Return the first three entries.
+**Python time complexity:** O(1) amortized per ordinary keystroke. Saving a sentence of length `L` takes O(L · M) expected, where `M` is the maximum stored sentence length and accounts for tied lexicographic comparisons. Each prefix ranks at most four candidates.
 
-**Time complexity:** Building the trie takes O(S) prefix-map updates for S total characters across the historical sentences. A matching keystroke takes O(K log K) candidate comparisons for K matches. A tied comparison can scan up to M characters, where M is the longest candidate length. Saving a sentence of length L on `#` takes O(L) prefix-map updates. These counts exclude string copy and hash costs.
-
-**Space complexity:** O(S) trie nodes and map entries for the stored sentences. Implementations with string copies in each prefix map also pay for those copies.
+**Python space complexity:** O(S + L) for the trie, frequencies, and current buffer, where `S` is the total length of stored distinct sentences. Each node holds at most three sentence references.
 
 ## Walkthrough
 
@@ -59,6 +57,6 @@ Start with sentences `["tea", "team", "teal", "tent"]` and frequencies `[3, 2, 2
 
 ## Common mistakes
 
-- Update the frequency at every prefix node on `#` so shorter prefixes see the new ranking.
+- Refresh the ranking at every prefix on `#`. The new frequency can put the sentence into the top three for a shorter prefix.
 - Keep buffering after the first failed trie lookup so `#` can save the full sentence.
 - Apply the lexicographic tie-break before taking the first three suggestions.

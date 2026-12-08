@@ -4,8 +4,7 @@ from typing import Dict, List
 class TrieNode:
     def __init__(self):
         self.children: Dict[str, 'TrieNode'] = {}
-        # every sentence that passes through this node, mapped to its frequency
-        self.sentence_counts: Dict[str, int] = {}
+        self.top: List[str] = []
 
 
 class AutocompleteSystem:
@@ -14,29 +13,36 @@ class AutocompleteSystem:
         self.freq: Dict[str, int] = {}
         for sentence, time in zip(sentences, times):
             self.freq[sentence] = time
-            self._insert(sentence, time)
+            self._refresh_prefixes(sentence)
 
-        self.current_prefix = ""
+        self.current_prefix: List[str] = []
         self.current_node = self.root
         self.fell_off = False
 
-    def _insert(self, sentence: str, count: int) -> None:
+    def _refresh_prefixes(self, sentence: str) -> None:
         node = self.root
         for ch in sentence:
-            node = node.children.setdefault(ch, TrieNode())
-            node.sentence_counts[sentence] = count
+            if ch not in node.children:
+                node.children[ch] = TrieNode()
+            node = node.children[ch]
+            # Only this sentence can gain rank. Other top candidates keep their scores.
+            if sentence not in node.top:
+                node.top.append(sentence)
+            node.top.sort(key=lambda candidate: (-self.freq[candidate], candidate))
+            if len(node.top) > 3:
+                node.top.pop()
 
     def input(self, c: str) -> List[str]:
         if c == '#':
-            sentence = self.current_prefix
+            sentence = "".join(self.current_prefix)
             self.freq[sentence] = self.freq.get(sentence, 0) + 1
-            self._insert(sentence, self.freq[sentence])
-            self.current_prefix = ""
+            self._refresh_prefixes(sentence)
+            self.current_prefix.clear()
             self.current_node = self.root
             self.fell_off = False
             return []
 
-        self.current_prefix += c
+        self.current_prefix.append(c)
         if self.fell_off:
             return []
 
@@ -45,6 +51,4 @@ class AutocompleteSystem:
             return []
 
         self.current_node = self.current_node.children[c]
-        candidates = list(self.current_node.sentence_counts.items())
-        candidates.sort(key=lambda item: (-item[1], item[0]))
-        return [sentence for sentence, _ in candidates[:3]]
+        return self.current_node.top.copy()
