@@ -27,6 +27,8 @@ This is a two-pointer partitioning problem: everything before `slow` should end 
 
 Swapping instead of just overwriting is what keeps this correct without extra bookkeeping — the zero that gets displaced by the swap simply lands wherever `nums[fast]` used to be, which is always further right than `slow`, so it naturally drifts toward the end as the algorithm continues.
 
+When both pointers already refer to the same nonzero, Python advances the write pointer without swapping. An input with no zeroes therefore performs no writes.
+
 **Time complexity:** O(n) — one pass with two pointers.
 
 **Space complexity:** O(1) — done in place with a couple of index variables.
