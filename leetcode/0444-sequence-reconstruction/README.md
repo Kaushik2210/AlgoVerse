@@ -45,7 +45,7 @@ There's one more requirement: every value from `1` to `n` must actually appear s
 
 At the end, the built order has to equal `nums` exactly — matching lengths (all n nodes got processed, meaning no cycle) and matching values in order.
 
-**Time complexity:** O(V + E), where V = n and E is the total number of consecutive pairs across all of `sequences` — each edge and node is processed a constant number of times.
+**Time complexity:** O(n + S) expected, where `S` is the total number of entries in the sequences, including sequences of length one. Python uses `pairwise` to consume each sequence's adjacent pairs without copying it.
 
 **Space complexity:** O(V + E) for the graph, in-degree array, and queue.
 

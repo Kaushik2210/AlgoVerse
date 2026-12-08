@@ -1,5 +1,6 @@
 from typing import List
 from collections import defaultdict, deque
+from itertools import pairwise
 
 
 class Solution:
@@ -12,7 +13,7 @@ class Solution:
         for seq in sequences:
             for v in seq:
                 seen.add(v)
-            for a, b in zip(seq, seq[1:]):
+            for a, b in pairwise(seq):
                 if b not in graph[a]:
                     graph[a].add(b)
                     in_degree[b] += 1
