@@ -29,7 +29,7 @@ Walk both strings from the last character to the first with two pointers, treati
 
 **Time complexity:** O(max(n, m)) where n and m are the lengths of `a` and `b`.
 
-**Space complexity:** O(max(n, m)) for the result string.
+**Python space complexity:** O(max(n, m)) for the byte buffer and result string. Append one ASCII byte per bit, reverse the buffer in place, then decode it to text.
 
 ## Walkthrough
 
