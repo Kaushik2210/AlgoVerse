@@ -30,7 +30,7 @@ First record the starting pixel's original color. If it's already equal to the n
 
 **Time complexity:** O(m * n) — each pixel is visited and repainted at most once.
 
-**Space complexity:** O(m * n) for the recursion stack (or explicit stack/queue) in the worst case where the whole image is one connected region.
+**Python space complexity:** O(m * n) worst-case auxiliary space for the explicit stack. A pixel is recolored as soon as it is pushed, so another neighbor cannot schedule it a second time.
 
 ## Walkthrough
 
@@ -44,6 +44,8 @@ before       after
 ```
 
 The start reaches `(0,1)` and `(1,0)` directly. The other cells of color 1 have no four-directional path to the start through matching colors, so they remain unchanged.
+
+If the requested color is already 1, Python returns the original image immediately.
 
 ## Common mistakes
 
