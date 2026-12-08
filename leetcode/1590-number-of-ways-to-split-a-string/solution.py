@@ -13,11 +13,14 @@ class Solution:
             return ((n - 1) * (n - 2) // 2) % MOD
 
         each = total_ones // 3
-        ones_idx = [i for i, c in enumerate(s) if c == '1']
-
-        # the first cut can land anywhere in the gap between the `each`-th
-        # and (each+1)-th one (0-indexed), same idea for the second cut
-        first_cut_choices = ones_idx[each] - ones_idx[each - 1]
-        second_cut_choices = ones_idx[2 * each] - ones_idx[2 * each - 1]
+        second_target = 2 * each
+        ones = first_cut_choices = second_cut_choices = 0
+        for bit in s:
+            if bit == '1':
+                ones += 1
+            if ones == each:
+                first_cut_choices += 1
+            elif ones == second_target:
+                second_cut_choices += 1
 
         return (first_cut_choices * second_cut_choices) % MOD

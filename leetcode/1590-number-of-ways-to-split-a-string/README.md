@@ -28,13 +28,13 @@ First count the total number of `1`s in `s`. For a valid three-way split to exis
 
 **Special case: zero ones.** If there are no `1`s anywhere, every split is automatically balanced (0 = 0 = 0), so the answer is just "how many ways to choose 2 distinct cut points among the `n - 1` gaps between characters" — that's `C(n-1, 2) = (n-1)(n-2)/2`.
 
-**General case:** each of the three parts must contain exactly `total/3` ones. Locate the positions of every `1` in the string. The first cut can go in any gap from immediately after the `total/3`-th one through immediately before the `(total/3 + 1)`-th one. Every such gap leaves exactly `total/3` ones in the first part. So the number of valid positions for the first cut is simply the gap between those two ones' indices: `ones_idx[each] - ones_idx[each - 1]` (using 0-indexed positions in the list of one-locations). The second cut works the same way, between the `2*total/3`-th and `(2*total/3 + 1)`-th ones.
+**General case:** each part needs `each = total / 3` ones. Scan the text again, keeping a running count of ones. A cut immediately after a position is a first-cut option when that count equals `each`, or a second-cut option when it equals `2 * each`. Those counts describe the two gaps between consecutive ones at the split boundaries. They cannot include the final position because its count equals `total`.
 
 Since the choice of first cut and second cut are independent of each other (any valid first cut combined with any valid second cut produces a valid overall split, as long as second cut is strictly after first, which is automatically guaranteed since the "one" ranges don't overlap), the total count is just the product of the two gap sizes.
 
-**Time complexity:** O(n) to count the ones and, in the general case, scan again to collect their positions.
+**Time complexity:** O(n) for counting the ones and then counting eligible cut positions.
 
-**Space complexity:** O(k) where k is the number of ones in s (O(n) worst case), for storing their positions — this can be reduced to O(1) by tracking only the needed boundary indices during a single pass instead of storing the full list.
+**Python space complexity:** O(1) for the running totals.
 
 ## Walkthrough
 
