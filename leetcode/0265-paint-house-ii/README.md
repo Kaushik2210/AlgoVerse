@@ -36,17 +36,17 @@ The trick: for each row, only two numbers matter — the smallest previous-house
 - If `c` is *not* the color that achieved the previous row's minimum, the best previous cost it can build on is simply that overall minimum (`min1`).
 - If `c` *is* the color that achieved the previous row's minimum, it can't reuse that same color's cost (adjacent houses must differ), so it falls back to the second-smallest (`min2`).
 
-So each round: scan the previous row's cost array once to find `min1`, `min2`, and `min1_idx` (which color hit `min1`). Then build the current row in one more O(k) pass, where each color's cost is `costs[house][c] + (min2 if c == min1_idx else min1)`.
+In Python, keep the previous house's two minima and the cheapest color while scanning the current row. As you compute each color's new total, update a separate set of minima. Replace the previous minima only after the whole row has been processed.
 
-After processing every house this way, the answer is the minimum value in the final row.
+After processing every house, the cheapest total is the answer.
 
-**Time complexity:** O(n * k) — two O(k) passes per house.
+**Time complexity:** O(n * k). Python uses one pass per house.
 
-**Space complexity:** O(k) for the rolling previous-row array (could even be reduced to a few scalar variables, but keeping the row makes the recurrence clearer).
+**Python auxiliary space:** O(1). Only the two sets of minima and their cheapest colors are needed during a row.
 
 ## Walkthrough
 
-For `costs = [[5, 2, 2, 7], [1, 3, 4, 0]]`, the first row becomes `prev`. The scan records `min1 = 2` at index `1`, and the equal total at index `2` sets `min2 = 2`. In the second row, color `1` uses `min2` and each other color uses `min1`. Adding those costs produces `[3, 5, 6, 2]`, so the method returns `2`.
+For `costs = [[5, 2, 2, 7], [1, 3, 4, 0]]`, the first house's cheapest color is `1` at cost `2`. Color `2` ties it, so the runner-up cost is also `2`. For the second house, color `1` uses the runner-up and every other color uses the cheapest cost. The computed totals are `3, 5, 6, 2`, of which Python retains only the two smallest. The answer is `2`.
 
 ## Common mistakes
 
