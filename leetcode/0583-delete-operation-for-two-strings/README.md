@@ -31,7 +31,7 @@ Once we have the LCS length, every character in `word1` that isn't part of it mu
 
 **Time complexity:** O(m*n) for the LCS table, where m and n are the two string lengths.
 
-**Space complexity:** O(m*n) for the DP table.
+**Python auxiliary space:** O(min(m, n) + 1). Use the shorter word for the columns and save the previous-row diagonal while updating the row from left to right.
 
 ## Walkthrough
 
