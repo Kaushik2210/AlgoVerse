@@ -18,23 +18,23 @@ class TreeNode:
 
 class Solution:
     def sortedListToBST(self, head: Optional[ListNode]) -> Optional[TreeNode]:
-        if head is None:
-            return None
-        if head.next is None:
-            return TreeNode(head.val)
+        count = 0
+        cursor = head
+        while cursor is not None:
+            count += 1
+            cursor = cursor.next
 
-        prev = None
-        slow = head
-        fast = head
-        while fast and fast.next:
-            prev = slow
-            slow = slow.next
-            fast = fast.next.next
+        cursor = head
 
-        prev.next = None  # cut the left half off from the middle
+        def build(size: int) -> Optional[TreeNode]:
+            nonlocal cursor
+            if size == 0:
+                return None
+            left_size = size // 2
+            left = build(left_size)
+            root = TreeNode(cursor.val, left)
+            cursor = cursor.next
+            root.right = build(size - left_size - 1)
+            return root
 
-        root = TreeNode(slow.val)
-        root.left = self.sortedListToBST(head)
-        root.right = self.sortedListToBST(slow.next)
-
-        return root
+        return build(count)
