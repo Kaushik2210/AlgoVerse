@@ -32,7 +32,7 @@ For each of the `maxMove` moves available, build a fresh grid `new_dp` from the 
 
 After exhausting all `maxMove` moves, `total_paths` holds the count of every distinct sequence of moves (of length at most `maxMove`, since some might exit early) that ends by crossing the boundary, taken modulo `10^9 + 7`.
 
-**Time complexity:** O(maxMove * m * n), since each of the `maxMove` rounds does O(1) work per grid cell.
+**Time complexity:** O((maxMove + 1) · m · n) worst case, including initialization. Python stops after a move if no in-bounds transition can carry a nonzero count to the next layer. On a one-cell board, the first move already counts all four exits, regardless of any remaining moves.
 
 **Space complexity:** O(m * n) for the current and next dp grids.
 

@@ -11,6 +11,7 @@ class Solution:
 
         for _ in range(maxMove):
             new_dp = [[0] * n for _ in range(m)]
+            has_survivors = False
             for r in range(m):
                 for c in range(n):
                     ways = dp[r][c]
@@ -20,8 +21,11 @@ class Solution:
                         nr, nc = r + dr, c + dc
                         if 0 <= nr < m and 0 <= nc < n:
                             new_dp[nr][nc] = (new_dp[nr][nc] + ways) % MOD
+                            has_survivors = True
                         else:
                             total_paths = (total_paths + ways) % MOD
+            if not has_survivors:
+                break
             dp = new_dp
 
         return total_paths % MOD
