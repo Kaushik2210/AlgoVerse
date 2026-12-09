@@ -55,3 +55,8 @@ The cheaper route that goes through 1 and 2 costs 6 but requires three flights. 
 - Translate `k` stops into a budget of `k + 1` flights. Zero stops still allows one direct flight.
 - Read costs from the previous round while writing the next. In-place updates could chain several edges during one round and exceed the budget.
 - Check for an improvement at any city before stopping early. An unchanged destination cost can still drop after a cheaper route reaches an intermediate city.
+
+## Follow-ups
+
+- *Bellman-Ford with k + 1 rounds,* using a copy of the previous round's costs so a round does not chain extra edges.
+- *Plain Dijkstra fails* because the cheapest path may use more stops than allowed.
