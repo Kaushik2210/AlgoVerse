@@ -37,39 +37,18 @@ minStack.getMin(); // return -2
 
 ## Approach
 
-`push`, `pop`, and `top` are already O(1) for a normal stack — the hard part is `getMin`. Scanning the whole stack for the minimum every time getMin is called would be O(n), and recomputing it isn't safe either, because a pop can remove the current minimum and expose whatever was the minimum *before* that value was pushed.
+Store every pushed value in the main stack. The auxiliary stack records only changes to the minimum, as pairs of a minimum value and its current occurrence count. A lower value creates a new pair. An equal value increments the count. A larger value leaves the minimum stack alone.
 
-The trick is to keep a second stack alongside the real one that tracks the running minimum at every point in time. Whenever you push a value onto the main stack, also push the smaller of that value and the current minimum onto the min-stack (or just push the value itself if the min-stack is empty). Whenever you pop from the main stack, pop from the min-stack too, in lockstep. That way the top of the min-stack is always exactly the minimum of whatever is currently in the main stack — popping the true minimum off automatically "uncovers" the previous minimum, because the min-stack already recorded it at that position.
+When popping a value that equals the current minimum, decrement its count. Remove its pair only when no copies remain. The previous minimum is then exposed underneath.
 
-- `push(val)`: push `val` onto the main stack; push `min(val, current min)` onto the min-stack (or `val` if the min-stack is empty).
-- `pop()`: pop the top of both stacks.
-- `top()`: return the top of the main stack.
-- `getMin()`: return the top of the min-stack.
-
-Because both stacks move together, every operation is just a peek/push/pop, all O(1).
-
-**Time complexity:** O(1) for every operation (push, pop, top, getMin).
-
-**Space complexity:** O(n) — the min-stack holds one entry per element of the main stack.
+**Time complexity:** O(1) amortized per operation.
+**Space complexity:** O(n) worst case. An increasing input or repeated copies of one minimum need only one auxiliary pair.
 
 ## Walkthrough
 
-```
-operation   stack        minimums
-push -2     [-2]         [-2]
-push 0      [-2, 0]      [-2, -2]
-push -3     [-2, 0, -3]  [-2, -2, -3]
-getMin      -> -3
-pop         [-2, 0]      [-2, -2]
-getMin      -> -2
-```
+Push `-2`, `0`, and `-3`. The auxiliary entries are `[-2, 1]` and `[-3, 1]`. Pop `-3` to expose `-2`. Push another `-2`, which raises its count to two. Popping that copy leaves count one, so the minimum stays at `-2`.
 
 ## Common mistakes
 
-- A single `current_min` variable fails after popping the minimum, because the previous minimum is lost.
-- Preserve duplicate minima across pushes. Popping one copy should leave the other copy as the minimum.
-
-## Follow-ups
-
-- *Save space.* Push onto the minimum stack only when `val <= current minimum`, and pop it only when the popped value equals it. The `<=` keeps duplicates correct.
-- *Also support `popMax`* (LeetCode 716): use a linked list plus an ordered map.
+- Keep older minimum entries so they can be restored after a pop.
+- Count duplicate minima. Popping one copy removes the minimum only if it was the last copy.
