@@ -63,3 +63,8 @@ Each allowed value has exactly one source draw. The assignment between 1 and 3 a
 
 - Skip blacklisted numbers when searching for replacements. Sending a draw to 5 would violate the blacklist.
 - Use replacements outside the sampling range. Reusing an allowed lower index as a replacement would bias that value.
+
+## Follow-ups
+
+- *Pick uniformly in `[0, n - |blacklist|)`.* If the choice is blacklisted, return a mapped non-blacklisted number from the tail.
+- *Precompute the mapping* once in the constructor.
