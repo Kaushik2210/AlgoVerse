@@ -49,3 +49,8 @@ Use `graph = [[1, 2], [3], [2], [], [1]]`. The unresolved outgoing counts start 
 - Require every outgoing path to terminate. Node `0` can reach a terminal node and still be unsafe because another path reaches a cycle.
 - Follow reverse edges when processing a safe node. Its predecessors are the nodes whose unresolved counts decrease.
 - Return the safe nodes in ascending order. The queue discovers `3` before `1` here.
+
+## Follow-ups
+
+- *Topological approach:* reverse the edges and peel nodes with no outgoing edges.
+- *DFS coloring:* a node is safe if no path from it reaches a cycle.
