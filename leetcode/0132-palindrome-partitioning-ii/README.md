@@ -51,3 +51,7 @@ Expanding around the "c" at index 3 also finds "bcb" at indices 2 through 4. App
 - Expand around gaps as well as characters. Otherwise "aa" is missed.
 - Update the prefix of length right + 1 using the prefix of length left.
 - Process centers left to right so each shorter prefix cost is ready when you use it.
+
+## Follow-ups
+
+- *Expand around centers:* update `cuts[right]` from `cuts[left - 1] + 1` for every palindrome found. That gives O(n^2) without a separate table.
