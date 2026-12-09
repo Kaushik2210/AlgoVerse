@@ -50,3 +50,8 @@ For `k = 3` and `n = 12`, choosing `1` leaves two picks and a sum of `11`. If th
 - Recurse from `candidate + 1` to keep each combination strictly increasing.
 - Save a copy of `path` only when both the remaining count and the remaining sum reach zero.
 - Pop the last pick after each recursive call to restore the path for the next candidate.
+
+## Follow-ups
+
+- *Choose from 1 to 9 in increasing order,* stopping at `k` digits or when the remaining sum is exhausted.
+- *Prune* when the next digit already exceeds the remaining target.
