@@ -32,30 +32,26 @@ Explanation: there's no path that walks over every non-obstacle square exactly o
 
 ## Approach
 
-The "walk on every empty square exactly once" requirement rules out plain path-counting DP (like the classic Unique Paths problems) — this is a Hamiltonian-path-style constraint, and with `m * n <= 20` it's small enough that backtracking DFS over all orderings is exactly the intended approach.
+A path must visit every traversable cell exactly once. With at most 20 grid cells, a bitmask can record which cells are still unvisited. Give each non-obstacle cell a bit and precompute its neighbors as another mask.
 
-First scan the grid once to find the start, the end, and count how many `0` squares exist. That count plus 1 (for the end square itself) gives the exact number of *more* squares that must be stepped onto before (and including) reaching the end — call this `remaining`.
+A state contains the current cell and the mask of remaining cells. Intersect that mask with the current cell's neighbors to choose a next step. Remove the chosen bit when recursing. Different paths reaching the same state have the same possible completions, so cache the count for that state.
 
-Then DFS from the start: at each step, mark the current square as visited (temporarily overwrite it, typically with the obstacle value `-1`, so future recursive calls from other directions can't step back onto it), explore all 4 neighbors with `remaining` decremented by one, then unmark it (restore the original value) before returning, so a *different* path through this cell from a *different* direction can still use it. That's the backtracking part — without restoring the cell, one failed path exploration would permanently block off future valid paths.
+The mask starts with every traversable cell except the start. Reaching the end counts only when the remaining mask is empty. The search uses the mask throughout and preserves the input grid.
 
-The base case: whenever the DFS lands on the end square (`grid[r][c] == 2`), check whether `remaining` has hit exactly 0. If it has, every square needed was visited on the way here, so this path counts. If `remaining` is nonzero, the walk reached the end too early (skipping over some empty squares) and doesn't count — importantly, it should not keep exploring past the end square anyway, so both cases just return.
-
-**Time complexity:** O(4^k) in the worst case, where k is the number of empty squares — bounded tightly in practice since the grid can have at most 20 cells total.
-
-**Space complexity:** O(k) for the recursion stack, using the grid itself in place to mark visited squares instead of a separate visited structure.
+**Time complexity:** O(K * 2^K) in the worst case for K traversable cells. Each state has at most four transitions.
+**Space complexity:** O(K * 2^K) for memoized states in the worst case, plus O(K) space for the recursion and neighbor masks.
 
 ## Walkthrough
-
-Use this grid with the start in the top-left and the end immediately to its right.
 
 ```text
 1  2  0
 0  0  0
 ```
 
-Moving right reaches the end too early and is rejected. The successful route is `down, right, right, up, left`. It visits all four empty cells before reaching the end, so the answer is 1.
+Moving right immediately reaches the end with four unvisited cells, so that state returns zero. The path `down, right, right, up, left` clears one bit per move and reaches the end with an empty mask. The answer is one.
 
 ## Common mistakes
 
-- Check the remaining-cell count when the path reaches the end. Merely reaching the end does not make a path valid.
-- Restore a cell when backtracking. Marking it permanently blocks alternative paths that should be explored independently.
+- Include the end in the initial unvisited mask, and exclude the start.
+- Stop immediately on the end. An early arrival cannot leave and return later.
+- Cache both the cell and the mask. The number of ways onward depends on which cells remain.
