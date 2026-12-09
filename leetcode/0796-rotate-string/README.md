@@ -46,3 +46,8 @@ The five-character window beginning at index 2 matches the goal, so the result i
 
 - Check the lengths first. For example, `"ter"` occurs in the doubled string but cannot be a rotation of `"water"`.
 - Search the doubled string rather than the original. A rotated match can cross the boundary between the original suffix and prefix.
+
+## Follow-ups
+
+- *Doubling:* `goal` is a rotation of `s` if the lengths are equal and `goal` occurs in `s + s`.
+- *Equal length check first,* since otherwise a substring could match.
