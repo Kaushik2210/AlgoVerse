@@ -43,3 +43,9 @@ On that mismatch, set `j = lps[1] = 1` and keep `i = 2`. The current `a` now mat
 
 - Keep the haystack pointer on the current character when a mismatch falls back through LPS.
 - Subtract the matched length from the advanced haystack pointer to get the start index.
+
+## Follow-ups
+
+- *Guaranteed linear time:* KMP builds a failure table so the haystack pointer never moves backward.
+- *Rolling hash:* Rabin-Karp compares window hashes first, verifying only on equality.
+- *Empty needle:* the answer is 0.
