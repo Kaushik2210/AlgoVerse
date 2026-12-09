@@ -23,25 +23,20 @@ Output: [[4,0],[5,0],[2,2],[3,2],[1,4],[6,0]]
 
 ## Approach
 
-The `k` value for a person only counts people who are taller or equally tall standing in front of them — shorter people placed anywhere don't affect it at all. That asymmetry is the key: if the tallest people are placed first, no one placed after them (who is necessarily shorter or equal) can ever change how many "tall enough" people stand in front of an already-placed taller person, because a shorter/equal-height person can only be inserted after — never counted toward — a taller person's own `k`.
+The basic greedy solution places taller people first and inserts each person into a growing list. Python fills a fixed-length queue from shortest to tallest. For equal heights, place larger `k` first.
 
-So sort everyone by height descending, and among equal heights, by `k` ascending. Then process people in that order, inserting each one directly at index `k` in the result list being built. Since only taller-or-equal people (which, among those processed so far, means only people from earlier in the sorted order, all already placed) matter for a person's own `k`, and inserting at index `k` puts exactly `k` such people in front of them (all previously placed people qualify, since they're all taller or equal), this single pass produces a valid queue with no need for lookahead or backtracking. Inserting shorter people afterward at any position never disturbs any already-satisfied `k` count, since shorter people never count toward anyone's `k`.
+Every unfilled seat before a person will eventually hold someone at least as tall. People of the same height already placed have larger `k` and sit after the current insertion. So place the current person in the `(k + 1)`th unfilled seat.
 
-**Time complexity:** O(n^2) — sorting is O(n log n), but each of the n insertions into a list can shift up to O(n) elements, giving O(n^2) overall (using a more advanced structure like a balanced BIT could improve insertion, but a plain array is standard and sufficient here).
+A Fenwick tree stores counts of free seats. Start with one at every seat, use the tree to find a seat by its rank, and subtract one at the chosen seat. This takes logarithmic time per placement without shifting any rows.
 
-**Space complexity:** O(n) for the result list.
+**Time complexity:** O(n log n).
+**Space complexity:** O(n) for the sorted references and Fenwick tree, excluding the output.
 
 ## Walkthrough
 
-Use `people = [[6,1],[5,0],[6,0],[5,2]]`. Sorting by descending height and ascending `k` produces `[[6,0],[6,1],[5,0],[5,2]]`.
-
-1. Insert `[6,0]` at index 0 and `[6,1]` at index 1. The second person now has one person of height 6 ahead.
-2. Insert `[5,0]` at index 0, shifting both taller people right. Their counts stay the same because the newcomer is shorter.
-3. Insert `[5,2]` at index 2, after `[5,0]` and `[6,0]`. Both predecessors qualify for its count.
-
-The reconstructed queue is `[[5,0],[6,0],[5,2],[6,1]]`.
+For `[[6,1],[5,0],[6,0],[5,2]]`, place `[5,2]` in the third free seat, index 2. Then place `[5,0]` in the first free seat, index 0. The remaining free seats are 1 and 3. Place `[6,1]` at 3 and `[6,0]` at 1. The result is `[[5,0],[6,0],[5,2],[6,1]]`.
 
 ## Common mistakes
 
-- Sort equal heights by increasing `k` so the qualifying predecessors are available at insertion time.
-- Insert into the growing result at zero-based index `k` and let the existing entries shift right.
+- In the shortest-first version, place equal heights in descending order of `k`.
+- Select the `(k + 1)`th free seat. The value `k` counts qualifying people ahead of the selected seat.
