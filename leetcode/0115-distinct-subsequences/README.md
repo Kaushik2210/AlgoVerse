@@ -61,3 +61,8 @@ The last cell adds one way that skips the third `a` and two ways that use it. Wi
 ## Pitfall
 
 If you compress the table to one row, update the target indices from right to left. Updating left to right can count the same source character twice by reading a value already updated on the current row.
+
+## Follow-ups
+
+- *State:* `dp[i][j]` is the number of ways `t[:j]` appears in `s[:i]`. On a matching character add the diagonal plus the cell above, otherwise copy the cell above.
+- *One row,* iterating `j` downward.
