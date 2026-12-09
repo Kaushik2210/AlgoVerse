@@ -49,3 +49,8 @@ Take `root = [8, 4, 12, null, 9, 3, 14]` in level order. The root places `8` at 
 ## Common mistakes
 
 - Sort by column first and row second. Value decides the order only when both coordinates match.
+
+## Follow-ups
+
+- *Key each node by `(column, row, value)`* and sort. Nodes in the same column and row are ordered by value.
+- *Do not rely on traversal order* to break ties.
