@@ -52,3 +52,8 @@ The first move contributes three completed paths. The one surviving path produce
 
 - Count exits from every round up to the limit. Paths that leave on the first move are valid even when moves remain.
 - Stop an individual path when it leaves. Only paths still inside belong in the next DP layer.
+
+## Follow-ups
+
+- *State:* `(row, col, moves left)`. The answer for a cell is the sum of its four neighbours with one fewer move, or 1 if a step leaves the grid.
+- *Roll the table* over moves to keep memory at O(rows * cols). Take the modulus at each addition.
