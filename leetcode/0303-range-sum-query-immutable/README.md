@@ -47,3 +47,8 @@ The query `sumRange(1,3)` includes `[-6,3,2]`. Subtract the prefix before index 
 
 - Use `right + 1` for the ending prefix. Using `right` leaves out the last item.
 - Include the initial zero so a query that starts at index 0 uses the same formula.
+
+## Follow-ups
+
+- *Prefix array with a leading 0:* the sum of `[l, r]` is `prefix[r + 1] - prefix[l]`.
+- *O(1) per query* after O(n) preparation.
