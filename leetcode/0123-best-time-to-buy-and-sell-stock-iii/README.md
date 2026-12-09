@@ -72,3 +72,8 @@ The method returns `10`, from buying at `2` and selling at `6`, then buying at `
 - Track both buy states as cash balances after paying the current price. The second balance includes the first sale's profit.
 - Preserve the previous best in every `max` update so a later price cannot erase an earlier opportunity.
 - Return `sell2` so the final balance represents completed transactions.
+
+## Follow-ups
+
+- *Four running values:* after first buy, first sell, second buy, second sell.
+- *Generalizes* to k transactions with arrays of length k.
