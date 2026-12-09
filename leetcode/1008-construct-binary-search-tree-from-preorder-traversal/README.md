@@ -55,3 +55,8 @@ For `preorder = [9, 4, 2, 7, 6, 13, 11]`, take `9` as the root. Its left subtree
 - Advance the shared index only after accepting a value. A rejected value still belongs to a later subtree.
 - Give a node's right subtree the inherited upper bound. This is what keeps `13` out of the entire subtree rooted at `4`.
 - Start with a bound that admits the root. The input is guaranteed to be valid preorder for a BST, which is what lets the recursive construction infer the right subtree's lower bound.
+
+## Follow-ups
+
+- *O(n) build:* recurse with an upper bound and consume the next value while it is below the bound.
+- *Alternative:* insert each value into the BST in O(n log n) average.
