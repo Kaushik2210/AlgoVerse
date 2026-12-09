@@ -53,3 +53,8 @@ Taking the profit of 2 first makes the third project affordable in time for the 
 
 - Treat minimum capital as an eligibility threshold. Completing a project adds its profit without deducting the threshold.
 - Add newly affordable projects after each pick. The best remaining choice can change as capital grows.
+
+## Follow-ups
+
+- *Two heaps:* a min-heap by capital for affordable-later projects and a max-heap by profit for the ones you can start.
+- *Stop early* when no project is affordable.
