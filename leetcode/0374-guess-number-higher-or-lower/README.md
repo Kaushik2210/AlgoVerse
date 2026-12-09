@@ -54,3 +54,8 @@ Use `n = 12` with the hidden pick `8`. The first midpoint is `6`, so `guess(6)` 
 - Interpret a positive API response as a signal to raise the lower bound.
 - Use `mid + 1` or `mid - 1` after a miss so the next window excludes the tested point.
 - Keep the loop running when `lo == hi` so the final candidate is checked.
+
+## Follow-ups
+
+- *Direction:* the API says whether your guess is higher or lower than the secret, so a result of -1 means the secret is smaller.
+- *Same shape as* First Bad Version: binary search on a monotone answer.
