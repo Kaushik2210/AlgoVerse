@@ -58,3 +58,8 @@ The frame bound is `(3 - 1) * (2 + 1) + 2 = 8`. The schedule reaches that bound 
 
 - Include every task tied for the largest frequency in the final block. Counting only one would end the example at seven slots.
 - Take the maximum of the frame bound and the number of tasks. When many other tasks are available, all cooldown gaps can be filled.
+
+## Follow-ups
+
+- *Formula:* `(maxCount - 1) * (n + 1) + numberWithMaxCount`, bounded below by the total number of tasks.
+- *Why the floor:* when there are many different tasks, no idle time is needed.
