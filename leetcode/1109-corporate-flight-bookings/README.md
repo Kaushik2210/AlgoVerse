@@ -51,3 +51,8 @@ At flight 3, the first booking ends and the one-flight booking begins, so the ne
 
 - Subtract after the inclusive end. Subtracting at the last flight would omit seats that still apply there.
 - Leave space for a sentinel after flight `n`. Bookings ending at the final flight can use it without a special case.
+
+## Follow-ups
+
+- *Difference array:* add seats at the first flight and subtract just after the last, then prefix-sum.
+- *Same trick as* Range Addition and Car Pooling.
