@@ -29,20 +29,16 @@ cal.book(20, 30); // true, [20,30) starts exactly where [10,20) ends, no overlap
 
 ## Approach
 
-Keep a simple list of booked `(start, end)` intervals. For each new booking request, check it against every existing interval: two half-open intervals `[s1, e1)` and `[s2, e2)` overlap exactly when `s1 < e2 and s2 < e1`. If none of the existing intervals overlap the new one, add it to the list and return `true`; otherwise return `false`.
+Store successful bookings sorted by start time. Since bookings never overlap, the only candidates that can conflict with a request are the existing interval just before its start and the first interval starting at or after that start. Binary search for that position, check both neighbors, then insert if both checks pass.
 
-With up to 1000 calls, the O(n) scan per booking (O(n^2) total) is fast enough and keeps the code simple. A faster approach would keep the intervals in a sorted structure (like a balanced BST or a `TreeMap` keyed by start time) so each booking only needs to check its immediate neighbors in O(log n), but it's not necessary at this scale — later variants (My Calendar II, III) push the requirements further and reward the extra structure.
-
-**Time complexity:** O(n) per `book` call, O(n^2) for n total calls.
-
-**Space complexity:** O(n) to store the booked intervals.
+**Time complexity:** O(log n) to check a booking, plus O(n) in the worst case on acceptance to shift list entries.
+**Space complexity:** O(n) for n saved bookings.
 
 ## Walkthrough
 
-Book `[3, 8)` and `[8, 11)`. Both succeed because the first event excludes its end time `8`. Booking `[7, 9)` fails because it covers time already booked. The request `[0, 3)` then succeeds, so the call results are `[true, true, false, true]`.
+Book `[3,8)` and `[8,11)`. Both are accepted because the first interval excludes time 8. A request for `[7,9)` conflicts with the previous interval `[3,8)`. A request for `[0,3)` fits before it. The four results are `[true,true,false,true]`.
 
 ## Common mistakes
 
-- Use strict overlap comparisons for half-open intervals. Equal end and start times are compatible.
-- Leave stored events untouched when rejecting a request.
-- Check all existing bookings before accepting an event.
+- An exact boundary touch is allowed for half-open intervals.
+- Check both the predecessor's end and the successor's start before inserting.
