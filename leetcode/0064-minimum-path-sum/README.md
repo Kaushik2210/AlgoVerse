@@ -27,20 +27,19 @@ This is the same shape of problem as Unique Paths, just with costs instead of co
 
 Define `cost(i, j)` as the cheapest way to reach cell `(i, j)` from the top-left. To arrive at `(i, j)`, you either came from directly above or directly to the left, so `cost(i, j) = grid[i][j] + min(cost(i-1, j), cost(i, j-1))` — pay for the current cell, plus whichever of the two possible previous cells was cheaper to reach. The first row can only be reached by moving right the whole way, and the first column only by moving down the whole way, so those are filled in directly as running sums before the general recurrence kicks in.
 
-Just like Unique Paths, each row only needs the row above it, so the 2D table collapses to a single 1D array reused across rows — `row[j] = grid[i][j] + min(row[j], row[j-1])`, where `row[j]` on the right side still holds the value from the row above before being overwritten.
+Python keeps one rolling buffer along the shorter dimension. When the grid is wider than it is tall, iterate its columns as rows with `zip(*grid)`. This exchanges right and down moves and preserves the total of each path. The transposed lines are read one at a time.
 
-**Time complexity:** O(m * n) — every cell is processed once.
+Pad the left end of the buffer with infinity and put zero in the first real slot before processing the start. Every update uses the old value at its own index and the newly written value one index earlier. The infinity padding blocks imaginary paths from outside the grid.
 
-**Space complexity:** O(n) — one row of running costs, instead of the full grid.
+**Time complexity:** O(m * n), visiting each cell once.
+**Space complexity:** O(min(m, n)) for the buffer and any current transposed line.
 
 ## Walkthrough
 
-Use `grid = [[2, 1, 4], [3, 0, 2]]`. The first row has only one path to each cell, so the cost buffer starts as `[2, 3, 7]`. On the second row, the first entry increases to `2 + 3 = 5`.
-
-At column 1, the old buffer entry is 3 from above and the updated entry to the left is 5. Adding the cell's 0 to the cheaper cost writes 3. At column 2, the choices are 7 from above and the just-written 3 from the left. Adding 2 gives the final buffer `[5, 3, 5]`. The method returns `5`.
+For `[[2,1,4],[3,0,2]]`, use a buffer of two real slots and read columns as lines: `[2,3]`, `[1,0]`, and `[4,2]`. The buffer becomes `[2,5]`, then `[3,3]`, then `[7,5]`. The last slot gives 5.
 
 ## Common mistakes
 
-- Initialize the top row with running sums so every entry includes the cost of reaching it.
-- Update the first column separately because paths there arrive from above.
-- Scan each remaining row from left to right so the left neighbor holds this row's cost.
+- Initialize only the entry before the start with zero. Other unreached entries need infinity.
+- Read the old value at the current index before overwriting it.
+- Swap the traversal axes together. Taking a shorter slice of each original row would skip cells.

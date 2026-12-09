@@ -4,15 +4,12 @@ from typing import List
 class Solution:
     def minPathSum(self, grid: List[List[int]]) -> int:
         rows, cols = len(grid), len(grid[0])
-        # row[j] = cheapest cost to reach column j in the current row
-        row = [0] * cols
-        row[0] = grid[0][0]
-        for j in range(1, cols):
-            row[j] = row[j - 1] + grid[0][j]
+        lines = grid if cols <= rows else zip(*grid)
+        costs = [float("inf")] * (min(rows, cols) + 1)
+        costs[1] = 0
 
-        for i in range(1, rows):
-            row[0] += grid[i][0]
-            for j in range(1, cols):
-                row[j] = grid[i][j] + min(row[j], row[j - 1])
+        for line in lines:
+            for j, value in enumerate(line, 1):
+                costs[j] = value + min(costs[j], costs[j - 1])
 
-        return row[-1]
+        return costs[-1]
