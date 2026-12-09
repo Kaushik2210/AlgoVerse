@@ -32,23 +32,22 @@ Output: 1
 
 This looks similar to Palindrome Partitioning I, which enumerates *every* valid partition with backtracking — but that problem only needs to list partitions, while this one needs the *minimum cut count*, and generating every possible partition just to find the shortest one would be exponential and wasteful. Minimum-cost-to-partition is a classic dynamic programming shape, not a backtracking one.
 
-First, precompute an `is_palindrome[i][j]` table telling whether the substring `s[i..j]` (inclusive) is a palindrome, for every pair of indices. This can be built bottom-up in O(n^2): a substring `s[i..j]` is a palindrome exactly when `s[i] == s[j]` and the substring inside it, `s[i+1..j-1]`, is also a palindrome (with length-0 or length-1 inner substrings trivially true). Filling this table by increasing substring length ensures the shorter, inner substrings are already known when a longer one is being checked.
+In Python, keep one array: cuts[length] is the minimum number of cuts for the prefix of that length. Initialize each nonempty prefix to length - 1, the cost of cutting between every character. Set cuts[0] to -1 so a palindrome beginning at index zero needs zero cuts.
 
-Then define `dp[i]` as the minimum number of cuts needed to partition the prefix `s[0..i]` (inclusive) into palindromes. For each `i`, if the *entire* prefix `s[0..i]` is already a palindrome, `dp[i] = 0` — no cut needed at all. Otherwise, try every possible position `j` for the last cut, where `s[j+1..i]` is a palindrome (checked via the precomputed table in O(1)): that means the prefix up to `i` can be built by taking the best partition of `s[0..j]` and adding one more cut, so `dp[i] = min(dp[i], dp[j] + 1)` over all valid `j`. The final answer is `dp[n-1]`, the minimum cuts for the whole string.
+Expand around each character and each gap from left to right. A palindrome spanning indices left through right can follow the best partition of the prefix of length left. Update cuts[right + 1] with cuts[left] + 1. Every palindrome in that shorter prefix ends before left, so its center has already been processed.
 
-**Time complexity:** O(n^2) — building the palindrome table is O(n^2), and computing `dp[i]` for each `i` scans up to `i` earlier positions, giving O(n^2) total for the DP.
+**Time complexity:** O(n^2) in the worst case, when expanding around each center finds many palindromes.
 
-**Space complexity:** O(n^2) for the palindrome table (can be reduced, but the straightforward version keeps it), plus O(n) for the `dp` array.
+**Space complexity:** O(n) auxiliary space for the prefix costs. The table-based implementations store O(n^2) palindrome flags.
 
 ## Walkthrough
 
-Use `s = "aabcb"`. Filling the table by length marks each single character, then `"aa"` at indices `0..1` and `"bcb"` at indices `2..4`. The longer match uses the already marked inner character `"c"`.
+Use s = "aabcb". Expanding around the gap between indices 0 and 1 finds "aa" and sets cuts[2] to 0. The single characters "b" and "c" give costs 1 and 2 for "aab" and "aabc".
 
-The prefixes `"a"` and `"aa"` start with zero cuts. Appending the palindrome `"b"` to `"aa"` makes the best cost for `"aab"` one. Appending `"c"` to `"aab"` gives two cuts for `"aabc"`. For the full string, the cut after index `1` leaves the suffix `"bcb"` and costs `dp[1] + 1 = 1`.
-
-The method returns `1`, achieved by `"aa" | "bcb"`.
+Expanding around the "c" at index 3 also finds "bcb" at indices 2 through 4. Appending that palindrome to "aa" gives cuts[5] = cuts[2] + 1 = 1. The optimal partition is "aa" | "bcb".
 
 ## Common mistakes
 
-- Fill shorter substrings first so a table lookup for the inside of a longer substring is ready.
-- Use `dp[j] + 1` when the suffix begins at `j + 1`. Give a palindromic whole prefix zero cuts.
+- Expand around gaps as well as characters. Otherwise "aa" is missed.
+- Update the prefix of length right + 1 using the prefix of length left.
+- Process centers left to right so each shorter prefix cost is ready when you use it.
