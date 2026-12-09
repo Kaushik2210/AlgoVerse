@@ -54,3 +54,8 @@ On `[[1,2],[3],[4],[],[]]`, branch `0 -> 1 -> 3` cannot reach target 4. The reac
 
 - Avoid a global visited set for this DAG. A node visited on one completed path can appear on a later path.
 - Save a copy of the current path at the target. Backtracking mutates the working list after the result is recorded.
+
+## Follow-ups
+
+- *The graph is acyclic,* so depth-first backtracking needs no visited set.
+- *Copy the path only* when reaching the target.
