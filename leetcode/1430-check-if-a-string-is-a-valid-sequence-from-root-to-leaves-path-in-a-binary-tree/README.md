@@ -52,3 +52,8 @@ Java and C++ use recursive DFS with the same matching and leaf checks.
 
 - Check that both children are missing when you match the final array entry.
 - Continue to the other child if a matching child leads to a dead end.
+
+## Follow-ups
+
+- *Walk down matching one value per node:* the match must end exactly at a leaf.
+- *A prefix match* that ends early at an internal node is not valid.
