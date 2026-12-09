@@ -45,3 +45,8 @@ For `s = "  fly to mars   "`, begin at index 15. Skip the spaces at indices 15, 
 
 - Skip trailing spaces before counting letters. A single loop that stops at the first space returns zero for this example.
 - Check the index before reading the character in both loops. A one-word input such as `"solo"` finishes the second loop at index `-1`.
+
+## Follow-ups
+
+- *Walk backward:* skip trailing spaces, then count letters until the next space or the start.
+- *No split needed,* so extra memory stays constant.
