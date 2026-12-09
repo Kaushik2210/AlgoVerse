@@ -38,3 +38,8 @@ For `nums1 = [4, 4, 9, 5]` and `nums2 = [9, 4, 9, 8]`, the two sets are `{4, 5, 
 
 - Emit each shared value once, even when it occurs repeatedly in both inputs. Iterating over an original array and appending every match can produce duplicates.
 - Compare the expected and actual values without relying on order. For this example, sorting both outputs gives `[4, 9]`.
+
+## Follow-ups
+
+- *Set intersection* returns unique values.
+- *Sorted inputs:* two pointers skip duplicates and use no extra set.
