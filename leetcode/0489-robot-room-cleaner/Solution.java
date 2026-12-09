@@ -1,3 +1,5 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -21,27 +23,46 @@ import java.util.Set;
 class Solution {
     // facing order matches clockwise turns: up, right, down, left
     private final int[][] directions = {{-1, 0}, {0, 1}, {1, 0}, {0, -1}};
-    private final Set<String> visited = new HashSet<>();
+    private static class Frame {
+        final int row, col, heading;
+        int attempted;
 
-    public void cleanRoom(Robot robot) {
-        dfs(robot, 0, 0, 0);
+        Frame(int row, int col, int heading) {
+            this.row = row;
+            this.col = col;
+            this.heading = heading;
+        }
     }
 
-    private void dfs(Robot robot, int r, int c, int d) {
-        visited.add(r + "," + c);
+    public void cleanRoom(Robot robot) {
+        Set<String> visited = new HashSet<>();
+        Deque<Frame> stack = new ArrayDeque<>();
+        visited.add("0,0");
+        stack.push(new Frame(0, 0, 0));
         robot.clean();
 
-        for (int i = 0; i < 4; i++) {
-            int newD = (d + i) % 4;
-            int nr = r + directions[newD][0];
-            int nc = c + directions[newD][1];
-
-            if (!visited.contains(nr + "," + nc) && robot.move()) {
-                dfs(robot, nr, nc, newD);
-                goBack(robot);
+        while (!stack.isEmpty()) {
+            Frame frame = stack.peek();
+            if (frame.attempted == 4) {
+                stack.pop();
+                if (!stack.isEmpty()) {
+                    goBack(robot);
+                    robot.turnRight();
+                }
+                continue;
             }
 
-            robot.turnRight();
+            int heading = (frame.heading + frame.attempted++) % 4;
+            int row = frame.row + directions[heading][0];
+            int col = frame.col + directions[heading][1];
+            String key = row + "," + col;
+            if (!visited.contains(key) && robot.move()) {
+                visited.add(key);
+                robot.clean();
+                stack.push(new Frame(row, col, heading));
+            } else {
+                robot.turnRight();
+            }
         }
     }
 

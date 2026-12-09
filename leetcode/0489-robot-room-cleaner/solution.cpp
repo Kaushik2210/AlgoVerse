@@ -1,4 +1,5 @@
 #include <set>
+#include <vector>
 #include <utility>
 using namespace std;
 
@@ -22,40 +23,47 @@ using namespace std;
  */
 
 class Solution {
-public:
-    void cleanRoom(Robot& robot) {
-        dfs(robot, 0, 0, 0);
-    }
+    struct Frame {
+        int row, col, heading, attempted;
+    };
 
-private:
-    // facing order matches clockwise turns: up, right, down, left
-    int dr[4] = {-1, 0, 1, 0};
-    int dc[4] = {0, 1, 0, -1};
-    set<pair<int,int>> visited;
-
-    void dfs(Robot& robot, int r, int c, int d) {
-        visited.insert({r, c});
-        robot.clean();
-
-        for (int i = 0; i < 4; i++) {
-            int newD = (d + i) % 4;
-            int nr = r + dr[newD];
-            int nc = c + dc[newD];
-
-            if (!visited.count({nr, nc}) && robot.move()) {
-                dfs(robot, nr, nc, newD);
-                goBack(robot);
-            }
-
-            robot.turnRight();
-        }
-    }
-
-    void goBack(Robot& robot) {
+    static void goBack(Robot& robot) {
         robot.turnRight();
         robot.turnRight();
         robot.move();
         robot.turnRight();
         robot.turnRight();
+    }
+
+public:
+    void cleanRoom(Robot& robot) {
+        const int dr[] = {-1, 0, 1, 0};
+        const int dc[] = {0, 1, 0, -1};
+        set<pair<int, int>> visited{{0, 0}};
+        vector<Frame> stack{{0, 0, 0, 0}};
+        robot.clean();
+
+        while (!stack.empty()) {
+            Frame& frame = stack.back();
+            if (frame.attempted == 4) {
+                stack.pop_back();
+                if (!stack.empty()) {
+                    goBack(robot);
+                    robot.turnRight();
+                }
+                continue;
+            }
+
+            int heading = (frame.heading + frame.attempted++) % 4;
+            int row = frame.row + dr[heading];
+            int col = frame.col + dc[heading];
+            if (!visited.count({row, col}) && robot.move()) {
+                visited.insert({row, col});
+                robot.clean();
+                stack.push_back({row, col, heading, 0});
+            } else {
+                robot.turnRight();
+            }
+        }
     }
 };

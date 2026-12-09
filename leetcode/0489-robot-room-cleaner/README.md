@@ -32,9 +32,9 @@ Keep a `visited` set of these virtual coordinates and a fixed clockwise order: u
 
 A blocked or already visited neighbor takes just one right turn to advance to the next direction. A successful move delays that turn until the child finishes. At that point four clockwise turns have restored the child's entry heading. Turn around, step back to the parent, and turn around again to restore the heading used to enter the child. One final right turn advances the parent to its next neighbor.
 
-The Python implementation uses an explicit stack because a large connected room can exceed Python's call-stack limit. The Java and C++ implementations use recursive DFS.
+All three implementations use an explicit stack so large connected rooms fit without deep call stacks. Each traversal starts with fresh stack and visited state.
 
-**Time complexity:** O(N) where N is the number of open cells — each cell is visited once, and each visit does O(1) work aside from the fixed 4-direction exploration (each of which is O(1) robot calls, with a bounded backtrack cost).
+**Time complexity:** O(N) expected with Python and Java hash sets, and O(N log N) with the ordered C++ set. All three make O(N) robot calls because each open cell has four directions to try.
 
 **Space complexity:** O(N) for the visited set and the DFS stack.
 
