@@ -47,3 +47,8 @@ The algorithm enumerates only hours 0 through 11 and minutes 0 through 59. It re
 
 - Require valid hour and minute values as well as the right number of set bits.
 - Pad minutes to two digits. The hour is shown without a leading zero.
+
+## Follow-ups
+
+- *Brute force all times:* include a time if the combined bit count of hour and minute equals `turnedOn`.
+- *Formatting:* minutes need a leading zero when below 10.
