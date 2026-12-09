@@ -51,3 +51,9 @@ The retained points are `[1,1]` and `[0,1]`, in either order.
 
 - Evict the farthest point when the heap exceeds size `k`. With a min-heap implementation, negating the squared distances puts the farthest point at the top.
 - Compare squared distances directly. They give the same ranking as Euclidean distances without a square root.
+
+## Follow-ups
+
+- *Quickselect:* partition by squared distance for O(n) average time, at the cost of reordering the input.
+- *Streaming points:* keep a max-heap of size k so memory stays O(k).
+- *Skip the square root:* comparing squared distances gives the same order.
