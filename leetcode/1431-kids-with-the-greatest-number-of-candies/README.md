@@ -48,3 +48,8 @@ The only thing that matters is the current maximum, computed once up front — i
 - Use `>=` so a kid who ties the original maximum qualifies.
 - Compute the maximum from the original counts and reuse it for every trial.
 - Append one decision per kid in the original order.
+
+## Follow-ups
+
+- *Precompute the maximum,* then check `candies[i] + extra >= max`.
+- *No sorting needed.*
