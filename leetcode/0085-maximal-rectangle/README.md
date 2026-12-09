@@ -54,4 +54,4 @@ On the last row, processing the zero at index 2 pops the bar of height 2. There 
 ## Common mistakes
 
 - Reset a column's height on a zero. Keeping the old count can build rectangles across gaps.
-- Flush the stack at the end of each row. A trailing zero sentinel gives bars whose right boundary is the end of the row a chance to contribute.
+- Flush the stack at the end of each row. A virtual zero bar measures rectangles that reach the right edge. Python adds it to the iteration without copying the running heights.
