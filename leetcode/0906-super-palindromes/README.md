@@ -51,3 +51,8 @@ The output is `2`.
 - Check the square for palindromicity after mirroring the root. A palindrome root like `33` can have a non-palindrome square.
 - Mirror the middle digit only once when forming odd-length roots. Seed `12` yields `121` in the odd case and `1221` in the even case.
 - Compare squares against both inclusive bounds using integer arithmetic.
+
+## Follow-ups
+
+- *Build the root:* generate palindromes up to about 10^5 and test whether their squares are palindromes and within range.
+- *Never test every number* in the range, which is too large.
