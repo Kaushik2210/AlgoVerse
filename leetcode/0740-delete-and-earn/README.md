@@ -52,3 +52,8 @@ Taking all three 3s gives 9, and taking the 7 adds another 7 for a total of 16.
 
 - Sum the points from every occurrence of a value. Multiple copies of 3 contribute 9, and taking a 3 removes its neighbors by value.
 - Preserve gaps if you iterate over sorted distinct values. Values 4 and 7 can both be taken because they are not consecutive integers.
+
+## Follow-ups
+
+- *Group by value:* total points for value `v` is `v * count`. Choosing `v` blocks `v - 1` and `v + 1`, exactly like adjacent houses.
+- *Skip gaps:* values that do not exist add zero.
