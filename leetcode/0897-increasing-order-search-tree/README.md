@@ -41,3 +41,8 @@ For level-order input `[5, 3, 8, 2, 4, 7, 9]`, visit nodes in the order `2, 3, 4
 - Visit the original left subtree before clearing the left pointer. Clearing first loses nodes that belong earlier in the chain.
 - Attach each node after the previous node in the traversal and advance the tail. The next visit needs that tail to extend the existing chain.
 - Return the dummy's right child. The dummy is just a starting anchor and is outside the output tree.
+
+## Follow-ups
+
+- *In-order walk:* link each visited node as the right child of the previous one and clear its left child.
+- *Use a dummy head* to simplify returning the new root.
