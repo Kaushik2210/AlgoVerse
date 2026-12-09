@@ -65,3 +65,8 @@ Start with an empty `RangeModule`.
 - Merge touching tracked intervals during insertion so a query can span their shared boundary.
 - Use exclusive right endpoints when removing coverage. An interval that begins at the removal's right endpoint survives.
 - Check that one stored interval covers both query bounds. A covered start and end can still enclose an untracked gap.
+
+## Follow-ups
+
+- *Sorted disjoint intervals:* add merges overlaps, remove splits intervals, and query uses binary search.
+- *Half-open intervals* make boundary handling simpler.
