@@ -50,3 +50,8 @@ The bits are written least significant first. Reverse them to get `"10000"`.
 
 - Split each total using base 2. The output bit is the remainder modulo 2 and the carry is the quotient.
 - Keep looping when the inputs are exhausted and a carry remains. That final step produces the leading 1 here.
+
+## Follow-ups
+
+- *Language-independent:* add from the right with a carry. Parsing to an integer can overflow in fixed-width languages.
+- *Related:* Add Strings and Add Two Numbers follow the same carry loop.
