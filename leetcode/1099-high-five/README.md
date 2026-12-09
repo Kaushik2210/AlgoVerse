@@ -45,3 +45,8 @@ Process `items = [[8, 72], [2, 50], [8, 99], [2, 80], [8, 40], [2, 80], [8, 86],
 
 - Keep one heap per student and retain repeated scores as separate entries.
 - Use integer division by five and emit rows in ascending student ID order.
+
+## Follow-ups
+
+- *Min-heap of size five per student,* or sort each list and average the top five.
+- *Integer average:* the problem asks for integer division.
