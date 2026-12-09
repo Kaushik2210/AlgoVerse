@@ -50,3 +50,8 @@ Consider three schedules, `[[1, 3], [7, 9]]`, `[[2, 4], [10, 12]]`, and `[[4, 5]
 - Merge intervals that touch. At time `4`, one busy interval ends and another starts, leaving no positive-length gap.
 - When merging, keep the greater end time. A short interval contained inside a larger one cannot shorten the busy block.
 - Report only gaps between busy blocks. Time before the first block or after the last block has an unbounded endpoint.
+
+## Follow-ups
+
+- *Idea:* merge every busy interval, and the gaps between merged intervals are the common free time.
+- *Heap variant:* each employee's list is already sorted, so a k-way merge with a heap avoids a global sort.
