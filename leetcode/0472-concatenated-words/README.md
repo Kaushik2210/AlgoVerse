@@ -55,3 +55,8 @@ Both prefixes `a` and `ab` are reachable in `abc`. The cut after `a` succeeds be
 
 - Try other reachable cuts when a longer prefix leads nowhere. Greedily choosing `ab` in `abc` misses a valid split.
 - Exclude the whole candidate as its only piece. Every candidate is in the dictionary, so that match would accept it without any concatenation.
+
+## Follow-ups
+
+- *Sort by length* and add words to a set as you go. Check each word with the Word Break DP against shorter words only.
+- *Reject the empty prefix:* a word cannot be built from itself alone.
