@@ -57,3 +57,9 @@ At the final index, removing 2 leaves the valid window `[4,3]`. Removing 4 would
 
 - Record the current length before dropping its leftmost element. That removal can make the window invalid.
 - Keep shrinking while the sum qualifies. Shrinking only once per right edge can miss the best window.
+
+## Follow-ups
+
+- *Why a window works:* all values are positive, so extending only increases the sum and shrinking only decreases it.
+- *O(n log n) alternative:* build prefix sums and binary search for each start.
+- *With negatives,* a window breaks; use a monotonic deque over prefix sums.
