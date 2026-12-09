@@ -60,3 +60,8 @@ There are five cables, enough for a spanning tree on six computers. Each move ca
 - Check that at least `n - 1` cables exist before using the component count. Rewiring cannot increase the number of cables.
 - Decrement the count only for a successful union. A cable within an existing component can be moved, but it changes no component count yet.
 - Compute moves as components minus one. The goal is to join the components, not to rewire every redundant edge.
+
+## Follow-ups
+
+- *Feasibility:* at least `n - 1` cables are needed.
+- *Answer:* the number of components minus one, with union-find or search to count them.
