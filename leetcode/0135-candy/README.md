@@ -32,19 +32,18 @@ Start everyone at 1 candy. Sweep left to right: whenever `ratings[i] > ratings[i
 
 Neither pass alone is enough, because a child might need to beat both neighbors at once (a local peak). So the final candy count for each child has to satisfy both rules simultaneously — take `max(left[i], right[i])` for every child, and sum it up. Taking the max works because each array already independently guarantees its own direction's constraint, and using the larger of the two never violates the other constraint (it only ever increases a count that was already valid, never decreases the other one).
 
-**Time complexity:** O(n) — two linear passes plus a final summation pass.
+Python keeps the total as it reads adjacent ratings. On a rise of length `rise`, the new child needs `rise + 1` candies. Save the length of that climb at the peak. On a fall of length `fall`, add one candy for the new child and one for every earlier child on the fall below the peak. That adds `fall`. Add one more for the peak when the fall has grown longer than the saved climb. An equal rating starts a new run and adds one candy.
 
-**Space complexity:** O(n) — for the two auxiliary candy arrays (could be reduced to O(1) extra by combining passes cleverly, but O(n) is clear and standard).
+**Time complexity:** O(n) for the Python pass.
+**Space complexity:** O(1) auxiliary space in Python. The two-pass approach stores O(n) counts.
 
 ## Walkthrough
 
-Use `ratings = [1, 4, 3, 2, 2]`. Both candy arrays start with all ones. The left-to-right sweep increases only the count at index `1`, giving `left = [1, 2, 1, 1, 1]`.
+Use `ratings = [1, 4, 3, 2, 2]`. Start at one candy. The first rise adds two, for a total of three. The first fall adds one because the peak already has enough candy. The second fall adds two below the peak and one to the peak, bringing the total to seven. The equal rating adds one more.
 
-The right-to-left sweep leaves the equal ratings at indices `3` and `4` at one candy each. It raises index `2` to two candies and index `1` to three, giving `right = [1, 3, 2, 1, 1]`.
-
-Taking the larger count at each index gives `[1, 3, 2, 1, 1]`. The method returns `8`.
+The total is `8`, with the minimum allocation `[1, 3, 2, 1, 1]`.
 
 ## Common mistakes
 
 - Use strict `>` comparisons so equal adjacent ratings leave that direction's count at its baseline.
-- Take the maximum of the two directional counts for each child. At index `1`, three candies satisfy both neighbors' requirements.
+- Keep the climb length at the peak until the fall ends. Raise the peak only after the fall exceeds that climb.
