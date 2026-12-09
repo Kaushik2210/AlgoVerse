@@ -55,3 +55,8 @@ Take `n = 7` with `(a, b, c) = (3, 4, 6)`. The pairwise LCMs are `12`, `6`, and 
 
 - Include the triple intersection after subtracting all three pairwise intersections. A multiple of all three divisors needs to count once.
 - Find the first value whose count reaches `n`. A count of exactly `n` can hold across several consecutive values.
+
+## Follow-ups
+
+- *Count at most `x`:* add the counts for `a`, `b` and `c`, subtract pairwise lcm counts, add the triple lcm count.
+- *Binary search* the smallest `x` reaching `n`.
