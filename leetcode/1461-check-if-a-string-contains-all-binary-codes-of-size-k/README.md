@@ -54,3 +54,8 @@ Every window value encountered (once the window has grown to full size `k`, i.e.
 - Begin recording windows at index `k - 1`, once the first window is full.
 - Apply the mask after every shift to keep exactly the lowest `k` bits.
 - Count distinct codes with a set because repeated windows can leave a code missing.
+
+## Follow-ups
+
+- *Rolling bitmask:* collect distinct `k`-bit values with a sliding window. All `2^k` values must appear.
+- *Early reject:* the string needs at least `2^k + k - 1` characters.
