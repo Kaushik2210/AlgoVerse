@@ -39,3 +39,8 @@ At the final starting value 2, the smallest sum is 15, so the search stops. The 
 - Update the closest sum before moving a pointer. A candidate can be optimal even when it misses the target.
 - When the sum is too small, advance the left pointer. When it is too large, retreat the right one.
 - Return the sum itself. Its absolute difference from the target is used only for comparisons.
+
+## Follow-ups
+
+- *Early exit:* return at once when a sum equals the target exactly.
+- *Cost:* sort once and run two pointers for each anchor, so O(n^2) overall.
