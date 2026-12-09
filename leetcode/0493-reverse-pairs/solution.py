@@ -3,36 +3,33 @@ from typing import List
 
 class Solution:
     def reversePairs(self, nums: List[int]) -> int:
-        self.count = 0
+        source = list(nums)
+        size = len(source)
+        merged = [0] * size
+        count = 0
+        width = 1
 
-        def merge_sort(arr: List[int]) -> List[int]:
-            if len(arr) <= 1:
-                return arr
-            mid = len(arr) // 2
-            left = merge_sort(arr[:mid])
-            right = merge_sort(arr[mid:])
+        while width < size:
+            for lo in range(0, size, 2 * width):
+                mid = min(lo + width, size)
+                hi = min(lo + 2 * width, size)
 
-            # count qualifying pairs across the two halves BEFORE merging them,
-            # while both halves are still individually sorted
-            j = 0
-            for i in range(len(left)):
-                while j < len(right) and left[i] > 2 * right[j]:
-                    j += 1
-                self.count += j
+                right = mid
+                for left in range(lo, mid):
+                    while right < hi and source[left] > 2 * source[right]:
+                        right += 1
+                    count += right - mid
 
-            # now do the normal merge step
-            merged = []
-            i = j = 0
-            while i < len(left) and j < len(right):
-                if left[i] <= right[j]:
-                    merged.append(left[i])
-                    i += 1
-                else:
-                    merged.append(right[j])
-                    j += 1
-            merged.extend(left[i:])
-            merged.extend(right[j:])
-            return merged
+                left, right = lo, mid
+                for out in range(lo, hi):
+                    if right == hi or (left < mid and source[left] <= source[right]):
+                        merged[out] = source[left]
+                        left += 1
+                    else:
+                        merged[out] = source[right]
+                        right += 1
 
-        merge_sort(nums)
-        return self.count
+            source, merged = merged, source
+            width *= 2
+
+        return count

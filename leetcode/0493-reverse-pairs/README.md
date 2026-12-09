@@ -29,9 +29,10 @@ Recursively split `nums` in half and sort each half. Right before actually mergi
 
 This counting has to happen *before* the actual merge step (which interleaves the two sorted halves into one) because the merge would destroy the clean separation between "originally from the left half" and "originally from the right half" that the pair condition (`i < j`, i.e. left-half index before right-half index) depends on. Once counting is done, the ordinary merge proceeds untouched, and doubles as what keeps recursion at O(n log n) overall.
 
-**Time complexity:** O(n log n) — merge sort's usual O(log n) recursion depth, with O(n) work per level for both the counting pass and the merge itself.
+The Python implementation merges iteratively. Start with sorted runs of length one, count across neighboring runs, and merge each pair of runs into a reusable destination array. Swap the arrays and double the run length after each pass. This preserves the input and avoids recursion and per-merge subarrays.
 
-**Space complexity:** O(n) for the temporary arrays created during merging (plus O(log n) recursion stack).
+**Time complexity:** O(n log n) for O(log n) passes, each doing O(n) counting and merging.
+**Space complexity:** O(n) for the two reusable arrays.
 
 ## Walkthrough
 
