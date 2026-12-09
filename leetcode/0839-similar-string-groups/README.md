@@ -43,3 +43,8 @@ Take `["abcd", "abdc", "adbc", "dcba"]`. Swapping the final two characters conne
 - Under the anagram guarantee, two mismatches necessarily swap the same two letters. Python checks that condition directly.
 
 - Treat identical strings as similar. They require zero swaps and belong in the same component.
+
+## Follow-ups
+
+- *Union-find:* two strings are similar when they differ in at most two positions. The answer is the number of components.
+- *Pick the cheaper of two strategies:* compare all pairs, or generate all swaps of each string.
