@@ -28,26 +28,23 @@ The number of paths to reach cell `(i, j)` is `paths(i-1, j) + paths(i, j-1)` �
 
 Since each row only depends on the row above it, you don't need to keep the whole 2D table around — just one 1D array representing the "current row," updated in place left to right: `row[j] += row[j - 1]` folds in the contribution from the left, while `row[j]`'s old value (before the update) is exactly what it inherited from the row above.
 
-**Time complexity:** O(m * n) — fill in one value per cell.
+The Python solution counts arrangements directly. Every path has `m - 1` down moves and `n - 1` right moves, all in a sequence of `m + n - 2` moves. Choosing the slots for one move type determines the whole path. By symmetry, choose the smaller move count.
 
-**Space complexity:** O(n) — only one row is kept at a time, instead of the full m x n table.
+Build the binomial coefficient one factor at a time. After step `i`, the running result is `C(moves - choose + i, i)`, so dividing by `i` after multiplying by the next factor is exact.
+
+**Python time complexity:** O(min(m, n)) integer arithmetic steps.
+**Python space complexity:** O(1) auxiliary integer variables.
 
 ## Walkthrough
 
-`m = 3`, `n = 7`
-
-```
-row 0   1 1 1  1  1  1  1
-row 1   1 2 3  4  5  6  7
-row 2   1 3 6 10 15 21 28
-```
+A 3-by-7 grid needs two down moves and six right moves. Choose two of the eight slots for the down moves. The running count starts at 1, becomes `1 * 7 / 1 = 7`, and finishes at `7 * 8 / 2 = 28`.
 
 ## Common mistakes
 
-- The first row and column each have exactly one path.
-- Add paths from the upper and left neighbors. Those are the two ways to enter an interior cell.
+- Count moves between cells. A direction with only one cell contributes zero moves.
+- Multiply before dividing so each intermediate binomial coefficient stays exact.
+- A grid with one row or one column has exactly one path.
 
 ## Follow-ups
 
-- *Closed form:* choose which moves go down, `C(m+n-2, m-1)`.
 - *Obstacles* (LeetCode 63): set blocked cells to zero. The formula no longer applies.

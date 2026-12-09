@@ -1,10 +1,8 @@
 class Solution:
     def uniquePaths(self, m: int, n: int) -> int:
-        # row[j] = number of ways to reach column j in the current row
-        row = [1] * n
-
-        for _ in range(1, m):
-            for j in range(1, n):
-                row[j] += row[j - 1]
-
-        return row[-1]
+        moves = m + n - 2
+        choose = min(m, n) - 1
+        paths = 1
+        for i in range(1, choose + 1):
+            paths = paths * (moves - choose + i) // i
+        return paths
