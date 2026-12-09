@@ -47,3 +47,8 @@ The output is `[[1, 1], [1, 2], [1, 0], [0, 0], [0, 1], [0, 2]]`.
 
 - Update the current coordinates even when a step leaves the grid. Apply the bounds check only when appending to the result.
 - Reuse each leg length twice. The lengths begin `1, 1, 2, 2, 3, 3`.
+
+## Follow-ups
+
+- *Walk with lengths 1, 1, 2, 2, 3, 3...,* recording only cells inside the grid.
+- *Stop* once all cells are collected, even if the spiral continues outside.
