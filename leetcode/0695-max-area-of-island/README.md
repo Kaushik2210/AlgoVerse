@@ -31,11 +31,10 @@ Output: 0
 
 This is a straightforward flood-fill counting problem. Scan every cell; whenever an unvisited land cell (`1`) is found, that's the start of a new island — flood-fill outward from it (DFS or BFS in the 4 directions), counting how many land cells belong to that connected component, and mark each visited cell so it's never counted or explored again. Track the maximum area seen across all islands found during the scan.
 
-Marking visited cells can be done either with a separate visited set, or more simply by mutating the grid in place — flipping each visited `1` to `0` as it's counted, so it can never be picked up again by a later scan or re-explored within the same flood fill. That avoids extra space for a visited structure.
+Python keeps one visited byte per cell and marks land as soon as it enters the DFS stack. The original grid remains available for a second computation.
 
-**Time complexity:** O(m*n) — every cell is visited a constant number of times: once by the outer scan, and once during whichever flood fill claims it.
-
-**Python space complexity:** O(m*n) worst-case auxiliary space for the explicit DFS stack. The grid itself holds the visit marks.
+**Time complexity:** O(m*n), since each cell is scanned once and visited at most once.
+**Space complexity:** O(m*n) worst case for the visited flags and traversal stack.
 
 ## Walkthrough
 
@@ -49,7 +48,7 @@ Flood the first land cell in this grid. Coordinates are zero-based.
 
 From `(0,0)`, the flood reaches `(0,1)`, `(1,1)`, and `(1,2)`, for an area of 4. The two cells in the bottom row are isolated. Each touches the large island diagonally, which does not join them to it.
 
-Mark each cell as water when pushing it, then increment the current island's area when popping it. This makes the area equal to the number of distinct cells processed.
+Mark each cell as visited when pushing it, then increment the current island's area when popping it. This makes the area equal to the number of distinct cells processed.
 
 ## Common mistakes
 
