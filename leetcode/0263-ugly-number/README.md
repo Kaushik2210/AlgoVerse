@@ -56,3 +56,8 @@ The remainder is `1`, so the answer is `true`. Starting at `1` also returns `tru
 
 - Divide by each allowed prime as long as it divides evenly. A single division per prime would leave `6` for this input.
 - Reject `0` before the loops. It is divisible by every allowed factor, and dividing it keeps it at zero.
+
+## Follow-ups
+
+- *Divide repeatedly by 2, 3 and 5;* a number is ugly if what remains is 1.
+- *Non-positive numbers* are never ugly.
