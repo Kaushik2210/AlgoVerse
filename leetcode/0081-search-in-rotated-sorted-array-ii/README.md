@@ -45,3 +45,8 @@ The next middle is still index 3, with value 2. The left value is now 4, so the 
 - Test the midpoint for the target before trimming equal endpoints.
 - Trim both endpoints when the left, middle, and right values all tie after a midpoint miss.
 - Include both endpoints in the search loop so the final single candidate is checked.
+
+## Follow-ups
+
+- *Why O(n) in the worst case:* when `nums[lo] == nums[mid] == nums[hi]`, you cannot tell which half is sorted, so shrink both ends by one.
+- *Without duplicates* (LeetCode 33) the search stays O(log n).
