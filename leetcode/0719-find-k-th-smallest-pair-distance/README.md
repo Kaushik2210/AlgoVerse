@@ -61,3 +61,8 @@ At threshold 3, the contributions for right indices 0 through 3 are `0,1,2,1`. W
 
 - Count pairs by index. Both copies of 1 form a separate pair with 4.
 - Accept thresholds with `count >= k`. Tied distances can make the count jump past the desired rank.
+
+## Follow-ups
+
+- *Sort the array,* binary search the distance, and count pairs with distance at most `mid` with a sliding window.
+- *Heap alternative:* works but costs O(k log n) and is slow for large k.
