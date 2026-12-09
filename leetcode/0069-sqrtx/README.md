@@ -38,3 +38,8 @@ For x = 27, start at 8. The integer updates give 5 from `(8 + 3) // 2`, then 5 f
 - Handle zero before dividing by an estimate.
 - Stop as soon as the next estimate does not decrease. Some inputs would otherwise oscillate between two values.
 - Use integer division to keep the result exact.
+
+## Follow-ups
+
+- *Overflow-safe test:* compare `mid <= x // mid` instead of `mid * mid <= x`.
+- *Faster convergence:* Newton's method `r = (r + x / r) / 2` reaches the answer in a handful of steps.
