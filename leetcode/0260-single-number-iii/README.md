@@ -43,3 +43,8 @@ For `nums = [4, 6, 2, 7, 4, 2]`, the first XOR pass cancels both copies of `4` a
 - Isolate a bit from the XOR of all the values so the two singletons differ at that position.
 - Test `n & diff_bit` when choosing values for the second XOR pass.
 - Recover the other singleton with `xor_all ^ a`. Either order is accepted.
+
+## Follow-ups
+
+- *XOR everything* to get `a ^ b`, take its lowest set bit, and partition numbers by that bit to isolate each single.
+- *Lowest set bit:* `x & -x`.
