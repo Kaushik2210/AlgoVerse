@@ -48,3 +48,8 @@ The membership check finds `"xyxyxy"` at index 1 in that trimmed string. In the 
 
 - Trim both endpoints of the doubled string to exclude the unshifted copies.
 - Use the entire original string as the membership test so a partial match cannot trigger a positive result.
+
+## Follow-ups
+
+- *Doubling:* `s` is made of a repeated block exactly when `s` occurs in `(s + s)[1:-1]`.
+- *KMP view:* the string repeats if its length is divisible by `n - failure[n - 1]`, and that value is below `n`.
