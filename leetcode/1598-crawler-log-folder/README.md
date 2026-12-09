@@ -61,3 +61,8 @@ The parent moves at the root do nothing. The current-directory operation `"./"` 
 
 - Clamp parent moves at depth zero. There is no directory above the root.
 - Treat `"./"` as a no-op before treating other names ending in a slash as child directories.
+
+## Follow-ups
+
+- *Depth counter:* `../` decreases it but never below zero, `./` leaves it, anything else increases it.
+- *No stack needed.*
