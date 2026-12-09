@@ -53,3 +53,8 @@ When `10` arrives, the smallest retained value becomes `9`. With two retained va
 - Keep duplicates. Each occurrence occupies its own rank, so two copies of `7` can both belong in the heap.
 - Return the min-heap root after trimming. It marks the lower boundary of the retained top `k` values.
 - When the initial stream has fewer than `k` values, keep them all. The input guarantee ensures the first `add` has enough values to report a rank.
+
+## Follow-ups
+
+- *Min-heap of the k largest:* the top is the answer. Push each new value and pop when the size exceeds k.
+- *Fewer than k elements* initially is allowed by the problem.
