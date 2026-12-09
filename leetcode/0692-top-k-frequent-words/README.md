@@ -42,3 +42,8 @@ Take `words = ["oak", "ash", "pine", "oak", "fir", "ash", "pine", "ash"]` with `
 - Apply alphabetical order only for equal counts. A less frequent word comes later.
 - Rank the distinct words after counting. Repeated occurrences affect rank but occupy one result slot.
 - Check ties at the cutoff. Picking `pine` ahead of `oak` changes the result here.
+
+## Follow-ups
+
+- *Tie-break:* higher frequency first, then smaller word alphabetically.
+- *Heap of size k:* the comparator needs to be reversed so the worst candidate is evicted first.
