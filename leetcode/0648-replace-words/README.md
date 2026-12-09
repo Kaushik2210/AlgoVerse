@@ -48,3 +48,8 @@ Let `dictionary = ["car", "cart", "do"]` and `sentence = "cartoon dog cat"`. Wal
 - Stop at the first terminal node to select the shortest matching root.
 - Require a terminal marker before replacing a word. A partial path can be too short.
 - Process each word independently so a root cannot span a space.
+
+## Follow-ups
+
+- *Trie of roots:* walk each word and stop at the first node marked as a root, so the shortest root wins automatically.
+- *Set alternative:* check every prefix of the word against a set of roots.
