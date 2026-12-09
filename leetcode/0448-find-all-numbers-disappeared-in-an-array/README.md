@@ -55,3 +55,8 @@ Python restores any negative signs during the final scan after checking whether 
 - Read each value with `abs` before using it as an index. Its cell may already be marked by an earlier value.
 - Make a cell negative only if it is currently positive. Flipping its sign a second time would erase the mark for a duplicate.
 - Restore a slot only after reading its final marker.
+
+## Follow-ups
+
+- *Same sign-marking idea:* negate the entry at each value's index; positive entries at the end are missing numbers.
+- *Cyclic sort alternative:* place every value at its own index and report mismatches.
