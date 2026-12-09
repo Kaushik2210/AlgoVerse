@@ -41,3 +41,9 @@ For `[[0,30],[5,10],[15,20]]`, the first two meetings overlap and occupy two roo
 
 - Reuse a room when its end equals the next start.
 - A heap entry represents a room. Replacing its end time assigns the next meeting without increasing the room count.
+
+## Follow-ups
+
+- *Heap-free version:* sort the starts and the ends separately and walk both with two pointers. Every start before the earliest unfinished end needs a new room.
+- *Just checking for a conflict* (LeetCode 252): sort by start and compare each meeting with the previous one.
+- *Report which room each meeting uses:* store `(end, room id)` in the heap.
