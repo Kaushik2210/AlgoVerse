@@ -40,3 +40,8 @@ With `points = [[2, 1], [2, 4], [5, 3]]`, subtract the first point from each of 
 
 - Use integer cross products to handle vertical segments without dividing by zero.
 - Require a nonzero cross product. Repeated points create a zero vector or equal vectors, which give a product of zero.
+
+## Follow-ups
+
+- *Collinearity test:* the cross product of the two vectors from the first point is zero.
+- *No division,* so vertical lines and duplicates need no special case.
