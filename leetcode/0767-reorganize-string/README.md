@@ -43,3 +43,8 @@ For `s = "aaabbc"`, the counts start at `a:3, b:2, c:1`. Pick `a` first and hold
 - Reinsert the previous letter after choosing the current one. Returning it to the heap too early can let it win twice in a row.
 - Reject a maximum count above `(n + 1) // 2`. Four copies of `a` in `"aaaabb"` need three separators, and only two are available.
 - Check character counts and adjacency when testing. Equal-frequency choices can give several valid outputs.
+
+## Follow-ups
+
+- *Feasibility:* impossible when the top frequency exceeds `(n + 1) // 2`.
+- *Construction:* place the most frequent letters at even indices first, then fill the rest. A heap of counts also works.
