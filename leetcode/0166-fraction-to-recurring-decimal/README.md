@@ -58,3 +58,8 @@ Remainder 16 first appeared before the digit 5, so only `571428` repeats. The re
 
 - Store the position of each remainder before writing its next digit. Recording it afterward shifts the opening parenthesis.
 - Stop when the remainder reaches zero. There is no repeating part for a terminating fraction.
+
+## Follow-ups
+
+- *Map remainder to position:* the first repeated remainder marks where the repeating block starts.
+- *Sign and zero:* handle a negative result and a zero numerator before long division.
