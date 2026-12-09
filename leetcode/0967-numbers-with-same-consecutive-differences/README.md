@@ -38,3 +38,8 @@ Use `n = 3` and `k = 8`. Start with prefixes `1` through `9`. The first expansio
 
 - Exclude zero only from the starting prefixes. The `0` in `808` is a valid interior digit.
 - Try each distinct change once. At `k = 0`, both directions produce the same next digit.
+
+## Follow-ups
+
+- *Duplicates when `k = 0`:* `digit + k` and `digit - k` are the same digit, so add it once.
+- *Single-digit case:* n = 1 includes 0, but longer numbers cannot start with 0.
