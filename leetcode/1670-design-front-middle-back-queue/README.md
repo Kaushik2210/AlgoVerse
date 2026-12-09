@@ -69,3 +69,8 @@ The popped values are `[3, 8, 2, 5]`.
 - For an even-length queue, pop the earlier middle element from the end of the left deque.
 - Before a middle push with an odd queue length, move the old middle to the front of the right deque.
 - After each operation, check that the left deque has the same length as the right deque or one extra element.
+
+## Follow-ups
+
+- *Two deques:* keep the front half no longer than the back half, rebalancing after each operation.
+- *Middle pop/push* then touches only the ends of the halves.
