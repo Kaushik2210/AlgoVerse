@@ -51,3 +51,8 @@ The output is `4`.
 
 - Detach the current bucket before advancing its entries. A word that needs the same letter again must wait for a later position in `s`.
 - Keep a separate entry or a frequency for each duplicate word. Every copy that finishes contributes to the count.
+
+## Follow-ups
+
+- *Buckets by next needed letter:* process the text once, moving each word to the bucket of its next letter.
+- *Alternative:* store index lists per letter and binary search for each word character.
