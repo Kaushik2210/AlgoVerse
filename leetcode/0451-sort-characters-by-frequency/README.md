@@ -47,3 +47,8 @@ The result can be `"cccbbaa"` or `"cccaabb"` because `a` and `b` tie. In either 
 
 - Sort by frequency before choosing a block order. Alphabetical order alone would put the most frequent character last in this example.
 - Emit each character's full block. Alternating two characters with the same count would break the grouping requirement.
+
+## Follow-ups
+
+- *Bucket by count:* frequency is at most the string length, so an array of buckets sorts in O(n).
+- *Heap alternative:* simpler to write, O(n log k) for k distinct characters.
