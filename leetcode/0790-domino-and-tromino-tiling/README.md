@@ -38,11 +38,10 @@ f(n) = 2*f(n-1) + f(n-3)
 
 with base cases `f(0) = 1` (empty board, one way — do nothing), `f(1) = 1`, `f(2) = 2` (two horizontal dominoes, or two vertical dominoes).
 
-Build this up iteratively from the bottom, taking everything modulo `10^9 + 7` along the way since the count grows exponentially.
+Keep the last three counts in a rolling window. The next count uses the latest and the oldest of those three. After computing it, advance all three together so the next step sees the correct history. Take the modulus on each update.
 
-**Time complexity:** O(n) — one pass filling in the recurrence.
-
-**Space complexity:** O(n) for the array (can be trimmed to O(1) by keeping only the last three values).
+**Time complexity:** O(n) to apply the recurrence for each board width.
+**Space complexity:** O(1) for the three recent counts.
 
 ## Walkthrough
 
