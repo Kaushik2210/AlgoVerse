@@ -48,3 +48,8 @@ The method returns `[7, 3, 5, 9, 8]`.
 
 - Record each node as soon as it is popped so it appears before its descendants.
 - Push the right child first so the left subtree is processed before the right subtree.
+
+## Follow-ups
+
+- *Iterative form:* push the right child first so the left child is popped next.
+- *Constant space:* Morris traversal works for preorder too, visiting a node when it first creates the thread.
