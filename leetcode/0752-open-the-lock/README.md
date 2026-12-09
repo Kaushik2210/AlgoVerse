@@ -38,13 +38,12 @@ Explanation: every combination reachable in one turn from 0000 that could lead t
 
 Every combination is just a 4-digit string, and turning any one wheel one click gives exactly 8 neighboring combinations (each of the 4 positions can go up or down by one, with wraparound between `9` and `0`). That's a graph with at most 10,000 nodes where edges connect states one turn apart — and "minimum number of turns" is just shortest path in an unweighted graph, which is BFS.
 
-Start a BFS from `"0000"`, treating any state in `deadends` as a wall you're not allowed to step on (skip it entirely, don't even mark it visited beyond that). At each state, generate its 8 neighbors by incrementing/decrementing each of the 4 digits mod 10, and enqueue any neighbor that isn't a deadend and hasn't been visited yet. The first time `target` is produced this way, the current BFS depth + 1 is the answer.
+The Python solution searches from both ends. Reject a blocked endpoint before starting. Start a frontier at each endpoint, then expand one full level from the smaller frontier. Count one more turn for each expanded layer. The first neighbor found in the opposite frontier completes a shortest path, since each frontier represents one distance layer from its endpoint.
 
-Two edge cases matter: if `"0000"` itself is in `deadends`, the lock is dead on arrival and the answer is `-1` before doing any work. If `target` is `"0000"`, zero turns are needed.
+Store states as integers from 0 to 9999 and mark blocked or already discovered states in a byte array. Leading zeroes are implicit: the place values 1, 10, 100, and 1000 still represent all four wheels. A digit moving from 9 to 0 subtracts nine times its place value. A digit moving from 0 to 9 adds nine times that place value.
 
-**Time complexity:** O(1) in the worst case, technically — the state space is bounded by 10^4 combinations regardless of input, and each state does O(1) work generating its 8 neighbors, so it's O(10^4 * 8), a constant.
-
-**Space complexity:** O(10^4) for the visited set and BFS queue in the worst case.
+**Time complexity:** O(10^4 * 8) in the worst case, since each of the 10,000 states has eight neighbors.
+**Space complexity:** O(10^4) for the flags and two frontiers.
 
 ## Walkthrough
 
@@ -59,4 +58,4 @@ The last wheel needs at least two turns. A route using a different wheel must al
 ## Common mistakes
 
 - Use wraparound in both directions. Turning 0 backward reaches 9.
-- Filter deadends before accepting or enqueuing a neighbor. A blocked state cannot be part of a path.
+- Reject blocked endpoints first. During expansion, check the opposite frontier before the unavailable array, since discovered states in that frontier are already marked.
