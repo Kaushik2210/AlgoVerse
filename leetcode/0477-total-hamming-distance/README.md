@@ -55,3 +55,7 @@ The total Hamming distance is `3 + 4 = 7`. The two copies of `1` occupy separate
 
 - Keep repeated values. Deduplicating the input removes pairs between different array positions.
 - Count each zero–one pair once. Multiplying by two would count the same pair in both directions.
+
+## Follow-ups
+
+- *Why it is fast:* at each bit position with `ones` ones, there are `ones * (n - ones)` differing pairs, so the total is O(32 n) instead of O(n^2).
