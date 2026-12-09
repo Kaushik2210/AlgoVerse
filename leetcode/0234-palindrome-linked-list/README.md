@@ -45,3 +45,8 @@ compare             1=1, 2=2   -> true
 
 - Stop when the reversed half runs out of nodes. In an odd-length list, the middle node is compared with itself.
 - In Python, keep the reversed head separate from the comparison pointer so both outcomes can restore the links.
+
+## Follow-ups
+
+- *List must stay untouched:* recurse with a shared front pointer (O(n) call stack), or copy values into an array.
+- *Odd length:* the middle node pairs with itself, so skip it when comparing halves.
