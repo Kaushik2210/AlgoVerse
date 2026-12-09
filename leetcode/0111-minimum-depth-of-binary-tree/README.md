@@ -37,3 +37,8 @@ Visiting 4 enqueues its only child, 6, at depth 3. The next node in the queue is
 
 - Check that both children are absent before treating a node as a leaf.
 - Start the root at depth 1 because depth counts nodes along the path.
+
+## Follow-ups
+
+- *Trap:* a node with one child is not a leaf, so the answer comes from the existing child only.
+- *Breadth-first search* returns at the first leaf and can finish early.
