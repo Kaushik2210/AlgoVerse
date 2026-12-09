@@ -62,3 +62,8 @@ The earliest arrival times for nodes 1 through 4 are `[0,3,2,6]`. Python returns
 
 - Allow better paths to improve tentative times. Marking a node final when it first enters the heap would keep the slower time 7 for node 2.
 - Check for unreachable nodes before returning the largest arrival time. A finite maximum over only the reached nodes can hide a disconnected server.
+
+## Follow-ups
+
+- *Dijkstra from the source:* the answer is the largest finite distance, or -1 if any node is unreachable.
+- *Bellman-Ford* also works for these sizes and is simpler to write.
