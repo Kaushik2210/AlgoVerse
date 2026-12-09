@@ -63,3 +63,8 @@ Both getters now return `"oak"`.
 - Update the position map when a key changes buckets and when a swap moves another key into its slot.
 - Unlink a bucket as soon as its last key leaves. Each getter expects the bucket next to its sentinel to contain a key.
 - When several keys share an extreme count, accept any key in that bucket in tests.
+
+## Follow-ups
+
+- *Doubly linked list of count buckets,* each holding a set of keys, plus a map from key to its bucket.
+- *Increment moves a key one bucket right;* decrement moves it left. Min and max are the ends of the list.
