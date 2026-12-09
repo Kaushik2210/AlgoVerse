@@ -41,3 +41,9 @@ For `"eceba"` with k = 2, the first three characters form `"ece"`. Adding b make
 
 - Update a character's recency even when it already belongs to the window.
 - Advance past the removed character's last occurrence.
+
+## Follow-ups
+
+- *Special case:* k = 2 is Fruit Into Baskets and the Longest Substring with At Most Two Distinct Characters problem.
+- *Return the substring itself:* remember the start index whenever the best length improves.
+- *Streaming input:* the same count map works, but you cannot keep the window text unless you buffer it.
