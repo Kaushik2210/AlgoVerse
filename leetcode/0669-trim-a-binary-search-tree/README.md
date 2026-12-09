@@ -49,3 +49,8 @@ Trim the level-order tree `[10, 4, 14, 2, 7, 12, 17, null, null, 6, 8]` to `[6, 
 - Retain values equal to either bound. Both `6` and `12` survive this example.
 - Below `low`, search the right subtree for a replacement. Above `high`, search the left subtree.
 - Capture the returned root at the call site. When splicing out an out-of-range child, check its replacement before continuing down the boundary.
+
+## Follow-ups
+
+- *Rule:* if a node is below the range, return its trimmed right subtree. If above, return its trimmed left subtree.
+- *Otherwise* trim both children and keep the node.
