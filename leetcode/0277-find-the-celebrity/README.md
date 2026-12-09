@@ -31,18 +31,21 @@ The brute force checking every pair would take O(n^2) calls to `knows`. The key 
 
 So do it in two passes:
 1. **Elimination pass:** start with candidate = 0. For each other person `i` from 1 to `n-1`, call `knows(candidate, i)`. If true, `candidate` knows someone, so it can't be the celebrity — update `candidate = i`. If false, `i` isn't known by everyone (specifically not by `candidate`), so `i` can't be the celebrity — `candidate` stays. After this single pass, at most one person remains who could possibly be the celebrity.
-2. **Verification pass:** the elimination process doesn't guarantee `candidate` actually *is* the celebrity, just that everyone else has been ruled out. Verify by checking `knows(candidate, i) == false` and `knows(i, candidate) == true` for every other `i`. If all checks pass, return `candidate`; otherwise return -1.
+2. **Verification pass:** confirm both directions for the candidate, reusing answers from elimination. Everyone after the final candidate was checked by that candidate and found unknown. Also, the person replaced when the final candidate took over is already known to recognize them. Check all remaining directions before returning the candidate.
 
-**Time complexity:** O(n) — elimination uses `n - 1` calls to `knows` and verification uses at most `2 * (n - 1)`.
+The judge provides `knows(a, b)`. The submission calls that function directly.
 
-**Space complexity:** O(1) beyond the candidate tracking.
+**Time complexity:** O(n) calls to `knows`.
+**Space complexity:** O(1) beyond the candidate and its known incoming witness.
 
 ## Walkthrough
 
-Use `graph = [[1, 0, 1, 0], [0, 1, 1, 0], [0, 0, 1, 0], [1, 0, 1, 1]]`, where row `a`, column `b` indicates whether `a` knows `b`. Candidate `0` stays after `knows(0, 1)` is false, then gives way to `2` when `knows(0, 2)` is true. Candidate `2` stays after `knows(2, 3)` is false. Verification checks both directions for each of `0`, `1`, and `3`. All three know `2` and `2` knows none of them, so the method returns `2` after nine API calls.
+Use `[[1,0,1,0],[0,1,1,0],[0,0,1,0],[1,0,1,1]]` as the adjacency matrix. Elimination checks `0 -> 1`, `0 -> 2`, and `2 -> 3`. It ends at candidate 2. It has already established that 0 knows 2 and 2 does not know 3.
+
+Verify that 2 knows neither 0 nor 1, and that both 1 and 3 know 2. The result is 2 after seven calls in total.
 
 ## Common mistakes
 
-- Replace the current candidate only when it knows the person being checked.
-- Verify both directions for every other person before returning the candidate.
-- Skip the candidate's own label during verification.
+- The elimination pass leaves a possibility. Verify all directions that the pass did not already establish.
+- Skip the candidate's own label.
+- Leave the judge-provided API in scope when pasting the solution.
