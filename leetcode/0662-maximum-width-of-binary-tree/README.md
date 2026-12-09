@@ -54,3 +54,8 @@ Use the level-order tree `[10, 4, 16, null, 6, 14, null, 5, null, null, 15]`.
 - Compute the span between the first and last positions. The last level in the walkthrough has two nodes and width four.
 - Subtract the same first index from every node in the current level before computing child indices.
 - Include both endpoints by adding 1 to the index difference.
+
+## Follow-ups
+
+- *Assign indices:* a node at `i` has children at `2i` and `2i + 1`. Width of a level is last index minus first, plus one.
+- *Normalize per level* by subtracting the first index so values stay small in fixed-width languages.
