@@ -32,13 +32,12 @@ The instinct is to BFS over stops, but that misses the actual cost of the proble
 
 Build a map from each stop to the list of route indices that pass through it. Then BFS starting from every route directly reachable from `source` (all routes touching the `source` stop, at a cost of 1 bus). From a route, for each stop it visits, walk to all other routes touching that stop and enqueue any route not visited yet, one bus further. The moment you visit a stop equal to `target` while processing some route, the current bus count is the answer, since you're standing at `target` after that bus ride.
 
-Two visited sets are needed: visited routes (so the BFS doesn't re-expand a bus we've already taken) and visited stops (so we don't redundantly re-scan a stop's routes over and over — a stop only needs to trigger its route expansions once). Without the stop-visited check the algorithm is still correct, just wasteful, since a busy stop shared by many routes would get re-processed by every route that lands on it.
+In Python, check that both endpoints are served by a route before searching. When a stop first offers transfers, remove that stop's route list from the index. BFS has already offered every transfer there at the cheapest possible boarding count, so the list never needs to be scanned again. Mark routes separately when enqueuing them.
 
-`source == target` is a trivial zero-bus case handled up front.
+If `source == target`, return zero even if no route serves that stop.
 
-**Time complexity:** O(sum of routes[i].length) — every stop across every route is processed a bounded number of times thanks to the visited sets.
-
-**Space complexity:** O(sum of routes[i].length) for the stop-to-routes map and the visited sets.
+**Time complexity:** O(S), where S is the total number of stops listed across all routes. Each route and each stop's transfer list is scanned at most once after building the index.
+**Space complexity:** O(S) for the transfer index, route flags, and queue.
 
 ## Walkthrough
 

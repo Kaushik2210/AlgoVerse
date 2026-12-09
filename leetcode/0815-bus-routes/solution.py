@@ -8,30 +8,27 @@ class Solution:
             return 0
 
         stop_to_routes = defaultdict(list)
-        for route_idx, route in enumerate(routes):
+        for route_id, route in enumerate(routes):
             for stop in route:
-                stop_to_routes[stop].append(route_idx)
+                stop_to_routes[stop].append(route_id)
 
-        visited_routes = set()
-        visited_stops = {source}
+        if source not in stop_to_routes or target not in stop_to_routes:
+            return -1
+
+        seen = bytearray(len(routes))
         queue = deque()
-
-        # seed with every route reachable directly from the source stop
-        for route_idx in stop_to_routes[source]:
-            visited_routes.add(route_idx)
-            queue.append((route_idx, 1))
+        for route_id in stop_to_routes.pop(source):
+            seen[route_id] = 1
+            queue.append((route_id, 1))
 
         while queue:
-            route_idx, buses = queue.popleft()
-            for stop in routes[route_idx]:
+            route_id, buses = queue.popleft()
+            for stop in routes[route_id]:
                 if stop == target:
                     return buses
-                if stop in visited_stops:
-                    continue
-                visited_stops.add(stop)
-                for next_route in stop_to_routes[stop]:
-                    if next_route not in visited_routes:
-                        visited_routes.add(next_route)
+                for next_route in stop_to_routes.pop(stop, ()):
+                    if not seen[next_route]:
+                        seen[next_route] = 1
                         queue.append((next_route, buses + 1))
 
         return -1
