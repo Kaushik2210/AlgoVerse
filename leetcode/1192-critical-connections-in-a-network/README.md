@@ -59,3 +59,8 @@ The edge from 2 back to 0 gives `low[2] = 0`, which propagates to node 1. Node 3
 
 - Use a strict comparison, `low[child] > disc[parent]`. Equality means the subtree can reach the parent through another edge.
 - Skip the DFS edge back to the parent before updating `low`. Counting that same edge as a back edge can hide a real bridge.
+
+## Follow-ups
+
+- *Tarjan's bridges:* an edge to a child is a bridge when the child's `low` is greater than the parent's discovery time.
+- *Skip the parent edge* when computing `low`.
