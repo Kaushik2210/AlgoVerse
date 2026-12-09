@@ -64,3 +64,8 @@ The sentinel product `1` makes it possible to divide out an empty prefix.
 - Reset the prefix list when a zero arrives to keep later divisors nonzero.
 - Compare `k` with the number of values since the zero. Exactly two recent values are available here even though the list has three entries.
 - Divide by the product just before the last `k` values. For `k = 1`, that prefix ends at the `4`.
+
+## Follow-ups
+
+- *Prefix products with a reset:* a zero clears the list, since any window containing it is zero.
+- *Answer:* the last prefix divided by the one `k` back, or 0 if the window crosses a zero.
