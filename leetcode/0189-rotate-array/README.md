@@ -42,3 +42,8 @@ For `nums = [8, 3, 0, -2, 6]` and `k = 7`, the implementation reduces `k` to `2`
 - Reduce `k` modulo the array length before choosing the reversal boundaries.
 - Pass `k - 1` as the inclusive end of the first segment and `k` as the start of the second.
 - Swap elements on the original list so the caller sees the rotated order.
+
+## Follow-ups
+
+- *In place, O(1) space:* reverse the whole array, then reverse the first `k` and the rest separately, with `k` reduced modulo the length.
+- *Cycle method:* move elements along gcd(n, k) cycles. It is also O(1) space but easier to get wrong.
