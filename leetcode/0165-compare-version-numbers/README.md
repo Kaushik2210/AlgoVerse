@@ -50,3 +50,8 @@ At index `2`, the first version has run out of parts and supplies zero. The seco
 - Convert each part to an integer before comparing so leading zeros have no effect.
 - Iterate through the longer list of revisions and substitute zero for missing parts. A later nonzero part can decide the result.
 - Return as soon as a revision differs because later positions cannot override that decision.
+
+## Follow-ups
+
+- *Pad the shorter version with zeros* so `1.0` equals `1.0.0`.
+- *Compare as integers,* so leading zeros do not matter.
