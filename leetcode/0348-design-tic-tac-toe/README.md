@@ -45,3 +45,8 @@ Create `TicTacToe(3)` and call `move` with `(0, 0, 1)`, `(0, 2, 2)`, `(2, 2, 1)`
 - Check both diagonal conditions independently because a center square may update both.
 - Use `row + col == n - 1` to find the anti-diagonal with zero-based indices.
 - Compare the absolute count with `n` so a line of player 2's marks also wins.
+
+## Follow-ups
+
+- *O(1) per move:* keep a counter per row, column and both diagonals for each player. Add one for the mover and check whether it reaches `n`.
+- *Sign trick:* add +1 for one player and -1 for the other, and test for absolute value `n`.
