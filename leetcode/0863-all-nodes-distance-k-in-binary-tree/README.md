@@ -25,37 +25,19 @@ Output: []
 
 ## Approach
 
-A binary tree only has parent-to-child pointers, but distance from `target` needs to reach in every direction — down into children, but also up through parents and back down other branches. That "reach in every direction" requirement is exactly what an undirected graph traversal (BFS) is built for, so the plan is to turn the tree into an undirected graph and then just BFS outward from `target` by exactly `k` steps.
+Breadth-first search from the target needs to go upward as well as down. Use an explicit stack from the root to record parents until reaching the target. Only the target's ancestors need upward links for the search: once it enters any branch from above, its parent is the node it just came from.
 
-First, do one traversal (DFS or BFS) of the whole tree building a map from each node to its parent — this is the missing "upward" edge the tree doesn't give directly. Now every node effectively has up to three neighbors: `left`, `right`, and `parent`.
+Keep each frontier entry together with its previous node. A tree has one path between any two nodes, so excluding the edge back to the previous node is enough to prevent repeats. After k layers, return the nodes in the frontier. Distance zero returns the target immediately.
 
-Then do a standard BFS starting from `target`, expanding level by level through all three neighbor directions, while tracking visited nodes to avoid walking back the way you came (e.g. from a child straight back to the parent you just came from). After exactly `k` levels of BFS expansion, whatever nodes remain in the current frontier are exactly the nodes at distance `k` — collect their values and return them. If the BFS frontier empties out before reaching `k` levels (not enough of the tree that far away), the answer is just an empty list.
-
-**Time complexity:** O(n) — building the parent map visits every node once, and the BFS also visits at most every node once.
-
-**Space complexity:** O(n) for the parent map, visited set, and BFS queue.
+**Time complexity:** O(n) worst case.
+**Space complexity:** O(n) for the partial parent map and frontier.
 
 ## Walkthrough
 
-Use the tree below with target 4 and `k = 2`. Each level of BFS crosses one tree edge.
-
-```text
-       1
-      / \
-     2   3
-    / \
-   4   5
-  /
- 6
-
-distance 0    [4]
-distance 1    [6,2]
-distance 2    [5,1]
-```
-
-From 4, the parent link reaches 2. From 2, the search can go sideways to sibling 5 or up to root 1. The answer contains 5 and 1 in any order.
+In the tree `[1,2,3,4,5,null,null,6]`, start at node 4. At distance one, reach child 6 and parent 2. At distance two, reach nodes 5 and 1 through 2. The result is `[5,1]` in any order.
 
 ## Common mistakes
 
-- Build the parent links before searching. Walking only through children misses nodes outside the target's subtree.
-- Mark nodes as visited when adding them to the queue. Once parent links are available, a search can otherwise walk back along the edge it just crossed.
+- Include upward edges along the target's ancestor chain.
+- Do not go directly back to the node that supplied the current frontier entry.
+- If the frontier empties early, no node is at the requested distance.
