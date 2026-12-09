@@ -57,3 +57,9 @@ In Python, the row changes from `[0, 1, 1, 1]` for intervals starting at `g` to 
 - Skip either endpoint when they differ. The best palindrome may keep the characters between them.
 - Treat an empty inner interval as length zero. Adjacent equal characters can therefore contribute a palindrome of length two.
 - Save the old value at the current column before overwriting it. Otherwise the next matching pair can use the wrong inner interval.
+
+## Follow-ups
+
+- *Equivalent formulation:* the answer is the longest common subsequence of `s` and its reverse.
+- *Less memory:* each row depends only on the previous one, so the table can shrink to O(n).
+- *Do not confuse with* Longest Palindromic Substring, which must be contiguous.
