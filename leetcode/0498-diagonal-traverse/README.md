@@ -46,3 +46,8 @@ The result is `[7,8,4,5,9,6]`.
 
 - Clamp the row range using both matrix dimensions so the computed column `d - r` stays in bounds.
 - Reverse the row iteration on even diagonals and include the upper row bound in each range.
+
+## Follow-ups
+
+- *Group by `i + j`:* cells on one anti-diagonal share that sum. Reverse every other group.
+- *Boundary rule:* when moving off the top or right edge, step down or right before changing direction, as the corner cases overlap.
