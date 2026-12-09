@@ -48,3 +48,8 @@ Output: 3
 - Sort the array before forming windows and use the rightmost value as the target.
 - Subtract each departing value's contribution from the cost and keep shrinking while the cost exceeds `k`.
 - Accept a window whose cost equals `k` and update the best length after shrinking.
+
+## Follow-ups
+
+- *Sort,* then keep a window where raising everything to the right endpoint costs at most `k`.
+- *Cost:* `value * length - window sum`.
