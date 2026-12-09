@@ -53,3 +53,8 @@ Two children are content. Using the smallest usable cookie first leaves larger c
 
 - Advance the child pointer only on a successful assignment. A too-small cookie does not mean the child cannot be helped later.
 - Sort both inputs first so skipped cookies are known to be too small for every remaining child.
+
+## Follow-ups
+
+- *Sort both lists* and give each child the smallest cookie that satisfies them.
+- *Two pointers:* advance the cookie pointer always, and the child pointer on a match.
