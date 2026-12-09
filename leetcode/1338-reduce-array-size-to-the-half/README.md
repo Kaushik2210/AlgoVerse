@@ -39,3 +39,8 @@ Take `arr = [8, 8, 8, 8, 6, 6, 6, 4, 4, 4, 2, 2, 1, 1]`. Half the length is seve
 - Sort by frequency. The numeric size of a value tells you nothing about how many entries its removal saves.
 - Count one selected value per distinct key. Removing it deletes every occurrence.
 - Stop once at least half the entries are gone. Reaching exactly half already satisfies the condition.
+
+## Follow-ups
+
+- *Count frequencies,* sort them descending and pick values until at least half the elements are removed.
+- *Counting buckets* avoid the sort.
