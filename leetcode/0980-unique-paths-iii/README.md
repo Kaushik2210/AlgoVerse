@@ -55,3 +55,8 @@ Moving right immediately reaches the end with four unvisited cells, so that stat
 - Include the end in the initial unvisited mask, and exclude the start.
 - Stop immediately on the end. An early arrival cannot leave and return later.
 - Cache both the cell and the mask. The number of ways onward depends on which cells remain.
+
+## Follow-ups
+
+- *Backtracking:* count the empty cells first and a path counts only if it ends at the target after visiting all of them.
+- *Bitmask DP* is possible for small grids but backtracking is simpler.
