@@ -48,3 +48,7 @@ right       root 5 with left child 0
 
 - Attach the last popped node as the left child. Its subtree already contains the nodes popped before it.
 - Take the root from the bottom of the stack.
+
+## Follow-ups
+
+- *O(n) build:* keep a decreasing stack. Pop smaller values and attach the last one popped as the new node's left child, then make the new node the right child of the stack top.
