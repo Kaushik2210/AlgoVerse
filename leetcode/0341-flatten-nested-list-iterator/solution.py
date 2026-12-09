@@ -1,46 +1,30 @@
-from typing import List
-
-
-# """
-# This is the interface that allows for creating nested lists.
-# You should not implement it, or speculate about its implementation
-# """
-# class NestedInteger:
-#     def isInteger(self) -> bool:
-#         """
-#         @return True if this NestedInteger holds a single integer, rather than a nested list.
-#         """
-#
-#     def getInteger(self) -> int:
-#         """
-#         @return the single integer that this NestedInteger holds, if it holds a single integer
-#         Return None if this NestedInteger holds a nested list
-#         """
-#
-#     def getList(self) -> [NestedInteger]:
-#         """
-#         @return the nested list that this NestedInteger holds, if it holds a nested list
-#         Return None if this NestedInteger holds a single integer
-#         """
+# LeetCode supplies NestedInteger.
 
 
 class NestedIterator:
     def __init__(self, nestedList):
-        self.stack = list(reversed(nestedList))
-
-    def _make_top_an_integer(self) -> None:
-        while self.stack and not self.stack[-1].isInteger():
-            top = self.stack.pop()
-            self.stack.extend(reversed(top.getList()))
-
-    def next(self) -> int:
-        self._make_top_an_integer()
-        return self.stack.pop().getInteger()
+        self.stack = [iter(nestedList)]
+        self.pending = None
 
     def hasNext(self) -> bool:
-        self._make_top_an_integer()
-        return len(self.stack) > 0
+        if self.pending is not None:
+            return True
 
-# Your NestedIterator object will be instantiated and called as such:
-# i, v = NestedIterator(nestedList), []
-# while i.hasNext(): v.append(i.next())
+        while self.stack:
+            item = next(self.stack[-1], None)
+            if item is None:
+                self.stack.pop()
+            elif item.isInteger():
+                self.pending = item.getInteger()
+                return True
+            else:
+                self.stack.append(iter(item.getList()))
+
+        return False
+
+    def next(self) -> int:
+        if not self.hasNext():
+            raise StopIteration
+        value = self.pending
+        self.pending = None
+        return value

@@ -26,28 +26,19 @@ Explanation: Flattening the list gives [1,4,6].
 
 ## Approach
 
-The lazy, memory-heavy way is to fully flatten the whole structure into a plain list up front (a straightforward DFS that recurses into every nested list and collects integers) and then just iterate over that list with an index. That works, but it does all the flattening work eagerly, even if the caller only ever calls `next()` once — wasteful if the structure is huge and you only need a few elements.
+Keep one iterator for each active list. Advance the iterator on the top of the stack. On a nested list, push its iterator and continue there. On exhaustion, pop it to resume the parent. This walks left to right and avoids copying siblings.
 
-A more "iterator-like" approach uses a stack to flatten lazily, one step at a time. Push the elements of the top-level list onto a stack in reverse order (so the first element ends up on top). The real work happens in a helper that ensures the top of the stack is an actual integer before `hasNext()`/`next()` look at it: while the stack isn't empty and the top item is a nested list rather than an integer, pop it and push its children back on in reverse order, effectively "unwrapping" one level of nesting. This repeats until either the stack is empty or the top is a genuine integer.
+When `hasNext()` finds an integer, save it in a one-value buffer. Further calls to `hasNext()` reuse that buffered value. `next()` returns and clears the buffer.
 
-`hasNext()` runs that unwrapping helper and then just checks whether the stack is non-empty. `next()` also runs it (in case it hasn't been called since the last `next()`) and then pops and returns the integer sitting on top. This way, work is only done for the layers of nesting actually being iterated through, and no more.
-
-**Time complexity:** `next()` and `hasNext()` are amortized O(1) — each nested list is unwrapped at most once across the whole life of the iterator, so the total unwrapping work over n calls is bounded by the total number of nodes (integers + nested lists) in the structure.
-
-**Space complexity:** O(n) for the stack in the worst case (e.g. a list nested n levels deep, or n elements pushed at once).
+**Time complexity:** O(N) across a complete traversal of N integers and sublists, plus O(1) for each extra lookahead call that finds a buffered value or an exhausted iterator.
+**Space complexity:** O(D) auxiliary space for nesting depth D.
 
 ## Walkthrough
 
-```
-stack top is a list      replace it with its items, reversed
-stack top is a number    ready to return
-```
+In `[[[],0,[1],[]],2]`, the iterator skips the first empty list, then buffers 0. Two calls to `hasNext()` both return true without consuming 0. The subsequent `next()` calls return 0, 1, and 2 in that order.
 
 ## Common mistakes
 
-- Do the expansion in `hasNext`: an empty nested list holds no values.
-- Push nested elements in reverse order so the stack returns the original left-to-right order.
-
-## Follow-ups
-
-- *Flatten everything up front:* simpler, but it does work that may never be consumed.
+- Treat zero as a valid buffered value. Use an explicit empty-buffer check.
+- Resume the parent iterator when its child finishes.
+- Keep a value buffered until `next()` consumes it.
