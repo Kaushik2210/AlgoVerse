@@ -45,3 +45,8 @@ Walk a pointer `curr` forward `m - 1` steps to land on the last node of a "keep"
 - Count the current node as the first kept node, so moving `m - 1` steps reaches the last node to keep.
 - Reconnect the last kept node to the first survivor after skipping up to `n` nodes. Set its `next` to `None` if the skip reaches the end.
 - Leave a short final keep group linked and end the traversal when it runs out of nodes.
+
+## Follow-ups
+
+- *Loop:* advance `m - 1` nodes, then link past the next `n` nodes.
+- *Handle short tails* where fewer than `m` or `n` nodes remain.
