@@ -1,28 +1,26 @@
 class Solution:
     def totalNQueens(self, n: int) -> int:
-        self.count = 0
-        used_cols = set()
-        used_diag1 = set()  # row - col
-        used_diag2 = set()  # row + col
+        if n == 0:
+            return 1
 
-        def backtrack(row: int) -> None:
-            if row == n:
-                self.count += 1
-                return
+        board_mask = (1 << n) - 1
 
-            for col in range(n):
-                if col in used_cols or (row - col) in used_diag1 or (row + col) in used_diag2:
-                    continue
+        def count(columns: int, higher: int, lower: int) -> int:
+            if columns == board_mask:
+                return 1
 
-                used_cols.add(col)
-                used_diag1.add(row - col)
-                used_diag2.add(row + col)
+            total = 0
+            available = board_mask & ~(columns | higher | lower)
+            while available:
+                bit = available & -available
+                available ^= bit
+                total += count(columns | bit, (higher | bit) << 1, (lower | bit) >> 1)
+            return total
 
-                backtrack(row + 1)
+        half = n // 2
+        mirrored = sum(count(1 << col, 1 << (col + 1), (1 << col) >> 1) for col in range(half))
+        if n % 2 == 0:
+            return 2 * mirrored
 
-                used_cols.remove(col)
-                used_diag1.remove(row - col)
-                used_diag2.remove(row + col)
-
-        backtrack(0)
-        return self.count
+        center = 1 << half
+        return 2 * mirrored + count(center, center << 1, center >> 1)

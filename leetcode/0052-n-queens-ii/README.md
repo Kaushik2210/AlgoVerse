@@ -22,24 +22,21 @@ Output: 1
 
 ## Approach
 
-This is the same backtracking search as N-Queens (LeetCode 51), just without the extra step of materializing each board as a grid of strings — only a running count of completed solutions is needed.
+Use the same three masks as N-Queens. One marks occupied columns and two mark diagonal attacks in the current row. After choosing a queen, shift the diagonal masks in opposite directions and leave occupied columns fixed. When all columns are occupied, return one completed arrangement.
 
-Since no two queens can share a row, place exactly one queen per row and try each column for that row in turn. To check a placement in O(1), track three sets: `used_cols` for columns already occupied, and two diagonal sets — `used_diag1` keyed by `row - col` (constant along one diagonal direction) and `used_diag2` keyed by `row + col` (constant along the other diagonal direction). A new queen at `(row, col)` is safe exactly when none of `col`, `row - col`, or `row + col` are already in their respective sets.
+Only count first-row starts in the left half of the board and double their contribution. Reflecting any of those arrangements left-to-right gives a unique arrangement starting in the right half. For an odd board, count starts in the middle column separately. Their reflections also start in the middle column, so that branch already contains all of them.
 
-Recurse row by row: if `row == n`, a complete valid placement has been found, so increment the solution counter and return. Otherwise, try every column in the current row that isn't blocked, mark it used, recurse into the next row, then unmark it (backtrack) before trying the next column. This explores every arrangement that satisfies the constraints built up so far, pruning branches immediately once any constraint is violated instead of building out an entire invalid board.
-
-**Time complexity:** O(n!) worst case — the branching factor shrinks with each row due to pruning, but the search space is still factorial in the worst case, same as the standard N-Queens search.
-
-**Space complexity:** O(n) for the three tracking sets and the recursion stack depth.
+**Time complexity:** O(n!) as a loose worst-case bound. Reflection avoids exploring roughly half of the first-row branches.
+**Space complexity:** O(n) recursive frames with board-width masks under the input limits.
 
 ## Walkthrough
 
-Use `n = 5` with zero-based rows and columns. Placing the first queen at `(0, 0)` records 0 in the column set and in both diagonal sets. In row 1, column 0 repeats the column and column 1 repeats the `row - col` diagonal. Column 2 is available, so the method adds column 2 and diagonal keys `-1` and `3`.
+For `n = 5`, the first-row starts in columns 0 and 1 each give two boards. Their reflected starts in columns 4 and 3 give two more each. The center start in column 2 gives two boards of its own. The total is `2 * (2 + 2) + 2 = 10`.
 
-Continuing down this branch, columns `4, 1, 3` in rows 2 through 4 complete the placement. The call for row 5 adds one to the count. On the way back, the method removes each placement's three keys before looking for more. After all branches have been explored, it returns `10`.
+For example, the column sequence `[0,2,4,1,3]` reflects to `[4,2,0,3,1]`.
 
 ## Common mistakes
 
-- Keep the sum and difference diagonal keys in separate sets because their numeric values can overlap.
-- Count a solution once the row index reaches n, after all n queens have been placed.
-- Remove all three keys after each recursive call so sibling placements start with the correct state.
+- Apply the board mask after complementing attacked columns.
+- Count the center branch once on an odd board.
+- Add one only after placing a queen in every row.
