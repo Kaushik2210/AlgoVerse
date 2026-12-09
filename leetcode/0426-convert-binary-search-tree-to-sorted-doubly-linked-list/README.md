@@ -52,3 +52,8 @@ The returned node is 3. Following its `right` pointers gives `3 → 6 → 8 → 
 
 - Update both pointers whenever you link the previous node to the current one.
 - Close the circle after traversal. For a single node, both pointers should refer back to that same node.
+
+## Follow-ups
+
+- *Why in-order:* it visits nodes in sorted order, so linking each node to the previously visited one builds the list.
+- *Closing the ring:* connect the first and last nodes only after the traversal ends.
