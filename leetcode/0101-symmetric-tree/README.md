@@ -45,3 +45,8 @@ The two 2s match, and the outer children `left.left` and `right.right` both cont
 
 - Pair opposite sides of the two subtrees. Comparing left with left checks whether the subtrees are identical rather than mirrored.
 - Reject a pair with just one null node. Matching values without matching shape are insufficient.
+
+## Follow-ups
+
+- *Iterative form:* push pairs of nodes to compare into a queue or stack, two at a time.
+- *Mirror rule:* left's left must match right's right, and left's right must match right's left.
