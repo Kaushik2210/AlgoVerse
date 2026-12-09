@@ -49,3 +49,8 @@ Append 6 once and move both pointers that produced it. The first eight values ar
 
 - Advance every pointer that matches the chosen value. Using an `if / else if` chain leaves a duplicate candidate behind.
 - Start the sequence at 1. It is the first ugly number and supplies the initial candidates.
+
+## Follow-ups
+
+- *Three pointers:* one each for multiples of 2, 3 and 5 over the generated sequence. Advance every pointer that produced the new minimum so duplicates are skipped.
+- *Heap version:* also works, with a set to remove duplicates, at O(n log n).
