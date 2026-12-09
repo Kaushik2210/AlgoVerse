@@ -42,3 +42,8 @@ For `citations = [2, 8, 0, 3, 4]`, Python creates the sorted copy `[8, 4, 3, 2, 
 - Sort in descending order before scanning ranks.
 - Compare each citation count with `i + 1` so the current paper is included.
 - Accept equality and stop at the first citation count below its rank.
+
+## Follow-ups
+
+- *Bucket by citations capped at `n`,* then scan from the top accumulating counts until the count reaches the index.
+- *O(n)* instead of sorting.
