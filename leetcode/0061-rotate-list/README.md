@@ -44,3 +44,8 @@ The new tail belongs at position `length - k = 2` when counting nodes from 1. Fr
 - Reduce k modulo the length before creating a circle and return early when the remainder is zero.
 - Advance length minus k minus one links from the old head to reach the new tail.
 - Save the new head before clearing the new tail's next pointer.
+
+## Follow-ups
+
+- *Reduce first:* use `k mod length`. A multiple of the length means no change.
+- *Ring trick:* link the tail to the head, then cut the ring after `length - k` nodes.
