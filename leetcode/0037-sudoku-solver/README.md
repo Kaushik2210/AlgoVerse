@@ -57,3 +57,8 @@ The upper-left blank allows only 1 because the other eight digits occur in its r
 - Use bit `digit - 1` for a digit. The bit length of a single set bit gives the original digit.
 - Undo failed placements in the board and all three masks. Restore the selected blank's list position when backing out of the search step.
 - Update the supplied board in place. The method returns no solved copy.
+
+## Follow-ups
+
+- *Pick the most constrained empty cell* (fewest candidates) each time. This prunes far earlier than scanning in reading order.
+- *Bitmasks* for rows, columns and boxes make candidate lookup O(1).
