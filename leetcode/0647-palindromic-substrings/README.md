@@ -58,3 +58,8 @@ With separators, the string is `#a#b#b#a#`. The middle separator has radius 4 an
 - Expand from gaps as well as characters. Character centers miss every even-length palindrome.
 - Count occurrences rather than unique spellings. A set would incorrectly merge the two single-letter `b` palindromes.
 - Limit the mirrored radius to the known right edge. Matches beyond that boundary still need checking.
+
+## Follow-ups
+
+- *2n - 1 centers:* every character and every gap between characters.
+- *Faster:* Manacher's algorithm counts all palindromes in O(n).
