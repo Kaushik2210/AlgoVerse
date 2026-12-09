@@ -51,3 +51,8 @@ The row is `[1,5,10,10,5,1]`. At column 4, multiplying before dividing keeps the
 
 - Use the zero-based row index. Row 5 contains six entries, including both ends.
 - Multiply before dividing with integers. Dividing 10 by 4 first would truncate it to 2 and make the next value 4 instead of 5.
+
+## Follow-ups
+
+- *Right-to-left update* preserves the values still needed from the previous row.
+- *Combinatorial form:* each entry follows from the previous one by multiplying by `(n - k + 1) / k`.
