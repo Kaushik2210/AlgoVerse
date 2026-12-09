@@ -39,3 +39,8 @@ For `[[5,5],[2,6],[1,7]]`, take the first course and use five days. The two-day 
 - Process deadlines in increasing order.
 - Compare with the longest selected duration when a course does not fit.
 - An end time equal to the deadline is allowed.
+
+## Follow-ups
+
+- *Sort by deadline,* add each course's duration to a total and a max-heap. If the total exceeds the deadline, drop the longest course taken so far.
+- *Result:* the heap size is the maximum number of courses.
