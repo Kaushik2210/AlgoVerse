@@ -55,3 +55,8 @@ The right block already matches. The left block can keep the split `ab | c` and 
 - In the swapped arrangement, locate the matching suffix by subtracting its length from the target span's end.
 - Use matching letter counts to prune impossible states. Equal counts do not establish a valid recursive scramble.
 - Include both starting positions and the shared length in the memo key.
+
+## Follow-ups
+
+- *State:* `(i, j, length)` meaning two substrings. Try each split, with and without swapping the halves.
+- *Prune quickly:* if the letter counts differ, the substrings cannot be scrambles of each other.
