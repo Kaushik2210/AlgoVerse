@@ -47,3 +47,8 @@ When the search returns from this board, it removes the final placement and trie
 - Mask available columns to the board width after complementing the attacked positions.
 - Shift the diagonal attacks in opposite directions when advancing a row.
 - Copy the completed arrangement into board strings before changing the placement list.
+
+## Follow-ups
+
+- *Only count solutions* (LeetCode 52): same search, increment a counter at the leaf instead of building boards.
+- *Bitmasks:* keep columns and both diagonals as integers. Free squares are `~(cols | d1 | d2)` and the lowest set bit is the next candidate.
