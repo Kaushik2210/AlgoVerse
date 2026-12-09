@@ -59,3 +59,8 @@ With `s = "ABCDEFGHI"` and `numRows = 3`, send the characters to zero-based rows
 - Reverse direction only at the top and bottom rows. The middle row keeps the current direction.
 - Append each character before moving the row cursor.
 - Return the original string when there is only one row. The cursor has nowhere else to go.
+
+## Follow-ups
+
+- *Without simulating:* with `cycle = 2 * (numRows - 1)`, row `r` takes indices `k * cycle + r` and `(k + 1) * cycle - r`.
+- *Edge rows:* the first and last rows have only one index per cycle.
