@@ -49,3 +49,8 @@ The next block size is `2! = 2`, so index 1 selects digit 2 and leaves rank 1. W
 - Subtract one from k before computing the first block index.
 - Reduce the rank modulo the block size after each choice.
 - Pop each selected digit from the current sorted pool so later indices refer only to available digits.
+
+## Follow-ups
+
+- *Digit by digit:* with zero-based `k`, the next digit's index is `k // (n-1)!`. Remove it from the list and continue with the remainder.
+- *Off by one:* subtract 1 from `k` first.
