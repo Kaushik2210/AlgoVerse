@@ -58,3 +58,8 @@ The smallest untouched sum is 5. Leaving those three cards means taking 8 from t
 
 - Search windows of length `n - k`, the number of cards left behind. The cards taken may come from both ends.
 - Return the total directly if `k == n`. In that case there is no nonempty window to scan.
+
+## Follow-ups
+
+- *Equivalent:* take cards from the ends is the same as leaving a contiguous middle window of length `n - k` with the smallest sum.
+- *Alternative:* try each split of left and right counts using prefix sums.
