@@ -42,8 +42,10 @@ You need O(1) lookup by key (a hashmap does that) and O(1) reordering / eviction
 
 - The hashmap maps `key -> node`, where `node` lives in the doubly linked list and holds `(key, value)`.
 - Two dummy sentinel nodes, `head` and `tail`, bookend the list — this removes edge cases for inserting/removing at the very front or back. Nodes are ordered so the end nearest `head` is most-recently-used and the end nearest `tail` is least-recently-used.
-- `get(key)`: if the key isn't in the map, return -1. Otherwise, unlink the node from wherever it sits and re-insert it right after `head` (mark it most-recent), then return its value.
-- `put(key, value)`: if the key already exists, update its value and move it to the front (same as `get`'s recency bump). Otherwise, create a new node, insert it at the front, and add it to the map — if that pushes the size over `capacity`, remove the node just before `tail` (the actual least-recently-used one) from both the list and the map.
+- `get(key)` returns -1 on a miss. On a hit, move the node to the most-recent end if necessary and return its value.
+- `put(key, value)` updates an existing node and moves it to the most-recent end if necessary. When a new key arrives at a full cache, evict the least-recent node from the list and map before adding the new entry.
+
+Python skips pointer changes when a hit is already at the front. It also treats a zero-capacity cache as empty, protecting the sentinels from accidental eviction.
 
 Because a doubly linked list lets you unlink and relink any node in O(1) given a reference to it (no scanning needed to find neighbors), and the hashmap gives O(1) access to that reference by key, every operation stays O(1).
 
