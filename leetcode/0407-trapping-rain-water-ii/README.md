@@ -25,34 +25,24 @@ Output: 10
 
 ## Approach
 
-This is the 3D generalization of the classic two-pointer "Trapping Rain Water" — but with a 2D grid there's no single left-to-right direction to sweep, since water can be bounded by walls in any direction around it. The right tool here is a priority queue that always expands outward from the currently lowest wall on the boundary of the "explored" region, because that lowest wall is the tightest constraint on how much water anything just inside it can hold.
+Water can escape through any border. Put every border cell into a min-heap, using its own height as the initial water level. Python enumerates the perimeter directly, skips duplicate corners, and heapifies the entries in one pass.
 
-Start by pushing every border cell into a min-heap (keyed by height), and mark them all visited. Border cells themselves can never trap water (they have no outer wall on their open side), but they collectively form the initial boundary of the flood-fill region.
+Expand the lowest effective wall first. An unseen neighbor below that level traps the difference in water. Its effective height becomes the greater of its own height and the incoming wall height. Mark the neighbor immediately so another boundary cannot count the same water twice.
 
-Then repeatedly pop the lowest-height cell from the heap — call its height `height` — and look at its unvisited neighbors. For each neighbor:
-- Any water trapped there is bounded by `height` (the lowest wall reached so far around the frontier) versus the neighbor's own height: `max(0, height - heightMap[neighbor])`. Add that to the running total.
-- Push the neighbor into the heap with height `max(height, heightMap[neighbor])` — once water has "filled in" up to `height`, the effective wall height going forward from this neighbor is whichever is taller: the wall that let us reach it, or its own terrain if it's taller than that wall.
-- Mark it visited so it's never processed twice.
-
-Popping the globally lowest boundary cell first guarantees that by the time any interior cell is processed, every path to the outside has already been accounted for at the correct (lowest) bounding height — this is exactly the same "always expand from the weakest link" logic as Dijkstra's shortest path, just measuring "max height along the path" instead of "sum of edge weights."
-
-**Time complexity:** O(m * n * log(m * n)), since every cell is pushed and popped from the heap exactly once.
-
-**Space complexity:** O(m * n) for the visited grid and the heap.
+**Time complexity:** O(m * n log(m * n)) for the flood.
+**Space complexity:** O(m * n) for the heap and visited flags.
 
 ## Walkthrough
 
-The two interior cells have heights 0 and 1. Most of the border is 5, with an outlet of height 3.
-
 ```text
-5  3  5  5
-5  0  1  5
-5  5  5  5
+5 3 5 5
+5 0 1 5
+5 5 5 5
 ```
 
-The heap first expands the border cell of height 3 at `(0,1)`. Its neighbor `(1,1)` holds `3 - 0 = 3` units and goes into the heap with effective height 3. Expanding that entry reaches `(1,2)`, which holds `3 - 1 = 2` units. The total is 5.
+The lowest border has height 3. It reaches the height-zero interior cell, which holds three units. That cell continues the flood at level 3 and reaches the height-one interior cell, which holds another two units. The total is five.
 
 ## Common mistakes
 
-- Push a filled cell with its effective height. Pushing the original height 0 would incorrectly give the second interior cell an outlet at height 0.
-- Seed all four borders. A low outlet on any side can determine the water level well inside the grid.
+- Seed all four sides so any low outlet can constrain the water.
+- Carry the effective wall height while expanding, including through flooded cells.

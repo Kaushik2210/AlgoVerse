@@ -11,18 +11,14 @@ class Solution:
         if m < 3 or n < 3:
             return 0
 
-        visited = [[False] * n for _ in range(m)]
+        visited = [bytearray(n) for _ in range(m)]
+        boundary = [(r, c) for c in range(n) for r in (0, m - 1)]
+        boundary.extend((r, c) for r in range(1, m - 1) for c in (0, n - 1))
         heap = []
-
-        # Seed the heap with every border cell - water can never be trapped
-        # there since it has nowhere to hold it in (it's the edge of the map),
-        # but the border also forms the initial "wall" that bounds every
-        # interior cell.
-        for r in range(m):
-            for c in range(n):
-                if r == 0 or r == m - 1 or c == 0 or c == n - 1:
-                    heapq.heappush(heap, (heightMap[r][c], r, c))
-                    visited[r][c] = True
+        for r, c in boundary:
+            visited[r][c] = 1
+            heap.append((heightMap[r][c], r, c))
+        heapq.heapify(heap)
 
         total_water = 0
         directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
@@ -32,7 +28,7 @@ class Solution:
             for dr, dc in directions:
                 nr, nc = r + dr, c + dc
                 if 0 <= nr < m and 0 <= nc < n and not visited[nr][nc]:
-                    visited[nr][nc] = True
+                    visited[nr][nc] = 1
                     # Water level at this neighbor is bounded by the lowest
                     # wall encountered on the boundary expanded so far.
                     total_water += max(0, height - heightMap[nr][nc])
