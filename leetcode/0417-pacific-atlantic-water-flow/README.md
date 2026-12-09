@@ -29,9 +29,10 @@ The fix is to reverse the direction of the search and start from the oceans inst
 
 Run one multi-source BFS/DFS starting from all Pacific-adjacent cells (the entire top row and left column) simultaneously, moving to neighbors with height >= current height, marking every cell reached as "can reach Pacific". Run a second, separate multi-source search from all Atlantic-adjacent cells (bottom row and right column) the same way, marking "can reach Atlantic". A cell qualifies for the answer exactly when it was marked reachable in both searches.
 
-**Time complexity:** O(m*n) — each of the two searches visits each cell a constant number of times, since a visited-marker array prevents revisiting.
+Python stores one byte per cell with two independent bits. Bit 1 marks Pacific reachability and bit 2 marks Atlantic reachability. Each search consults and writes only its own bit. A cell with value 3 has both bits set. The border corner shared by the starting row and column is queued once per ocean.
 
-**Space complexity:** O(m*n) for the two visited-marker grids and the BFS/DFS queue or stack.
+**Time complexity:** O(m * n), since each ocean processes each reachable cell once.
+**Space complexity:** O(m * n) for the packed flags and the traversal stack.
 
 ## Walkthrough
 
@@ -46,7 +47,7 @@ answer: cells with heights 2, 4, 3
 ## Common mistakes
 
 - Searching from the ocean means moving to **equal or higher** neighbours. The comparison is the reverse of real water flow.
-- Use a separate visited grid for each ocean.
+- Keep each ocean's visited bit independent. Reaching a cell from one ocean must not prevent the other search from reaching it.
 
 ## Follow-ups
 

@@ -7,33 +7,24 @@ class Solution:
             return []
 
         rows, cols = len(heights), len(heights[0])
+        reachable = [bytearray(cols) for _ in range(rows)]
 
-        def bfs(starts):
-            reachable = [[False] * cols for _ in range(rows)]
-            stack = list(starts)
-            for r, c in starts:
-                reachable[r][c] = True
+        def mark_ocean(border_row: int, border_col: int, flag: int) -> None:
+            stack = [(border_row, col) for col in range(cols)]
+            stack.extend((row, border_col) for row in range(rows) if row != border_row)
+            for row, col in stack:
+                reachable[row][col] |= flag
 
             while stack:
-                r, c = stack.pop()
-                for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
-                    if (0 <= nr < rows and 0 <= nc < cols and not reachable[nr][nc]
-                            and heights[nr][nc] >= heights[r][c]):
-                        reachable[nr][nc] = True
-                        stack.append((nr, nc))
+                row, col = stack.pop()
+                height = heights[row][col]
+                for r, c in ((row + 1, col), (row - 1, col), (row, col + 1), (row, col - 1)):
+                    if (0 <= r < rows and 0 <= c < cols
+                            and not (reachable[r][c] & flag) and heights[r][c] >= height):
+                        reachable[r][c] |= flag
+                        stack.append((r, c))
 
-            return reachable
-
-        pacific_starts = [(0, c) for c in range(cols)] + [(r, 0) for r in range(rows)]
-        atlantic_starts = [(rows - 1, c) for c in range(cols)] + [(r, cols - 1) for r in range(rows)]
-
-        pacific = bfs(pacific_starts)
-        atlantic = bfs(atlantic_starts)
-
-        result = []
-        for r in range(rows):
-            for c in range(cols):
-                if pacific[r][c] and atlantic[r][c]:
-                    result.append([r, c])
-
-        return result
+        mark_ocean(0, 0, 1)
+        mark_ocean(rows - 1, cols - 1, 2)
+        return [[row, col] for row in range(rows) for col in range(cols)
+                if reachable[row][col] == 3]
