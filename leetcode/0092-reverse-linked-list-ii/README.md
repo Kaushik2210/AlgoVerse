@@ -45,3 +45,8 @@ The first iteration detaches 6 from after 8 and inserts it after the dummy, givi
 - Keep cur on the original first node of the segment during every insertion.
 - Reconnect cur to the successor of the moved node before inserting that node at the front.
 - Return the dummy's successor because a reversal starting at position 1 can change the head.
+
+## Follow-ups
+
+- *One pass:* with a dummy node before the window, repeatedly move the node after the window's tail to the front of the window.
+- *Dummy node:* handles the case where the window starts at the head.
