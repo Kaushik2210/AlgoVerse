@@ -57,3 +57,8 @@ The method returns `True` because deleting `"p"` from the original first string 
 - Put the shorter string first in the unequal-length branch so a mismatch advances only the longer string's pointer.
 - Treat a second mismatch in that scan as failure. The only skip has already been used.
 - For equal lengths, require exactly one differing position so identical strings return false.
+
+## Follow-ups
+
+- *Case split:* equal lengths allow one replacement, lengths differing by one allow one insertion or deletion, and anything else is false.
+- *Identical strings* are not one edit apart.
