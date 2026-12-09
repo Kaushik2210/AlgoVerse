@@ -42,3 +42,8 @@ For `root = [8, 4, 12, 2, 6, 10, 14]` in level order, search for `4`. At `8`, th
 - Return the matching node itself so its children are included in the result.
 - Follow the direction implied by the current comparison. After moving right from `8` while looking for `11`, you still need to move left at `12`.
 - Check whether a child exists before reading its value. Reaching `null` ends the search.
+
+## Follow-ups
+
+- *Loop instead of recursion:* move left or right until the value matches or the node is null. O(1) space.
+- *Cost:* O(height), which is O(log n) when balanced and O(n) when skewed.
