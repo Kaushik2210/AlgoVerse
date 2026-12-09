@@ -56,3 +56,8 @@ At the start of row 1 the queue contains `[-3,-7]`. Processing exactly those two
 
 - Initialize each row maximum from its first node or negative infinity. Starting at zero gives the wrong answer for an all-negative row.
 - Capture the queue length before processing a row so children do not become part of the same row.
+
+## Follow-ups
+
+- *Depth-first alternative:* keep an array of maxima indexed by depth and update it as you visit nodes.
+- *Level order* is the direct approach when the whole level is available at once.
