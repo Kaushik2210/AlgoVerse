@@ -43,3 +43,8 @@ The tree keeps its shape and has level order `[13,12,9,null,14]`.
 - Visit right, node, then left so the running sum already includes every greater value.
 - Add the node's original value to the running sum before overwriting the node.
 - Reset the running sum at the start of each conversion, including when reusing a solution instance.
+
+## Follow-ups
+
+- *Reverse in-order* (right, node, left) visits values from largest to smallest, so a running total is the sum of all greater values.
+- *Same idea* as Binary Search Tree to Greater Sum Tree.
