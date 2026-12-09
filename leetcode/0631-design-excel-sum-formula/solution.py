@@ -1,3 +1,4 @@
+from collections import Counter
 from typing import List
 
 
@@ -6,7 +7,7 @@ class Excel:
         w = ord(width) - ord('A') + 1
         # mat[row][col] holds the raw value; row is 1-indexed, col is 0-indexed (A=0)
         self.mat = [[0] * w for _ in range(height + 1)]
-        # formulas[(row, col)] = list of (row, col) cells whose values get summed together
+        # Each formula maps referenced cells to their occurrence counts.
         self.formulas = {}
 
     def _parse_cell(self, s: str):
@@ -15,7 +16,7 @@ class Excel:
         return row, col
 
     def _parse_numbers(self, numbers: List[str]):
-        cells = []
+        cells = Counter()
         for token in numbers:
             if ':' in token:
                 top_left, bottom_right = token.split(':')
@@ -23,9 +24,9 @@ class Excel:
                 r2, c2 = self._parse_cell(bottom_right)
                 for r in range(r1, r2 + 1):
                     for c in range(c1, c2 + 1):
-                        cells.append((r, c))
+                        cells[r, c] += 1
             else:
-                cells.append(self._parse_cell(token))
+                cells[self._parse_cell(token)] += 1
         return cells
 
     def set(self, row: int, column: str, val: int) -> None:
@@ -48,8 +49,8 @@ class Excel:
             value = self.mat[row][col]
         else:
             value = 0
-            for ref_row, ref_col in formula:
-                value += self._get(ref_row, ref_col, values)
+            for (ref_row, ref_col), count in formula.items():
+                value += count * self._get(ref_row, ref_col, values)
 
         values[cell] = value
         return value

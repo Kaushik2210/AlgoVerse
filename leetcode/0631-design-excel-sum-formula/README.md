@@ -45,17 +45,12 @@ excel.get(3, "C");                            // C3 recomputes: A1(2) + sum(A1:B
 
 ## Approach
 
-A formula stores a list of cell coordinates. Each single-cell token contributes one coordinate, and each range contributes every coordinate inside its rectangle. Duplicate references and overlapping ranges contribute once per occurrence.
+Python stores a count for each distinct cell referenced by a formula. A single-cell token contributes one occurrence, and a range contributes one occurrence for each cell in its rectangle. Overlapping ranges and repeated references increase the count for that cell.
 
-- **Python `get(row, column)`** starts a fresh memo and evaluates the requested cell with depth-first recursion. A raw cell contributes its stored value. A formula adds the value of each reference, reusing the memo whenever a cell appears again. The acyclic dependency graph lets each reachable cell be evaluated once per call.
-- **`set(row, column, val)`** removes any existing formula and writes the raw value. Each later evaluation reads the current sheet because its memo starts empty.
-- **`sum(row, column, numbers)`** expands the references, replaces the stored formula, and calls `get` to return the current result.
+A `get` call evaluates reachable formulas with a fresh memo. It reads each referenced cell's current value once per evaluation, multiplying by its occurrence count before adding it to the formula total. `set` removes a formula and writes a raw value. `sum` stores the new counted references and returns their value.
 
-**Python time complexity:** `set` takes O(1), `get` takes O(V + E), and `sum` takes O(R + V + E). V is the number of reachable cells, E counts their reference occurrences, and R counts the references expanded when installing a formula.
-
-**Python space complexity:** O(height × width + F) for the sheet and stored formulas, where F counts all stored reference occurrences. Each evaluation uses O(V + D) auxiliary space for its memo and recursion stack, where D is the maximum dependency depth.
-
-**Java and C++ variants:** Both store the same expanded reference lists and recursively evaluate every occurrence. A shared dependency can therefore be evaluated multiple times within one call.
+**Python time complexity:** O(1) for `set`, O(V + E) for `get`, and O(R + V + E) for `sum`. V counts reachable cells, E counts distinct dependency edges, and R is the number of reference occurrences expanded for the new formula.
+**Python space complexity:** O(height * width + F) for the sheet and F stored distinct dependency edges. One evaluation uses O(V + D) for its memo and maximum dependency depth D.
 
 ## Walkthrough
 
@@ -69,7 +64,7 @@ get C3                    -> 6
 ## Common mistakes
 
 - `set` must delete any formula on that cell.
-- Repeated references count every time, so keep a list, not a set.
+- Repeated references count every time. Retain their counts when combining duplicate coordinates.
 
 ## Follow-ups
 
