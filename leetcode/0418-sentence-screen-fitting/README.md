@@ -35,29 +35,21 @@ bcd-e-
 
 ## Approach
 
-Simulating word-by-word placement across up to 2*10^4 rows and repeating the sentence over and over would be far too slow for large inputs. The trick is to treat the whole sentence as one repeating string and track a single running position (in units of characters) instead of tracking word indices.
+Join the words with spaces and add a trailing space. Imagine the resulting string repeating indefinitely. A cumulative cursor points to the first word for the next row.
 
-Build `s = " ".join(sentence) + " "` — the sentence with a single trailing space, so that wrapping from the end back to the start behaves exactly like wrapping mid-sentence (there's always a space before the next word starts, even the very first word of a fresh repetition). This string conceptually repeats forever; position `start` in the infinite repetition corresponds to character `s[start % len(s)]` in one copy of it.
+Advance the cursor tentatively by the row width. If that lands on a space, skip the separator. If it lands inside a word, rewind to the beginning of that word. A position already at the start of a word needs no correction. Precompute this adjustment for every offset in one copy of the string.
 
-For each row, first optimistically advance `start` by `cols` (as if the whole row could be filled edge to edge). Then fix up for the fact that a word can't be split: if the character right at the new `start` position is a space, the row boundary landed cleanly between words — the row fit perfectly. Otherwise, the row cut a word in half, so walk `start` backward until it lands right after a space (i.e. right after the space that ended the previous word), pushing that partial word entirely onto the next row.
+With a fixed row width, the next adjustment depends only on the current offset modulo the string length. When an offset repeats, the intervening rows and cursor advance form a cycle. Skip as many full cycles as fit and finish the remaining rows individually. Divide the final cumulative cursor by the string length to count full sentences.
 
-After processing all `rows` rows, `start` is the total number of characters typed across the whole screen (as if the sentence string repeated indefinitely). Since each full copy of `s` is exactly one complete repetition of the sentence, the number of full sentences fitted is `start // len(s)`.
-
-**Time complexity:** O(rows) — each row does O(1) amortized work; a word can only be at most `cols`-long worth of backward stepping, and in practice each row's fix-up is bounded and doesn't blow up the total.
-
-**Space complexity:** O(L) where L is the total length of the joined sentence — for building the string `s`.
+**Time complexity:** O(L + min(rows, L)), for joined string length L. There are at most L different offsets before a repeat, and after skipping full cycles the leftover is shorter than one cycle.
+**Space complexity:** O(L) for the string, adjustments, and recorded offsets.
 
 ## Walkthrough
 
-Use `sentence = ["cat","go"]`, `rows = 3`, and `cols = 5`. The implementation repeats `"cat go "` and tracks a cursor called `start`.
-
-1. Row 1 tentatively moves `start` from 0 to 5, inside `go`. The rewind stops at 4, the start of `go`, so the row displays `cat`.
-2. Row 2 advances from 4 to 9, inside the next `cat`. It rewinds to 7, leaving only `go` on the row.
-3. Row 3 advances from 7 to 12 and rewinds to 11, again leaving `cat` on the row.
-
-The return value is `11 // 7 = 1` complete sentence.
+For `["cat","go"]`, width 5, and three rows, the repeated text is `"cat go "`. The first row tentatively ends at position 5, inside `go`. Rewind to 4 to keep the word unbroken. The second row advances from 4 to 9 and rewinds to 7. The third row starts at offset zero again and advances to position 11. The final count is `11 // 7 = 1`.
 
 ## Common mistakes
 
-- Include a trailing space in the repeating string so the last word and the next first word have a separator.
-- Keep `start` cumulative across rows. Apply modulo only when reading a character from the repeating string.
+- Include the trailing separator so wrapping still starts a new word.
+- Keep the cursor cumulative. Use modulo only to look up offsets and detect repeated states.
+- Record both the row and the cumulative cursor when detecting cycles. Both must advance when skipping ahead.
