@@ -3,14 +3,9 @@ class Solution:
         if x < 2:
             return x
 
-        lo, hi = 1, x // 2
-        ans = 1
-        while lo <= hi:
-            mid = (lo + hi) // 2
-            if mid * mid <= x:
-                ans = mid
-                lo = mid + 1
-            else:
-                hi = mid - 1
-
-        return ans
+        estimate = 1 << ((x.bit_length() + 1) // 2)
+        while True:
+            next_estimate = (estimate + x // estimate) // 2
+            if next_estimate >= estimate:
+                return estimate
+            estimate = next_estimate

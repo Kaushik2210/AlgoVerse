@@ -22,37 +22,19 @@ Explanation: sqrt(8) = 2.828..., truncated to 2.
 
 ## Approach
 
-The brute-force way is to count up from 0 until `i * i > x`, which is O(sqrt(x)) — fine for small inputs but slow for numbers near 2^31.
+Use integer Newton iteration. Start at a power of two above the square root, using roughly half the input's bit length. Improve the estimate by averaging it with `x // estimate` and rounding down.
 
-**Binary search** is the better fit: the function `f(i) = i * i` is monotonically increasing for non-negative `i`, so the set of integers whose square is `<= x` forms a contiguous range starting at 0. We're looking for the largest `i` in `[0, x]` such that `i * i <= x`.
+An estimate above the floor root decreases. For positive estimates at or above that root, the average stays at least as large as the floor root. When the update would stay constant or increase, the current estimate is the floor root.
 
-Binary search over `lo = 0, hi = x` (or `hi = x // 2 + 1` as a tighter bound since for `x >= 2` the answer never exceeds `x // 2`). At each step, compare `mid * mid` to `x`:
-- If `mid * mid <= x`, `mid` is a valid candidate — record it as the current best answer and search the right half (`lo = mid + 1`) for something larger.
-- If `mid * mid > x`, `mid` is too big — search the left half (`hi = mid - 1`).
-
-The last recorded valid candidate is the answer. Handle `x = 0` and `x = 1` as immediate returns (or let the general loop handle them, since binary search degenerates correctly for tiny ranges).
-
-**Overflow note:** in Python this is a non-issue since integers are arbitrary precision, but in Java/C++ `mid * mid` can overflow a 32-bit int when `mid` is around 2^16 and `x` is near 2^31 — cast `mid` to `long`/`long long` before squaring.
-
-**Time complexity:** O(log x) — binary search halves the range each step.
-
-**Space complexity:** O(1).
+**Time complexity:** O(log log x) iterations with the bit-length starting bound under the usual unit-cost arithmetic model.
+**Space complexity:** O(1) auxiliary integers.
 
 ## Walkthrough
 
-Find the floor of the square root of 27. The search starts with possible integer roots from 1 through 13.
-
-```text
-candidate    square    action
-7            49        search below 7
-3             9        remember 3, search higher
-5            25        remember 5, search higher
-6            36        search below 6
-```
-
-No candidates remain after testing 6. The last feasible candidate is 5, and `25 <= 27 < 36).
+For x = 27, start at 8. The integer updates give 5 from `(8 + 3) // 2`, then 5 from `(5 + 5) // 2`. Return 5, since `25 <= 27 < 36`.
 
 ## Common mistakes
 
-- Keep the best candidate with a square at most the input. Most inputs have no exact integer square root.
-- Widen the multiplication in a fixed-width language, or compare a positive candidate with `x / candidate` using integer division to avoid overflow.
+- Handle zero before dividing by an estimate.
+- Stop as soon as the next estimate does not decrease. Some inputs would otherwise oscillate between two values.
+- Use integer division to keep the result exact.
