@@ -43,3 +43,8 @@ For `[[2,1,4],[3,0,2]]`, use a buffer of two real slots and read columns as line
 - Initialize only the entry before the start with zero. Other unreached entries need infinity.
 - Read the old value at the current index before overwriting it.
 - Swap the traversal axes together. Taking a shorter slice of each original row would skip cells.
+
+## Follow-ups
+
+- *One array:* each cell is its value plus the smaller of the cell above and the cell to its left, which a single row can hold.
+- *In place* if the input may be overwritten.
