@@ -24,22 +24,19 @@ Output: [1,6,2,8,7,3,9,4,12,10,5,13,11,14,15,16]
 
 ## Approach
 
-Because rows are ragged, there's no clean up-down zigzag walk like the rectangular version — you can't reliably bounce off edges when the edges are different lengths for every row. But there's a simpler invariant hiding here: every cell `(i, j)` belongs to diagonal number `i + j`, and within a fixed diagonal, the output always goes from the *largest* row index down to the smallest.
+A step down or right increases `row + col` by one. Use a queue to traverse diagonals in order. Introduce the next row only when visiting the first cell of the current row. Enqueue that new row before the right neighbor so higher row indices stay first within the next diagonal.
 
-So instead of simulating a walk, just bucket. Scan the array in normal row-major order and drop each value into a bucket keyed by `i + j`. Because row-major order visits increasing `i` first within a diagonal, each bucket naturally fills up in ascending-row order — which is the exact reverse of what we want to output. So process the buckets in order of diagonal index, and reverse each bucket before appending it to the answer.
+Every row start is queued from the previous row start. Every other cell is queued by the cell directly to its left. This visits each cell once without sorting keys or copying values into buckets.
 
-This sidesteps needing to know each row's length in advance or handling out-of-bounds walking — it's a single linear pass to bucket everything, then a linear pass to emit it.
-
-**Time complexity:** O(n) where n is the total number of elements — every element is visited once to bucket it and once to emit it.
-
-**Space complexity:** O(n) for the diagonal buckets and the output.
+**Time complexity:** O(N) for N cells.
+**Space complexity:** O(R) auxiliary space for R rows. At most one cell from each row is in the queue at a time.
 
 ## Walkthrough
 
-For `nums = [[7, 8, 9, 10], [11], [12, 13, 14], [15, 16]]`, grouping by row plus column collects keys `0` through `4`. Key `3` collects `[10, 13, 15]` in row order, so it emits `[15, 13, 10]`. The other groups emit `[7]`, `[11, 8]`, `[12, 9]`, and `[16, 14]` in key order around that group. The flattened result is `[7, 11, 8, 12, 9, 15, 13, 10, 16, 14]`.
+For `[[7,8,9,10],[11],[12,13,14],[15,16]]`, start with 7, then read 11 before 8. The next diagonal reads 12 before 9. Diagonal three reads 15, 13, and 10, from the largest row index to the smallest. The full result is `[7,11,8,12,9,15,13,10,16,14]`.
 
 ## Common mistakes
 
-- Iterate each row at its own length. The second row in this example has no column one.
-- Use row plus column as the diagonal key.
-- Reverse the collected entries within each diagonal. The largest row index must come first.
+- Introduce each row only once, from column zero of the row above.
+- Enqueue the next row before the right neighbor.
+- Check column bounds against the length of the current row.
