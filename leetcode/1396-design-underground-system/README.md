@@ -65,3 +65,8 @@ North to South averages `20 / 2 = 10`. South to North is a separate route with a
 
 - Key the trip statistics by the ordered station pair. Reversing the route can change its travel time.
 - Store a total and count for each route, and clear an active check-in after checkout. A later trip with the same ID then starts with a fresh timestamp.
+
+## Follow-ups
+
+- *Two maps:* check-ins by customer id and `(start, end)` totals with counts.
+- *Average:* total time divided by trip count.
