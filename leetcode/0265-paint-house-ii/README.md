@@ -53,3 +53,8 @@ For `costs = [[5, 2, 2, 7], [1, 3, 4, 0]]`, the first house's cheapest color is 
 - Let two colors with equal totals occupy both minimum slots.
 - Use the index of the first minimum to decide when to use the second minimum.
 - Add each color's current painting cost to the chosen previous total before taking the final minimum.
+
+## Follow-ups
+
+- *O(n * k):* keep the smallest and second smallest of the previous row, so each color uses the smallest that is not its own color.
+- *Naive version* takes O(n * k^2).
