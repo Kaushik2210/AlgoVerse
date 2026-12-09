@@ -57,3 +57,8 @@ The remaining index is `3`, where the peak value is `12`.
 - Keep `mid` on a descent. The first comparison already lands on the peak, so setting `hi = mid - 1` would lose it.
 - Use a loop that stops when the bounds meet. With `lo < hi`, the midpoint is always below `hi` and `mid + 1` is safe.
 - Return the index. The value `12` is the peak's contents.
+
+## Follow-ups
+
+- *Binary search:* if `arr[mid] < arr[mid + 1]`, the peak is to the right, otherwise it is at `mid` or to the left.
+- *Ternary search also works,* but the neighbour comparison is simpler.
