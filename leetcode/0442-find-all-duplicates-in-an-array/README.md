@@ -50,3 +50,8 @@ The third value is now `-3`. Its absolute value still targets slot 2, whose nega
 - Take the absolute value of each element as you read it, since an earlier iteration can have changed its sign.
 - Map value `v` to index `v - 1` and append `v` when that slot is already negative.
 - Restore signs after identifying every duplicate so another call can read the same input.
+
+## Follow-ups
+
+- *Constant space:* negate `nums[abs(v) - 1]`. Seeing an already negative entry means `v` is a duplicate.
+- *Restore the array* afterwards if the caller expects it unchanged.
