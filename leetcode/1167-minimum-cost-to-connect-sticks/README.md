@@ -50,3 +50,8 @@ The final stick has length `14`, while the total cost is `25` because the interm
 - Reinsert the merged length. It may be one of the two smallest values in the next round, as `4` is here.
 - Count every merge cost. Returning only the final length overlooks earlier work.
 - Stop when one stick remains. An input with a single stick costs zero.
+
+## Follow-ups
+
+- *Huffman-style greedy:* always combine the two smallest sticks using a min-heap.
+- *Total cost* is the sum of every merge's result.
