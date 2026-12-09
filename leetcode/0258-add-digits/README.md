@@ -38,3 +38,8 @@ For `num = 99`, the zero guard falls through. The expression subtracts `1` to ge
 
 - Handle `0` before applying the positive-input formula.
 - Keep the subtraction inside the modulo operation and the addition outside it so positive multiples of `9` produce `9`.
+
+## Follow-ups
+
+- *Closed form:* for positive `n` the result is `1 + (n - 1) % 9`, and zero gives zero.
+- *Loop version* is fine when O(1) is not required.
