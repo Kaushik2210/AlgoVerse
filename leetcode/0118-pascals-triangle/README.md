@@ -43,3 +43,8 @@ With `numRows = 5`, the fourth row is `[1, 3, 3, 1]`. Start the fifth with `1`, 
 
 - Read both parents from the completed previous row. A left-to-right update of a shared row can overwrite a parent before you use it.
 - Count the initial `[1]` as the first row. At `numRows = 1`, the answer is already complete.
+
+## Follow-ups
+
+- *Single row* (LeetCode 119): update one array from right to left so each cell still sees the previous row's neighbour.
+- *Closed form:* entry `C(n, k)` equals the previous entry times `(n - k + 1) / k`.
