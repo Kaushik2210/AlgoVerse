@@ -52,3 +52,8 @@ Create `SnakeGame(2, 2, [[0, 1], [1, 0]])` and play `R`, `D`, `L`, `R`. From `(0
 - Keep the deque and occupied set in sync when the head enters the vacating tail cell. Removing the old tail from the set after inserting that same coordinate can erase the new head.
 
 On the same board, Python also returns `[1, 1, 2, -1]` for `R, L, D, U`. The left move enters the vacating tail cell. The final up move hits a body cell that must still count as occupied.
+
+## Follow-ups
+
+- *Deque of body cells* plus a set for O(1) collision checks.
+- *Tail rule:* when the snake does not eat, drop the tail before checking collision, since the head may move into the vacated cell.
