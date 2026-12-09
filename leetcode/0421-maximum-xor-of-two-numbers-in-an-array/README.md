@@ -42,3 +42,8 @@ Take `nums = [6, 3, 10]`. With four bits, these values are `0110`, `0011`, and `
 - Start at the most significant bit. A `1` there is worth more than every lower bit combined.
 - When the opposite child is absent, follow the existing same-bit child and leave that result bit at zero.
 - Keep leading zeros at the chosen width. The leading zero in `6` is what lets the query favor `10`.
+
+## Follow-ups
+
+- *Binary trie:* for each number, walk from the high bit preferring the opposite bit. This is O(32 n).
+- *Prefix-set alternative:* greedily build the answer bit by bit using a set of prefixes.
