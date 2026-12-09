@@ -51,3 +51,8 @@ Use the level-order tree `root = [10, 4, 15, 2, null, 12, 18]` with `x = 2` and 
 
 - Finish scanning the current level before deciding that only one target occurs there.
 - Keep the parent with each queued node. Two targets on the same level can share a parent.
+
+## Follow-ups
+
+- *Cousins:* same depth, different parents.
+- *Breadth-first search* by level, checking that the two values appear in the same level from different parents.
