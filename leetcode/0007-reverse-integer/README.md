@@ -46,3 +46,8 @@ For `x = 1563847412`, the next append at accumulator `214748365` would create `2
 - Preserve the sign separately when extracting digits from the magnitude.
 - Guard the multiply before performing it in a fixed-width integer. Checking only after the operation can miss an overflow that already happened.
 - Return an integer. The first extracted zero disappears naturally from the reversed value.
+
+## Follow-ups
+
+- *Test before the multiply:* compare the running value with the 32-bit limit divided by 10 before appending a digit.
+- *Python note:* integers do not overflow, so the range check has to be written explicitly.
