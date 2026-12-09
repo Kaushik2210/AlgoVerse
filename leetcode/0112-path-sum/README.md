@@ -57,3 +57,9 @@ The path `5 -> -2 -> 4` totals 7, so the answer is true. The right path `5 -> 3`
 
 - Check for success only at a leaf. A matching internal-node prefix is not a complete path.
 - Allow negative node values to increase the remaining target. A running total above the target does not justify pruning.
+
+## Follow-ups
+
+- *Leaf only:* a path must end at a leaf, so a node with one child does not end a path.
+- *Cannot prune on the running sum* because node values can be negative.
+- *Return the paths* (Path Sum II): append to a list on the way down and copy at each qualifying leaf.
