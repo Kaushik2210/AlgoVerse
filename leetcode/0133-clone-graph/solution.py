@@ -13,17 +13,15 @@ class Solution:
         if node is None:
             return None
 
-        cloned = {}
+        clones = {node: Node(node.val)}
+        pending = [node]
+        while pending:
+            original = pending.pop()
+            copy = clones[original]
+            for neighbor in original.neighbors:
+                if neighbor not in clones:
+                    clones[neighbor] = Node(neighbor.val)
+                    pending.append(neighbor)
+                copy.neighbors.append(clones[neighbor])
 
-        def dfs(orig: 'Node') -> 'Node':
-            if orig in cloned:
-                return cloned[orig]
-
-            copy = Node(orig.val)
-            cloned[orig] = copy
-            for neighbor in orig.neighbors:
-                copy.neighbors.append(dfs(neighbor))
-
-            return copy
-
-        return dfs(node)
+        return clones[node]

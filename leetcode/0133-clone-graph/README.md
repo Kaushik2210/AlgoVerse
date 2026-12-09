@@ -21,27 +21,18 @@ Explanation: node 1 connects to nodes 2 and 4, node 2 connects to 1 and 3, etc. 
 
 The tricky part isn't copying nodes — it's that the graph is undirected and generally cyclic (node A points to B, B points back to A), so a naive recursive copy would recurse into B while copying A, then recurse back into A while copying B, forever.
 
-The fix is a hashmap from original node to its already-created clone. Do a DFS (or BFS) from the given starting node. Before recursing into a node, check the map: if it's already there, just return the existing clone instead of making a new one and recursing again — that's what breaks the cycle. Otherwise, create the clone immediately, put it in the map *before* recursing into its neighbors (this is the key ordering — if you wait until after processing neighbors, a cycle back to this node would trigger infinite recursion since the map wouldn't have the entry yet), then for each neighbor of the original, recursively clone it and append the result to the new node's neighbor list.
+Use a map from each original node to its clone. Create and store the starting clone, then put the original starting node on a stack. When processing an edge, create the neighbor's clone and schedule its original only if it is new to the map. Add the clone to the current clone's neighbor list even when the node was already discovered. That preserves both directions of an undirected edge and reuses the same clone whenever multiple edges lead to it.
 
-Every node gets visited and cloned exactly once because the map lookup short-circuits repeat visits, so the algorithm still terminates cleanly even though the underlying graph has cycles.
-
-**Time complexity:** O(V + E) — each node is visited once and each edge is traversed once (from each endpoint).
-
-**Space complexity:** O(V) for the hashmap and the recursion stack.
+**Time complexity:** O(V + E) over the reachable graph.
+**Space complexity:** O(V) for the map and traversal stack, excluding the cloned graph.
 
 ## Walkthrough
 
-Two nodes joined to each other, `1 <-> 2`
-
-```
-clone 1, store it
-  clone 2, store it
-    neighbour 1 is already stored -> reuse that copy
-```
+For `1 <-> 2`, create clone 1 and visit original 1. Discover original 2, create clone 2, and put clone 2 in clone 1's adjacency list. When original 2 is processed, its neighbor is original 1. That node is already mapped, so clone 2 links back to the existing clone 1.
 
 ## Common mistakes
 
-- Store the copy **before** visiting its neighbours, or a cycle recurses forever.
+- Store the copy **before** visiting its neighbours, so repeated visits reuse the same clone.
 - Build each clone's neighbor list from cloned nodes. Holding an original neighbor reference leaks part of the input graph into the copy.
 
 ## Follow-ups
