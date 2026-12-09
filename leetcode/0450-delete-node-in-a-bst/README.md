@@ -52,3 +52,8 @@ Move 11 to `13.left` to fill the successor's old position. Give 10 the original 
 - Find the successor by following left pointers from the right child until there are none.
 - Reattach the successor's right child to its former parent when moving a deeper successor.
 - Keep the successor's existing right link when the successor is the immediate right child.
+
+## Follow-ups
+
+- *Two valid replacements:* the in-order successor or predecessor both keep the BST property.
+- *Balance:* repeated deletes can skew the tree. A self-balancing tree restores height after each removal.
