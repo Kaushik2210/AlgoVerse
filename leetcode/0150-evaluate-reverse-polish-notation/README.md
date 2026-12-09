@@ -26,7 +26,7 @@ Explanation: 4 + (13 / 5) = 4 + 2 = 6
 
 Postfix notation exists precisely so evaluation doesn't need parentheses or precedence rules — a stack handles it directly. Walk the tokens left to right: whenever you see a number, push it. Whenever you see an operator, pop the top two numbers off the stack (the second-to-top is the left operand, the top is the right operand, since it was pushed more recently), apply the operator, and push the result back on. By the time you reach the end, the stack has exactly one value left — the answer.
 
-The one trap is division: Python's `//` floors toward negative infinity, but the problem wants truncation toward zero (e.g. `-7 / 2` should give `-3`, not `-4`). So division needs to explicitly truncate rather than using `//` directly — compute with `int(a / b)` or truncate with a sign check.
+The one trap is division: Python's `//` floors toward negative infinity, but the problem wants truncation toward zero (e.g. `-7 / 2` should give `-3`, not `-4`). So division needs to explicitly truncate rather than using `//` directly — divide the absolute values with integer arithmetic, then negate the quotient if the operands have opposite signs. This keeps the calculation exact.
 
 **Time complexity:** O(n) — each token is processed once with O(1) stack operations.
 

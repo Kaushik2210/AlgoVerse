@@ -17,7 +17,8 @@ class Solution:
                 elif token == "*":
                     stack.append(a * b)
                 else:
-                    stack.append(int(a / b))  # truncate toward zero
+                    quotient = abs(a) // abs(b)
+                    stack.append(-quotient if (a < 0) != (b < 0) else quotient)
             else:
                 stack.append(int(token))
 
