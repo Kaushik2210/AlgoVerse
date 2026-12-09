@@ -56,3 +56,8 @@ Stop at step three because the reversed half has caught up. Dropping the middle 
 - For an odd-length input, compare with the reversed half after dividing it by ten.
 - Reject positive values that end in zero. Their written decimal forms cannot start with a matching zero.
 - Keep `0` itself as a valid palindrome.
+
+## Follow-ups
+
+- *No string conversion:* reverse digits until the reversed half passes the remaining half.
+- *Early rejects:* a negative number, or a positive number ending in 0, cannot be a palindrome. Zero itself is.
