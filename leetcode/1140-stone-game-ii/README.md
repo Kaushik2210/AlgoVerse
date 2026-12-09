@@ -55,3 +55,8 @@ If Alice takes one pile, Bob can take the next two for 9, leaving Alice the fina
 
 - Update the next turn's `M` to `max(M, X)`. Two states with the same remaining piles can permit different moves.
 - Compare the player's final total after optimal opposition. The largest immediate pickup can leave the opponent a better position.
+
+## Follow-ups
+
+- *State:* `(i, M)`, the best stones the current player can take from suffix `i`. Use suffix sums to express the opponent's loss.
+- *Option per move:* take `x` piles for `x` up to `2M`.
