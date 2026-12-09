@@ -44,3 +44,8 @@ Use `nestedList = [2, [3, [1]], 4]`. The integers sum to `2 + 3 + 1 + 4 = 10`. M
 - Track the deepest integer even if its value is zero. It still contributes to the depth used to weight shallower integers.
 - Count the outer list's integers at depth 1. Descending into a nested list increases the depth by one.
 - Update the maximum depth only when you encounter an integer. Empty branches carry no weight.
+
+## Follow-ups
+
+- *Level sums:* keep a running sum of integers found so far and add it to the total for each additional level.
+- *Alternative:* compute max depth first, then weight each integer by `max depth - depth + 1`.
