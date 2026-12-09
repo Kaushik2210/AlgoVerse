@@ -67,3 +67,8 @@ The newest value sits at the queue front after every push. After popping 8, the 
 
 - Rotate exactly the old queue length. Rotating every item after insertion restores the wrong order.
 - Implement `top()` as a peek at the front. It must leave the next `pop()` unchanged.
+
+## Follow-ups
+
+- *One queue:* after each push, rotate the queue `size - 1` times so the newest element is at the front.
+- *Cost:* push becomes O(n) while pop and top stay O(1).
