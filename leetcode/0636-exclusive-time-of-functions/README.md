@@ -55,3 +55,8 @@ Use `n = 2` with logs `["0:start:1", "1:start:3", "1:end:4", "0:end:7"]`. Functi
 - Count the end tick in the ending call's time. This is the reason for adding one at an end event.
 - Resume the caller at the tick after the nested call ends.
 - Credit elapsed time to the top frame. The caller is paused during a nested call.
+
+## Follow-ups
+
+- *Stack of running calls:* when a function ends, add its duration to its own total and subtract that duration from the caller's pending total.
+- *End timestamps are inclusive,* so a duration is `end - start + 1`.
