@@ -41,3 +41,8 @@ For `grid = [[1, 0, 0], [0, 0, 0], [0, 0, 1]]`, start the queue with both land c
 - Start with every land cell. From just the upper-left land cell, water cell `(1,2)` would appear three steps away even though it borders the lower-right land.
 - Mark a water cell visited when enqueuing it. Several directions can reach a cell in the same layer.
 - Return `-1` when the grid has no land or no water. Both types are needed to define the answer.
+
+## Follow-ups
+
+- *Start from all land cells at once* and expand by one layer each time. The last distance reached is the answer.
+- *All land or all water:* return -1.
