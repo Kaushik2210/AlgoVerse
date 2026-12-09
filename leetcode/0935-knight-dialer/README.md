@@ -65,3 +65,8 @@ The second row sums to 20. Digit 5 contributes a one-digit number but has no leg
 
 - Use `n - 1` moves to produce `n` digits. The starting position already counts as a digit.
 - Replace all four counts simultaneously so each transition uses the previous length. Multiply per-digit counts by group sizes only when forming the result.
+
+## Follow-ups
+
+- *State:* the number of sequences of length `i` ending at each digit. A digit's count is the sum of its knight neighbours' counts.
+- *Take the modulus* at each step.
