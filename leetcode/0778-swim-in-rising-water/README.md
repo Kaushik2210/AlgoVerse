@@ -33,37 +33,19 @@ Output: 16
 
 ## Approach
 
-The answer is the minimum possible value of "the maximum elevation crossed" along any path from the top-left to the bottom-right corner — since you can wait for the water to rise, the actual arrival time is dictated entirely by the single tallest cell you're forced to step on somewhere along whichever path is best.
+At time t, precisely the cells at elevation t or below are passable. Activate them in elevation order and use union-find to connect each newly active cell to its active neighbors. When the two corners first belong to the same component, the current time is the minimum.
 
-This is a Dijkstra-like shortest path problem where the "distance" being minimized isn't a sum of edge weights but a max of node weights along the path. Use a min-heap of `(max_elevation_so_far, row, col)`, starting from `(grid[0][0], 0, 0)`.
+The n-by-n grid contains every distinct elevation from 0 through n squared minus one. Store each cell's position directly at its elevation index to recover activation order without comparison sorting.
 
-Repeatedly pop the entry with the smallest "max elevation so far." The first time the bottom-right cell `(n-1, n-1)` gets popped, its recorded value is the answer — exactly like standard Dijkstra, popping a node from the heap finalizes its minimum cost, because anything still in the heap has a cost at least as large (the heap invariant), so no cheaper path to that node can ever be found later.
-
-For each popped cell, look at its unvisited neighbors and push each one with cost `max(current_cost, grid[neighbor])` — the neighbor inherits whichever is larger: the elevation already crossed to reach here, or its own elevation (since stepping onto it requires the water to be at least that high too).
-
-Mark cells visited when pushed (not when popped) to avoid enqueuing the same cell multiple times.
-
-**Time complexity:** O(n^2 log n), since each of the n^2 cells is pushed and popped from the heap once, each with O(log(n^2)) = O(log n) heap operations.
-
-**Space complexity:** O(n^2) for the visited grid and the heap.
-
-## Alternative: binary search + BFS/DFS reachability
-
-Since the answer is bounded by the range of grid values (0 to n^2 - 1), binary search on a candidate time `t`: for each candidate, run a BFS/DFS from `(0, 0)` only stepping onto cells with elevation `<= t`, and check whether `(n-1, n-1)` is reachable. The smallest `t` for which it's reachable is the answer. This runs in O(n^2 log(n^2)) as well, since each of the O(log(n^2)) binary search steps does an O(n^2) reachability check — asymptotically similar to the priority-queue approach, just structured differently (and it doesn't reuse work between binary search iterations the way the single Dijkstra pass does).
+**Time complexity:** O(n^2 * alpha(n^2)), using path compression and union by size.
+**Space complexity:** O(n^2) for cell positions and components.
 
 ## Walkthrough
 
-Use this grid. The goal is the cell of elevation 3 in the bottom-right corner.
-
-```text
-0  7  8
-1  6  5
-2  4  3
-```
-
-The heap takes the route through elevations `0 -> 1 -> 2 -> 4 -> 3`. Its time grows to 4 at the bottom-middle cell, then remains 4 when entering the goal. At time 3 the start can only reach the first column, so a smaller answer is impossible.
+For `[[0,7,8],[1,6,5],[2,4,3]]`, the first three active cells connect down the left edge. When 3 activates, the bottom-right corner is still separate. Activation at elevation 4 joins the bottom-left and bottom-right sides through the middle cell. Return 4.
 
 ## Common mistakes
 
-- Carry the largest elevation along the route when pushing a neighbor. Entering a lower cell later does not undo the wait required by an earlier high cell.
-- Include the starting cell's elevation in the initial time. Even a one-cell grid requires its only cell to become passable.
+- Check that both endpoints are active before looking up their components.
+- Activate only when the water has reached that cell's elevation.
+- Union only adjacent active cells.
