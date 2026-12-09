@@ -54,3 +54,8 @@ Use the grid below with zero-based row and column indices.
 - Use only horizontal and vertical neighbors during the flood fill.
 - Subtract the row and column of one consistent anchor for each island and preserve the signs of the offsets.
 - Keep the orientation when comparing signatures. Translation preserves the side that contains the lower cell.
+
+## Follow-ups
+
+- *Shape signature:* record each cell relative to the island's first cell, or record the DFS move string with a backtrack marker for every return.
+- *Rotations and reflections count as the same* (LeetCode 711): normalise all eight orientations and keep the smallest.
