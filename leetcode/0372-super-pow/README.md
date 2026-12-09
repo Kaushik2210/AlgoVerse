@@ -36,11 +36,10 @@ If `result` currently holds `a^(prefix) mod 1337` for the digits processed so fa
 
 Start with `result = 1` (representing `a^0`) and fold in each digit of `b` left to right.
 
-A small helper computes `base^exp mod mod` using fast exponentiation (also useful for the `^10` and `a^d` pieces), taking `base mod 1337` first to keep it bounded.
+Python precomputes `a^d mod 1337` for the ten possible digits. Each step then uses one modular exponentiation for the current result's tenth power and one lookup for the digit factor. Python's three-argument `pow` applies the modulus during exponentiation.
 
-**Time complexity:** O(len(b) * log(10)) since each digit does a constant number of fast-exponentiation steps for small fixed exponents (10 and at most 9).
-
-**Space complexity:** O(1) beyond the input.
+**Time complexity:** O(len(b)) for fixed digit size and modulus.
+**Space complexity:** O(1) for the ten digit powers and running residue.
 
 ## Walkthrough
 
