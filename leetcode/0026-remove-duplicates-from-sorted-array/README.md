@@ -50,3 +50,7 @@ When a new value appears, write it just after the unique prefix. Return 3, the l
 
 - Compare with the last value kept in the prefix. That value identifies whether the current sorted run is already represented.
 - Return the prefix length, which is one more than its last index. Slots after that prefix can retain old values.
+
+## Follow-ups
+
+- *Allow up to k copies* (LeetCode 80 uses k = 2): write a value only when it differs from the element k places behind the write position.
