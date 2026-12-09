@@ -42,11 +42,10 @@ Two things need tracking: who follows whom, and each user's own tweets in postin
 
 The interesting part is `getNewsFeed`: gather the candidate tweet lists (the user's own, plus everyone they follow), and merge them to find the 10 most recent overall. Rather than concatenating every tweet from every followee and sorting the whole thing (wasteful when someone follows hundreds of people who've tweeted thousands of times), treat each user's tweet list as already sorted (newest last, since posts only append) and merge like in "merge k sorted lists" — a max-heap of "the most recent unconsumed tweet from each candidate user" pointer. Pop the globally most recent tweet, push that user's next-most-recent tweet back onto the heap, repeat until 10 tweets are collected or the heap is empty.
 
-Each pop/push touches only the users actually involved, and since we only ever need 10 results, the heap never needs to hold more than one entry per followed user at a time.
+Python keeps only each author's ten newest posts. Any feed that could show an older post from that author also has at least ten newer posts from the same author, so the older post can never enter a ten-item feed. Collect the newest post from each visible author and heapify the collection in one pass. Reading an empty user does not create a log or follow record.
 
-**Time complexity:** `postTweet`/`follow`/`unfollow` are O(1) (or O(log n) if a followee set uses a balanced structure). `getNewsFeed` is O(k log k) where `k` is the number of people followed (each contributes at most a constant number of heap operations before the 10-tweet cap is hit).
-
-**Space complexity:** O(u + t) where `u` is the number of users (for the follow graph) and `t` is the number of tweets stored across all users.
+**Time complexity:** O(1) average for posting, following, and unfollowing. Feed retrieval takes O(F + 10 log(F + 1)), where F is the number of candidate authors including the reader.
+**Space complexity:** O(E + 10U) for E follow links and U posting users, plus O(F) temporary space for the feed heap.
 
 ## Walkthrough
 
