@@ -58,3 +58,8 @@ For `arr = [8, 3, 8, 4, 3, 9]`, begin at index `0`. One jump reaches indices `1`
 - Count jumps by BFS layer. The start index is at distance zero.
 - Mark indices when enqueuing them so adjacent and equal-value moves cannot queue the same index repeatedly.
 - Clear each equal-value group after its first expansion. Every member has already been considered from the earliest reachable layer for that value.
+
+## Follow-ups
+
+- *Graph edges:* `i - 1`, `i + 1` and every index with the same value.
+- *Clear a value's bucket* after using it once, or equal values make the search quadratic.
