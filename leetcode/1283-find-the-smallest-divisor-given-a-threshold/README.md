@@ -25,27 +25,16 @@ Output: 44
 
 ## Approach
 
-This is essentially "Koko Eating Bananas" wearing a different costume — same feasibility shape, just division instead of eating rate.
+The rounded sum never increases as the divisor grows. Binary search for the smallest feasible divisor. Python computes each rounded quotient with `(x + divisor - 1) // divisor`, keeping it exact and stopping the check as soon as the total exceeds the threshold.
 
-For a candidate `divisor`, computing the total is a direct O(n) sum of `ceil(x / divisor)` over all `x` in `nums`. A `divisor` is feasible if that sum is <= `threshold`.
+The rounded sum is at least the unrounded sum, so the divisor must be at least the ceiling of `sum(nums) / threshold`. The largest input value is feasible because it gives one per element.
 
-This is monotonic: increasing the divisor only ever shrinks (or keeps equal) each individual `ceil(x/d)` term, so the total sum is non-increasing as `divisor` grows. That's exactly what binary search needs — search `divisor` from 1 up to `max(nums)` (any divisor that large or bigger makes every term at most 1, which is the smallest each term can possibly be), and shrink toward the smallest divisor whose total sum stays within `threshold`.
-
-**Time complexity:** O(n log(max(nums))) — each binary search step sums ceiling-divisions over all n elements.
-
-**Space complexity:** O(1) extra space.
+**Time complexity:** O(n log(max(nums) + 1)).
+**Space complexity:** O(1) auxiliary space.
 
 ## Walkthrough
 
-For `nums = [2, 5, 9]` and `threshold = 6`, begin with divisor range `[1, 9]`.
-
-| Divisor | Rounded terms | Sum | Next range |
-| --- | --- | --- | --- |
-| 5 | `[1, 1, 2]` | 4 | `[1, 5]` |
-| 3 | `[1, 2, 3]` | 6 | `[1, 3]` |
-| 2 | `[1, 3, 5]` | 9 | `[3, 3]` |
-
-The answer is `3`. Any larger divisor can only leave each rounded term unchanged or make it smaller.
+For `[2,5,9]` and threshold 6, the initial lower bound is `ceil(16 / 6) = 3` and the upper bound is 9. Divisors 6, 4, and 3 each meet the threshold, reducing the upper bound to 3. The rounded terms at 3 are `[1,2,3]` and the total is exactly 6. Divisor 2 would give 9, so 3 is the smallest feasible choice.
 
 ## Common mistakes
 

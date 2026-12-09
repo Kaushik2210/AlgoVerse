@@ -1,17 +1,21 @@
-import math
 from typing import List
 
 
 class Solution:
     def smallestDivisor(self, nums: List[int], threshold: int) -> int:
-        def feasible(d: int) -> bool:
-            return sum(math.ceil(x / d) for x in nums) <= threshold
+        low = (sum(nums) + threshold - 1) // threshold
+        high = max(nums)
+        while low < high:
+            divisor = (low + high) // 2
+            total = 0
+            for value in nums:
+                total += (value + divisor - 1) // divisor
+                if total > threshold:
+                    break
 
-        lo, hi = 1, max(nums)
-        while lo < hi:
-            mid = (lo + hi) // 2
-            if feasible(mid):
-                hi = mid
+            if total > threshold:
+                low = divisor + 1
             else:
-                lo = mid + 1
-        return lo
+                high = divisor
+
+        return low
