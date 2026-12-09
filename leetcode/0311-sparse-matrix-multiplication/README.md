@@ -43,3 +43,8 @@ Use `mat1 = [[2, 0, -1], [0, 0, 0]]` and `mat2 = [[0, 3], [0, 0], [0, 4]]`. The 
 - Use `x` as a column index in `mat1` and a row index in `mat2`.
 - Accumulate with `+=` because several values of `x` can contribute to one output cell.
 - Allocate each output row independently so updating one row leaves the others intact.
+
+## Follow-ups
+
+- *Loop order:* for each non-zero `A[i][k]`, add its product with row `k` of `B`.
+- *Skipping zeros* makes cost proportional to the number of non-zero entries.
