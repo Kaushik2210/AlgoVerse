@@ -48,3 +48,9 @@ In a ten-seat room, the first placements are `0,9,4,2`. Seat 4 wins the first mi
 - Break distance ties by the candidate seat index.
 - Score an end gap using the distance to its one real occupied neighbor.
 - Invalidate both old gaps before merging around a departing student.
+
+## Follow-ups
+
+- *Keep seated positions sorted;* the best seat is in the middle of the widest gap, or at an end.
+- *Ties:* prefer the smallest seat number.
+- *Leaving:* remove the position from the sorted list.
