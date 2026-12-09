@@ -50,3 +50,8 @@ Divide the linear index by the column count to find the row, and take the remain
 
 - Check that both shapes have the same number of cells. An incompatible request returns the original matrix.
 - Use the old column count for reading and the new column count for writing.
+
+## Follow-ups
+
+- *No temporary list:* element number `i` in reading order sits at row `i // cols` and column `i % cols`, in both the source and the target shape.
+- *Impossible shapes:* if the cell counts differ, return the original matrix unchanged.
