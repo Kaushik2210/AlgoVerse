@@ -59,3 +59,8 @@ Output: 3
 - Take exactly the first `k` entries of `removable` in their given order.
 - Skip marked positions during a scan of the original string so every index keeps its original meaning.
 - Use the upper midpoint with `lo = mid` on success so the bounds converge when they are one apart.
+
+## Follow-ups
+
+- *Monotone:* if removing `k` characters keeps `p` a subsequence, so does removing fewer.
+- *Check with a subsequence test* after marking the first `k` removed indices.
