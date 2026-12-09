@@ -29,9 +29,10 @@ Answering one query with a single scan is O(n), and doing that for every query i
 
 The wrinkle here is the `<= mi` constraint — every query only "sees" a filtered subset of `nums`. Handling that per query with a fresh trie build would be wasteful, so instead process queries offline: sort `nums` ascending, sort the queries by their limit `mi` ascending too, then walk through the queries in that order while incrementally inserting every number `<= mi` into the trie as `mi` grows. Because `mi` only increases as we advance through the sorted query order, once a number has been inserted it stays valid for every later query — nothing ever needs to be removed. If the trie is still empty when a query comes up (no `nums[j] <= mi` yet), its answer is `-1`; otherwise query the trie for the max XOR with `xi` and record the answer at the query's original index before moving on.
 
-**Time complexity** is `O(n log n + q log q + (n + q)B)`, where `B = 31` is the number of bit positions visited by the Python solution. The first two terms account for sorting. Each number is inserted once, and each query walks at most `B` trie levels.
+Python sorts a separate list of distinct values. Repeated copies of a value cannot increase a maximum XOR, so insert each distinct value once and preserve the order of the caller's input list. The trie width includes the highest bit from both the candidate values and the query operands. A high bit set in a query still contributes to the XOR even when all inserted values have zero in that position.
 
-**Space complexity** is `O(nB + q)` for the trie, sorted query order, and answer array.
+**Time complexity:** O(n + U log U + q log q + (U + q) * B) expected, for U distinct numbers, q queries, and B trie levels.
+**Space complexity:** O(U * B + q) for the trie, distinct numbers, and query storage.
 
 ## Walkthrough
 
