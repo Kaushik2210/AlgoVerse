@@ -40,3 +40,8 @@ For `nums = [-6, -2, 0, 2, 5]`, compare the squares at the two ends and fill the
 
 - Compare squares or absolute values. Comparing the original endpoint values can miss the larger square from a negative endpoint.
 - Move just one pointer on a tie so both occurrences are written. Keep the loop running when the pointers meet.
+
+## Follow-ups
+
+- *Two pointers:* the largest square is at one of the two ends, so fill the output from the back.
+- *O(n)* instead of sorting the squares.
