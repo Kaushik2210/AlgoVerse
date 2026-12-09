@@ -54,3 +54,8 @@ At the last element, there are three earlier prefixes of sum 0. They produce the
 
 - Count how often a prefix has appeared. Storing just one index loses valid starts.
 - Query before inserting the current prefix. For `k = 0`, inserting first would include an empty subarray.
+
+## Follow-ups
+
+- *Non-negative numbers only:* a sliding window then works for "at most" counts.
+- *Related prefix problems:* Contiguous Array maps 0 and 1 to minus one and plus one, and Subarray Sums Divisible by K counts equal prefix remainders.
