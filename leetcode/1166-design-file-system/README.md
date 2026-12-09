@@ -58,3 +58,8 @@ Start with a new `FileSystem`. Creating `"/lab/logs"` fails because its parent `
 
 - Require the parent path to exist before creating the child. A rejected creation leaves the filesystem unchanged.
 - Reject duplicate paths before writing a value. A later `get` should still see the original value.
+
+## Follow-ups
+
+- *Map from path to value:* `createPath` requires the parent path to exist.
+- *Root special case:* a top-level path has the empty root as its parent.
