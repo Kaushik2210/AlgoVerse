@@ -28,36 +28,18 @@ Output: [1,1,0]
 
 ## Approach
 
-Checking every day against every future day is O(n^2) — for each day, scan forward until something warmer shows up.
+Work backward. When the current temperature is at least as high as every temperature to its right, its answer is zero. Otherwise a warmer day exists.
 
-A **monotonic stack of indices** gets this to O(n): walk through the temperatures once, keeping the stack's temperatures in decreasing order from bottom to top. Each index on the stack represents a day that's still "waiting" for a warmer day.
+Start with tomorrow. If tomorrow is too cool, jump to its known next warmer day. Every skipped day was at or below the temperature of the day you jumped from, so none can be warm enough. Continue until finding the first strictly warmer day. These jumps discard the same candidates a right-to-left monotonic stack would pop.
 
-At day `i` with temperature `T[i]`: while the stack isn't empty and `T[i]` is warmer than the temperature at the index on top of the stack, that top index has just found its answer — pop it and set `answer[popped] = i - popped` (today is the first warmer day it's been waiting for). Keep popping while this holds, since today might resolve several previously-stuck colder days at once. Once the stack's top is no longer colder (or the stack is empty), push `i` — today is now waiting for its own future warmer day.
-
-Any index left on the stack at the end never found a warmer day, so its answer stays at the default 0.
-
-Each index is pushed once and popped at most once, so the total work across the whole pass is linear despite the nested-looking while loop.
-
-**Time complexity:** O(n) — each index is pushed and popped from the stack at most once.
-
-**Space complexity:** O(n) for the stack and the answer array.
+**Time complexity:** O(n) amortized over the scan and jumps.
+**Space complexity:** O(1) auxiliary space beyond the answer.
 
 ## Walkthrough
 
-`[73,74,75,71,69,72,76,73]`, middle section (stack shown as temperatures)
-
-```
-read 71   stack: 75 71
-read 69   stack: 75 71 69
-read 72   pops 69 (waited 1), pops 71 (waited 2)   stack: 75 72
-read 76   pops 72 (waited 1), pops 75 (waited 4)   stack: 76
-```
+For `[73,74,75,71,69,72,76,73]`, 76 has no warmer day. At 69, the next day at 72 is warmer. At 71, tomorrow is 69, so use its saved one-day jump to reach 72 and record a wait of two. At 75, the jumps from 71 to 72 and then 76 produce a wait of four.
 
 ## Common mistakes
 
-- Compare with `>`, not `>=`. An equal temperature is not a warmer day.
-- Indices left on the stack keep their default `0`.
-
-## Follow-ups
-
-- *The array is circular* (LeetCode 503): loop over it twice, using `i % n`.
+- An equal temperature is too cool for this query.
+- Detect days with no warmer successor before following jumps. Their zero waits would never advance the search.
