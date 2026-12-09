@@ -44,3 +44,8 @@ Node 3 still points to node 2 from the original list. The method clears that lin
 - Append values equal to x to the greater-or-equal chain.
 - Append at each chain's tail to preserve the original order within that chain.
 - Clear the greater-or-equal tail's next pointer before the splice so a stale link cannot close a cycle.
+
+## Follow-ups
+
+- *Two dummy heads:* append nodes to a "smaller" and a "larger or equal" list in order, then join them. Relative order is preserved.
+- *Remember to terminate* the second list, or the combined list can keep a stale link and form a cycle.
