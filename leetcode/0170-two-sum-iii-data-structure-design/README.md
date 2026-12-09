@@ -43,3 +43,8 @@ Start with an empty `TwoSum` and call `add(4)` and `add(9)`. The count map is `{
 - Increment the stored count on every `add`, including repeated values.
 - When a key equals its complement, require at least two occurrences.
 - Keep scanning after a complement check fails. A later key can still form a pair.
+
+## Follow-ups
+
+- *Trade-off:* a count map makes `add` O(1) and `find` O(n). Keeping a sorted list reverses that.
+- *Duplicates:* a number can pair with itself only if it was added at least twice.
