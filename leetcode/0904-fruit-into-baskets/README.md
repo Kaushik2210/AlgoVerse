@@ -44,3 +44,8 @@ For `[1,2,1,3,3,2,2]`, the suffix has length three after the first three fruit. 
 
 - Remember the full trailing run. Keeping only one copy would lose the window `[3,3,2,2]`.
 - Update the stored latest type only after deciding whether the new fruit can extend the window.
+
+## Follow-ups
+
+- *It is "longest subarray with at most two distinct values."*
+- *Generalizes* to Longest Substring with At Most K Distinct Characters.
