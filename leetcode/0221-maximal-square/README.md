@@ -57,3 +57,8 @@ At the bottom-right cell, the top and left neighbors both have length 2. The dia
 
 - Include the diagonal neighbor in the minimum. Using only top and left would incorrectly allow a 3-by-3 square here.
 - Return the square of the best side length. The table stores side lengths and the problem asks for area.
+
+## Follow-ups
+
+- *Recurrence:* the side of the square ending at a cell is `1 + min(up, left, up-left)` if the cell is 1.
+- *Space:* only the previous row is needed, giving O(cols).
