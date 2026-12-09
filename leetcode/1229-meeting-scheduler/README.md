@@ -46,3 +46,8 @@ Use `slots1 = [[30, 45], [3, 12]]`, `slots2 = [[9, 16], [32, 40]]`, and `duratio
 
 - Advance the slot with the earlier end when an overlap is too short. This preserves the longer-lived slot for the next comparison.
 - Allow an overlap exactly as long as `duration`, and return `start + duration` as the meeting end.
+
+## Follow-ups
+
+- *Overlap test:* the shared slot is `max(starts)` to `min(ends)`. It works if that length is at least the duration.
+- *Which pointer moves:* always advance the slot that ends earlier, since it cannot match anything later.
