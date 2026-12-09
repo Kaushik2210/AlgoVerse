@@ -46,3 +46,8 @@ One valid output is `[1, 5, 3, 7, 2, 6, 4]`.
 
 - Use the ceiling of half the size for the odd block. For size 7, the block needs four values.
 - Keep each parity block contiguous. With interleaving, two same-parity endpoints can enclose an element from the other block.
+
+## Follow-ups
+
+- *Recursive build:* a beautiful array of size `n` comes from mapping a beautiful array of half size to odds and evens.
+- *Why it works:* no average of two values can sit between an odd and an even.
