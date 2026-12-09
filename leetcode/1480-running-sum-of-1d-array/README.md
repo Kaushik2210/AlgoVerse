@@ -50,3 +50,8 @@ The zero at index 2 leaves the total unchanged but still produces an output entr
 
 - Record the total after adding the current value. Recording before the addition gives exclusive prefixes.
 - Keep one output entry per input, even when a zero repeats the previous total or a negative value lowers it.
+
+## Follow-ups
+
+- *In place:* each element adds the one before it.
+- *Same as* a prefix sum array.
