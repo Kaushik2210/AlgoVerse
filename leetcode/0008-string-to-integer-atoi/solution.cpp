@@ -1,6 +1,9 @@
+#include <climits>
+#include <string>
+
 class Solution {
 public:
-    int myAtoi(string s) {
+    int myAtoi(const std::string& s) {
         int i = 0;
         int n = (int)s.size();
 
@@ -20,8 +23,8 @@ public:
             i++;
         }
 
-        long result = 0;
-        while (i < n && isdigit(s[i])) {
+        long long result = 0;
+        while (i < n && s[i] >= '0' && s[i] <= '9') {
             int digit = s[i] - '0';
             result = result * 10 + digit;
             if (sign == 1 && result > INT_MAX) {
