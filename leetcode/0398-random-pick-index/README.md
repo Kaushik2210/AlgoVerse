@@ -13,22 +13,20 @@ s.pick(1);  // returns 0 (only index with value 1)
 
 ## Approach
 
-The obvious approach is to precompute, for every distinct value, the list of indices where it occurs (a hash map from value to list of indices), then `pick(target)` just picks a uniformly random element from `indices[target]` — O(1) per pick after an O(n) one-time setup. That's fine when memory for storing every index isn't a concern, but the interesting version of this problem is doing it with O(1) extra space per pick call and without pre-indexing everything, using **reservoir sampling**.
+The array is fixed across queries. Build a map from each value to the list of all its original indices. For a target, choose uniformly from that list. Each occurrence has exactly one slot in the list, so each has probability one over the number of matches.
 
-Reservoir sampling picks a uniformly random element from a stream of unknown or costly-to-store length, using only O(1) space: scan through `nums`, and every time a matching index is found (the count of matches seen so far becomes `k`), replace the currently held answer with this new index with probability `1/k`. The first match is trivially kept (`1/1` probability). By induction, after processing all matches, each one has an equal `1/(total matches)` chance of being the one that's still held at the end — every earlier match had to survive being overwritten by every subsequent match's `1/k` roll, and those probabilities multiply out to the same value for every match regardless of its position in the stream.
-
-This means `pick(target)` scans the whole array each time (no precomputed index lists), trading O(n) time per call for O(1) extra space — a fair trade when memory matters more than repeated-query speed, or when `nums` is effectively a stream that can't be fully materialized into an index map.
-
-**Time complexity:** O(n) per `pick` call (a full scan), O(1) for construction.
-
-**Space complexity:** O(1) extra per `pick` (besides the input array itself).
+**Python time complexity:** O(n) to build the map and O(1) expected per pick.
+**Python space complexity:** O(n) for the stored positions.
 
 ## Walkthrough
 
-Create `Solution([8, 3, 8, 4, 8])` and call `pick(8)`. At index 0, the only possible draw is 1, so the code stores index 0. At index 2 the match count reaches 2. If the draw is 1, the code keeps index 0. At index 4 the match count reaches 3. If the draw is 3, the code replaces its stored index with 4 and returns `4` for this call.
+For `[1,2,3,3,3]`, value 3 maps to `[2,3,4]`. Each of those three indices has probability 1/3. Value 1 maps to `[0]`, so it always returns zero.
 
 ## Common mistakes
 
-- Increment the count and draw only when the current value matches the target.
-- Save the index of a selected match so the return value identifies its position.
-- Reset the candidate and match count at the start of every `pick` call.
+- Record all positions. Mapping a value to just one index would always return the same occurrence.
+- Return the stored index. The random offset in the list of matches can differ from the original array index.
+
+## Follow-ups
+
+- Reservoir sampling answers a query with one scan and constant working space when storing the index is too expensive.
