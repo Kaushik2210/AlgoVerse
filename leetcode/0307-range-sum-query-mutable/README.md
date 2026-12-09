@@ -58,3 +58,8 @@ A prefix query through input index 4 reads tree entries 5 and 4, giving `5 + 13 
 
 - Propagate the difference between the new and old values. Adding the full replacement would count the old value twice.
 - Convert input indices to one-based tree indices for the low-bit jumps. Keep the public query and update indices zero-based.
+
+## Follow-ups
+
+- *Fenwick tree or segment tree:* O(log n) per update and per query.
+- *Update by delta:* add the difference between new and old value.
