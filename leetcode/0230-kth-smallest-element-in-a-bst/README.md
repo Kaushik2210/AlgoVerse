@@ -39,3 +39,8 @@ Use `root = [8, 4, 12, 2, 6]` in level order and `k = 3`. Push `8`, `4`, and `2`
 
 - Count a node only after visiting its left subtree.
 - Treat `k` as 1-indexed and return the node as soon as the remaining count reaches zero.
+
+## Follow-ups
+
+- *One query:* an in-order walk that stops at the k-th node.
+- *Frequent inserts and deletes:* store subtree sizes in each node so a query descends in O(height).
