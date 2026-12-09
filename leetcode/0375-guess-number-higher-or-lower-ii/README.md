@@ -66,3 +66,8 @@ Guess 3 first for a budget of 4. If the secret is lower, you have spent 3 and ca
 
 - Use the larger remaining cost to choose the budget for a guess. Averaging the two branches gives no worst-case guarantee.
 - Set the cost of a one-number interval to zero. The only possible guess there is correct and costs nothing.
+
+## Follow-ups
+
+- *Interval DP:* the cost of guessing `k` in `[i, j]` is `k` plus the worse of the two sides. Pick the `k` that minimizes the maximum.
+- *Cost:* O(n^3).
