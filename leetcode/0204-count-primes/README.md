@@ -26,25 +26,14 @@ Checking each number below `n` for primality on its own (trial division up to it
 
 The Sieve of Eratosthenes flips the direction of the work: instead of asking "is this number prime?" one at a time, start by assuming everything is prime, then walk each prime you find and cross off every multiple of it as composite. Starting each sweep at `i * i` (rather than `2 * i`) is a small but real optimization — any smaller multiple of `i` was already crossed off by a smaller prime factor. Once `i * i >= n` there's nothing left to sieve, since any composite below `n` must have a factor at or below its square root.
 
-At the end, whatever is still marked prime in the sieve, is prime — just count it.
+Python stores only odd candidates in a byte array. Index `i` represents `2*i + 1`, so index zero represents 1 and starts cleared. Count the prime 2 separately. For an odd prime `p`, start at the index of `p*p` and advance by `p` array slots, skipping the even multiples. Assign the whole stepped slice at once.
 
-Verified against `n = 10` -> 4, `n = 0` -> 0, `n = 1` -> 0 (no primes below 1), `n = 2` -> 0 (no primes below 2), and `n = 100` -> 25 (the well-known count of primes below 100).
-
-**Time complexity:** O(n log log n) — the classic sieve bound, since each prime's multiples are visited a shrinking number of times.
-
-**Space complexity:** O(n) for the boolean sieve array.
+**Time complexity:** O(n log log n) for the sieve.
+**Space complexity:** O(n) bytes for the odd-candidate flags and temporary marking slice.
 
 ## Walkthrough
 
-Count primes strictly below 13. Begin with 0 and 1 excluded, then cross out multiples starting at each prime's square.
-
-```text
-prime    multiples marked below 13
-2        4, 6, 8, 10, 12
-3        9, 12
-```
-
-The remaining values are `2,3,5,7,11`, so the answer is 5. The value 6 was already crossed out when processing 2, which is why the scan for multiples of 3 can start at 9.
+For `n = 13`, the flag positions represent `[1,3,5,7,9,11]`. Clear 1 immediately. The first odd prime, 3, marks its square 9. The next odd candidate, 5, has a square beyond the bound. The remaining odd primes are `[3,5,7,11]`. Include 2 to get five primes strictly below 13.
 
 ## Common mistakes
 

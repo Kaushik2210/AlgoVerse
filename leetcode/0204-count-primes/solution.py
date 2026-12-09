@@ -1,14 +1,17 @@
+from math import isqrt
+
+
 class Solution:
     def countPrimes(self, n: int) -> int:
-        if n < 3:
+        if n <= 2:
             return 0
 
-        is_prime = [True] * n
-        is_prime[0] = is_prime[1] = False
+        odd_is_prime = bytearray([1]) * (n // 2)
+        odd_is_prime[0] = 0  # index i represents the value 2*i + 1
+        for prime in range(3, isqrt(n - 1) + 1, 2):
+            if odd_is_prime[prime // 2]:
+                start = (prime * prime) // 2
+                count = (len(odd_is_prime) - 1 - start) // prime + 1
+                odd_is_prime[start::prime] = bytes(count)
 
-        for i in range(2, int(n ** 0.5) + 1):
-            if is_prime[i]:
-                for multiple in range(i * i, n, i):
-                    is_prime[multiple] = False
-
-        return sum(is_prime)
+        return 1 + odd_is_prime.count(1)  # include the prime 2
