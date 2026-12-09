@@ -49,3 +49,8 @@ No extra bookkeeping is needed — the two halves are already contiguous and in 
 - Start the second half at index `n` and pair `nums[i]` with `nums[i + n]`.
 - Append the first-half value before the second-half value for each offset.
 - Stop after `n` pairs so the result contains exactly `2 * n` values.
+
+## Follow-ups
+
+- *Output index:* element `i` of the first half goes to `2i`, element `i` of the second half to `2i + 1`.
+- *In place* is possible by packing two values per integer.
