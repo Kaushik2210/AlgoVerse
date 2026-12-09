@@ -56,3 +56,8 @@ Output: 6
 - Compare characters across each parent-child edge and keep processing the child's subtree when that edge is unusable.
 - Extend the parent with the best single child chain. Use the two largest valid child lengths when updating the overall answer.
 - Count nodes by starting each leaf's downward length at `1`.
+
+## Follow-ups
+
+- *Same structure as diameter:* at each node, keep the two longest child chains whose first character differs from the node's.
+- *Report chain and candidate separately:* return one chain to the parent, but update the global answer with both chains plus the node.
