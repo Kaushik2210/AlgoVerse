@@ -53,3 +53,8 @@ The output is `true`.
 
 - Choose the child pairing independently at each node. Matching with a swap at the root leaves descendant pairings open.
 - Check node values and missing children as you recurse. Identical sets of values can have different parent-child relationships.
+
+## Follow-ups
+
+- *Canonical form:* order every node's children by value or subtree signature and compare the two canonical trees.
+- *Direct recursion:* two trees match if their children match as-is or after one swap. The work is bounded by the smaller tree.
