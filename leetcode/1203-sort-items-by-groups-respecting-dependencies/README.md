@@ -64,3 +64,8 @@ The item order respects prerequisites but splits groups 0 and 1. Bucketing keeps
 
 - Check both graphs for cycles. With `group = [0,0,1]` and `beforeItems = [[],[2],[0]]`, the item order is forced to `[0,2,1]`. The group graph has a cycle, so no contiguous grouping works.
 - Give each ungrouped item its own group. Sharing a single replacement group would impose a contiguity constraint absent from the problem.
+
+## Follow-ups
+
+- *Two topological sorts:* order the groups, then order the items within each group. Give ungrouped items their own group.
+- *A cycle* in either graph means no valid order.
