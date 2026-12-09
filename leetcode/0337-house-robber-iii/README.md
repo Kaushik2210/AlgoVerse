@@ -55,3 +55,8 @@ Taking the root forces both children to be skipped, giving `7 + 5 + 1 = 13`. Ski
 
 - Track both states for each node. The parent needs the child's skip value when the parent is robbed.
 - When skipping a parent, take the maximum of the child's two states. This can favor skipping a child to rob its descendants.
+
+## Follow-ups
+
+- *Pair per node:* `(best if robbed, best if skipped)`. The parent combines these without memoizing separately.
+- *Why not take both neighbours:* adjacency here means parent and child.
