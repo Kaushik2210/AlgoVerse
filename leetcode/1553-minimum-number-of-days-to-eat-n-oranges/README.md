@@ -51,3 +51,8 @@ The best path is `10 -> 9 -> 3 -> 1 -> 0`. The move from 9 to 3 eats six oranges
 
 - Add the remainder as preparation cost before dividing. Using floor division alone would treat the move from 10 directly to 3 as legal.
 - Memoize by the remaining orange count. Both division branches can revisit the same smaller count.
+
+## Follow-ups
+
+- *Only two useful moves:* eat down to a multiple of 2 or 3 and then divide.
+- *Recurrence:* `f(n) = 1 + min(n % 2 + f(n // 2), n % 3 + f(n // 3))`.
