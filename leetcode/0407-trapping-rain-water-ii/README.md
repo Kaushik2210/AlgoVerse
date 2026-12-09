@@ -46,3 +46,8 @@ The lowest border has height 3. It reaches the height-zero interior cell, which 
 
 - Seed all four sides so any low outlet can constrain the water.
 - Carry the effective wall height while expanding, including through flooded cells.
+
+## Follow-ups
+
+- *Boundary heap:* start with the border cells in a min-heap. Always pop the lowest wall and fill its unvisited neighbours up to that level.
+- *Why the lowest wall:* water can never rise above the weakest point on the boundary.
