@@ -43,3 +43,8 @@ For `nums = [2, 5, 1, 6]`, the first descending pair is `5, 1`. Lowering `5` to 
 - Inspect the value before the descending pair before lowering its left entry.
 - Continue scanning after the first repair. Another descent requires a second change.
 - Allow equal neighbors. The result only needs to be non-decreasing.
+
+## Follow-ups
+
+- *One violation, two fixes:* lower the earlier element, or raise the current one. Look at `nums[i - 2]` to choose the fix that does not create a new violation.
+- *Allow k changes:* the problem becomes much harder and needs longest non-decreasing subsequence reasoning.
