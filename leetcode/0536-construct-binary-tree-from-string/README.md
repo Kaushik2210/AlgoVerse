@@ -43,3 +43,8 @@ In `"0()(-1)"`, the empty pair consumes the left slot. The second pair attaches 
 
 - Read the sign and every digit before attaching the node.
 - An explicit empty pair consumes a child slot, even though that child remains absent.
+
+## Follow-ups
+
+- *Parse a signed number,* then a child in parentheses if present, then a second child if another parenthesis follows. The first child is always the left one.
+- *Negative values:* do not mistake the sign for a delimiter.
