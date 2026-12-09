@@ -43,3 +43,9 @@ The second `4` has a fresh row and column, but `(2 // 3) * 3 + 2 // 3` is also `
 - Skip dots before checking or updating the sets.
 - Use integer division by three on both coordinates when computing the box index.
 - Check the row, column, and box independently. A collision in any one is enough to reject the board.
+
+## Follow-ups
+
+- *Box id:* `(row // 3) * 3 + col // 3`.
+- *Bitmasks:* one integer per row, column and box makes each check a single AND.
+- *Only validity here;* solving is a separate problem.
