@@ -55,3 +55,8 @@ Create `CustomStack(3)`. Push `2, 4, 6, 8`. The fourth push is ignored because t
 - Start incrementing at the bottom, regardless of which element would pop next.
 - Clamp the number of updated entries to the current size. The requested count can exceed the number of values present.
 - Ignore a push made at capacity. Existing entries remain in place.
+
+## Follow-ups
+
+- *Lazy increments:* store the increment on index `k - 1` and apply it when popping, passing it down to the element below.
+- *Makes increment O(1)* instead of O(k).
