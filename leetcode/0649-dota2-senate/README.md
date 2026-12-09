@@ -46,3 +46,8 @@ For `senate = "DRR"`, the queues start as Dire `[0]` and Radiant `[1, 2]`. Dire 
 - Compare the earliest scheduled turns from each party.
 - Add the original string length to the acting senator's position when sending them to the next round.
 - Requeue only the senator whose turn came first.
+
+## Follow-ups
+
+- *Two queues of indices:* the smaller index acts first and bans the other side's front. The winner re-enters with `index + n`.
+- *Greedy rule:* always ban the opponent who would act soonest.
