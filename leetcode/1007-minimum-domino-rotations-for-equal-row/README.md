@@ -44,3 +44,8 @@ Take `tops = [2, 3, 3, 4, 3, 3]` and `bottoms = [3, 1, 5, 3, 3, 2]`. The first d
 - Try the first domino's bottom value when its top value fails. Here that fallback is the only feasible target.
 - Keep separate counts for the two destination rows. Each count assumes the entire answer goes into that row.
 - A domino showing the target on both faces needs no flip in either count.
+
+## Follow-ups
+
+- *Candidates:* only the values on the first domino can make a full row.
+- *Count rotations* needed for each, using the smaller count of misses on top or bottom.
