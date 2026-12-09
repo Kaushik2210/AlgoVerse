@@ -52,3 +52,8 @@ The function returns `true`.
 - Start the upper pointer at the integer square root so its initial square fits within `c`.
 - Move only the lower pointer when the total is too small and only the upper pointer when it is too large.
 - Keep the loop condition inclusive to allow `a == b`, including the pair `(0,0)`.
+
+## Follow-ups
+
+- *Two pointers* from 0 and `isqrt(c)`.
+- *Number theory:* `c` is a sum of two squares when every prime of the form 4k+3 appears with an even exponent.
