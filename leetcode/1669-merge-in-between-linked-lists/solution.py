@@ -10,19 +10,22 @@ class ListNode:
 
 class Solution:
     def mergeInBetween(self, list1: Optional[ListNode], a: int, b: int, list2: Optional[ListNode]) -> Optional[ListNode]:
-        before = list1
-        for _ in range(a - 1):
+        dummy = ListNode(next=list1)
+        before = dummy
+        for _ in range(a):
             before = before.next
 
-        after = before
-        for _ in range(b - a + 2):
+        after = before.next
+        for _ in range(b - a + 1):
             after = after.next
 
-        before.next = list2
+        if list2 is None:
+            before.next = after
+        else:
+            tail = list2
+            while tail.next is not None:
+                tail = tail.next
+            before.next = list2
+            tail.next = after
 
-        tail2 = list2
-        while tail2.next:
-            tail2 = tail2.next
-        tail2.next = after
-
-        return list1
+        return dummy.next

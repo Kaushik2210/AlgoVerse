@@ -25,13 +25,12 @@ Output: [0,1,1000000,1000001,1000002,1000003,1000004,6]
 
 There's no reason to build a new list here — this is a pure pointer-splicing exercise on `list1`, treating `list2` as a self-contained chunk to be dropped in.
 
-Find two boundary nodes in `list1`: `before`, the node right before index `a` (reached by walking `a - 1` steps from the head), and `after`, the node right after index `b` (reached by walking `b - a + 2` more steps from `before` — that's one step to get onto index `a`, then `b - a` more steps to reach index `b`, then one final step past it). Everything from `before.next` through the node just before `after` is the range being deleted; it's simply forgotten once `before.next` gets repointed.
+In Python, place a dummy node before the first list so the same splice works at index zero. Advance `a` steps from the dummy to find the node before the removed range. From its next node, advance past `b - a + 1` nodes to save the suffix starting after index b.
 
-Then it's three pointer assignments: point `before.next` at the head of `list2`, walk to the tail of `list2` (there's no shortcut for this — you don't have its length or a tail pointer), and point that tail's `next` at `after`. `list1`'s original head is unaffected, so it's still the correct return value.
+Attach the second list at the first boundary and connect its tail to the saved suffix. If the replacement is empty, connect the boundaries directly. Return the node after the dummy.
 
-**Time complexity:** O(a + len(list2)) — walking to the splice points in `list1` plus walking to the end of `list2`; independent of `list1`'s total length beyond that.
-
-**Space complexity:** O(1) — everything is done in place by relinking existing nodes.
+**Time complexity:** O(b + len(list2) + 1), tracking both walks to the splice boundaries and the replacement tail.
+**Space complexity:** O(1) auxiliary space.
 
 ## Walkthrough
 
@@ -44,7 +43,7 @@ result   0 1 2 x y z 5
 
 ## Common mistakes
 
-- `before` takes `a - 1` steps and `after` takes a further `b - a + 2`. Check both with a one-node removal (`a == b`).
+- Remove the inclusive range. The last removed node is at index b, and the saved suffix begins at b + 1.
 - Find the tail of `list2` before linking it to `after`.
 
 ## Follow-ups
