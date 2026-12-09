@@ -43,3 +43,8 @@ Start with `[[8, 4, 1, 6], [7, 3, 9, 0], [2, 5, 2, 3]]`. The cells at `(0,0)`, `
 - Use row minus column for top-left to bottom-right diagonals. Row plus column groups the opposite direction.
 - Keep separate buckets even when values repeat across diagonals.
 - Match pop direction to sort order. Popping from the end of an ascending bucket would write the largest entry first.
+
+## Follow-ups
+
+- *Diagonal key:* cells on the same diagonal share `i - j`. Collect, sort and write back.
+- *Counting sort* works since values are bounded.
