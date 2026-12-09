@@ -61,3 +61,8 @@ While processing coin 2, `dp[4] += dp[2]` adds two combinations. Appending 2 to 
 
 - Put the coin loop on the outside. Processing amounts first allows different orders of the same coins to count separately.
 - Scan amounts upward within a coin's pass. The updated smaller amount allows the same denomination to be used again.
+
+## Follow-ups
+
+- *Coins first, then amounts:* counts combinations. Swapping the loops counts ordered sequences instead.
+- *Base case:* one way to make amount 0.
