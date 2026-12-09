@@ -52,3 +52,8 @@ The sum 7 first appears by adding 4 to the existing sum 3. The Python implementa
 
 - Build each update from the old reachable sums so each input value is used at most once. Scan downward if implementing the recurrence with an array. For `[2,6]`, an upward pass could falsely reach target 4 by using the 2 twice.
 - Reject odd totals before searching. Two equal integer sums cannot add to an odd number.
+
+## Follow-ups
+
+- *Quick reject:* an odd total can never split.
+- *Subset-sum DP:* iterate sums downward so each number is used once. A big-integer bitset shifts the reachable set in one operation per number.
