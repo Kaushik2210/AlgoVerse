@@ -46,3 +46,8 @@ The next pair gives `2 * 8 + 3 = 19`, writing 9 at index 2 and increasing index 
 - Add the value already in the destination slot before taking the ones digit.
 - Accumulate the carry in the slot immediately to the left with addition.
 - Trim only leading zeros so a product that ends in zero keeps that digit.
+
+## Follow-ups
+
+- *Digit i times digit j* lands at positions `i + j` and `i + j + 1` of the result array.
+- *Leading zeros:* strip them from the result, but keep a single "0" when the product is zero.
