@@ -49,3 +49,8 @@ On the inner layer, the top pass writes 13 and 14, the right pass writes 15, and
 - Shrink the corresponding boundary after each side so adjacent passes do not write the same corner twice.
 - Keep the counter across layer transitions so the inner layer starts at 13 in this example.
 - Use descending ranges for the bottom and left passes.
+
+## Follow-ups
+
+- *Four shrinking boundaries* (top, bottom, left, right) fill the matrix layer by layer.
+- *Reading version:* Spiral Matrix walks the same path and collects values instead.
