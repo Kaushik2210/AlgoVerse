@@ -26,13 +26,12 @@ Explanation: Group 1 = [1] untouched. Group 2 contains [1,0] (even, reversed to 
 
 This is simulation with a twist on the group-size bookkeeping: since the last group can be truncated by running out of list, you can't decide whether to reverse a group just from its *target* size — you have to find out how many nodes are actually available first.
 
-Track a `prev` pointer sitting on the tail of whatever group was last finalized (starting at `head`, since group 1 is always length 1 and never reversed). For each subsequent group with target size `group_len` (starting at 2, incrementing each iteration): walk forward from the group's start up to `group_len` steps, or until the list ends, counting how many nodes you actually crossed (`count`) and noting the node right after the group (`group_end`, possibly null).
+Track the tail of the previous group. Find the current group's last node and actual length in one scan. If the group is odd, its last node is already known and becomes the new previous tail.
 
-If `count` is even, reverse just those `count` nodes in place — a standard bounded-length reversal where the "previous" pointer starts at `group_end` (so the reversed group's new tail correctly points past itself), then link `prev.next` to the new head of the reversed group (the old last node) and set `prev` to the group's original start (now its tail, since reversal flips the order). If `count` is odd, skip reversing — just advance `prev` by walking `count - 1` steps from the group's start to find its tail. Either way, move on to the next group starting at `group_end`.
+For an even group, save the link after the last node and reverse exactly the counted nodes. Begin the reversal with the saved suffix as the previous link. Connect the preceding group to the new head and continue from the old head, which is now the tail.
 
-**Time complexity** is `O(n)`. Each group is scanned to count its nodes and then traversed again to reverse it or find its tail.
-
-**Space complexity:** O(1) — everything is relinked in place with a handful of pointers.
+**Time complexity:** O(n). Odd groups only need the counting pass. Even groups also need the reversal pass.
+**Space complexity:** O(1) auxiliary space.
 
 ## Walkthrough
 
