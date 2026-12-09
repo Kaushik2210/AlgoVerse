@@ -43,3 +43,8 @@ For `n = 28`, divide by four to get 7. Since `7 % 8 = 7`, the answer is four. On
 - Strip every factor of four before the modulo-eight test.
 - Use an exact integer square check: compute the integer square root and square it again.
 - A greedy pick of the largest square can use too many terms. For 18 it picks 16 first and needs three squares.
+
+## Follow-ups
+
+- *DP:* `dp[i] = 1 + min(dp[i - s])` over squares `s`, O(n * sqrt n).
+- *Math:* every integer is a sum of at most four squares, and Legendre's three-square test decides the 4 case.
