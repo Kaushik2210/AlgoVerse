@@ -59,3 +59,8 @@ The second choice uses the fuel from the station at position 10. The heap defers
 
 - Add every station at or before the current reach. Requiring its position to be strictly smaller would miss a station you can reach with an empty tank.
 - Recheck the heap after adding reachable stations. If it is empty and the destination is still beyond reach, return `-1`.
+
+## Follow-ups
+
+- *Greedy with a max-heap:* drive as far as possible, remembering fuel at stations passed. When stuck, refuel from the largest one.
+- *DP alternative:* `dp[i]` = farthest distance with `i` stops, O(n^2).
