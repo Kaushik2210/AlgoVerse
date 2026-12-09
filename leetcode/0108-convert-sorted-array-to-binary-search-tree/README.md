@@ -45,3 +45,8 @@ The tree in level order is `[-2, -6, 4, null, null, null, 9]`.
 
 - Use the floor midpoint to reproduce the exact shape this implementation returns for even-length ranges.
 - Recurse on `[lo, mid - 1]` and `[mid + 1, hi]` so each array element becomes one node.
+
+## Follow-ups
+
+- *Middle as root* keeps the tree height-balanced. Either middle is fine for even lengths.
+- *Pass indices,* not slices, to avoid copying.
