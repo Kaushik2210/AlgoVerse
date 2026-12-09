@@ -44,3 +44,8 @@ For `"3[a2[c]]"`, start an outer frame with repeat count three. Save the literal
 - Build multi-digit repeat counts before entering their bracket.
 - Save the parent fragment list as well as the count so a nested fragment attaches in the correct sequence.
 - Joining fragments avoids repeated prefix copies, but nested expansions still have a cost.
+
+## Follow-ups
+
+- *Recursive version:* each `[` starts a recursive call that returns its decoded piece, which reads naturally for nested input.
+- *Only the decoded length:* track a count instead of the text, so `3[ab]` contributes `3 * 2` without building the string.
