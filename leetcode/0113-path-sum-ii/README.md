@@ -50,3 +50,8 @@ The method returns `[[4, 2, -2], [4, -1, 1]]`.
 - Check for a leaf before saving a match. The root already uses up the target in this example.
 - Copy `path` when saving a match and pop once per visited node so later branches start with the correct prefix.
 - Keep exploring when the remainder is negative, because a negative descendant can bring it back to zero.
+
+## Follow-ups
+
+- *Backtracking path:* push and pop on one shared list, and copy it only when a leaf hits the target.
+- *Negative values:* no pruning on the running sum.
