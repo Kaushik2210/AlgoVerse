@@ -41,3 +41,8 @@ Start with the empty-tree count 1. The first four ratio steps give `1 * 2 / 2 = 
 - Count the empty tree as one shape so a missing subtree still contributes one way.
 - Multiply before dividing to keep the Catalan ratio exact.
 - In the root-split recurrence, subtract one for the root before counting the remaining nodes.
+
+## Follow-ups
+
+- *Recurrence:* `G(n) = sum G(i - 1) * G(n - i)` over roots `i`.
+- *Closed form:* `C(2n, n) / (n + 1)`, the Catalan number.
