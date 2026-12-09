@@ -54,3 +54,8 @@ At start 1, removing 3 and including 7 improves the window. At start 2, replacin
 
 - Search only the valid starts from 0 through `len(arr) - k`. Keep the final slice at length `k`.
 - Shift right only when the right candidate is strictly closer. Equal distances favor the smaller value on the left.
+
+## Follow-ups
+
+- *O(log(n - k) + k):* binary search for the left edge of the window. Compare `x - arr[mid]` with `arr[mid + k] - x` to decide which side to move.
+- *Tie rule:* the smaller value wins, so use a strict `>` when deciding to move right.
