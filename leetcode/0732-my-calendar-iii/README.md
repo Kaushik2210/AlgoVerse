@@ -48,3 +48,8 @@ Book `[2,5)`, `[5,8)`, `[3,7)`, and `[4,6)`. The first two have maximum overlap 
 - Keep time ranges half-open in both the booking and the tree.
 - Add a node's full-cover count once when pulling up the child maximum.
 - Allocate tree entries only when a booking reaches them.
+
+## Follow-ups
+
+- *Difference map:* add +1 at start and -1 at end in a sorted map, and take the maximum running sum.
+- *Segment tree* gives better update cost for many bookings.
