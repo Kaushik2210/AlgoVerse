@@ -48,3 +48,8 @@ The second `x` removes the first. That cancellation exposes the two `z` characte
 
 - Compare each incoming character with the top of the reduced stack. Comparing only original neighbors misses newly adjacent pairs.
 - When a pair matches, pop the existing character and leave the incoming character off the stack. Both are removed.
+
+## Follow-ups
+
+- *Stack:* push a character unless it equals the top, in which case pop.
+- *Generalized* in the k-duplicates version.
