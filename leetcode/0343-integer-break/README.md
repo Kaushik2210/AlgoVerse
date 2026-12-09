@@ -23,22 +23,24 @@ Explanation: 10 = 3 + 3 + 4, 3 * 3 * 4 = 36
 
 ## Approach
 
-A bottom-up dynamic programming view: let `dp[i]` be the best product obtainable by breaking `i` into two or more parts. To compute `dp[i]`, try every way to split off a first piece `j` (from 1 to i-1), and the rest `i - j` can either stay whole or itself be broken further — so the contribution is `j * max(i - j, dp[i - j])`. Take the best such split across all `j`, and that's `dp[i]`. Build this up from `dp[1] = 0`ish base cases (1 can't be broken usefully) up to `dp[n]`.
+A dynamic programming solution tries each possible first part and chooses whether to split the remainder. The Python solution uses the following integer argument to avoid those repeated choices.
 
-There's also a faster greedy insight backing this up mathematically: for maximizing a product of a fixed sum, the parts should be as close to Euler's number `e ≈ 2.718` as possible, which in integers means using as many 3s as possible, with the remainder handled by using a 2 (or two 2s) instead of a lone 1 or an awkward leftover, since `3 * 3 > 2 * 2 * 2` per unit of sum consumed but a leftover of 1 is wasteful (better to pull a 3 back into a 4 = 2+2). Concretely: divide `n` by 3, and based on the remainder (0, 1, or 2) adjust how many 3s and 2s are used.
+- Split any part `x >= 5` into `3` and `x - 3`, since `3 * (x - 3) > x`.
+- When `n >= 4`, a part of one can be absorbed into another part if at least three parts remain before merging. If the split is only `1 + (n - 1)`, replacing it with `2 + (n - 2)` improves the product.
+- Replace `4` with `2 + 2` without changing the product. Then replace any three twos with two threes, increasing the product from `8` to `9` at the same sum.
 
-The DP version is easier to trust for correctness (it doesn't rely on the number-theory argument being applied correctly), so that's what's implemented, but both give the same answers.
+This leaves as many threes as possible with zero, one, or two twos. With remainder one after division by three, replace one three and the leftover one with two twos.
 
-**Time complexity:** O(n^2) for the DP with the double loop over i and its splits.
-
-**Space complexity:** O(n) for the dp array.
+**Time complexity:** O(log n) integer multiplications for exponentiation. The output itself has O(n) bits.
+**Space complexity:** O(1) integer variables, with no DP table.
 
 ## Walkthrough
 
-Use `n = 8`. Filling the table in increasing order gives `dp[2:8] = [1, 2, 4, 6, 9, 12]`. At `i = 8`, choosing `j = 2` compares `2 * 6 = 12` with `2 * dp[6] = 18`. Choosing `j = 3` compares `3 * 5 = 15` with `3 * dp[5] = 18`. These splits reach the maximum, using the parts 2, 3, and 3. The method stores and returns `dp[8] = 18`.
+For `n = 8`, the quotient and remainder of dividing by three are `2` and `2`. Keep both threes and the remaining two. The product is `3 * 3 * 2 = 18`.
+
+For `n = 10`, a remainder of one means the last `3 + 1` becomes `2 + 2`, yielding `3 * 3 * 2 * 2 = 36`.
 
 ## Common mistakes
 
-- Start each split at `j = 1` and stop before `j = i` to keep both pieces positive.
-- Compare keeping the remainder whole with using its precomputed best split.
-- Keep `dp[1]` at zero because there is no valid split of 1.
+- Split even the small inputs. The answers for `2` and `3` are `1` and `2`.
+- When the remainder is one, use one fewer three and a factor of four.
