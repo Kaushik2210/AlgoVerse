@@ -48,3 +48,8 @@ The method returns `[[8], [9, 4], [2, 6, 11]]`.
 
 - Capture the queue length before processing each level so newly enqueued children stay in the next level.
 - Reverse the values collected for every second level and keep enqueuing children left first.
+
+## Follow-ups
+
+- *Simplest approach:* run a normal level-order pass and reverse every other level's list.
+- *Alternative:* fill each level into a deque from the front or back depending on direction.
