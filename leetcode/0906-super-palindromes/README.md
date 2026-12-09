@@ -28,13 +28,13 @@ Checking every number in `[left, right]` for being a super-palindrome directly i
 
 A super-palindrome's root R must satisfy R*R <= right <= 10^18, so R itself is at most about 10^9 — and R has to be a palindrome. Palindromes are cheap to enumerate directly: pick a "seed" for the first half of the digits, then mirror it to build the full palindrome, rather than testing every number for the palindrome property one at a time.
 
-Since R <= ~10^9, R has at most 10 digits, meaning its first half (the seed) has at most 5 digits — so seeds from 1 up to 99999 cover every possible palindrome root in range. For each seed, build two roots: an even-length palindrome (mirror the whole seed) and an odd-length one (mirror the seed minus its last digit, so the middle digit isn't duplicated). Square each root, and if the square falls within `[left, right]` and the square itself is also a palindrome (as a string), count it.
+Mirror a seed to form a root. The even-length family mirrors every digit. The odd-length family leaves the middle digit out of the reflected half. Within either family, increasing the seed increases the root, so the Python solution can stop at the first root above the integer square root of `right`. Check both families independently.
 
-This shrinks the search from "test up to 10^18 numbers" down to "test roughly 2*10^5 candidate roots," each with a cheap string-palindrome check.
+Square each root in range. Count it when the square reaches `left` and its digits form a palindrome.
 
-**Time complexity:** O(S * D), where S is the number of seeds (~10^5) and D is the digit length of the numbers involved — dominated by building strings and reversing them, so effectively O(10^5) with small constant work per seed.
+**Time complexity:** O(S * D), where S is the number of relevant seeds visited across both families and D is the maximum digit length. The loops stop based on the actual upper bound.
 
-**Space complexity:** O(D) per candidate for the string manipulation, no large storage needed.
+**Space complexity:** O(D) for temporary strings.
 
 ## Walkthrough
 
