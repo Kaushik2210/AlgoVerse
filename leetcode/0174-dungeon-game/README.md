@@ -56,3 +56,8 @@ The goal requires 2 health on entry because its cell subtracts 1. The cell above
 ## Pitfall
 
 A healing cell can reduce the computed entry requirement, but the minimum remains 1. The knight must still be alive on arrival.
+
+## Follow-ups
+
+- *Fill from the bottom-right:* each cell stores the minimum health needed to enter it, at least 1.
+- *Forward DP fails* because both the running total and its minimum matter.
