@@ -57,3 +57,8 @@ The first 3 cannot fit on any of the first three sides, so it starts the fourth.
 
 - Check the longest stick against the side length. A divisible total does not guarantee every stick fits.
 - Undo a placement when its recursive branch fails. Leaving the side length changed corrupts subsequent branches.
+
+## Follow-ups
+
+- *Pre-checks:* the total must be divisible by 4 and the longest stick cannot exceed a side.
+- *Place long sticks first* so failures show up early, and skip sides with the same current length.
