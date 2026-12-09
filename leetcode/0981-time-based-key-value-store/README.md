@@ -41,3 +41,8 @@ Store `("mode", "cold", 2)`, then `("mode", "warm", 5)`, then `("mode", "hot", 9
 - Find the greatest stored timestamp less than or equal to the request. A lookup between versions returns the earlier one.
 - After finding an eligible timestamp, save its value and search right for a later match.
 - Store history per key. Replacing the previous value on every write would make old timestamps impossible to query.
+
+## Follow-ups
+
+- *Timestamps are increasing for each key,* so each key's list stays sorted and `get` can binary search for the latest timestamp at most the query.
+- *Return an empty string* when no such timestamp exists.
