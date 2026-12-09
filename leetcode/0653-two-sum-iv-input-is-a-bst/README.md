@@ -44,3 +44,8 @@ Take level-order tree `[8, 4, 11, 2, 6]` and target `13`. The DFS sees `8, 4, 2,
 - Look up the complement before inserting the current value. This prevents a node from pairing with itself.
 - Share the seen set across both subtree traversals. Valid pairs can cross branches.
 - Stop as soon as a matching pair is found.
+
+## Follow-ups
+
+- *Hash set while traversing* is the simplest.
+- *O(h) space:* run an in-order iterator forward and a reverse in-order iterator backward, like two pointers on a sorted array.
