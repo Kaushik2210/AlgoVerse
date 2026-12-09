@@ -47,3 +47,8 @@ The result is `"oB!Ea"`. The middle vowel and every non-vowel stay in their orig
 
 - Include uppercase vowels. The `E` counts even though it does not move here.
 - Skip non-vowels independently on each side. Move both pointers only after swapping two vowels.
+
+## Follow-ups
+
+- *Two pointers:* advance each end past consonants and swap the vowels they stop on.
+- *Case:* vowels include both uppercase and lowercase letters.
