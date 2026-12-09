@@ -50,3 +50,8 @@ This is the same variable-size sliding window as Max Consecutive Ones III with `
 
 - Shrink the window until at most one zero remains before updating the best length.
 - Use `right - left` for the candidate length. The required deletion also costs one element in an all-ones window.
+
+## Follow-ups
+
+- *Window with at most one zero:* the answer is the window length minus one, since one element must be deleted.
+- *All ones:* you must still delete one element.
