@@ -2,8 +2,6 @@
 
 **Commonly asked at:** Google
 
-[Open the problem on LeetCode](https://leetcode.com/problems/design-skiplist/description/)
-
 Design a **Skiplist** without using any built-in libraries, supporting these operations:
 
 - `Skiplist()` — initialize the skiplist object.
@@ -63,3 +61,5 @@ Start with an empty `Skiplist`. After `add(9)`, `add(3)`, and `add(9)`, level ze
 
 - Stop the predecessor scan before the first key greater than or equal to the target. Advancing through equal keys can skip the entry you need.
 - Erase a single node even when several nodes share its value. Update only pointers that reference that exact node.
+
+[Open the problem on LeetCode](https://leetcode.com/problems/design-skiplist/description/)
