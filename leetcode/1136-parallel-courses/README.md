@@ -48,3 +48,8 @@ Take `n = 6` and `relations = [[1, 3], [2, 3], [3, 4], [2, 5]]`. Semester `1` st
 
 - Freeze the queue length at the start of each semester. Courses unlocked during that semester belong to the next one.
 - Check how many courses completed when the queue empties. A cycle can coexist with a component that finishes normally.
+
+## Follow-ups
+
+- *Count semesters:* process zero in-degree courses level by level. If not all courses are taken, there is a cycle and the answer is -1.
+- *Semester count* is the number of levels.
