@@ -32,34 +32,26 @@ Output: false
 
 ## Approach
 
-Recursive divide-and-conquer with memoization. Two strings `a` and `b` (equal length) are scrambles of each other if either:
-- They're already identical, or
-- They have a split point `i` such that either:
-  - `a[:i]` scrambles to `b[:i]` **and** `a[i:]` scrambles to `b[i:]` (no swap happened at this level), or
-  - `a[:i]` scrambles to `b[n-i:]` **and** `a[i:]` scrambles to `b[:n-i]` (the two halves got swapped at this level, so a's left half has to line up with b's *right* half of matching length, and vice versa)
+Scrambling can change the order of blocks, but it preserves the characters in each matched block. Precompute character prefix counts for both strings so you can reject a pair of spans with different letter counts.
 
-Before recursing into all the split points, a cheap pruning check: if `sorted(a) != sorted(b)`, the two strings don't even have the same multiset of letters, so no scrambling could ever make them equal — bail out immediately without trying any split.
+Memoize a state as the start in each string and the shared length. Equal spans succeed immediately. For each split of the first span into lengths `left` and `right`, try two arrangements:
 
-Try every split index `i` from 1 to `n-1`; if any split satisfies either the no-swap or swap case, the strings are scrambles of each other.
+- Match the left block to the beginning of the second span, then match the right block to the remainder.
+- Match the left block to the second span's suffix of length `left`, then match the right block to its prefix of length `right`.
 
-Memoize on the pair `(a, b)` since the same substring pair recurs constantly across different split points and recursion branches — without it this blows up exponentially, with it the state space collapses to substrings of `s1` paired with substrings of `s2` of the same length.
+Both children must match in one arrangement for the split to succeed. Storing indices keeps copied substrings out of the cache keys.
 
-**Time complexity:** O(n⁵) worst-case upper bound for this Python implementation. A state can be described by two starting indices and a shared length, so there are at most O(n³) states. Each state tries O(n) splits. Copying and hashing the substring arguments can take O(n) per split, and the initial sort check costs O(n log n) per state.
-
-**Space complexity:** O(n⁴) worst-case upper bound for the cache, because a key can hold two strings of length O(n). The recursion depth is O(n). Memoizing by the two starting indices and the shared length is a way to avoid storing string copies in the keys.
+**Time complexity:** O(n^4) for the fixed lowercase alphabet. There are O(n^3) states, and each does at most O(n) work across its splits and equality check.
+**Space complexity:** O(n^3) for cached states, plus the prefix counts and recursion stack.
 
 ## Walkthrough
 
-Compare `s1 = "abcde"` and `s2 = "debac"`. At the top level, split the source into `abc | de` and try the swapped case.
+Compare `"abcde"` with `"debac"`. Split the first string into `abc | de`, and use the swapped arrangement. Match `abc` with the three-character suffix `bac`, and `de` with the two-character prefix `de`.
 
-```text
-source left   abc  -> bac   target suffix of length 3
-source right  de   -> de    target prefix of length 2
-```
-
-The right pair already matches. On the left, keep the split `ab | c` in order and swap the individual characters in `ab` to get `ba`. Putting the swapped top-level pieces together gives `de + bac`.
+The right block already matches. The left block can keep the split `ab | c` and swap only the characters in `ab`. This produces `bac`, so the whole case returns true.
 
 ## Common mistakes
 
-- In the swapped case, compare the source's left block with a target suffix of the same length. With unequal halves, the target split index changes.
-- Use matching character counts to rule out impossible states. Equal counts alone do not prove that a valid sequence of recursive splits exists.
+- In the swapped arrangement, locate the matching suffix by subtracting its length from the target span's end.
+- Use matching letter counts to prune impossible states. Equal counts do not establish a valid recursive scramble.
+- Include both starting positions and the shared length in the memo key.

@@ -1,4 +1,5 @@
-from functools import lru_cache
+from functools import cache
+from itertools import accumulate
 
 
 class Solution:
@@ -6,22 +7,26 @@ class Solution:
         if len(s1) != len(s2):
             return False
 
-        @lru_cache(maxsize=None)
-        def helper(a: str, b: str) -> bool:
-            if a == b:
-                return True
-            if sorted(a) != sorted(b):
+        alphabet = set(s1) | set(s2)
+        counts = [
+            (list(accumulate((char == letter for char in s1), initial=0)),
+             list(accumulate((char == letter for char in s2), initial=0)))
+            for letter in alphabet
+        ]
+
+        @cache
+        def search(i: int, j: int, length: int) -> bool:
+            if any(a[i + length] - a[i] != b[j + length] - b[j] for a, b in counts):
                 return False
+            if s1[i:i + length] == s2[j:j + length]:
+                return True
 
-            n = len(a)
-            for i in range(1, n):
-                # Case 1: no swap at this split - left stays left, right stays right.
-                if helper(a[:i], b[:i]) and helper(a[i:], b[i:]):
+            for left in range(1, length):
+                right = length - left
+                if search(i, j, left) and search(i + left, j + left, right):
                     return True
-                # Case 2: swapped at this split - left of a matches right of b.
-                if helper(a[:i], b[n - i:]) and helper(a[i:], b[:n - i]):
+                if search(i, j + right, left) and search(i + left, j, right):
                     return True
-
             return False
 
-        return helper(s1, s2)
+        return search(0, 0, len(s1))
