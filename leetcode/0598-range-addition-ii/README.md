@@ -54,3 +54,8 @@ Only the top-left 2-by-2 overlap belongs to all three rectangles. Its four cells
 
 - Take the minimum row limit and minimum column limit separately. They can come from different operations.
 - With no operations, every cell is still tied at zero. The count is then the full matrix area.
+
+## Follow-ups
+
+- *Answer is `min(a) * min(b)`:* the cell(s) incremented by every operation form the smallest top-left rectangle.
+- *No operations:* the whole matrix is the answer.
