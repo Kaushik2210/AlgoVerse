@@ -56,3 +56,8 @@ The output is `true`.
 
 - Subtract the remaining interval's best difference. That state is measured from the next player's perspective.
 - Fill shorter intervals first so both next states are available. Interior piles become legal only when they reach an end.
+
+## Follow-ups
+
+- *Math argument:* with an even number of piles, Alice can take all odd-indexed or all even-indexed piles, whichever total is larger.
+- *The DP view* (best score difference over `[i, j]`) generalizes to variants without that guarantee.
