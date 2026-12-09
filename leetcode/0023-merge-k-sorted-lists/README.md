@@ -34,13 +34,12 @@ Output: []
 
 The brute-force option is to dump every node's value into one big array, sort it, and rebuild a list — O(N log N) where N is the total node count, plus it throws away the fact that each individual list is already sorted.
 
-A cleaner way to use that structure: this is just "merge two sorted lists" generalized to k lists, and at any moment the next smallest value overall is the smallest of the k lists' current heads. A min-heap is exactly the tool for "give me the smallest of several candidates, repeatedly." Push the head of every non-empty list into the heap (keyed by value), then repeatedly pop the smallest, attach it to the output, and if that node had a `next`, push that into the heap too. This keeps the heap size at most k at all times, so each of the N total nodes costs O(log k) to push/pop.
+Keep the current head of each nonempty list in a min-heap. The smallest head is the next node in the merged list. In Python, build entries for all heads and heapify once. After attaching the minimum node, replace its heap entry with its successor from the same list, or pop the entry if that list is exhausted.
 
-An alternative with the same complexity is divide-and-conquer pairwise merging (merge lists 2 at a time, then merge those results 2 at a time, and so on — like the merge step of merge sort) — it avoids needing a heap but visits nodes O(log k) times too.
+Once only one list remains, its entire suffix is already sorted and can be linked to the output directly.
 
-**Time complexity:** O(N log k) — where N is the total number of nodes across all lists and k is the number of lists; every node is pushed/popped from a heap of size at most k.
-
-**Space complexity:** O(k) — for the heap (not counting the output list).
+**Time complexity:** O(k + N log(k + 1)) worst case, with k input lists and N nodes. Heap work stops when only one list remains.
+**Space complexity:** O(k) for the heap. The output reuses input nodes.
 
 ## Walkthrough
 
@@ -55,7 +54,7 @@ heap {3,4,6}   pop 3, push 4   ... and so on
 
 ## Common mistakes
 
-- In Python, equal values would force a comparison between nodes and raise `TypeError`. The counter breaks the tie.
+- In Python, equal values would force a comparison between nodes and raise `TypeError`. The source list index breaks ties without comparing node objects.
 - Skip empty lists when seeding the heap.
 
 ## Follow-ups

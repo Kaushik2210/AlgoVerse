@@ -11,23 +11,21 @@ class ListNode:
 
 class Solution:
     def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:
-        heap = []
-        # counter breaks ties so the heap never tries to compare ListNode objects
-        counter = 0
-        for node in lists:
-            if node:
-                heapq.heappush(heap, (node.val, counter, node))
-                counter += 1
-
+        heap = [(node.val, i, node) for i, node in enumerate(lists) if node is not None]
+        heapq.heapify(heap)
         dummy = ListNode()
         tail = dummy
 
-        while heap:
-            _, _, node = heapq.heappop(heap)
+        while len(heap) > 1:
+            _, source, node = heap[0]
             tail.next = node
-            tail = tail.next
-            if node.next:
-                heapq.heappush(heap, (node.next.val, counter, node.next))
-                counter += 1
+            tail = node
+            successor = node.next
+            if successor is None:
+                heapq.heappop(heap)
+            else:
+                heapq.heapreplace(heap, (successor.val, source, successor))
 
+        if heap:
+            tail.next = heap[0][2]
         return dummy.next
