@@ -57,3 +57,8 @@ Start from 45, subtract the top strip (6) and left strip (12), and add back thei
 
 - Add the top-left overlap back once. It was removed with both strips.
 - Offset the inclusive lower-right coordinates by one when reading the padded prefix table.
+
+## Follow-ups
+
+- *2D prefix table:* a rectangle is bottom-right minus top-right minus bottom-left plus top-left.
+- *Pad by one row and column* to avoid edge checks.
