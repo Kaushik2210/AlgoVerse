@@ -28,7 +28,7 @@ Simple quadratic sorts (insertion sort, selection sort, bubble sort) are O(n^2) 
 
 **Quicksort** in Python picks a random pivot and partitions the active range into three groups in one pass. Values less than the pivot go to the left, values equal to it stay in the middle, and greater values go to the right. The middle group is complete after partitioning. Recurse on the smaller outer partition and use a loop for the larger outer partition, which bounds the call stack even when the split is uneven.
 
-The main `Solution.sortArray` uses merge sort in Python, Java, and C++. The optional `QuickSortSolution` in Java and C++ uses a randomized two-way partition with two recursive calls. Its partition puts equal values together on one side, so all-equal inputs still take quadratic time and linear call stack space in those variants.
+The main `Solution.sortArray` uses merge sort. Python starts with one-element runs and merges adjacent runs into a reusable buffer, swapping the source and destination after each pass. The optional `QuickSortSolution` in Java and C++ uses a randomized two-way partition with two recursive calls. Its partition puts equal values together on one side, so all-equal inputs still take quadratic time and linear call stack space in those variants.
 
 **Python time complexity:** O(n log n) worst case for merge sort. Optional quicksort takes O(n log n) expected time, O(n²) worst-case time with consistently unbalanced pivots, and O(n) time on all-equal input.
 
@@ -38,11 +38,9 @@ The main `Solution.sortArray` uses merge sort in Python, Java, and C++. The opti
 
 Use `nums = [3, -2, 3, 0, -1]`.
 
-1. Split into `[3, -2]` and `[3, 0, -1]`. The left side sorts to `[-2, 3]`.
-2. On the right, sort `[0, -1]` into `[-1, 0]` and merge it with `[3]` to get `[-1, 0, 3]`.
-3. The final merge takes `-2` from the left, then `-1` and `0` from the right. When the two current values are both 3, take the left copy first and append the remaining right copy.
-
-The output is `[-2, -1, 0, 3, 3]`.
+1. Merge adjacent singletons to get `[-2,3]`, `[0,3]`, and the unpaired run `[-1]`.
+2. Merge the first two runs to get `[-2,0,3,3]`. Copy the remaining run.
+3. Merge those two runs to return `[-2,-1,0,3,3]`. In a tie, the left run wins, preserving the order of the two 3s.
 
 ## Common mistakes
 

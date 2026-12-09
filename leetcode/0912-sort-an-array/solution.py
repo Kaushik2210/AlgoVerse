@@ -6,27 +6,27 @@ class Solution:
     """Merge sort: guaranteed O(n log n) worst case."""
 
     def sortArray(self, nums: List[int]) -> List[int]:
-        if len(nums) <= 1:
-            return nums
+        source = list(nums)
+        n = len(source)
+        destination = [0] * n
+        width = 1
 
-        mid = len(nums) // 2
-        left = self.sortArray(nums[:mid])
-        right = self.sortArray(nums[mid:])
-        return self._merge(left, right)
+        while width < n:
+            for start in range(0, n, 2 * width):
+                middle = min(start + width, n)
+                end = min(start + 2 * width, n)
+                left, right = start, middle
+                for i in range(start, end):
+                    if right == end or (left < middle and source[left] <= source[right]):
+                        destination[i] = source[left]
+                        left += 1
+                    else:
+                        destination[i] = source[right]
+                        right += 1
 
-    def _merge(self, left: List[int], right: List[int]) -> List[int]:
-        merged = []
-        i = j = 0
-        while i < len(left) and j < len(right):
-            if left[i] <= right[j]:
-                merged.append(left[i])
-                i += 1
-            else:
-                merged.append(right[j])
-                j += 1
-        merged.extend(left[i:])
-        merged.extend(right[j:])
-        return merged
+            source, destination = destination, source
+            width *= 2
+        return source
 
 
 class QuickSortSolution:
