@@ -2,7 +2,7 @@
 
 **Commonly asked at:** Google
 
-> **Note:** This is a LeetCode premium problem, so it can't be opened or submitted on a free account. Solved and verified independently against a stress test comparing every operation to a plain Python list used as a reference.
+[Open the problem on LeetCode](https://leetcode.com/problems/design-skiplist/description/)
 
 Design a **Skiplist** without using any built-in libraries, supporting these operations:
 
