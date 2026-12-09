@@ -44,3 +44,8 @@ The right child of the root receives the prefix `7` and returns `72` as a leaf. 
 - Multiply the prefix by ten for every node, including a node whose digit is zero.
 - Pass the same parent prefix to both child calls so digits from one branch stay out of its sibling's number.
 - Return the accumulated number only at a leaf. A missing child contributes zero.
+
+## Follow-ups
+
+- *Carry `value * 10 + digit`* to children and add it to the total at a leaf.
+- *No string building* is required.
