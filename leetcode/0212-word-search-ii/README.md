@@ -21,7 +21,7 @@ Input:
 board = [["a","b"],["c","d"]]
 words = ["abcb"]
 Output: []
-Explanation: The only 'b' is diagonal from 'c', so the second and third letters cannot be consecutive.
+Explanation: The word requires two b cells and the board has one. The only b and c cells are also diagonally adjacent.
 ```
 
 **Constraints:**
@@ -39,7 +39,7 @@ The fix is to flip the loop nesting inside out: instead of "for each word, searc
 
 Build the trie with each node carrying an optional `word` field, set at the node where a complete word ends (this lets a single DFS pass discover a complete word without needing a separate hash lookup on every step). DFS from every board cell: at each step, check whether the current trie node has a child for the current cell's letter. If not, backtrack. If yes, descend into that trie child, and if that child node's `word` field is set, add it to the result (then clear the field, so the same word can't be added twice if the board offers a second path to it). Mark the current cell visited (e.g. temporarily overwrite it) before recursing into all 4 neighbors, then restore it on backtrack — same in-place marking trick as the original word search.
 
-In Python, create a trie node only when its edge is missing, so each shared prefix is allocated once. After recording a word at a leaf, skip the neighbor search and remove the exhausted edge. Keep searching from a terminal node that still has children because longer words may share the same prefix.
+In Python, count the letters on the board before building the trie. A word needing more copies of any letter than the board has cannot be formed, since a path may use each cell only once. Skip those words up front. Create a trie node only when its edge is missing, so each shared prefix is allocated once. After recording a word at a leaf, skip the neighbor search and remove the exhausted edge. Keep searching from a terminal node that still has children because longer words may share the same prefix.
 
 **Time complexity:** O(m*n*4*3^(L-1)) worst case for the DFS itself (an outer loop over all m*n starting cells, each exploring up to 4 directions initially, then 3 directions thereafter since one direction is where it came from, to depth L = max word length), plus O(sum of word lengths) to build the trie up front — but the trie pruning in practice cuts the search space far below the naive per-word bound.
 
@@ -48,6 +48,8 @@ In Python, create a trie node only when its edge is missing, so each shared pref
 ## Walkthrough
 
 Use the single-row board `[["o","a","t","h"]]` with `words = ["oath", "oat"]`. Both words share the trie path `o -> a -> t`. At `t`, record `oat` and follow the remaining child `h`. Record `oath` at that leaf, remove the exhausted edge, and restore the board as the search backtracks.
+
+On `[["a","b","c"]]`, discard `"aba"` before searching because the board has only one `a`. Passing the letter-count check still leaves adjacency to verify: `"ac"` has enough letters and cannot be formed on this row.
 
 ## Common mistakes
 

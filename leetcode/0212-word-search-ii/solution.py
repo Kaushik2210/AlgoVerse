@@ -1,3 +1,4 @@
+from collections import Counter
 from typing import List, Optional
 
 
@@ -11,8 +12,11 @@ class TrieNode:
 
 class Solution:
     def findWords(self, board: List[List[str]], words: List[str]) -> List[str]:
+        available = Counter(letter for row in board for letter in row)
         root = TrieNode()
         for word in words:
+            if any(count > available[letter] for letter, count in Counter(word).items()):
+                continue
             node = root
             for ch in word:
                 if ch not in node.children:
@@ -45,6 +49,8 @@ class Solution:
 
         for r in range(rows):
             for c in range(cols):
+                if not root.children:
+                    return result
                 dfs(r, c, root)
 
         return result
