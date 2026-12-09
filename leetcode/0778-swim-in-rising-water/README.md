@@ -49,3 +49,8 @@ For `[[0,7,8],[1,6,5],[2,4,3]]`, the first three active cells connect down the l
 - Check that both endpoints are active before looking up their components.
 - Activate only when the water has reached that cell's elevation.
 - Union only adjacent active cells.
+
+## Follow-ups
+
+- *Dijkstra with max cost,* binary search on time with a flood fill, or union-find by increasing time.
+- *All three give the same answer;* the answer is the lowest water level that connects the corners.
