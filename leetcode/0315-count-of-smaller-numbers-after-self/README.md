@@ -38,3 +38,8 @@ For `[3,2,3,1]`, read 1 first and record zero. Reading the right-hand 3 counts t
 
 - Query through rank minus one so ties do not count.
 - Scan right to left so every stored element belongs to the suffix.
+
+## Follow-ups
+
+- *Merge sort with indices:* when an element from the left half is placed, add the number of right-half elements already placed.
+- *Alternative:* a Fenwick tree over compressed values, scanning right to left.
