@@ -40,3 +40,8 @@ For `[[7,8,9,10],[11],[12,13,14],[15,16]]`, start with 7, then read 11 before 8.
 - Introduce each row only once, from column zero of the row above.
 - Enqueue the next row before the right neighbor.
 - Check column bounds against the length of the current row.
+
+## Follow-ups
+
+- *Group by `i + j`:* within one diagonal, read from the bottom row upward.
+- *Ragged rows:* iterate only over cells that exist, not the full bounding rectangle, or sparse input will time out.
