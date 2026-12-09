@@ -61,3 +61,8 @@ Multiplication changes the contribution of the last term from `-3` to `-12`. Upd
 
 - Keep the sign of the previous term. For `2-3`, the term that multiplication replaces is `-3`.
 - Allow `0` as a token and reject longer tokens beginning with zero. For example, `1*0+5` is valid while `1*05` is invalid.
+
+## Follow-ups
+
+- *Remember the last term:* to apply `*`, subtract the last term from the total and add last times the new number.
+- *Reject operands with leading zeros,* except a single zero.
