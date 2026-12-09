@@ -48,3 +48,8 @@ Six letters can be paired. Use either leftover as the center, for a maximum leng
 
 - Add only one unmatched center across all characters. The second odd frequency does not add another center.
 - Keep uppercase and lowercase counts separate. They represent different characters in this problem.
+
+## Follow-ups
+
+- *Use all pairs:* each letter contributes its count rounded down to even, plus one extra for a single odd-count letter in the middle.
+- *Case sensitive:* `a` and `A` are different letters.
