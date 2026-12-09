@@ -51,3 +51,8 @@ The remaining factor 5 means 135 is not a power of three. By comparison, `81 -> 
 
 - Reject zero and negative inputs first. Zero would remain zero after division and could keep the loop running.
 - Require the value left after dividing out every factor of 3 to be 1. Being divisible by 3 at least once is insufficient.
+
+## Follow-ups
+
+- *No loop:* the largest power of three that fits in 32 bits is 1162261467, so `n > 0 and 1162261467 % n == 0`.
+- *Loop version:* keep dividing by 3 while the remainder is zero and finish at 1.
