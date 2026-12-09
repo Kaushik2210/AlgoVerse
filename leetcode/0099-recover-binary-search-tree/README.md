@@ -49,3 +49,8 @@ The right subtree yields 3 and then 1. The drop `3 -> 1` updates `second` to the
 - On the first drop, keep the previous node as first for the rest of the traversal.
 - Update second to the current node at every drop, including the first one so adjacent swapped values are handled.
 - Swap the stored values after traversal so the child links stay intact.
+
+## Follow-ups
+
+- *Reading in order:* two swapped nodes make one or two descents in the sequence. Swap the first descent's larger node with the last descent's smaller node.
+- *Adjacent swap:* only one descent appears, and its two nodes are the ones to swap.
