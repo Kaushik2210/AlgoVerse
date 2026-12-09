@@ -55,3 +55,8 @@ The subset `{1,3}` is disconnected because it excludes city 2. For `{1,2,3}`, st
 
 - Check connectivity while visiting only selected cities. Traversing unselected cities can make an invalid subset look connected.
 - Use the second BFS to find the diameter. The farthest distance from an arbitrary starting city can be smaller.
+
+## Follow-ups
+
+- *Bitmask all subsets* of cities and check connectivity and diameter for each, since `n` is at most 15.
+- *Diameter via two BFS passes* or all-pairs shortest paths.
