@@ -39,3 +39,8 @@ Take the level-order tree `root = [7, 7, 7, null, 4]`. The root sets the target 
 
 - Check both child subtrees even when the root and its immediate children agree. A deeper descendant can still differ.
 - Treat a missing child as a successful subtree check. Sparse trees can be univalued.
+
+## Follow-ups
+
+- *Single value check:* compare every node with the root's value.
+- *Early exit:* return false as soon as one mismatch is found.
