@@ -42,3 +42,8 @@ The only wrinkle is capitalization: the original first word is capitalized only 
 
 - Use a stable sort with word length as its only key to preserve the order of ties.
 - Lowercase the original first word before sorting and capitalize the new first word after sorting.
+
+## Follow-ups
+
+- *Stable sort by word length* keeps the original order of equal-length words.
+- *Capitalization:* lowercase the first word and capitalize the new first word.
