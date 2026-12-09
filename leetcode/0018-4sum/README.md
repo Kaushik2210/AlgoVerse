@@ -34,3 +34,8 @@ For `[-3,-1,-1,0,1,2,2,4]` with target zero, fix -3 and the first -1. The pair -
 - Keep valid repeated values at different indices. Skip repeats only when they would recreate a result.
 - Break on a minimum above the target. Continue on a maximum below the target because a later start may reach it.
 - Move both pointers after a match.
+
+## Follow-ups
+
+- *Sort, fix two numbers, then two pointers:* O(n^3).
+- *Skip duplicates* at every level, and use a wide integer for sums in fixed-width languages.
