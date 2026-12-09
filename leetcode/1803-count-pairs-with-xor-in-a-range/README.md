@@ -53,3 +53,8 @@ The strict count below 3 is 4, and the strict count below 1 is 1. Their differen
 
 - Use `lessThan(high + 1) - lessThan(low)`. Using `lessThan(high)` drops pairs equal to the upper bound.
 - Keep a count at each trie node. Storing only whether a branch exists loses duplicate values and prevents counting a whole subtree at once.
+
+## Follow-ups
+
+- *Count pairs with XOR below a bound,* using a binary trie. The answer is `count(high + 1) - count(low)`.
+- *Insert numbers as you go* so each pair is counted once.
