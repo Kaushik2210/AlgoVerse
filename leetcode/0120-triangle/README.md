@@ -50,3 +50,8 @@ At the middle row, column `0` becomes `2 + min(4, 6) = 6`. Column `1` becomes `-
 
 - Update columns left to right so `dp[j + 1]` still holds the value from the row below.
 - Use only columns `j` and `j + 1` as children of column `j`.
+
+## Follow-ups
+
+- *Bottom-up in place:* each cell becomes its value plus the smaller of the two below, and the top cell is the answer.
+- *Space:* O(rows) with one row.
