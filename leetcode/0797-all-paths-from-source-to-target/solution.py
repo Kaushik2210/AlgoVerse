@@ -1,3 +1,4 @@
+from functools import cache
 from typing import List
 
 
@@ -7,14 +8,21 @@ class Solution:
         results = []
         path = [0]
 
+        @cache
+        def can_reach_target(node: int) -> bool:
+            return node == target or any(can_reach_target(neighbor) for neighbor in graph[node])
+
         def dfs(node: int) -> None:
             if node == target:
                 results.append(path[:])
                 return
             for neighbor in graph[node]:
+                if not can_reach_target(neighbor):
+                    continue
                 path.append(neighbor)
                 dfs(neighbor)
                 path.pop()
 
-        dfs(0)
+        if can_reach_target(0):
+            dfs(0)
         return results
