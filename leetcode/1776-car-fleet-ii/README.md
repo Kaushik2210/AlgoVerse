@@ -57,3 +57,8 @@ The first car catches the fleet that is already traveling at speed 1. The answer
 
 - Compare the catch time with the candidate's first collision time. A candidate that joins a fleet earlier will no longer travel at its original speed.
 - Check that the current car is faster before dividing by the speed difference. Equal speeds never close a positive gap while both speeds stay constant.
+
+## Follow-ups
+
+- *Process cars from the back,* keeping a stack of possible cars to collide with, popping cars that will merge or are too fast.
+- *Collision time* with the next car is the gap divided by the speed difference.
