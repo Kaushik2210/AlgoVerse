@@ -43,3 +43,8 @@ The next `3` yields `(4, 2)`. The lowest bit has occurred three times and clears
 
 - Compute `twos` with the newly updated `ones` so a bit enters only the mask for its current count modulo three.
 - Return `ones` after scanning the whole array. Bits in `twos` during the scan belong to counts currently at remainder two.
+
+## Follow-ups
+
+- *Per bit:* sum the bit over all numbers modulo 3. The remainder is the single number's bit.
+- *Constant-state version:* two integers `ones` and `twos` track the counts mod 3.
