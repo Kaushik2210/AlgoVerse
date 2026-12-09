@@ -55,3 +55,8 @@ On the last row, processing the zero at index 2 pops the bar of height 2. There 
 
 - Reset a column's height on a zero. Keeping the old count can build rectangles across gaps.
 - Flush the stack at the end of each row. A virtual zero bar measures rectangles that reach the right edge. Python adds it to the iteration without copying the running heights.
+
+## Follow-ups
+
+- *Row by row:* keep a histogram of consecutive ones above each cell and run Largest Rectangle in Histogram on every row.
+- *Cost:* O(rows * cols) overall, since the stack pass is linear per row.
