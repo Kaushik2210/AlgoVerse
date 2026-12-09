@@ -22,19 +22,10 @@ Output: false
 
 ## Approach
 
-The tempting-but-wrong shortcut is to just compare the left subtree to the right subtree for plain equality — that checks if they're identical copies, not mirror images. A tree like `[1,2,2,null,3,null,3]` has two subtrees that look "the same" in structure but the 3s hang off the wrong sides to actually mirror each other, so a naive equality check gets this one wrong.
+Use a stack of mirrored pairs. Begin with the root's left and right child. Two absent nodes agree. Exactly one absent node or unequal values means the tree is asymmetric. When both exist and match, schedule their outer children as one pair and their inner children as the other.
 
-The right way to frame it: write a helper that checks whether two trees, `left` and `right`, are *mirrors* of each other, and call it on `root.left` and `root.right`. Two trees are mirrors when:
-- both are `None` (symmetric, trivially), or
-- both are non-`None`, their values match, `left.left` mirrors `right.right`, AND `left.right` mirrors `right.left` — note the outer-to-outer and inner-to-inner pairing, that's what makes it a mirror check instead of an equality check.
-
-If exactly one of the two is `None` while the other isn't, or the values differ, it's not symmetric.
-
-An iterative version does the same comparison with a queue (or stack), pushing pairs of nodes to compare instead of recursing.
-
-**Time complexity:** O(n) — every node is visited once across the two mirrored traversals.
-
-**Space complexity:** O(h) — for the recursion stack (or explicit queue in the iterative version), where h is the tree's height.
+**Time complexity:** O(n) for n nodes.
+**Space complexity:** O(h) for the explicit depth-first stack, where h is tree height.
 
 ## Walkthrough
 

@@ -11,15 +11,19 @@ class TreeNode:
 
 class Solution:
     def isSymmetric(self, root: Optional[TreeNode]) -> bool:
-        def is_mirror(left: Optional[TreeNode], right: Optional[TreeNode]) -> bool:
-            if left is None and right is None:
-                return True
-            if left is None or right is None:
-                return False
-            return (
-                left.val == right.val
-                and is_mirror(left.left, right.right)
-                and is_mirror(left.right, right.left)
-            )
+        if root is None:
+            return True
 
-        return is_mirror(root.left, root.right) if root else True
+        pairs = [(root.left, root.right)]
+        while pairs:
+            left, right = pairs.pop()
+            if left is None or right is None:
+                if left is not right:
+                    return False
+                continue
+            if left.val != right.val:
+                return False
+            pairs.append((left.left, right.right))
+            pairs.append((left.right, right.left))
+
+        return True
