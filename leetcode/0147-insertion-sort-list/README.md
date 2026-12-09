@@ -49,3 +49,8 @@ Returning `dummy.next` gives `[1, 2, 3, 3]`, with A still before B.
 - Save `cur.next` in `nxt` before relinking so the unsorted successor stays reachable.
 - Use `<=` in the insertion scan to keep equal-valued nodes in input order.
 - Set `cur.next` to the sorted successor before assigning `prev.next = cur` so the rest of the sorted chain stays linked.
+
+## Follow-ups
+
+- *Cost:* insertion sort on a list is O(n^2), though it needs no shifting.
+- *Faster:* Sort List uses merge sort for O(n log n) with O(1) extra space when done bottom-up.
