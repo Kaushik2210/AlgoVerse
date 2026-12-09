@@ -46,3 +46,8 @@ Use `nums = [2, -2, 2, 1]` and `k = 3`. The map starts with `{0: -1}`. The runni
 - Seed the map with prefix 0 at index -1 to include subarrays that start at index 0.
 - Save each prefix only on its first occurrence to preserve the longest future candidate.
 - Look up `prefix - k` before inserting the current prefix.
+
+## Follow-ups
+
+- *Map each prefix sum to its first index;* look up `prefix - k` for the longest subarray ending here.
+- *Negative values* mean a window will not work.
