@@ -47,3 +47,8 @@ Starting with `12` leaves `0,0,5`, producing `"12.0.0.5"`. A first segment of le
 - Allow the single digit 0 and reject every longer segment that starts with 0.
 - Check the numeric value against 255 even for segments with three digits.
 - Save a candidate only when it has four segments and the start index has reached the end of the string.
+
+## Follow-ups
+
+- *Segment rules:* 1 to 3 digits, value at most 255, and no leading zero unless the segment is exactly "0".
+- *Prune by length:* with the number of segments left, the remaining characters must fit between 1 and 3 per segment.
