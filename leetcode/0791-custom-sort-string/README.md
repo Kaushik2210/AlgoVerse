@@ -47,3 +47,8 @@ One valid output is `"aaccbb"`.
 
 - Emit every copy of each priority character before advancing through `order`.
 - Remove a character from the count map after emitting its copies so the leftover pass cannot duplicate them.
+
+## Follow-ups
+
+- *Count letters,* output in the order string first, then append the remaining letters in any order.
+- *Alternative:* sort with the position in the order string as the key.
