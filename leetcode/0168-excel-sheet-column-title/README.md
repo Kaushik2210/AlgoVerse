@@ -51,3 +51,8 @@ The letters are obtained from right to left. Reversing them gives `"ZZ"`. The ne
 
 - Subtract one on every iteration. A value divisible by 26 must produce Z as its current letter.
 - Reverse the collected letters at the end. Modulo extracts the rightmost letter first.
+
+## Follow-ups
+
+- *Subtract 1 before each step:* the digits run 1 to 26 rather than 0 to 25, so the usual base conversion needs an offset.
+- *Reverse direction:* the number-from-title problem multiplies by 26 per letter.
