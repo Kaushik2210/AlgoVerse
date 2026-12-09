@@ -58,3 +58,8 @@ Before taking snapshot `3`, write `4` and then `9` to index `0`. Python drops th
 - Overwrite the entry for the current snapshot ID when several writes happen before a snapshot is taken.
 - Find the last recorded snapshot at or before the requested ID. Snapshot `1` has no exact entry for index `0`.
 - Keep the initial value zero available at every index. Untouched positions must still be readable.
+
+## Follow-ups
+
+- *Per index:* a list of `(snapshot id, value)` entries. `get` binary searches for the last entry at most the snapshot id.
+- *Memory:* snapshots copy nothing, only changes are stored.
