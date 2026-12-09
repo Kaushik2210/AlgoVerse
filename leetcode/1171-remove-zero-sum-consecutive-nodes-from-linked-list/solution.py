@@ -10,28 +10,24 @@ class ListNode:
 
 class Solution:
     def removeZeroSumSublists(self, head: Optional[ListNode]) -> Optional[ListNode]:
-        dummy = ListNode(0)
-        dummy.next = head
+        dummy = ListNode(0, head)
+        nodes = {0: dummy}
+        prefix = 0
+        current = head
 
-        # First pass: record the LAST node seen at each running prefix sum.
-        # If the same prefix sum shows up twice, every node between those
-        # two occurrences sums to zero.
-        prefix_sum = 0
-        last_seen = {0: dummy}
-        node = head
-        while node:
-            prefix_sum += node.val
-            last_seen[prefix_sum] = node
-            node = node.next
-
-        # Second pass: rebuild the list by jumping straight from each node
-        # to whatever the LAST node with the same prefix sum was, which
-        # splices out any zero-sum run in between.
-        prefix_sum = 0
-        node = dummy
-        while node:
-            prefix_sum += node.val
-            node.next = last_seen[prefix_sum].next
-            node = node.next
+        while current is not None:
+            prefix += current.val
+            previous = nodes.get(prefix)
+            if previous is None:
+                nodes[prefix] = current
+            else:
+                skipped = previous.next
+                removed_prefix = prefix
+                while skipped is not current:
+                    removed_prefix += skipped.val
+                    del nodes[removed_prefix]
+                    skipped = skipped.next
+                previous.next = current.next
+            current = current.next
 
         return dummy.next
