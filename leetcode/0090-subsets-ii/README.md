@@ -41,3 +41,8 @@ Back at path `[1]`, the second 3 is skipped because it duplicates the previous c
 - Sort before comparing neighbors so equal values are adjacent.
 - Use i greater than start in the skip condition so equal values can still be chosen at deeper levels.
 - Save a copy of each path because later pops mutate the working list.
+
+## Follow-ups
+
+- *Sort first,* then skip a value when it equals the previous one and the previous one was not taken at this level.
+- *Iterative form:* when a value repeats, extend only the subsets created in the previous step.
