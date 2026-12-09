@@ -42,3 +42,8 @@ For `dividend = -29` and `divisor = 4`, the magnitude is 29. Testing shifts 2, 1
 - Track the multiple alongside the chunk so subtracting 16 contributes 4 to the quotient in this example.
 - Apply the sign after the magnitude loop to truncate toward zero.
 - Handle the minimum 32-bit integer divided by -1 with the maximum 32-bit result.
+
+## Follow-ups
+
+- *Subtract shifted divisors:* double the divisor until it exceeds the dividend, then subtract and continue.
+- *Overflow case:* the minimum 32-bit value divided by -1 must clamp to the maximum.
