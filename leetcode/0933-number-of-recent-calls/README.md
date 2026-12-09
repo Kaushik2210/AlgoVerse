@@ -47,3 +47,8 @@ The ping at 3002 is exactly 3000 milliseconds old at time 6002, so it stays.
 
 - Remove entries with timestamps strictly below the lower boundary. Using `<=` removes a valid boundary ping.
 - Pop expired entries in a loop. A large jump between pings can expire multiple timestamps at once.
+
+## Follow-ups
+
+- *Queue of timestamps:* drop entries older than `t - 3000` and return the size.
+- *Calls arrive in increasing order,* so old items are always at the front.
