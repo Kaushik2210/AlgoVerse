@@ -52,3 +52,8 @@ Create `MovingAverage(2)` and call `next` with `4`, `-2`, and `6` in that order.
 - Divide by the current queue length while the window is filling.
 - Evict the oldest value from the front only when the queue exceeds capacity.
 - Subtract the evicted value from the running sum before computing the average.
+
+## Follow-ups
+
+- *Queue with a running sum:* add the new value, subtract the oldest when the window is full.
+- *Circular buffer* gives constant memory.
