@@ -46,3 +46,8 @@ Take `rooms = [[1, 3], [2], [0, 3], [2]]`. Room `0` is open, so mark it visited 
 - Mark a room when you put it on the stack. Then a second key to that room can be skipped even if its stack entry is still waiting.
 - Start the traversal at room `0`. A separate cycle of locked rooms cannot unlock itself.
 - Follow keys in the direction they are given. A key to room `2` in room `1` does not grant access to room `1` from room `2`.
+
+## Follow-ups
+
+- *Search from room 0* and compare the visited count with the number of rooms.
+- *Directed edges:* a key opens a room, but nothing opens the room you came from.
