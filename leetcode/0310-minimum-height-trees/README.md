@@ -52,3 +52,8 @@ Both remaining nodes are valid roots. From node 2 the farthest endpoint is 5 at 
 
 - Record the current queue length before processing a layer. Newly exposed leaves belong to the next round.
 - Stop at one or two remaining nodes. Two adjacent centers can both minimize the height.
+
+## Follow-ups
+
+- *Peel leaves layer by layer* until at most two nodes remain. Those are the centers.
+- *Why at most two:* a tree has one or two centers, which is why the answer never exceeds two roots.
