@@ -44,3 +44,8 @@ The first arrow goes at 3. The next two intervals both contain 3, including `[3,
 
 - Sort by right endpoint so the first interval in each group sets the arrow position.
 - Use the strict comparison `start > arrow_pos`. A balloon that starts exactly at the arrow position still bursts.
+
+## Follow-ups
+
+- *Related greedy:* Non-overlapping Intervals uses the same sort-by-end idea.
+- *Comparator trap:* compare endpoints with `<` and `>` rather than subtracting them, since extreme coordinates can overflow a 32-bit integer.
