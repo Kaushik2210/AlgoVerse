@@ -48,3 +48,8 @@ The remaining pops record `2` and its child `1`, so the list before reversal is 
 
 - Push the left child before the right child so the right subtree comes first in the intermediate list.
 - Reverse the collected list once after the stack empties so descendants appear before their parents.
+
+## Follow-ups
+
+- *Trick:* a preorder that visits root, right, left, reversed, yields left, right, root.
+- *Single stack alternative:* track the last visited node so a parent is emitted only after its right child.
