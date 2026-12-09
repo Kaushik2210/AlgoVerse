@@ -62,3 +62,8 @@ The inequality is first in the input. It can only be judged after the equalities
 
 - Process every equality before checking any inequality. An early inequality may conflict with a chain formed later.
 - Compare final representatives rather than direct parents. Equality can be transitive across several unions.
+
+## Follow-ups
+
+- *Two passes:* union every `==` pair, then check that no `!=` pair shares a root.
+- *Order matters:* process all equalities before any inequality check.
