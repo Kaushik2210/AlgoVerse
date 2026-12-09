@@ -14,29 +14,36 @@ class Solution:
         if not s:
             return None
 
-        stack = []
-        root = None
-        i = 0
+        def read_node(start: int):
+            end = start + int(s[start] == "-")
+            while end < len(s) and s[end].isdigit():
+                end += 1
+            return TreeNode(int(s[start:end])), end
+
+        root, i = read_node(0)
+        # The flag records whether the left child slot was consumed.
+        stack = [(root, False)]
         while i < len(s):
-            if s[i] == '(':
-                i += 1
-            elif s[i] == ')':
+            if s[i] == ")":
                 stack.pop()
                 i += 1
-            else:
-                start = i
-                if s[i] == '-':
-                    i += 1
-                while i < len(s) and s[i].isdigit():
-                    i += 1
-                node = TreeNode(int(s[start:i]))
+                continue
 
-                if not stack:
-                    root = node
-                elif stack[-1].left is None:
-                    stack[-1].left = node
-                else:
-                    stack[-1].right = node
-                stack.append(node)
+            parent, left_used = stack[-1]
+            i += 1
+            child = None
+            if s[i] == ")":
+                i += 1
+            else:
+                child, i = read_node(i)
+
+            if left_used:
+                parent.right = child
+            else:
+                parent.left = child
+                stack[-1] = (parent, True)
+
+            if child is not None:
+                stack.append((child, False))
 
         return root

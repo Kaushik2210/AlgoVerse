@@ -26,23 +26,20 @@ Output: [-4,2,6,3,1,5,7]
 
 ## Approach
 
-Scan the string from left to right and keep a stack of nodes whose subtrees are still being read. An opening parenthesis starts a child expression. Read its integer by consuming an optional minus sign followed by all its digits. The first integer becomes the root. For every later integer, attach the new node to the parent at the top of the stack. Fill the left child first, then the right child if present. Push the new node onto the stack so it becomes the parent for its own children. A closing parenthesis completes the node on top, so pop it to restore its parent.
+Read the root integer, then scan the parenthesized child expressions. Each stack entry tracks its node and whether its left child slot has been consumed. Attach the first expression to the left and the second to the right. Push a nonempty child while reading its own subtree. A closing parenthesis returns control to its parent.
 
-**Time complexity:** O(n), where n is the string length. The scan examines each character a constant number of times.
+An empty child expression consumes a slot without pushing a node. Tracking the slot separately lets the parser handle an explicit empty left child followed by a right child.
 
-**Space complexity:** O(h) auxiliary space for the stack, where h is the tree height. The returned tree uses O(m) space for m nodes.
+**Time complexity:** O(n) for n input characters.
+**Space complexity:** O(h) auxiliary space for a tree of height h, excluding the output.
 
 ## Walkthrough
 
-Parse the root value 12 in `s = "12(-3(5))(20)"` and push it onto the stack.
+For `"12(-3(5))(20)"`, attach -3 to the left of 12 and 5 to the left of -3. Two close parentheses finish 5 and -3. Attach 20 to the right of 12. The level-order result is `[12,-3,20,5]`.
 
-1. The next integer is -3. Attach it to the left of 12 and push it.
-2. Attach 5 to the left of -3 and push it. The next two closing parentheses pop 5 and -3, leaving 12 on top.
-3. The left child of 12 is already filled, so attach 20 on the right. The final closing parenthesis pops 20.
-
-The resulting level order is `[12,-3,20,5]`.
+In `"0()(-1)"`, the empty pair consumes the left slot. The second pair attaches -1 on the right.
 
 ## Common mistakes
 
-- Consume the optional minus sign and every digit before creating a node.
-- Pop once per closing parenthesis so the next child attaches to the correct parent.
+- Read the sign and every digit before attaching the node.
+- An explicit empty pair consumes a child slot, even though that child remains absent.
