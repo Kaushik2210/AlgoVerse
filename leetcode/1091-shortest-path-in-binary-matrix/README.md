@@ -54,3 +54,8 @@ The top-left frontier can reach only the center. From the center, the search rea
 - Count cells, including both endpoints when they differ.
 - Allow diagonal movement.
 - Check for a meeting before discarding a visited neighbor.
+
+## Follow-ups
+
+- *Eight-way breadth-first search* over cells holding 0.
+- *Check both endpoints:* if the start or end is blocked, the answer is -1.
