@@ -40,3 +40,7 @@ For `[[6,1],[5,0],[6,0],[5,2]]`, place `[5,2]` in the third free seat, index 2. 
 
 - In the shortest-first version, place equal heights in descending order of `k`.
 - Select the `(k + 1)`th free seat. The value `k` counts qualifying people ahead of the selected seat.
+
+## Follow-ups
+
+- *Sort by height descending, then by count ascending,* and insert each person at index `k`. Shorter people inserted later never disturb the count for taller ones.
