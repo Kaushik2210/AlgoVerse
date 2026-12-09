@@ -55,3 +55,8 @@ The original left subtree attaches as the new left node's left child. The origin
 
 - Insert at parents on depth `depth - 1`, then stop descending that branch. Continuing into the new row could shift the old subtree again.
 - Handle depth 1 separately. The new row is a new root with the entire old tree as its left child.
+
+## Follow-ups
+
+- *Depth 1:* the new node becomes the root with the old tree as its left child.
+- *Other depths:* at depth `d - 1`, insert two new nodes whose children are the old left and right subtrees.
