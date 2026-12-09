@@ -59,3 +59,8 @@ The output is `[2, 3, 3, 1, 1]`.
 - Update the best position only when the scan finds a strictly lower height. This keeps the first position reached on a lowest plateau.
 - Check the right side only when the left scan finds no height below the pour column.
 - Update the terrain after each drop so the next scan sees the filled column.
+
+## Follow-ups
+
+- *For each unit of water:* try going left to the lowest reachable position, then right, otherwise stay.
+- *Stop at a rise:* a drop only moves while the terrain is not rising.
