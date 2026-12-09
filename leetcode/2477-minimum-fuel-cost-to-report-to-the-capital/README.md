@@ -30,13 +30,13 @@ Every representative's path to the capital is forced — a tree has exactly one 
 
 For an edge connecting a node `u` to its parent, every representative living in `u`'s subtree (including `u` itself) must cross that edge exactly once on their way up. So the number of "passengers" on that edge is simply the size of `u`'s subtree, and the fuel cost for that one edge is `ceil(subtree_size(u) / seats)` — that many carloads are needed to move everyone across, even if the last carload isn't full. Summing this over every edge in the tree gives the total fuel.
 
-Compute subtree sizes with a post-order DFS from the capital: process a node only after all of its children have been processed, so `subtree_size[u] = 1 + sum(subtree_size[child] for child in children)`. As each child's subtree size becomes final, immediately charge the fuel for the edge from that child up to its parent (`ceil(child_subtree_size / seats)`) and add the child's size into the parent's running total.
+Python processes the tree from the outside in. Every non-capital leaf has one remaining road, which points toward the capital. Move the leaf's accumulated passengers across that road and remove the leaf. When its neighbor becomes a leaf, its total includes everyone from the branches already removed. Keep the capital out of the leaf stack because its passengers have arrived.
 
-Since n can reach 10^5, the DFS is done iteratively: first walk the tree from the root pushing nodes onto a stack to build a valid processing order (each node appears before its children in this list), then walk that list in reverse so every node is only finalized after all its children have already contributed to it.
+Store each city's remaining degree and the XOR of its remaining neighbors. Removing a city cancels its ID from its neighbor's XOR because `x ^ x = 0`. The degree check guarantees that the XOR identifies a single neighbor when a leaf is ready. A value of zero can represent the capital.
 
-**Time complexity:** O(n) — every node and edge is visited a constant number of times.
+**Time complexity:** O(n), with one visit per road when building the counts and one removal per non-capital city.
 
-**Space complexity:** O(n) for the adjacency list, subtree-size array, and traversal order.
+**Space complexity:** O(n) for the degree, XOR, passenger, and leaf arrays.
 
 ## Walkthrough
 
@@ -52,6 +52,7 @@ cars needed      1  1  2  1  1  1     total 7
 
 - Round up per road: three people with two seats need two cars.
 - The capital has no parent edge.
+- Only read the XOR as a city ID at degree one. City zero is a valid neighbor.
 - Recursion can overflow on a long chain, which is why this solution is iterative.
 
 ## Follow-ups
