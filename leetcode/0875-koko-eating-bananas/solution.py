@@ -1,17 +1,21 @@
-import math
 from typing import List
 
 
 class Solution:
     def minEatingSpeed(self, piles: List[int], h: int) -> int:
-        def hours_needed(k: int) -> int:
-            return sum(math.ceil(p / k) for p in piles)
+        low = (sum(piles) + h - 1) // h
+        high = max(piles)
+        while low < high:
+            speed = (low + high) // 2
+            hours = 0
+            for pile in piles:
+                hours += (pile + speed - 1) // speed
+                if hours > h:
+                    break
 
-        lo, hi = 1, max(piles)
-        while lo < hi:
-            mid = (lo + hi) // 2
-            if hours_needed(mid) <= h:
-                hi = mid
+            if hours <= h:
+                high = speed
             else:
-                lo = mid + 1
-        return lo
+                low = speed + 1
+
+        return low

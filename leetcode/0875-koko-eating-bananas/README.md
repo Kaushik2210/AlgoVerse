@@ -29,26 +29,25 @@ Output: 23
 
 ## Approach
 
-Same binary-search-on-the-answer pattern again, this time on the eating speed itself. Given a candidate speed `k`, it's easy to compute how many hours Koko needs: for each pile, it takes `ceil(pile / k)` hours (she can't carry leftover eating time from one pile into another). Sum that over all piles to get total hours for speed `k`.
+Binary search for the smallest feasible eating speed. At speed `k`, a pile of size `p` needs `(p + k - 1) // k` hours. The integer expression rounds up without floating-point arithmetic. Sum the hours per pile and stop checking a speed as soon as it exceeds the limit.
 
-A speed `k` is feasible if that total is <= `h`. Feasibility is monotonic: increasing `k` never increases (and usually decreases) the hours needed, since eating faster only ever finishes piles sooner. So this is a clean binary search — the speed must be at least 1 and never needs to exceed `max(piles)` (any faster and each pile only takes 1 hour anyway). Binary search that range, and on each candidate `k`, compute total hours; if it's within budget, try a smaller `k` (`hi = mid`), otherwise `k` was too slow (`lo = mid + 1`). Converges to the minimum feasible speed.
+Feasibility is monotone: a faster speed cannot increase any pile's hours. The smallest possible speed is at least the total number of bananas divided by the allowed hours, rounded up. The largest pile size is always feasible under the input constraints, because it allows one pile to be finished each hour.
 
-**Time complexity:** O(n log(max(piles))) — each binary search step sums ceil-divisions over all piles in O(n).
-
-**Space complexity:** O(1) extra space.
+**Time complexity:** O(n log(max(piles) + 1)) worst case for n piles.
+**Space complexity:** O(1) auxiliary space.
 
 ## Walkthrough
 
-For `piles = [4,7,9]` and `h = 6`, search speeds from 1 to 9. Round each pile's required hours up separately.
+For `piles = [4,7,9]` and `h = 6`, 20 bananas in six hours require speed at least 4. The search starts from 4 through 9.
 
 ```text
 speed    hours by pile    total    next range
-5        1,2,2            5        [1,5]
-3        2,3,3            8        [4,5]
+6        1,2,2            5        [4,6]
+5        1,2,2            5        [4,5]
 4        1,2,3            6        [4,4]
 ```
 
-Speed 4 finishes in exactly six hours. A speed of 3 takes eight, so 4 is the minimum.
+Speed 4 meets the time limit and is the minimum.
 
 ## Common mistakes
 
