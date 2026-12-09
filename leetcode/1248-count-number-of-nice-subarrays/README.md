@@ -25,31 +25,18 @@ Explanation: There are no odd numbers at all, so no subarray can contain exactly
 
 ## Approach
 
-This is the exact same shape as Binary Subarrays With Sum, just with "count of odd numbers" playing the role of "sum of a binary array" — every number is effectively 0 (even) or 1 (odd) for the purposes of this count. So the same "exactly = at most(k) - at most(k-1)" trick applies.
+Scan once, counting odd values in a window. When the window reaches k odds, advance the left boundary through any leading even values and through the first odd value. Each starting position skipped in this process produced exactly k odds before the move.
 
-`at_most(limit)` counts subarrays containing at most `limit` odd numbers using a plain sliding window: expand with `right`, incrementing an odd counter when `nums[right]` is odd; shrink from the left whenever the odd count exceeds `limit`; add `right - left + 1` to the running total at each step, since every subarray ending at `right` starting anywhere from `left` onward has at most `limit` odds.
+Keep that number of valid starts for subsequent even values, since adding an even preserves the odd count. Reset it when a new odd arrives and compute the next group of starts. If k is zero, only runs of even numbers contribute.
 
-Subtracting `at_most(k-1)` from `at_most(k)` leaves exactly the subarrays with precisely `k` odd numbers, since anything with fewer than `k` odds is counted in both and cancels out.
-
-**Time complexity:** O(n) — two linear passes.
-
-**Space complexity:** O(1) — a running odd-count and pointers.
+**Time complexity:** O(n).
+**Space complexity:** O(1).
 
 ## Walkthrough
 
-`[1,1,2,1,1]`, `k = 3`
-
-```
-subarrays with at most 3 odd numbers   14
-subarrays with at most 2 odd numbers   12
-exactly 3                               2
-```
+In `[1,1,2,1,1]` with k = 3, the fourth element makes the first three-odd window. Only start 0 works for that endpoint. The last element introduces another odd and makes start 1 valid. The other endpoints do not have three odds, so the result is 2.
 
 ## Common mistakes
 
-- A plain shrinking window cannot count "exactly k" directly, because even numbers allow several valid left ends.
-- Count every valid starting index for a fixed end. When subtracting at-most counts, treat a negative threshold as admitting no window.
-
-## Follow-ups
-
-- *Prefix counts:* record how often each odd-count prefix has appeared and add `seen[odds - k]`.
+- Reset the count of starts when an odd arrives.
+- Keep all leading-even start choices, even though they contribute no odds.
