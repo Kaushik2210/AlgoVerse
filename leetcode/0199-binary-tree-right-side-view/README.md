@@ -28,15 +28,12 @@ Output: []
 
 ## Approach
 
-"What you'd see standing to the right" is just the rightmost node at every depth level — so the problem reduces to a level-order traversal where only the last node visited on each level gets kept.
+Visit the tree depth-first, always processing the right subtree before the left. The first node reached at each depth is the rightmost node at that depth. Save it and keep traversing, since the left subtree can contain deeper nodes.
 
-Do a standard BFS, processing the tree one full level at a time using the queue-size trick (record `len(queue)` before the loop, then process exactly that many nodes so children pushed during this level don't get mixed into it). While iterating through a level, whichever node is last in that iteration's inner loop is the rightmost node at that depth — append its value to the answer.
+Push the left child before the right child so the right child comes off the stack first.
 
-Equivalently, this can be done with a right-first DFS: recurse into the right child before the left child, tracking depth, and whenever a depth is visited for the first time, that value is the one to record (since right-first DFS reaches the rightmost node at each depth before any node further left at the same depth). Both approaches are O(n); BFS is usually the more intuitive one to reason about here.
-
-**Time complexity:** O(n) — every node is visited exactly once.
-
-**Space complexity:** O(n) for the BFS queue in the worst case (a wide tree, e.g. a complete tree's last level holds about n/2 nodes).
+**Time complexity:** O(n) for n nodes.
+**Space complexity:** O(h) for the traversal stack, excluding the result.
 
 ## Walkthrough
 
@@ -51,8 +48,4 @@ level [5,4]    see 4
 ## Common mistakes
 
 - Following only right children fails when the left subtree is deeper.
-- In the level-order implementation, capture the level size before queuing its children. Record the last node from that fixed-size group.
-
-## Follow-ups
-
-- *Depth-first:* visit right before left and record the first node at each new depth.
+- With a LIFO stack, push the left child first so the right child is processed first.

@@ -1,5 +1,4 @@
 from typing import List, Optional
-from collections import deque
 
 
 # Definition for a binary tree node.
@@ -16,17 +15,14 @@ class Solution:
             return []
 
         result = []
-        queue = deque([root])
-
-        while queue:
-            level_size = len(queue)
-            for i in range(level_size):
-                node = queue.popleft()
-                if i == level_size - 1:
-                    result.append(node.val)
-                if node.left:
-                    queue.append(node.left)
-                if node.right:
-                    queue.append(node.right)
+        pending = [(root, 0)]
+        while pending:
+            node, depth = pending.pop()
+            if depth == len(result):
+                result.append(node.val)
+            if node.left is not None:
+                pending.append((node.left, depth + 1))
+            if node.right is not None:
+                pending.append((node.right, depth + 1))
 
         return result
