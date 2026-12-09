@@ -61,3 +61,8 @@ For the first split, `(3+4)+5` and `3+(4+5)` both yield 12, then multiplying by 
 
 - Keep repeated results. Different parenthesizations can produce the same number.
 - Split only at operators. A substring containing just digits is one number, even when it has multiple digits.
+
+## Follow-ups
+
+- *Split on each operator:* combine every left result with every right result.
+- *Memoize by substring:* the same sub-expressions recur and the result count grows like Catalan numbers.
