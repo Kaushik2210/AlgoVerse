@@ -54,3 +54,8 @@ The stack now holds `9`, `:`, and `8` from bottom to top. The scan pushes the ou
 
 - Scan from the right so nested branches have already collapsed when their enclosing condition is processed.
 - After popping `?`, take the true branch first, discard `:`, and then take the false branch.
+
+## Follow-ups
+
+- *Right to left with a stack:* when a `?` is found, the next two stack items are the true and false branches.
+- *Right-associative grammar,* so scanning from the right resolves the nested conditions first.
