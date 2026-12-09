@@ -53,3 +53,8 @@ The low bit of 3 is set, so `result` becomes `0.25`. Squaring the base gives `0.
 - Convert a negative exponent to its magnitude before entering the bit loop and start with the reciprocal base.
 - Square the base on every iteration, including iterations whose exponent bit is zero.
 - Start the accumulator at 1.0 so an exponent of zero returns the multiplicative identity.
+
+## Follow-ups
+
+- *Fast exponentiation:* square the base and halve the exponent, multiplying into the result on odd bits.
+- *Negative exponent:* invert the base. Use a wider integer for `n`, since negating the minimum 32-bit value overflows.
