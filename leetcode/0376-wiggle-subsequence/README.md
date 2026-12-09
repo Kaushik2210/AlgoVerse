@@ -47,3 +47,8 @@ Use `nums = [2, 4, 6, 6, 3, 5]`. The length starts at 1. The first `+2` sets `pr
 - Initialize the length to 1 for nonempty input so the starting element counts.
 - Leave the previous sign unchanged across a zero difference.
 - Extend the length only for the first nonzero difference or a later sign change.
+
+## Follow-ups
+
+- *Greedy:* count the number of times the difference changes sign, ignoring zeros.
+- *DP version* keeps `up` and `down` lengths and updates each from the other.
