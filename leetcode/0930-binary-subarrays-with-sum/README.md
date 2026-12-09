@@ -48,3 +48,8 @@ For `[0,1,0,1,0]` and goal 1, the five right endpoints contribute `[0,2,2,2,2]`.
 - The wider window allows equality. The narrower window removes it.
 - Count all valid starts ending at an index, including starts that add leading zeros.
 - For goal zero, only consecutive zeros contribute.
+
+## Follow-ups
+
+- *Prefix counts:* for each prefix, add how many earlier prefixes equal `prefix - goal`.
+- *At-most version:* `atMost(goal) - atMost(goal - 1)`. A window works because values are 0 or 1.
