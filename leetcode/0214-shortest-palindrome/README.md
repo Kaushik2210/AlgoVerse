@@ -41,3 +41,8 @@ For `s = "abacde"`, the reverse scan sees `e,d,c,a,b,a`. The first three letters
 
 - On a mismatch, follow `fail[length - 1]` while a shorter candidate prefix exists.
 - Slice at the final match length, then reverse that suffix before prepending it.
+
+## Follow-ups
+
+- *Reduce to a prefix check:* find the longest prefix that is a palindrome, then prepend the reverse of the remainder.
+- *KMP trick:* the failure function of `s + "#" + reverse(s)` gives that length in O(n).
