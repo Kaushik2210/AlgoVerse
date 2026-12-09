@@ -41,3 +41,8 @@ Take `[[1, 10], [2, 3], [3, 4], [4, 5], [6, 7]]`. Sorting by end gives `[[2, 3],
 - Use `start > current_end`. A pair that starts exactly where the previous pair ends cannot follow it.
 - Sort by end. Sorting by start and immediately taking `[1, 10]` would leave no eligible follow-up pair.
 - Update `current_end` only for accepted pairs. If the skipped `[3, 4]` overwrote it, you would skip the valid `[4, 5]` too.
+
+## Follow-ups
+
+- *Same greedy as* Non-overlapping Intervals and the arrows problem: sort by end, take a pair when its start is past the last chosen end.
+- *DP alternative:* sort by start and run the longest-chain recurrence in O(n^2). It is slower but shows why greedy works.
