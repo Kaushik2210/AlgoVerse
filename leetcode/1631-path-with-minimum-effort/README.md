@@ -51,3 +51,8 @@ The route `1 -> 3 -> 5 -> 7` has differences `2,2,2`, so its effort is 2. The to
 
 - Carry the largest edge difference seen so far. Adding the differences solves a different path objective.
 - Allow a better route to a cell to replace its tentative effort. In the grid above, the cell of height 10 is first enqueued at effort 9 from height 1. When the search reaches height 5 at effort 2, it can improve the tentative effort for height 10 to 5.
+
+## Follow-ups
+
+- *Dijkstra on the maximum edge difference:* the cost of a path is its largest step, not the sum.
+- *Alternatives:* binary search the effort with a flood fill, or union-find over sorted edges.
