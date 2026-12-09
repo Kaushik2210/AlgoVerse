@@ -72,3 +72,8 @@ Keys 1 and 2 are tied at frequency 2 when the cache needs space. Key 1 reached t
 
 - Apply recency within the lowest-frequency bucket. A more recent key with fewer accesses can still be evicted first.
 - Treat `put` on an existing key as an access. Update the value and bump its frequency without evicting another key.
+
+## Follow-ups
+
+- *O(1) design:* map each frequency to an ordered bucket of keys and track `min_freq`. Within a bucket, the oldest key is the LRU tie-break.
+- *When `min_freq` resets:* a brand new key always resets it to 1. An update moves a key up one bucket and bumps `min_freq` only if its old bucket emptied.
