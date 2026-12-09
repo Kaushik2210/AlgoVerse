@@ -46,3 +46,8 @@ Use `prices = [2, 5, 4, 1, 6]`. On day 0, `(hold, sold, rest)` starts at `(-2, -
 - Save the previous day's states before computing any of today's transitions.
 - Use the previous `rest` state to fund a buy, so a sale cannot fund a purchase the following day.
 - Take the maximum of the final `sold` and `rest` values.
+
+## Follow-ups
+
+- *Three states:* holding, just sold (cooling down) and resting. Transitions come from the previous day only.
+- *Space:* three variables, since each day depends only on the day before.
