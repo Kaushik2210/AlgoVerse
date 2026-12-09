@@ -48,3 +48,8 @@ Node 5 is reached by a left edge but is not a leaf. Nodes 3 and 4 are leaves rea
 
 - Require both conditions: the node has no children and the edge from its parent comes from the left.
 - Pass the edge direction for the next child explicitly. Being inside the root's left subtree does not make every leaf there a left leaf.
+
+## Follow-ups
+
+- *A leaf counts only if it is a left child;* test this from the parent.
+- *A lone root* is not a left leaf.
