@@ -51,3 +51,8 @@ The output is `[0, 1, 3, 6]`.
 
 - Increment the destination's in-degree for each directed edge.
 - Scan all labels from `0` through `n - 1` so isolated vertices are included.
+
+## Follow-ups
+
+- *Answer:* all nodes with in-degree zero.
+- *They are necessary,* since nothing else reaches them, and sufficient in an acyclic graph.
