@@ -42,3 +42,8 @@ The second `6` cancels the first, and the final `3` cancels the earlier `3`. The
 
 - Start from XOR's identity `0` when folding the whole list so the first item participates exactly once.
 - XOR every entry, even when duplicates are far apart. Cancellation depends on parity across the full array.
+
+## Follow-ups
+
+- *Why XOR:* equal values cancel and order does not matter.
+- *Harder versions:* a value appearing three times (LeetCode 137) needs per-bit counts modulo three. Two singles (LeetCode 260) splits the array on a bit where they differ.
