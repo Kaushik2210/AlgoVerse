@@ -48,3 +48,8 @@ The intersection contains two copies of 2 and one copy of 5. The scan returns `[
 
 - Decrement a count after each match. The second 5 in the scan must not reuse the one available copy.
 - Keep multiplicities. Intersecting two sets would lose the second copy of 2.
+
+## Follow-ups
+
+- *Both sorted:* two pointers need no extra memory.
+- *One array too large for memory:* count the smaller one in a map and stream the large one.
