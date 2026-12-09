@@ -40,3 +40,8 @@ For `[1,2,3,4,4]` and limit 5, pair 4 with 1 first. The next 4 must go alone bec
 - Move the light pointer only when the lightest person boards.
 - A weight sum equal to the limit is allowed.
 - Round up if the final freely pairable group has odd size.
+
+## Follow-ups
+
+- *Sort and use two pointers:* if the lightest fits with the heaviest, send both. Otherwise the heaviest goes alone.
+- *Boat limit of two people* is what makes this greedy correct.
