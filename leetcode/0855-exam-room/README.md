@@ -32,28 +32,19 @@ seat() -> 5 (the midpoint of the gap between seats 2 and 9)
 
 ## Approach
 
-The key insight is that the best next seat is always in the middle of the *largest gap* between two occupied seats — a candidate spot's "distance to the nearest neighbor" is exactly half the gap it sits inside. The two ends of the row are special cases: seat 0 only has one neighbor (the first occupied seat), so its effective distance is the full gap rather than half of it — same for the last seat relative to the last occupied one. Treating the two ends as if they were "gaps of double width" makes them naturally fold into the same reasoning as the middle gaps.
+Represent each nonempty gap between occupied seats by its two boundaries. Add virtual boundaries -1 and n so the end gaps also have a representation. An interior gap offers its left midpoint. An end gap offers the seat at that end of the room.
 
-Maintain the occupied seats in a sorted list (Python's `bisect` module keeps insertions and removals ordered without a full re-sort each time). For `seat()`: check the gap from the row's start to the first occupied seat, check the gap from the last occupied seat to the row's end, and check every gap between two consecutive occupied seats, computing the resulting distance and candidate seat for each. Take whichever candidate has the largest distance (the "check from the start first" ordering naturally breaks ties toward the smallest seat number, since equal-or-worse gaps found later never overwrite the current best). Insert the chosen seat into the sorted list.
+Rank heap entries by greatest nearest-neighbor distance, then smallest seat number. Seating splits the chosen gap. Leaving merges the two sides of that seat. Neighbor maps find the merge endpoints directly. Stale heap entries are ignored, and the heap is rebuilt when its size exceeds twice the number of live gaps.
 
-For `leave(p)`: binary search for `p` in the sorted list and remove it.
-
-**Time complexity:** O(k) worst case per `seat()` or `leave()` call in Python, where k is the number of occupied seats. `seat()` scans the gaps, and inserting or removing from the sorted list can shift O(k) elements.
-
-**Space complexity:** O(k) for the sorted list of occupied seats.
+**Time complexity:** O(log(S + 2)) amortized per operation for S peak occupied seats.
+**Space complexity:** O(S + 1) for occupied-seat links and gap entries.
 
 ## Walkthrough
 
-Create `ExamRoom(9)`, call `seat()` four times, call `leave(4)`, then call `seat()` again.
-
-1. Seat 0 is chosen in the empty room. Seat 8 comes next because it is 8 positions from seat 0.
-2. With seats 0 and 8 occupied, seat 4 is the midpoint at distance 4.
-3. The gaps `(0, 4)` and `(4, 8)` offer seats 2 and 6, both at distance 2. Seat 2 wins the tie.
-4. Leaving seat 4 joins the gaps around it. The new gap from 2 to 8 offers seat 5 at distance 3.
-
-The five seating calls return `[0, 8, 4, 2, 5]`.
+In a ten-seat room, the first placements are `0,9,4,2`. Seat 4 wins the first midpoint tie over seat 5. After seat 4 leaves, the gap between 2 and 9 opens up and its candidate is seat 5. The next call returns 5.
 
 ## Common mistakes
 
-- Score each end seat by its full distance to the closest occupied seat. Only an interior gap uses half its width.
-- Scan candidates in seat order and update the choice only for a strictly greater distance. This keeps the lower seat in a tie.
+- Break distance ties by the candidate seat index.
+- Score an end gap using the distance to its one real occupied neighbor.
+- Invalidate both old gaps before merging around a departing student.

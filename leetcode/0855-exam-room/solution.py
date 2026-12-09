@@ -1,37 +1,52 @@
-import bisect
+from heapq import heapify, heappop, heappush
 
 
 class ExamRoom:
     def __init__(self, n: int):
         self.n = n
-        self.seats = []  # kept sorted
+        self.left = {n: -1}
+        self.right = {-1: n}
+        self.gaps = {(-1, n)}
+        self.heap = [self._entry(-1, n)]
+
+    def _entry(self, a: int, b: int) -> tuple[int, int, int, int]:
+        if a == -1:
+            return -b, 0, a, b
+        if b == self.n:
+            return a - self.n + 1, self.n - 1, a, b
+        distance = (b - a) // 2
+        return -distance, a + distance, a, b
+
+    def _add_gap(self, a: int, b: int) -> None:
+        if b - a > 1:
+            self.gaps.add((a, b))
+            heappush(self.heap, self._entry(a, b))
+
+    def _compact(self) -> None:
+        if len(self.heap) > 2 * len(self.gaps):
+            self.heap = [self._entry(a, b) for a, b in self.gaps]
+            heapify(self.heap)
 
     def seat(self) -> int:
-        if not self.seats:
-            chosen = 0
+        while self.heap:
+            _, chosen, a, b = heappop(self.heap)
+            if (a, b) in self.gaps:
+                break
         else:
-            # candidate 1: sit at seat 0, distance to nearest neighbor is seats[0]
-            best_dist = self.seats[0]
-            chosen = 0
+            raise IndexError("No free seat")
 
-            # candidates: gaps between consecutive occupied seats
-            for i in range(len(self.seats) - 1):
-                a, b = self.seats[i], self.seats[i + 1]
-                dist = (b - a) // 2
-                if dist > best_dist:
-                    best_dist = dist
-                    chosen = a + dist
-
-            # candidate: sit at the last seat, distance to nearest neighbor
-            # is n - 1 - seats[-1]
-            last_dist = self.n - 1 - self.seats[-1]
-            if last_dist > best_dist:
-                best_dist = last_dist
-                chosen = self.n - 1
-
-        bisect.insort(self.seats, chosen)
+        self.gaps.remove((a, b))
+        self.right[a] = self.left[b] = chosen
+        self.left[chosen], self.right[chosen] = a, b
+        self._add_gap(a, chosen)
+        self._add_gap(chosen, b)
+        self._compact()
         return chosen
 
     def leave(self, p: int) -> None:
-        idx = bisect.bisect_left(self.seats, p)
-        self.seats.pop(idx)
+        a, b = self.left.pop(p), self.right.pop(p)
+        self.gaps.discard((a, p))
+        self.gaps.discard((p, b))
+        self.right[a], self.left[b] = b, a
+        self._add_gap(a, b)
+        self._compact()
