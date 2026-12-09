@@ -60,3 +60,8 @@ Start with sentences `["tea", "team", "teal", "tent"]` and frequencies `[3, 2, 2
 - Refresh the ranking at every prefix on `#`. The new frequency can put the sentence into the top three for a shorter prefix.
 - Keep buffering after the first failed trie lookup so `#` can save the full sentence.
 - Apply the lexicographic tie-break before taking the first three suggestions.
+
+## Follow-ups
+
+- *Trie with counts:* each node can keep its subtree's sentences so a lookup only sorts a limited list.
+- *The `#` character* ends a sentence and commits it to history, then resets the typed prefix.
