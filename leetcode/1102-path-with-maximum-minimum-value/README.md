@@ -41,3 +41,8 @@ Use `grid = [[8, 2, 9], [7, 6, 5]]`. From cell `(0, 0)` with score `8`, push `(1
 
 - Store the minimum over the full path so far. Stepping onto a larger grid value cannot raise an existing bottleneck.
 - Seed the first score with the start cell's value and include the destination value in the final minimum.
+
+## Follow-ups
+
+- *Max-heap Dijkstra variant:* the score of a path is its smallest value, expand the best frontier cell.
+- *Alternatives:* binary search the answer with a flood fill, or union-find over cells sorted by value.
