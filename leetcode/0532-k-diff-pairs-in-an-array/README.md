@@ -47,3 +47,8 @@ The code checks `value + 2` once per key. Key 4 looks for 6 and misses. Key 2 fi
 
 - For positive `k`, iterate distinct keys and look only for `value + k` so each value pair is counted once.
 - Handle `k = 0` by checking for a frequency of at least two before counting a value.
+
+## Follow-ups
+
+- *Hash map of counts:* for `k > 0`, count values `v` where `v + k` exists. For `k = 0`, count values that appear at least twice.
+- *Sorted two-pointer* version needs no extra map.
