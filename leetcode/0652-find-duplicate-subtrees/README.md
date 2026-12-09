@@ -54,3 +54,8 @@ Both leaves receive ID 1, so the second leaf 4 is returned. The two nodes valued
 
 - Use ID 0 for missing children and keep the left and right IDs in their own positions. The two larger subtrees then receive different IDs.
 - Add a representative only when its count reaches two. A third occurrence should not add another result.
+
+## Follow-ups
+
+- *Avoid long strings:* give each distinct `(left id, value, right id)` triple a small integer id, so each node costs O(1) instead of O(subtree size).
+- *Report each duplicate once:* add a root to the answer only when its serialization count reaches exactly two.
