@@ -23,18 +23,12 @@ Output: 3
 
 ## Approach
 
-For each element, the cost only depends on two counts of previously-inserted values — how many are less than it, and how many are greater — both of which are classic "count of elements <= x among what's been seen so far" range queries. A Fenwick tree (Binary Indexed Tree) over the value domain `[1, max(instructions)]` answers exactly that kind of prefix-count query in O(log(maxVal)), and supports point updates (adding one more occurrence of a value) just as fast.
+For each insertion, count how many earlier values are strictly smaller and strictly greater. A Fenwick tree answers both questions with prefix counts.
 
-Process `instructions` left to right. Each insertion increments the frequency at value `v`, and the BIT maintains prefix counts over those frequencies. Compute both counts before inserting `instructions[i]`.
+Python first compresses the distinct values into increasing ranks starting at 1. Ranks preserve order and equality. A large gap between values takes no extra entries in the tree. For an incoming value of rank `r` and `i` earlier insertions, query ranks through `r - 1` for the smaller count. Subtract the prefix through `r` from `i` for the greater count. Add the smaller of the two costs, then increment the frequency at rank `r`.
 
-- `less = bit.query(instructions[i] - 1)` — the count of everything strictly smaller (prefix sum up to one below the value).
-- `greater = i - bit.query(instructions[i])` — `i` is how many elements have been inserted before this one, and `bit.query(instructions[i])` is how many of them are `<= instructions[i]`, so subtracting gives strictly greater.
-
-Add `min(less, greater)` to the running cost, then insert `instructions[i]` into the BIT with a point update, and move to the next element. Take the total modulo 10^9+7 at the end (it's fine to sum without modding along the way since n and maxVal are both bounded by 10^5, keeping the running total well within a 64-bit range, though many implementations mod along the way as a habit).
-
-**Time complexity:** O(maxVal + n log(maxVal + 1)). Initializing the tree takes O(maxVal), and each insertion makes two prefix queries and one update.
-
-**Space complexity:** O(maxVal) for the Fenwick tree array.
+**Time complexity:** O(n log(U + 1)) for n instructions and U distinct values, including sorting the distinct values.
+**Space complexity:** O(U) for the rank map and Fenwick tree.
 
 ## Walkthrough
 
@@ -49,5 +43,6 @@ The output is `0 + 0 + 1 + 1 + 1 = 3`.
 
 ## Common mistakes
 
-- Query through `value - 1` for the smaller count. To get the greater count, subtract the prefix through `value` from the number already inserted.
+- Query through `rank - 1` for the strictly smaller count. Subtract the prefix through `rank` to get the strictly greater count.
+
 - Add one occurrence to the tree after computing the current cost. Every duplicate still needs its own update.

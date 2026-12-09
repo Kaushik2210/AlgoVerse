@@ -22,15 +22,16 @@ class BIT:
 
 class Solution:
     def createSortedArray(self, instructions: List[int]) -> int:
-        MOD = 10 ** 9 + 7
-        max_val = max(instructions)
-        bit = BIT(max_val)
+        modulus = 10**9 + 7
+        ranks = {value: i for i, value in enumerate(sorted(set(instructions)), 1)}
+        bit = BIT(len(ranks))
 
         cost = 0
         for i, value in enumerate(instructions):
-            less = bit.query(value - 1)
-            greater = i - bit.query(value)  # elements inserted so far minus those <= value
+            rank = ranks[value]
+            less = bit.query(rank - 1)
+            greater = i - bit.query(rank)
             cost += min(less, greater)
-            bit.update(value)
+            bit.update(rank)
 
-        return cost % MOD
+        return cost % modulus
