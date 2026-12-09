@@ -44,3 +44,8 @@ Use `strings = ["cb", "az", "ce", "eg"]`. The second letter of `"cb"` has offset
 - Subtract the first character's code point from each character's code point in the tuple.
 - Apply modulo `26` to each difference so wrapped offsets share the same key.
 - Append to an existing bucket so repeated strings remain in the output.
+
+## Follow-ups
+
+- *Key:* the tuple of differences between consecutive letters modulo 26, or shift each string so it starts with `a`.
+- *Wrap-around:* use modulo 26 so `az` and `ba` get the same key.
