@@ -63,3 +63,8 @@ The cycle `1 -> 4 -> 2 -> 1` survives without `3 -> 1`, so remove the earlier in
 - Check for a cycle after setting aside the later incoming edge. Removing the later edge unconditionally fails on this example.
 - Keep the input graph's parent records separate from union-find representatives. Choosing a representative during a union has no effect on which directed edge enters a node.
 - Track incoming edges before using union-find. Union-find detects a cycle without telling you which node has two directed parents.
+
+## Follow-ups
+
+- *Three cases:* a node with two parents, a cycle with no such node, or both.
+- *Strategy:* find the two candidate edges for the two-parent node, then use union-find to decide which one to remove.
