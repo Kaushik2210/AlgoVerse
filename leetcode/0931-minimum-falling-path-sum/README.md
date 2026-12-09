@@ -44,3 +44,8 @@ Use `matrix = [[4, 1, 7], [2, 8, 3], [6, -2, 5]]`. The first costs are `[4, 1, 7
 - Read all predecessor costs from the completed previous row. Using newly written values would mix moves across the current row into the recurrence.
 - Limit predecessor columns to those in bounds. The first column can use columns `0` and `1` from the row above.
 - Return the minimum across the bottom row because a path may finish in any column.
+
+## Follow-ups
+
+- *Each cell* adds the smaller of the three cells above it. Keep only the previous row.
+- *Edges* have only two neighbours.
