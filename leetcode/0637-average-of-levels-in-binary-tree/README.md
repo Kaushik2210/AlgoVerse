@@ -39,3 +39,8 @@ Use the level-order tree `[6, -4, 7, 2, -3, null, 8]`. Level zero contains just 
 - Capture the queue length at the start of each level. The queue grows as children are enqueued.
 - Divide by the number of actual nodes. Missing children contribute neither a value nor a count.
 - Use floating-point division so noninteger averages survive.
+
+## Follow-ups
+
+- *Breadth-first by level:* sum the values and divide by the level size.
+- *Precision:* sum in a wider type so large values do not overflow before dividing.
