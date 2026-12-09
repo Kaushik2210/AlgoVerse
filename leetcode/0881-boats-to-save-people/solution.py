@@ -3,12 +3,15 @@ from typing import List
 
 class Solution:
     def numRescueBoats(self, people: List[int], limit: int) -> int:
-        people.sort()
-        left, right = 0, len(people) - 1
+        weights = sorted(people)
+        light, heavy = 0, len(weights) - 1
         boats = 0
-        while left <= right:
-            if people[left] + people[right] <= limit:
-                left += 1
-            right -= 1
+        while light < heavy:
+            if weights[heavy - 1] + weights[heavy] <= limit:
+                return boats + (heavy - light + 2) // 2
+            if weights[light] + weights[heavy] <= limit:
+                light += 1
+            heavy -= 1
             boats += 1
-        return boats
+
+        return boats + int(light == heavy)

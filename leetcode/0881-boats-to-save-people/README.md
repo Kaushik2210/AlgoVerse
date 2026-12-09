@@ -24,30 +24,19 @@ Explanation: (1,2), (2), (3)
 
 ## Approach
 
-Since each boat holds at most two people, the best a boat can do for the heaviest remaining person is pair them with whoever gives the biggest "discount" — the lightest remaining person. Sort everyone by weight, then use two pointers: `left` at the lightest, `right` at the heaviest.
+Give the heaviest remaining person a boat. Pair them with the lightest remaining person when possible. If even that pair exceeds the limit, the heaviest must go alone. When the pair fits, an exchange with the lightest can preserve the number of pairs in an optimal assignment, since any partner of the heaviest can also fit with a lighter person.
 
-At each step, try to pair the heaviest remaining person (`right`) with the lightest remaining person (`left`). If their combined weight fits under `limit`, both go on this boat — advance `left`. If it doesn't fit, the heaviest person can't be paired with anyone (since `left` is already the lightest possible partner, and if even that fails, no one lighter is left to try, while everyone else is at least as heavy), so they go alone on this boat. Either way, `right` always moves inward by one (the heaviest remaining person is always accounted for on this boat, whether solo or paired), and one boat gets used.
+If the two heaviest remaining people can share, every remaining pairing fits. Return the number of boats already assigned plus half the remaining count rounded up. Sort a copy to keep the input unchanged.
 
-This greedy works because if the heaviest person can be paired with anyone, pairing them with the *lightest* available person is never worse than pairing them with someone heavier — it uses up the "cheapest" possible partner, leaving every other person (all of whom are heavier than `people[left]`) with more remaining boat capacity to find their own pairing later.
-
-**Time complexity:** O(n log n) for the sort, dominating the O(n) two-pointer scan.
-
-**Space complexity:** O(1) extra (ignoring the sort's own space).
+**Time complexity:** O(n log n).
+**Space complexity:** O(n) for the sorted copy.
 
 ## Walkthrough
 
-Use `people = [1,2,3,4,4]` and a limit of 5. Give the heaviest remaining person a boat and check whether the lightest can share it.
-
-```text
-heaviest    lightest    group boarding
-4           1           4 and 1
-4           2           4 alone, because 4 + 2 > 5
-3           2           3 and 2
-```
-
-The answer is 3 boats. On the second trip, even the lightest remaining person is too heavy to share with 4.
+For `[1,2,3,4,4]` and limit 5, pair 4 with 1 first. The next 4 must go alone because it cannot share with 2. The remaining pair `2,3` fits, for a total of three boats.
 
 ## Common mistakes
 
-- Move the light pointer only when that person actually boards. An overweight pair leaves the lighter passenger on shore.
-- Allow a combined weight equal to the limit. A final unpaired passenger also still needs one boat.
+- Move the light pointer only when the lightest person boards.
+- A weight sum equal to the limit is allowed.
+- Round up if the final freely pairable group has odd size.
