@@ -49,3 +49,8 @@ The first flood fill marks three land cells. The initial water queue contains `[
 - Seed the first layer with water adjacent to the entire first island, including shoreline far from the initial land cell.
 - Count crossed water cells. The final step onto the second island costs zero flips.
 - Use only horizontal and vertical neighbors for both phases. Diagonal contact does not connect land in this problem.
+
+## Follow-ups
+
+- *Two phases:* a depth-first search finds and marks one island, then a multi-source breadth-first search expands from all its cells until it touches the other island.
+- *Answer:* the number of water cells crossed, one less than the distance to the cell.
