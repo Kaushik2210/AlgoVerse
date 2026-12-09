@@ -42,3 +42,8 @@ With `[9,3,6,null,null,4,2]` and `val = 7`, keep 9 as the root. Insert 7 between
 
 - Preserve the displaced subtree by attaching it to the new node before overwriting the parent's right link.
 - Return the new node only when it becomes the root of the whole tree.
+
+## Follow-ups
+
+- *Appended value goes on the right spine:* go right until a smaller node, then place the new node there with the old subtree as its left child.
+- *Largest value* becomes the new root.
