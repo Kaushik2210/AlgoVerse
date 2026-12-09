@@ -32,28 +32,19 @@ cal.book(25, 55); // 3, doesn't raise the max
 
 ## Approach
 
-Unlike My Calendar I and II, here we don't need to reject anything — every event is always added, and we just need to report the running maximum overlap. This is a sweep-line problem: represent every booking as two events, a `+1` at `start` and a `-1` at `end`, and keep them in a sorted map keyed by position.
+Every booking adds one to the active count over a half-open range. Python stores a sparse segment tree over the time domain `[0,10^9)`. A node records the increments covering its entire range and the largest count anywhere in that range. If a booking covers a node completely, increment both values there without descending.
 
-Every time a new `[start, end)` comes in, add its `+1`/`-1` deltas into the map (accumulating if that position already has an entry). Then walk the map in key order, maintaining a running total of the deltas seen so far — that running total at any key is exactly how many events are active at that point in time — and track the maximum value seen during the walk. Return that maximum.
+On a partial update, recurse only into children that intersect the booking. The node's maximum becomes its own full-cover increments plus the greater child maximum. Untouched children contribute zero. The root's maximum answers the query.
 
-Since a sorted map (like Python's `SortedDict` or a balanced BST such as Java's `TreeMap`) keeps insertion O(log n), and each `book` call requires a full O(n) walk over all keys to recompute the max, this is O(n) per call, O(n^2) total — fine for the constraint of 400 calls. For much larger inputs, a segment tree with lazy propagation over the coordinate-compressed range would bring each query down to O(log n).
-
-**Time complexity:** The C++ and Java solutions maintain ordered maps and take O(n) per call and O(n^2) over n calls. The Python solution sorts its dictionary keys on each call, taking O(n log n) per call and O(n^2 log n) over n calls.
-
-**Space complexity:** O(n) for the delta map and, in Python, the sorted list of its keys.
+**Python time complexity:** O(log U) per booking for time domain width U.
+**Python space complexity:** O(B log U) over B bookings, with O(log U) stack space per call.
 
 ## Walkthrough
 
-Book `[2, 5)`, `[5, 8)`, `[3, 7)`, and `[4, 6)` in that order.
-
-1. After `[2, 5)`, the active count rises to 1 at 2 and returns to 0 at 5.
-2. Adding `[5, 8)` makes the net delta at 5 equal to 0. The maximum stays 1.
-3. Adding `[3, 7)` raises the count to 2 at 3, and it stays at 2 through the shared endpoint at 5.
-4. Adding `[4, 6)` raises the count to 3 at 4. It falls to 2 at 6.
-
-The four calls return `[1, 1, 2, 3]`.
+Book `[2,5)`, `[5,8)`, `[3,7)`, and `[4,6)`. The first two have maximum overlap one because they only touch. The third overlaps each in a separate portion, raising the maximum to two. The fourth raises the segment from 4 through 6 to three, so the returned values are `[1,1,2,3]`.
 
 ## Common mistakes
 
-- Accumulate all deltas at a shared timestamp before measuring the active count. A booking ending there frees its slot immediately.
-- Track the highest running count across the full sweep. The count after the final endpoint is zero.
+- Keep time ranges half-open in both the booking and the tree.
+- Add a node's full-cover count once when pulling up the child maximum.
+- Allocate tree entries only when a booking reaches them.

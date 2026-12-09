@@ -1,23 +1,25 @@
-from collections import defaultdict
-
-
 class MyCalendarThree:
-
     def __init__(self):
-        self.deltas = defaultdict(int)
+        self.maximum = {}
+        self.increments = {}
 
     def book(self, start: int, end: int) -> int:
-        self.deltas[start] += 1
-        self.deltas[end] -= 1
+        def add(index: int, low: int, high: int) -> None:
+            if start <= low and high <= end:
+                self.increments[index] = self.increments.get(index, 0) + 1
+                self.maximum[index] = self.maximum.get(index, 0) + 1
+                return
 
-        active = 0
-        best = 0
-        for pos in sorted(self.deltas):
-            active += self.deltas[pos]
-            best = max(best, active)
-        return best
+            mid = (low + high) // 2
+            left = 2 * index
+            right = left + 1
+            if start < mid:
+                add(left, low, mid)
+            if end > mid:
+                add(right, mid, high)
+            self.maximum[index] = self.increments.get(index, 0) + max(
+                self.maximum.get(left, 0), self.maximum.get(right, 0)
+            )
 
-
-# Your MyCalendarThree object will be instantiated and called as such:
-# obj = MyCalendarThree()
-# param_1 = obj.book(start,end)
+        add(1, 0, 10**9)
+        return self.maximum[1]
