@@ -26,15 +26,12 @@ Output: 1
 
 ## Approach
 
-This is a connected-components problem: treat each string as a node, connect two nodes with an edge if they're similar (differ in exactly 0 or 2 positions, since all strings are anagrams of each other so they always have the same letter multiset), and count the number of connected components. Union-find is the natural tool.
+Treat each distinct word as a node. Identical strings are already in the same group and have the same neighbors, so Python keeps one copy. Compare each pair of words from different components. They are adjacent if they are identical or their two mismatched positions swap the same letters. A single mismatch, a third mismatch, or a second mismatch that does not reverse the first cannot be fixed with one swap.
 
-For each pair of strings `(strs[i], strs[j])` with `i < j`, check similarity by counting the number of positions where they differ. If that count is 0 or 2 (0 meaning literally equal, 2 meaning a single swap fixes it), union their indices. After checking all pairs, the number of distinct roots in the union-find structure is the answer.
+Use union-find. Each successful merge reduces the component count by one. Attaching the smaller component to the larger keeps parent paths short. If only one component remains, the search can stop.
 
-The naive pairwise check is O(n^2 * L) where n is the number of strings and L is the string length (comparing every pair takes O(L) to count differing positions), which is fine given `n <= 300` and `L <= 300`.
-
-**Time complexity:** O(n^2 * L) for the pairwise similarity checks, plus near-constant union-find operations.
-
-**Space complexity:** O(n) for the union-find parent array.
+**Time complexity:** O(n * L + U^2 * L) in the worst case with n input words, U distinct words, and word length L.
+**Space complexity:** O(U) for distinct word references and union-find state.
 
 ## Walkthrough
 
@@ -43,5 +40,6 @@ Take `["abcd", "abdc", "adbc", "dcba"]`. Swapping the final two characters conne
 ## Common mistakes
 
 - Count connected components after processing the pairs. Two strings can belong to the same group through intermediate strings.
-- Use the anagram guarantee when checking mismatches. Under that guarantee, exactly two mismatches always exchange the same two characters.
+- Under the anagram guarantee, two mismatches necessarily swap the same two letters. Python checks that condition directly.
+
 - Treat identical strings as similar. They require zero swaps and belong in the same component.
