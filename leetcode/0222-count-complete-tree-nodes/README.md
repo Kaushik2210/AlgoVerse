@@ -51,3 +51,8 @@ For `[10,20,30,40,50]`, the root has height 3 and its right subtree has height 1
 - Count nodes along each spine, so a leaf has height `1`.
 - Use the perfect-subtree formula only when both spine heights agree under the complete-tree guarantee.
 - Include the current node with the full subtree you skip. Then descend into the other child.
+
+## Follow-ups
+
+- *Compare left and right heights:* if equal, the left subtree is perfect and has `2^h - 1` nodes. Recurse into the other side.
+- *Cost:* O(log^2 n) rather than O(n).
