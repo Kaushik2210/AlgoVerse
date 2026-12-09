@@ -26,17 +26,17 @@ This is a "generate all ways to do something" problem, which is a strong signal 
 
 Concretely: maintain a running list `path` of pieces chosen so far. A recursive function `backtrack(start)` means "partition `s[start:]`" — if `start` has reached the end of the string, `path` is a complete valid partition, so record a copy of it. Otherwise, try every `end` from `start + 1` up to the length of the string, check whether `s[start:end]` is a palindrome, and if so append it to `path`, recurse with `backtrack(end)`, then pop it off `path` to backtrack and try the next `end`. Substrings that aren't palindromes are simply skipped — that's what prunes the search so it doesn't explore garbage partitions.
 
-Checking a substring for being a palindrome is the usual two-pointer or slice-reversal comparison; there's no need for fancier substring-palindrome dp here given the tiny constraint (length <= 16), though it's a common enough optimization to precompute a table of `isPalindrome[i][j]` when the input is larger.
+The Python implementation precomputes which inclusive ranges are palindromes. A range qualifies when its endpoints match and its interior is empty, a single character, or already marked as a palindrome. Filling starting indices in descending order makes the interior available before the enclosing range. Backtracking then checks each candidate in constant time.
 
-**Time complexity:** O(n * 2^n) in the worst case — there are up to 2^(n-1) ways to partition a string of length n (each gap between characters is either a cut or not), and each valid partition found takes O(n) to copy into the result, plus the palindrome checks along the way.
+**Time complexity:** O(n^2 + n * 2^n), including the table and the worst-case cost of enumerating and copying the partitions.
 
-**Space complexity:** O(n) for the recursion stack and the `path` list, not counting the output.
+**Space complexity:** O(n^2) auxiliary space for the table, plus O(n) for the recursion and current partition.
 
 ## Walkthrough
 
 Use `s = "abba"`. Starting at index `0`, the method takes `"a"` first. Taking the shortest piece at every later index reaches `["a", "b", "b", "a"]`, which it copies into the result.
 
-After popping the later choices, the call at index `1` tries `"bb"` and then takes the final `"a"`, producing `["a", "bb", "a"]`. Back at index `0`, the two-pointer check rejects `"ab"` and `"abb"`. It accepts `"abba"` and saves the one-piece partition.
+After popping the later choices, the call at index `1` tries `"bb"` and then takes the final `"a"`, producing `["a", "bb", "a"]`. Back at index `0`, the palindrome table rules out `"ab"` and `"abb"`. It accepts `"abba"` and saves the one-piece partition.
 
 The method returns `[["a", "b", "b", "a"], ["a", "bb", "a"], ["abba"]]`.
 
