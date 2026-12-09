@@ -4,7 +4,7 @@
 
 *Note: this is a LeetCode Premium (subscriber-only) problem, not freely accessible on LeetCode. It's included here anyway since it's a distinctive DFS-with-no-global-coordinates exercise not covered by any other traversal problem in this set.*
 
-You control a robot cleaner in a room modeled as an `m x n` grid, where `1` marks open floor and `0` marks a wall or obstacle. The robot starts at an unknown open cell facing an unknown direction, but you don't get the grid, your position, or your orientation directly — you can only interact with the robot through four API calls:
+You control a robot cleaner in a room modeled as an `m x n` grid, where `1` marks open floor and `0` marks a wall or obstacle. The robot starts at an unknown open cell facing up, but you don't get the grid, your position, or your orientation directly — you can only interact with the robot through four API calls:
 - `move()`: attempts to move one cell forward; returns `true` and moves if the cell ahead is open, otherwise returns `false` and stays put.
 - `turnLeft()` / `turnRight()`: rotates 90 degrees in place without moving.
 - `clean()`: cleans the current cell.
@@ -22,22 +22,21 @@ Explanation: the room and starting position are only used by the judge to simula
 - `1 <= room.length <= 100`
 - `1 <= room[i].length <= 200`
 - `room[i][j]` is either `0` or `1`
-- The number of open cells is at most 300
-- The starting cell is always open
+- The starting cell is always open, and every open cell is reachable from it
 
 ## Approach
 
 This is a DFS over the room, but the room graph isn't handed to you — it has to be discovered live through `move()`, and there's no way to query "am I at (r, c)". The fix is to build a local coordinate system: treat the starting cell as `(0, 0)` and track every subsequent position relative to it, using the deltas that `move()` calls produce. As long as the robot's rotations and moves are tracked consistently, this "virtual grid" behaves exactly like a real one for the purposes of DFS.
 
-Keep a `visited` set of these virtual `(r, c)` coordinates and a fixed clockwise direction order — up, right, down, left. At each cell: clean it, then try all 4 directions clockwise, starting from the entry heading, by rotating and calling `move()`. If a neighboring cell is open (`move()` returns `true`) and hasn't been visited, recurse into it with the new heading.
+Keep a `visited` set of these virtual coordinates and a fixed clockwise order: up, right, down, left. Clean each cell on first arrival. Each stack frame remembers the cell, its entry heading, and how many directions have been tried. Advance the parent's attempt count before moving into a new cell so it can resume after the child finishes.
 
-The subtlety is getting back. `move()` only goes forward, so after finishing a subtree, the robot needs to return to the parent cell facing the same direction it was in before descending — otherwise the loop trying all 4 directions from the parent breaks. The fix: turn 180 degrees (two `turnRight()` calls), `move()` back into the parent cell, then turn another 180 degrees to restore the original heading. This "turn around, step back, turn around again" is the only way to retreat given an API with no reverse-move primitive.
+A blocked or already visited neighbor takes just one right turn to advance to the next direction. A successful move delays that turn until the child finishes. At that point four clockwise turns have restored the child's entry heading. Turn around, step back to the parent, and turn around again to restore the heading used to enter the child. One final right turn advances the parent to its next neighbor.
 
-Because `turnRight()` is called once per direction tried (whether or not that direction was explored), after all 4 directions are attempted from a cell the robot has rotated a full 360 degrees back to its original heading — which is exactly what's needed before returning up to an even earlier parent call.
+The Python implementation uses an explicit stack because a large connected room can exceed Python's call-stack limit. The Java and C++ implementations use recursive DFS.
 
 **Time complexity:** O(N) where N is the number of open cells — each cell is visited once, and each visit does O(1) work aside from the fixed 4-direction exploration (each of which is O(1) robot calls, with a bounded backtrack cost).
 
-**Space complexity:** O(N) for the visited set and the recursion stack.
+**Space complexity:** O(N) for the visited set and the DFS stack.
 
 ## Walkthrough
 
@@ -53,3 +52,4 @@ All three open cells are cleaned once. The robot ends at `(1,0)` facing up.
 
 - Check the virtual neighbor against `visited` before calling `move()`.
 - On return from a child, restore both the parent position and the heading used to enter the child before turning toward the next neighbor.
+- Size the traversal for the full room. An open 100-by-200 grid has 20,000 cells, and a single DFS branch can run past Python's recursion limit.

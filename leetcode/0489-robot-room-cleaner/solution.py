@@ -35,7 +35,7 @@ class Solution:
     def cleanRoom(self, robot: 'Robot') -> None:
         # facing order matches clockwise turns: up, right, down, left
         directions = [(-1, 0), (0, 1), (1, 0), (0, -1)]
-        visited = set()
+        visited = {(0, 0)}
 
         def go_back():
             robot.turnRight()
@@ -44,19 +44,27 @@ class Solution:
             robot.turnRight()
             robot.turnRight()
 
-        def dfs(cell, d):
-            visited.add(cell)
-            robot.clean()
+        # A frame holds the cell, entry heading, and directions attempted.
+        stack = [(0, 0, 0, 0)]
+        robot.clean()
 
-            for i in range(4):
-                new_d = (d + i) % 4
-                dr, dc = directions[new_d]
-                new_cell = (cell[0] + dr, cell[1] + dc)
-
-                if new_cell not in visited and robot.move():
-                    dfs(new_cell, new_d)
+        while stack:
+            row, col, heading, attempted = stack[-1]
+            if attempted == 4:
+                stack.pop()
+                if stack:
                     go_back()
+                    robot.turnRight()
+                continue
 
+            direction = (heading + attempted) % 4
+            dr, dc = directions[direction]
+            neighbor = (row + dr, col + dc)
+            stack[-1] = (row, col, heading, attempted + 1)
+
+            if neighbor not in visited and robot.move():
+                visited.add(neighbor)
+                robot.clean()
+                stack.append((*neighbor, direction, 0))
+            else:
                 robot.turnRight()
-
-        dfs((0, 0), 0)
