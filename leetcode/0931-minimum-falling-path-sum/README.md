@@ -29,7 +29,7 @@ Working forward from the top and trying every branch is exponential, but the pro
 
 So build up row by row. Start with the first row as-is (a path of length 1 costs exactly its own value). For every later row, each cell's best cost is its own value plus the minimum of the up-to-three reachable cells in the row above, being careful at the left and right edges where one of those neighbors doesn't exist. After processing the last row, the answer is the minimum value in it, since that reflects every path from any first-row start down to any last-row end.
 
-Only the immediately previous row is ever needed, so the whole thing runs in a single rolling array rather than a full `n x n` table.
+The Python implementation keeps one array of costs. At each column, save its old cost before overwriting it. That saved value becomes the upper-left predecessor for the next column. The column to the right has yet to be overwritten, so its old cost is still in the array. Initializing the array to zero gives the correct first-row costs.
 
 **Time complexity:** O(n^2) — each cell is processed once with O(1) work.
 
