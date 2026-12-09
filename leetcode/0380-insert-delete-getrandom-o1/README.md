@@ -51,3 +51,8 @@ Updating 9's stored position lets the second removal find it. When only 4 remain
 
 - Update the moved value's map entry before dropping the removed key. Removing the last element means those two keys are the same.
 - Remove by overwriting and popping the tail. Deleting a middle array slot directly shifts all subsequent positions.
+
+## Follow-ups
+
+- *Delete in O(1):* swap the target with the last element of the array, update the map for the moved element, then pop.
+- *Do not forget* to handle the case where the target is already last.
