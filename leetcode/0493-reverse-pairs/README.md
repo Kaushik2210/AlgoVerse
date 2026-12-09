@@ -51,3 +51,9 @@ The final merge adds four cross-half pairs to the one pair inside the right half
 
 - Use strict `>` with twice the right value. Ordinary inversion counting gives the wrong answer for both `[4,2]` and `[-1,-1]`.
 - Widen before doubling in fixed-width languages. For example, a signed 32-bit value can overflow when multiplied by 2.
+
+## Follow-ups
+
+- *Merge sort:* before merging two sorted halves, count pairs with `left > 2 * right` using a moving pointer, then merge.
+- *Use a wide integer* for `2 * right` to avoid overflow.
+- *Alternative:* a Fenwick tree over compressed values.
