@@ -32,20 +32,12 @@ Output: [1]
 
 ## Approach
 
-Recomputing the max of every window from scratch is O(n*k), which is too slow for large inputs — the naive approach re-scans elements that were already looked at in the previous window. What's actually needed is a way to track "the current max" that updates in O(1) amortized time as the window slides.
+Keep a deque of candidate indices in increasing index order and strictly decreasing value order. Before adding the newest index, remove an expired index from the front. Then pop any indices from the back whose values are at most the new value. A newer equal value gives the same answer and stays in the window longer, so its older copy can be discarded too.
 
-The tool for that is a monotonic deque holding *indices*, kept in decreasing order of their values — so the largest value's index always sits at the front. For each new number coming in from the right:
+After adding the new index, the front holds the window maximum. Append an answer only after the first full window.
 
-- Pop from the back of the deque while the value there is smaller than the new number. Those popped elements can never be the max of any future window (the new number is both later, so it'll be in the window longer, and bigger, so it always wins), so they're safe to discard forever.
-- Push the new index onto the back.
-- Pop from the front of the deque if that index has slid outside the current window (i.e., it's more than `k` positions behind the current right edge) — it's expired and can't be this window's max anymore.
-- Once the window has reached size `k`, the front of the deque is the max for the current window.
-
-Because each index is pushed and popped from the deque at most once total, the whole pass stays linear.
-
-**Time complexity:** O(n) — every index enters and leaves the deque at most once.
-
-**Space complexity:** O(k) — the deque holds at most k indices at a time.
+**Time complexity:** O(n), with at most one insertion and removal per index.
+**Space complexity:** O(k) for the deque, excluding the output. A window of equal values needs only one candidate.
 
 ## Walkthrough
 

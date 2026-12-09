@@ -4,18 +4,18 @@ from typing import List
 
 class Solution:
     def maxSlidingWindow(self, nums: List[int], k: int) -> List[int]:
-        dq = deque()  # stores indices, values decreasing left to right
+        candidates = deque()
         result = []
 
-        for i, num in enumerate(nums):
-            while dq and nums[dq[-1]] < num:
-                dq.pop()
-            dq.append(i)
+        for i, value in enumerate(nums):
+            if candidates and candidates[0] <= i - k:
+                candidates.popleft()
 
-            if dq[0] <= i - k:
-                dq.popleft()
+            while candidates and nums[candidates[-1]] <= value:
+                candidates.pop()
+            candidates.append(i)
 
             if i >= k - 1:
-                result.append(nums[dq[0]])
+                result.append(nums[candidates[0]])
 
         return result
