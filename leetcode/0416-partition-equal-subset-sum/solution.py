@@ -8,12 +8,12 @@ class Solution:
             return False
 
         target = total // 2
-        dp = [False] * (target + 1)
-        dp[0] = True
-
+        goal = 1 << target
+        mask = (goal << 1) - 1
+        reachable = 1
         for num in nums:
-            for s in range(target, num - 1, -1):
-                if dp[s - num]:
-                    dp[s] = True
+            reachable = (reachable | (reachable << num)) & mask
+            if reachable & goal:
+                return True
 
-        return dp[target]
+        return bool(reachable & goal)

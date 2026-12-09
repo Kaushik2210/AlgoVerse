@@ -27,11 +27,11 @@ The phrase "split into two subsets with equal sum" is really just 0/1 subset-sum
 
 This is classic 0/1 knapsack: each number can be either included in the target-sum subset or not (used at most once, unlike coin-change-style problems with unlimited reuse). Keep a boolean DP array `dp[s]` = "can some subset of the numbers processed so far sum to exactly `s`". Start with `dp[0] = true` (the empty subset sums to 0) and everything else false. For each number, walk the possible sums *from high to low* down to that number's value, setting `dp[s] = dp[s] or dp[s - num]` — going high-to-low (as opposed to coin-change's low-to-high) is what keeps each number from being used more than once within a single number's update pass, since it guarantees `dp[s - num]` hasn't already been updated by this same number earlier in the same pass.
 
-The answer is `dp[total // 2]`.
+The boolean table above describes the recurrence. Python packs that table into an integer: bit s is set if sum s is reachable. Start with bit zero set. Shifting the previous bitset left by num gives the sums that include num; OR combines those with the sums that omit it. Mask away sums above the target and stop as soon as the target bit is set.
 
-**Time complexity:** O(n * total) where total is the array sum — for each of n numbers, iterate over sums up to `total/2`.
+**Time complexity:** O(n * target) bit operations in the worst case. The packed implementation shifts and combines an entire bitset per item.
 
-**Space complexity:** O(total) for the 1D DP boolean array.
+**Space complexity:** O(target) bits for the Python bitset. The boolean-array implementation uses O(target) table entries.
 
 ## Walkthrough
 
@@ -46,9 +46,9 @@ none         0
 2,3,4,5      0,2,3,4,5,6,7
 ```
 
-The sum 7 first appears by adding 4 to the existing sum 3. The two groups can be `[3,4]` and `[2,5]`.
+The sum 7 first appears by adding 4 to the existing sum 3. The Python implementation can stop at that row. The two groups can be `[3,4]` and `[2,5]`.
 
 ## Common mistakes
 
-- Scan downward for each input value so it is used at most once. For `[2,6]`, an upward pass could falsely reach target 4 by using the 2 twice.
+- Build each update from the old reachable sums so each input value is used at most once. Scan downward if implementing the recurrence with an array. For `[2,6]`, an upward pass could falsely reach target 4 by using the 2 twice.
 - Reject odd totals before searching. Two equal integer sums cannot add to an odd number.
