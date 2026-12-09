@@ -52,3 +52,8 @@ Those are the two pairs. Their output order can vary.
 - Check terminals during traversal as well as palindromic remainders at the end. These cases find shorter and longer partners, respectively.
 - Allow an empty remainder so that exact reverse matches are included.
 - Exclude the current index from both cases. An empty string or a palindrome can otherwise match itself.
+
+## Follow-ups
+
+- *Hash map of reversed words:* for every split, if one side is a palindrome and the reverse of the other side exists, a pair exists.
+- *Empty string and duplicates* need care to avoid missing or repeating pairs.
