@@ -50,3 +50,8 @@ The root contributes one path. At the bottom-left 2, the running sum is again 2.
 
 - Store a frequency for each prefix sum. Repeated prefixes on one branch represent distinct starting points.
 - Remove the current prefix on return from DFS. Prefixes from the left branch must be gone before exploring the right branch.
+
+## Follow-ups
+
+- *O(n):* keep a map of prefix sums along the current root-to-node path, as in Subarray Sum Equals K, and undo the entry on the way back up.
+- *Paths go downward only,* but may start and end anywhere.
