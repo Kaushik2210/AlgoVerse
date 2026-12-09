@@ -52,3 +52,8 @@ The third chosen clip reaches past `8`, so it can be cut at `8` and the answer i
 - Consider clips starting exactly at the current end. `[2, 5]` can follow `[0, 2]` without a gap.
 - Scan all eligible starts before spending another clip. Taking the first eligible one can end coverage earlier than necessary.
 - Return `-1` if nothing extends coverage. For example, `[[0, 2], [3, 5]]` leaves a gap when the target is `5`.
+
+## Follow-ups
+
+- *Greedy like Jump Game II:* among clips starting within the current reach, take the one reaching furthest.
+- *Fail* when no clip extends the reach.
