@@ -57,3 +57,8 @@ The first account joins `a@x.com` and `b@x.com`. The second joins that component
 
 - Merge by shared email. Two separate people can have the same name.
 - Group by each email's final representative after all unions. Collecting groups too early can miss transitive merges.
+
+## Follow-ups
+
+- *Union-find over emails or accounts:* link each account to the first account that owns the email.
+- *Sort each merged email list* before output, and take the name from any account in the group.
