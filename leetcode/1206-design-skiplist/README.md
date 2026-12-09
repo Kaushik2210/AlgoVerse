@@ -63,3 +63,8 @@ Start with an empty `Skiplist`. After `add(9)`, `add(3)`, and `add(9)`, level ze
 - Erase a single node even when several nodes share its value. Update only pointers that reference that exact node.
 
 [Open the problem on LeetCode](https://leetcode.com/problems/design-skiplist/description/)
+
+## Follow-ups
+
+- *Each insertion promotes the node with probability one half,* giving expected O(log n) search, add and erase.
+- *Duplicates are allowed,* so erase removes one occurrence.
