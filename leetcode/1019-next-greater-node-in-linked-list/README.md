@@ -39,3 +39,8 @@ For the list `[4, 4, 2, 5, 3, 6]`, the two copies of `4` and the `2` all wait on
 - Pop only for a strictly greater value. The second `4` cannot resolve the first one.
 - Store indices so duplicate values can each receive an answer in their original position.
 - Keep popping while the condition holds. One new node can answer multiple waiting positions.
+
+## Follow-ups
+
+- *Copy the values to an array,* then run the usual next greater element stack.
+- *Unresolved indices* stay zero, as the problem requires.
