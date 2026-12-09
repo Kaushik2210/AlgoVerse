@@ -46,3 +46,8 @@ Use `words = ["spin", "spar", "sp", "spa", "span", "s"]`.
 - Check every prefix length. `spin` has the first two prefixes and still fails at length 3.
 - Build the complete membership set before scanning candidates. A required prefix can appear later in the input.
 - Compare lexicographic order only when a candidate ties the current best length.
+
+## Follow-ups
+
+- *Sort and keep a set of buildable words:* a word qualifies if its prefix without the last letter is already in the set.
+- *Tie-break:* prefer the lexicographically smaller word, which sorting gives naturally.
