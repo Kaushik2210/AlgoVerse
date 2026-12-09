@@ -65,3 +65,8 @@ The incoming -5 must keep checking after each smaller positive asteroid disappea
 
 - Keep checking after a surviving left-moving asteroid destroys the stack top. It may collide with several right-moving asteroids.
 - Trigger a collision only with a positive stack top and a negative incoming asteroid. A negative asteroid already on the left moves away from a later positive one.
+
+## Follow-ups
+
+- *Only a right-moving asteroid followed by a left-moving one collides.*
+- *Equal sizes destroy both,* so pop the stack top and discard the incoming asteroid.
