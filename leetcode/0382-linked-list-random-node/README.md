@@ -45,3 +45,8 @@ Use the list `5 -> 8 -> -1`. One possible call starts with `result = 5` and `cou
 - Initialize each call from the head and start counting at 1.
 - Increment the count before drawing for the next node so its replacement probability is `1 / count`.
 - Advance to the next node after every draw to give each node its chance.
+
+## Follow-ups
+
+- *Reservoir sampling:* replace the chosen node with probability `1/i` at the `i`-th node. Each node ends up equally likely with O(1) memory.
+- *Unknown length is the point:* an array copy would need O(n) space.
