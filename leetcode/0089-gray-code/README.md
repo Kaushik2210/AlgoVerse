@@ -50,3 +50,8 @@ The method returns `[0, 1, 3, 2, 6, 7, 5, 4]`. The final output `100` and the st
 - Use XOR with the shifted value so bits that are set in both operands cancel.
 - Iterate up to but excluding 1 shifted left by n so all outputs fit in n bits.
 - Check adjacency from the last output back to the first when validating the sequence.
+
+## Follow-ups
+
+- *Closed form:* the i-th Gray code is `i ^ (i >> 1)`.
+- *Reflect-and-prefix construction:* mirror the list and set the new top bit on the mirrored half.
