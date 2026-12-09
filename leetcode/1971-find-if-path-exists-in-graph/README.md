@@ -52,3 +52,8 @@ Output: true
 - Add each edge in both directions so the argument order of an edge cannot block traversal.
 - Mark vertices as visited when enqueuing them to prevent repeated work around cycles.
 - Handle `source == destination` even when the source has no incident edges.
+
+## Follow-ups
+
+- *Union-find:* union every edge, then compare roots.
+- *One-off query* works fine with breadth-first or depth-first search from the source.
