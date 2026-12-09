@@ -58,3 +58,8 @@ Capacity 18 is the first feasible value. Its largest piece is `[10,8]`, with sum
 ## Pitfall
 
 The check uses **at most** `m` pieces. With nonnegative values, you can split existing pieces until there are exactly `m` without increasing any sum, provided `m <= nums.length`. Requiring the greedy pass itself to produce exactly `m` could reject a feasible cap.
+
+## Follow-ups
+
+- *Search on the largest sum:* between the maximum element and the total. Greedy-count the pieces needed for each candidate.
+- *DP alternative:* O(n^2 * m), slower but easier to adapt.
