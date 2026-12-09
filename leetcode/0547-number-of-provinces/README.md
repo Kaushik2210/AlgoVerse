@@ -44,3 +44,8 @@ The outer loop skips 1 and 2 and starts a second DFS at 3. City 3 has only its s
 
 - Mark the current city visited before scanning its row so self-connections and back edges cannot recurse again.
 - Increment the province count in the outer loop only when starting DFS from an unvisited city.
+
+## Follow-ups
+
+- *Adjacency matrix input:* run a depth-first search from each unvisited city, or union connected cities and count roots.
+- *Cost:* both are O(n^2) because the matrix has n^2 entries.
