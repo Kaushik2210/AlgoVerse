@@ -53,3 +53,8 @@ The `c` at index 3 ends at its own index, but it cannot shorten the end already 
 
 - Extend the boundary with the maximum last occurrence seen so far. A letter whose last occurrence is earlier cannot shrink the current part.
 - Finish a part only when the scan reaches that boundary. Cutting at the second `a` would leave `b` split between parts.
+
+## Follow-ups
+
+- *Last-index map,* then extend the current partition's end to cover each letter's last occurrence. Cut when the scan reaches that end.
+- *Greedy is optimal* because every cut is made as early as possible.
