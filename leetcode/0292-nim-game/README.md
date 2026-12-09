@@ -44,3 +44,7 @@ With `n = 10`, the method computes `10 % 4 = 2` and returns `True`. Removing two
 
 - Use modulo 4 because a move can remove 1 through 3 stones.
 - Treat a zero remainder as a losing position for the player about to move.
+
+## Follow-ups
+
+- *You lose exactly when `n` is a multiple of 4,* because the opponent can always answer so the total removed per round is 4.
