@@ -62,3 +62,8 @@ Remainder 1 finds no match. The result is `[2, 4]`.
 - Track counts, including duplicate words. A set alone loses their quotas.
 - Check every remainder. A match can start between the chunk boundaries used by the first window.
 - Shrink until the excess count is gone, then keep scanning for overlaps.
+
+## Follow-ups
+
+- *Offsets:* all words share one length, so run a separate word-sized sliding window for each starting offset from 0 to length - 1.
+- *Duplicates in `words`:* count words in a map rather than using a set.
