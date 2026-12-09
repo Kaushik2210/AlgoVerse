@@ -52,3 +52,8 @@ Insert `("map", 5)` and `("mat", 3)`. Both keys contribute to prefix `"ma"`, so 
 - Propagate the change from the old value on overwrite. Adding the full replacement would count the original twice.
 - Update every node along the key's path, including the complete key.
 - Return zero when the queried prefix has no path in the trie.
+
+## Follow-ups
+
+- *Trie with sums:* each node holds the total of values below it. When a key is overwritten, apply the difference.
+- *Prefix sum* is read in O(prefix length).
