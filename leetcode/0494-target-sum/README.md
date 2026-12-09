@@ -27,27 +27,24 @@ Output: 1
 
 The brute-force way tries all 2^n sign assignments — fine for small n but exponential. The trick is to notice this is secretly subset-sum in disguise: split the numbers into two groups, the ones assigned `+` (call their sum `P`) and the ones assigned `-` (call their sum `N`). Then `P - N = target`, and also `P + N = sum(nums)` (every number lands in exactly one group). Adding those two equations: `2P = target + sum(nums)`, so `P = (target + sum(nums)) / 2`.
 
-That reframes the whole problem as: how many subsets of `nums` sum to exactly `P`? That's the classic subset-sum *counting* problem, solvable with 0/1 knapsack DP. A few edge cases fall out of the algebra directly: if `target + sum(nums)` is odd, `P` isn't an integer, so there's no valid split — return 0. If `abs(target) > sum(nums)`, it's impossible to reach even with every number pointed the right direction — return 0 too (this also naturally protects against a negative `P`).
+Counting positive-sign subsets or negative-sign subsets gives the same answer: choosing one uniquely fixes the other. Python tracks the group with the smaller required sum, goal = (total - abs(target)) // 2. Reject targets outside [-total, total] or with the wrong parity before allocating the table.
 
-DP: `dp[s]` = number of subsets summing to `s`. Start with `dp[0] = 1` (one way to make sum 0 — pick nothing). For each number, update sums from high to low (0/1 knapsack style, so each number is only used once per subset) — `dp[s] += dp[s - num]` for `s` from `P` down to `num`. The answer is `dp[P]`.
+Set dp[0] to 1 for the empty subset. For each number, update dp[sum] by adding dp[sum - num], scanning down from goal so each index in the input is used at most once. Return dp[goal].
 
-**Time complexity:** O(n * P) where P is the computed target subset sum, bounded by total sum (<=1000).
-
-**Space complexity:** O(P) for the DP array.
+**Python time complexity:** O(n * (goal + 1)), with goal at most half the total.
+**Python space complexity:** O(goal + 1).
 
 ## Walkthrough
 
-Take `nums = [0,1,2]` and `target = 1`. The total is 3, so the numbers assigned a plus sign must sum to `(3 + 1) / 2 = 2`. Use a table of subset counts from sum 0 to sum 2.
+Take nums = [0,1,2] and target = 1. The total is 3, and the smaller group is the negative-sign group with sum 1.
 
-```text
-processed    sum 0    sum 1    sum 2
-none             1        0        0
-0                2        0        0
-0,1              2        2        0
-0,1,2            2        2        2
-```
+    processed    sum 0    sum 1
+    none             1        0
+    0                2        0
+    0,1              2        2
+    0,1,2            2        2
 
-Both `+0 - 1 + 2` and `-0 - 1 + 2` reach 1. Processing zero doubles the counts because its two sign choices have the same numerical effect.
+Both +0 - 1 + 2 and -0 - 1 + 2 reach 1. Processing zero doubles the counts because both choices have the same numerical effect.
 
 ## Common mistakes
 
