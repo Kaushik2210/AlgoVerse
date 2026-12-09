@@ -58,3 +58,8 @@ The meaningful prefix is `["a","1","2","b","c","2"]`. Return its length, 6. The 
 
 - Write each digit of a multi-digit count separately. The count 12 occupies two character slots.
 - Leave out the count for a singleton. The run of one `b` uses just one output slot.
+
+## Follow-ups
+
+- *Two pointers:* read a group, write its character, then write the count digits if the count is above one.
+- *Counts of 10 or more* take several characters, so write them digit by digit.
