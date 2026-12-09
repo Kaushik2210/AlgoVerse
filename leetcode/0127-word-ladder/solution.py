@@ -1,29 +1,39 @@
-from collections import deque
+from string import ascii_lowercase
 from typing import List
-import string
 
 
 class Solution:
     def ladderLength(self, beginWord: str, endWord: str, wordList: List[str]) -> int:
-        word_set = set(wordList)
-        if endWord not in word_set:
+        unseen = set(wordList)
+        if endWord not in unseen:
             return 0
+        if beginWord == endWord:
+            return 1
 
-        queue = deque([(beginWord, 1)])
-        word_set.discard(beginWord)
+        front = {beginWord}
+        back = {endWord}
+        unseen.difference_update(front, back)
+        length = 1
 
-        while queue:
-            word, dist = queue.popleft()
-            if word == endWord:
-                return dist
+        while front and back:
+            if len(front) > len(back):
+                front, back = back, front
 
-            for i in range(len(word)):
-                for c in string.ascii_lowercase:
-                    if c == word[i]:
-                        continue
-                    candidate = word[:i] + c + word[i + 1:]
-                    if candidate in word_set:
-                        word_set.remove(candidate)
-                        queue.append((candidate, dist + 1))
+            next_front = set()
+            for word in front:
+                for i, original in enumerate(word):
+                    prefix, suffix = word[:i], word[i + 1:]
+                    for letter in ascii_lowercase:
+                        if letter == original:
+                            continue
+                        candidate = prefix + letter + suffix
+                        if candidate in back:
+                            return length + 1
+                        if candidate in unseen:
+                            unseen.remove(candidate)
+                            next_front.add(candidate)
+
+            front = next_front
+            length += 1
 
         return 0

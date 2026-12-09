@@ -28,30 +28,28 @@ Explanation: endWord "cog" is not in wordList, so no valid sequence exists
 
 Each word is a node, and there's an edge between two words if they differ by exactly one letter. The question "shortest sequence of single-letter swaps" is then just "shortest path between two nodes in an unweighted graph", which is exactly what BFS is built for — BFS explores level by level, so the first time it reaches `endWord` is guaranteed to be via the shortest path.
 
-The brute-force way to find neighbors of a word would be to compare it against every other word in the list, character by character — O(L) per comparison, O(N) words, so O(N*L) per BFS step. Instead, generate neighbors directly: for each position in the current word, try substituting all 26 letters and check if the result is a real word (via a hash set for O(1) lookup). That's O(L * 26) per word regardless of how big the dictionary is.
+Generate neighbors by changing one character at a time and looking up the resulting word in a set. This avoids scanning the entire dictionary for each word.
 
-Put `wordList` into a set first (also handles the "endWord must be in wordList" check for free — if it's missing, BFS just never reaches it). Start BFS from `beginWord` with distance 1. At each word, for each of its L positions, swap in each of the 26 letters; if the resulting word is in the set, it's an unvisited neighbor — remove it from the set immediately (this doubles as the visited marker, since revisiting is never useful in BFS) and queue it with distance+1. If `endWord` is ever dequeued, return its distance. If the queue empties without hitting `endWord`, return 0.
+The Python solution uses bidirectional BFS. Confirm that `endWord` is in the dictionary, then start one frontier at each endpoint. Expand one complete level from the smaller frontier. For each candidate, first check whether it belongs to the opposite frontier. If so, the two searches have met. Otherwise, enqueue it only if it is still unseen, and remove it from the unseen set immediately.
 
-**Time complexity:** O(N * L^2) — for each of up to N words processed, generating variants is O(L * 26) to build and each candidate string reconstruction/hash costs O(L), and 26 is a constant.
+After expanding `d` complete levels across both ends, a crossing edge gives a sequence of `d + 2` words. Each frontier is one distance layer from its own endpoint. The first crossing is shortest because any shorter connection would already have been encountered on an earlier layer. If either frontier becomes empty, return zero.
 
-**Space complexity:** O(N * L) for the word set and the BFS queue.
+**Time complexity:** O(N * L^2) worst case. An expanded word has O(L) substitutions for a fixed alphabet, and constructing and hashing a candidate costs O(L).
+
+**Space complexity:** O(N * L) for the dictionary and frontiers.
 
 ## Walkthrough
 
-```
-level 1   hit
-level 2   hot
-level 3   dot  lot
-level 4   dog  log
-level 5   cog      -> 5
-```
+Use `beginWord = "hit"`, `endWord = "cog"`, and `["hot","dot","dog","lot","log","cog"]`. The search starts at `{hit}` and `{cog}`. Expanding `hit` gives `{hot}`. Expanding `hot` gives `{dot, lot}`. The other frontier is now smaller, so expand `cog` to `{dog, log}`. The next expansion joins the two frontiers through `dog -> dot` or `log -> lot`.
+
+The sequence `hit -> hot -> dot -> dog -> cog` has five words.
 
 ## Common mistakes
 
-- The answer counts words, not changes.
-- Remove a word when it is queued, so it is not added twice.
+- Count both endpoints in the answer.
+- Check the opposite frontier before consulting the unseen set. Its words have already been removed from that set.
+- Expand a complete level before choosing a side again.
 
 ## Follow-ups
 
-- *Search from both ends* and always expand the smaller frontier.
 - *Return all shortest paths* (LeetCode 126): record each word's parents by level.
