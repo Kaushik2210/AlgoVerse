@@ -43,3 +43,8 @@ The three queries return `[1, 2, -1]`.
 
 - Include a separator between the suffix and the word so the query crosses the same boundary during lookup.
 - Record the largest index at every visited trie node. A query can finish before the end of the inserted word.
+
+## Follow-ups
+
+- *Precompute keys `suffix + "#" + prefix`* for every pair of the word and store the highest index.
+- *Trie of rotated words* is the alternative with less memory.
