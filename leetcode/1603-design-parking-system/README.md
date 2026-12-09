@@ -44,3 +44,8 @@ The call results are `[true, false, true, true, false]`.
 
 - Map types 1, 2, and 3 to the big, medium, and small counters respectively.
 - Accept a car only when its own counter is positive. Decrement that counter after a successful check.
+
+## Follow-ups
+
+- *Slot counts per size:* decrement on a successful park.
+- *Return false* when the slot count is zero.
