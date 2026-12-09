@@ -64,3 +64,8 @@ The Python DP tries each two-course choice from the empty completed mask. Taking
 - Explore the choice of available courses when their count exceeds the limit. Taking the first `k` by number can waste a semester.
 
 [Open the problem on LeetCode](https://leetcode.com/problems/parallel-courses-ii/description/)
+
+## Follow-ups
+
+- *Why greedy fails:* taking courses with the longest remaining chain first can still waste a slot.
+- *Subset DP:* from each set of finished courses, try every subset of currently available courses of size at most k. That is about O(3^n) in the worst case.
