@@ -44,3 +44,8 @@ For `n = 10`, a remainder of one means the last `3 + 1` becomes `2 + 2`, yieldin
 
 - Split even the small inputs. The answers for `2` and `3` are `1` and `2`.
 - When the remainder is one, use one fewer three and a factor of four.
+
+## Follow-ups
+
+- *Math:* split into as many 3s as possible, using a 2 or two 2s when the remainder requires it.
+- *DP alternative:* `dp[n] = max(i * (n - i), i * dp[n - i])`.
