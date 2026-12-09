@@ -40,3 +40,8 @@ The tree in level order is `[3, -1, 7, -8]`.
 
 - Return immediately for a subtree of size zero. It consumes no list node.
 - Advance the cursor after building the left subtree and reading the root value. Advancing before the left recursion skips its first value.
+
+## Follow-ups
+
+- *O(n log n):* find the middle each time, which is simple.
+- *O(n):* count the nodes, then build the tree by an in-order recursion that consumes the list head as it goes.
