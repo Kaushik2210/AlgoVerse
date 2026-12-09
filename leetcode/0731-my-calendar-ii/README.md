@@ -47,3 +47,8 @@ Accept `[2,6)` and `[4,8)`, recording `[4,6)` as double-booked. Reject `[5,7)` b
 
 - Check for a triple booking before changing either list.
 - Keep equal starts in the successor check, and allow a request to touch an interval's end.
+
+## Follow-ups
+
+- *Two lists:* bookings and double bookings. Reject a new booking that overlaps any double booking.
+- *Alternative:* a sweep over event points.
