@@ -50,3 +50,8 @@ Both +0 - 1 + 2 and -0 - 1 + 2 reach 1. Processing zero doubles the counts becau
 
 - Keep zeroes in the DP. Dropping them loses distinct sign assignments.
 - Iterate sums downward for each number. An upward scan could reuse the current array element more than once.
+
+## Follow-ups
+
+- *Reduction:* with total `S`, the positive group must sum to `(S + target) / 2`. If that is negative or not an integer, there is no answer.
+- *Then count subsets* with a 1D DP, iterating sums downward.
