@@ -46,3 +46,8 @@ For `"bluebirdsong"` and `["blue","bird","bluebird","song"]`, first record that 
 - A matching word is useful only if the suffix after it can finish.
 - Keep every viable word at a boundary, even when a shorter word also matches.
 - Insert spaces when joining the finished word list, so no space follows the last word.
+
+## Follow-ups
+
+- *Memoize by start index:* cache all sentences for each suffix.
+- *Run Word Break I first:* if the string cannot be segmented, return at once, avoiding exponential work on dead ends.
