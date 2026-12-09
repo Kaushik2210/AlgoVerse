@@ -50,3 +50,8 @@ For `arr = [2, 1, 2, 0]` with the same start, the only in-bounds jumps from reac
 - Use the array value as the jump length and test the destination's value for zero.
 - Mark the source visited before following its jumps so a cycle cannot restart the search from the same index.
 - Check both directions. In the first example the last valid jump goes backward.
+
+## Follow-ups
+
+- *Space-free marking:* flip the sign of a visited cell in the array instead of keeping a separate set, if mutating the input is allowed.
+- *Why visited is needed:* without it, two cells can bounce between each other forever.
