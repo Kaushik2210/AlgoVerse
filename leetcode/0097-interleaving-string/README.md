@@ -72,3 +72,9 @@ The final state has consumed both sources, so the answer is true.
 ## Pitfall
 
 A greedy choice to always take from `s1` on a tie fails on this example. Keep both reachable states when the next character matches both sources.
+
+## Follow-ups
+
+- *State:* `dp[i][j]` means `s3[:i + j]` is an interleaving of `s1[:i]` and `s2[:j]`.
+- *Length check first:* `len(s1) + len(s2)` must equal `len(s3)`.
+- *One row* is enough, rolled over `i`.
