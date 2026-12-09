@@ -31,18 +31,14 @@ This is the "maximize the minimum" flavor of binary search on the answer — the
 
 Sort `position` first. For a candidate minimum force `d`, place the first ball in the leftmost basket. Walk forward and place each next ball in the earliest basket at least `d` away from the last placement. Each earliest placement leaves at least as much room for later balls as any later eligible placement, so this scan fits the maximum number of balls at distance `d`. The distance is feasible if the scan fits at least `m` balls.
 
-Feasibility here is monotonic in the opposite direction from before: a *smaller* `d` is always easier to satisfy (more balls fit), and a *larger* `d` gets harder. We want the largest `d` that's still feasible. Binary search over `d` from 1 up to `position[-1] - position[0]` (the full span), using the "round up" mid (`(lo + hi + 1) // 2`) so the search doesn't get stuck: if `d` is feasible, push `lo` up to `mid`, otherwise pull `hi` down to `mid - 1`. Converges to the maximum feasible minimum distance.
+Feasibility decreases as the trial gap grows. The minimum gap cannot exceed the full span divided by `m - 1`, since m balls require m - 1 gaps. Binary search for the largest feasible gap, using the upper midpoint so that a feasible trial always advances the lower bound. Python sorts a copy to preserve the input.
 
-**Time complexity:** O(n log n) to sort, plus O(n log(max - min)) for the binary search, each step an O(n) greedy scan.
-
-**Space complexity:** The feasibility test uses O(1) auxiliary space and stops when it has placed m balls. Python's initial sort can use O(n) auxiliary space.
+**Time complexity:** O(n log n + n log(G + 1)), where G is the span-based upper bound.
+**Space complexity:** O(n) for the sorted copy.
 
 ## Walkthrough
 
-1. Use `position = [13, 1, 10, 4, 7]` and `m = 3`. Sort the positions to get `[1, 4, 7, 10, 13]` and start with the search range `[1, 12]`.
-2. Try the upper midpoint `7`. The greedy scan places balls at `1` and `10` and runs out of room for a third, so lower the upper bound to `6`.
-3. In the resulting ranges `[1, 6]`, `[4, 6]`, and `[5, 6]`, the search tries `4`, `5`, and `6` in order. Each trial places three balls at `1`, `7`, and `13`, so raise the lower bound after each trial.
-4. The bounds meet at `6`, the largest feasible minimum gap. The output is `6`.
+For `[13,1,10,4,7]` with three balls, the span is 12. Two gaps must fit into that span, so the upper bound is 6. Trials at gaps 4, 5, and 6 all place balls in baskets `1,7,13`. The search returns 6.
 
 ## Common mistakes
 
