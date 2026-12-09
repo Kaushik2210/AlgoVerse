@@ -358,6 +358,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Flip links one node at a time using three pointers and no extra memory",
   },
   {
+    slug: "tree-dfs",
+    title: "Tree Depth-First Search",
+    href: "/patterns/tree-dfs",
+    category: "pattern",
+    description: "Go all the way down one branch before the next, letting each call return what its subtree knows",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",
