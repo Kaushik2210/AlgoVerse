@@ -23,15 +23,16 @@ Checking every triple is O(n^3); the same sort-then-two-pointer trick from 3Sum 
 
 Sort `nums`. Fix the first number with a loop over index `i`, then two-pointer scan `left = i + 1` and `right = n - 1` across the rest: compute the current triple sum, and if it's closer to `target` than the best found so far, update the best. Then move the pointers the same way 3Sum does — if the sum is less than `target`, moving `left` right can only increase the sum (getting it closer if it was too small); if the sum is greater than `target`, moving `right` left decreases it. If the sum exactly equals `target`, that's the closest possible (distance 0), so it can return immediately.
 
-Unlike 3Sum, there's no need to skip duplicate values here — the goal isn't collecting unique triples, just tracking the single best sum, so re-examining an equal value can't produce a worse or duplicate-conflicting answer, it would just redundantly recompute the same sum.
+Python uses a sorted copy so the input stays in order. For a given starting value, find the smallest and largest possible sums. If the smallest is at least the target, compare that sum against the best and stop. Every later starting index has an equal or larger minimum. If the largest is at most the target, it is this starting index's closest sum, so compare it and skip the pointer scan.
 
-**Time complexity:** O(n^2) — O(n log n) sort plus an O(n) loop with an O(n) two-pointer scan inside.
-
-**Space complexity:** O(1) extra (ignoring sort space).
+**Time complexity:** O(n^2) in the worst case after sorting.
+**Space complexity:** O(n) for the sorted copy.
 
 ## Walkthrough
 
-For `nums = [-5, -1, 2, 5, 8]` and `target = 10`, the first anchor is `-5`. Its two-pointer sums are `2, 5, 8`, all below the target, so the left pointer advances after each one. With anchor `-1`, the pair `(2, 8)` gives sum `9`. Moving left forward gives pair `(5, 8)` with sum `12`, so move right backward. The final anchor `2` gives `15`. The closest sum is `9`, one away from the target.
+For `nums = [-5,-1,2,5,8]` and target 10, the largest sum starting at -5 is `-5 + 5 + 8 = 8`, so save 8 without a scan. Starting at -1, the outer pair `(2, 8)` gives 9, and the next pair `(5, 8)` gives 12. The best remains 9.
+
+At the final starting value 2, the smallest sum is 15, so the search stops. The answer is 9.
 
 ## Common mistakes
 
