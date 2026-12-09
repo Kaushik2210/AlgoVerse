@@ -48,3 +48,8 @@ The second 3 can extend a branch that already chose the first 3. As a sibling of
 
 - Scope the duplicate set to one recursion call. A global set would suppress legitimate repeats in a subsequence.
 - Allow a number equal to the previous value. The required order is nondecreasing.
+
+## Follow-ups
+
+- *Skip repeated values at the same depth* with a per-call set, since the array cannot be sorted.
+- *Record a path* once it has at least two elements.
