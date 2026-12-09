@@ -52,3 +52,8 @@ Check `s = "abccbda"`.
 
 - Test both sides of the first mismatch when the first candidate fails.
 - Give the inner palindrome check zero remaining deletions. A mismatch there ends that candidate.
+
+## Follow-ups
+
+- *First mismatch:* check whether the rest is a palindrome after skipping either the left or the right character.
+- *Only one skip is allowed,* so there is no deeper recursion.
