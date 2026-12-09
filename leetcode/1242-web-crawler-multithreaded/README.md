@@ -62,3 +62,8 @@ Start at `http://notes.test/start`. The parser returns `http://notes.test/a`, `h
 - Compare full hostnames. A URL prefix check can accept `notes.test.example` as if it belonged to `notes.test`.
 - Mark each URL visited when it enters the queue. Several fetched pages may link to the same URL.
 - Process the links from all outstanding fetches before declaring the crawl complete. An empty queue can be temporary.
+
+## Follow-ups
+
+- *Core is breadth-first search:* a visited set and a hostname check, same as the single-threaded crawler.
+- *With threads:* the visited set needs a lock or a concurrent set, and you must not mark a URL visited after fetching it or two workers can fetch it twice.
