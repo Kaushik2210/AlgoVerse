@@ -57,3 +57,8 @@ Position 4 is above the last stair. The optimal route is `0 -> 2 -> 4`, costs `4
 
 - Permit a start at either index 0 or index 1. Both initial arrival costs are zero in this DP definition.
 - When moving into a position, add the cost of the step you left. The top itself has no cost and is a valid destination for a two-step jump.
+
+## Follow-ups
+
+- *Two variables:* the cost to reach each of the last two steps.
+- *The top is one past the last index,* so the answer is the smaller of the last two.
