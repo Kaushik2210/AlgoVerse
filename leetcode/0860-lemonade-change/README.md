@@ -43,3 +43,8 @@ With `bills = [5, 5, 5, 5, 10, 20, 10]`, the first four customers leave four fiv
 - For a `20` payment, use one ten and one five when available. Spending three fives instead would leave no five for the last customer in this example.
 - Handle customers in arrival order. A bill from a later customer cannot cover an earlier shortage.
 - Count the bills you can actually give as change. A `20` bill cannot help make either `5` or `15` in change.
+
+## Follow-ups
+
+- *Greedy:* for a 20, give 10 plus 5 if possible, otherwise three 5s.
+- *Track only the counts* of 5 and 10 bills.
