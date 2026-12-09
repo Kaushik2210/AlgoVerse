@@ -55,3 +55,8 @@ At the last cell, deleting the ending `z` from `s1` costs `122 + 122 = 244`. Del
 - Initialize the empty-prefix row and column with cumulative ASCII costs. Matching a nonempty prefix with an empty one requires deleting all its letters.
 - Minimize total cost. Two choices can delete the same number of characters and still have different costs.
 - At a mismatch, charge only the character deleted by each candidate transition.
+
+## Follow-ups
+
+- *Table:* `dp[i][j]` is the least deletion cost for the prefixes. Matching characters carry over free, otherwise delete one side and pay its code.
+- *Equivalent view:* total code sum minus twice the best common subsequence's code sum.
