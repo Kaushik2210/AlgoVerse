@@ -40,3 +40,8 @@ Use `[1,2,3,4,5,null,null,6,7]` and `x = 4`. The left and right regions contain 
 
 - Count the parent-side region even when both child subtrees are small.
 - Subtract the first player's starting node before computing the size of the parent-side region.
+
+## Follow-ups
+
+- *Three regions around the opponent's node:* left subtree, right subtree and everything above it.
+- *You win* if any region has more than half the nodes.
