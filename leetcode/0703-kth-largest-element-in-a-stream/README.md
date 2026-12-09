@@ -30,14 +30,11 @@ Re-sorting the whole stream on every `add` call would work but is wasteful — O
 
 The trick is to only ever keep the `k` largest elements seen so far, in a min-heap of size `k`. The smallest element among those top `k` — the heap's root — is by definition the `k`th largest overall, since each other retained value is at least as large, and each discarded value is at most as large. So:
 
-- On init, Python heapifies a copy of the input and removes the smallest values until at most k remain. Java and C++ feed each initial number through the same capped-heap operation used by add.
-- On `add(val)`, push `val` onto the heap. If the heap now has more than `k` elements, pop the smallest one off — it can't be the answer anymore since there are already `k` values bigger than or equal to it in the heap. Either way, the heap's root after this is the `k`th largest.
+- Python heapifies only the first `k` initial values. It feeds any remaining initial values through the bounded heap one by one.
+- If the heap still has fewer than `k` entries, push the new value. Otherwise, keep the larger of that value and the heap's old minimum by pushing and popping together. The new root is the kth largest.
 
-This keeps the heap small (size `k`) instead of tracking the entire stream, and each `add` is just a couple of O(log k) heap operations.
-
-**Time complexity:** Python heapifies n values in O(n) and makes at most max(0, n - k) removals at O(log(n + 1)) each. Java and C++ initialize in O(n log(k + 1)). Each subsequent add costs O(log(k + 1)).
-
-**Space complexity:** The retained heap stores at most k entries after each operation. Python uses O(n) space during initialization for the full input copy. Java and C++ maintain O(k) heap space throughout.
+**Time complexity:** O(n log(k + 1)) worst-case initialization for n supplied values, and O(log(k + 1)) per addition.
+**Space complexity:** O(k) heap entries throughout initialization and subsequent additions.
 
 ## Walkthrough
 
