@@ -23,31 +23,18 @@ Output: [0]
 
 ## Approach
 
-The brute-force double loop is O(n^2), too slow for n up to 10^5. The classic trick is to piggyback the counting on top of merge sort: while merge sort is combining two already-sorted halves, it's naturally comparing every left-half element against every right-half element it "passes" — and that comparison is exactly what's needed to count smaller elements to the right.
+Scan from right to left. A Fenwick tree stores the frequency of each value seen so far. Compress the values into increasing ranks so the tree size depends on the number of distinct values.
 
-Sort an array of *indices* (not the values themselves) by their corresponding `nums` value, recursively. During the merge step of two sorted index ranges `[lo, mid)` and `[mid, hi)`, walk both with pointers `i` and `j`. Track `right_taken`, the count of elements from the right half already pulled into the merged output. Whenever the element at `indices[i]` (left half) is taken — because it's `<=` the current right-half candidate — every one of those `right_taken` elements from the right half is smaller than it *and* originally sat to its right in the array (since the right half's elements all had larger original indices). So add `right_taken` to `counts[indices[i]]` at that moment. When a right-half element is taken instead, just increment `right_taken` and move on — no count changes for it, since we're only counting right-of-self here.
+For each position, query the prefix ending one rank before the current value. That returns the number of strictly smaller values to its right. Then add the current value to the tree for earlier positions.
 
-Because merge sort processes contiguous sub-ranges recursively, this correctly accumulates counts from every recursive merge step: an element only needs comparing against elements strictly to its right within its own current range, and those ranges eventually stitch together to cover the whole array. Elements from unrelated parts of the array that never share a merge step being compared are, by construction, already accounted for in an earlier or later recursion level.
-
-**Time complexity:** O(n log n) — standard merge sort recursion, with O(n) work done per merge across O(log n) levels.
-
-**Space complexity:** O(n) for the indices array, the counts array, and the temporary merged buffer.
+**Time complexity:** O(n log(U + 1)) for n values and U distinct ranks.
+**Space complexity:** O(U) for the tree and ranks, excluding the result.
 
 ## Walkthrough
 
-For `nums = [3,2,3,1]`, the left half contributes one smaller value to index 0, and the right half contributes one to index 2. The final merge compares the sorted left values `[2,3]` with the sorted right values `[1,3]`.
-
-```text
-next value     origin    right values already taken    added to count
-1              right    0                             -
-2              left     1                             1 at index 1
-3              left     1                             1 at index 0
-3              right    1                             -
-```
-
-Combining within-half and cross-half counts gives `[2,1,1,0]`. The right-hand 3 never counts as smaller than the left-hand 3.
+For `[3,2,3,1]`, read 1 first and record zero. Reading the right-hand 3 counts that 1. Reading 2 counts 1 as well. The left-hand 3 counts 1 and 2, but its equal 3 is outside the queried prefix. In original order the result is `[2,1,1,0]`.
 
 ## Common mistakes
 
-- Choose the left item first on ties. Pulling the equal right item forward would count it as smaller.
-- Keep original indices as you merge. Counts belong to positions in the input, which matters when a value repeats.
+- Query through rank minus one so ties do not count.
+- Scan right to left so every stored element belongs to the suffix.
