@@ -45,3 +45,8 @@ For `nums = [4, 7, 7, 4, 7]`, the first `4` becomes the candidate with count `1`
 - Choose the candidate whenever the count is zero, before scoring the current value.
 - Subtract exactly one vote for each value that differs from the candidate.
 - Use the guaranteed majority when interpreting the returned candidate. The final count tracks uncancelled votes.
+
+## Follow-ups
+
+- *Boyer-Moore voting:* O(1) space by cancelling different pairs of elements.
+- *If a majority is not guaranteed,* a second pass must confirm the candidate. The n/3 version (LeetCode 229) keeps two candidates.
