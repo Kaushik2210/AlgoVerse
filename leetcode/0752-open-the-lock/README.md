@@ -59,3 +59,9 @@ The last wheel needs at least two turns. A route using a different wheel must al
 
 - Use wraparound in both directions. Turning 0 backward reaches 9.
 - Reject blocked endpoints first. During expansion, check the opposite frontier before the unavailable array, since discovered states in that frontier are already marked.
+
+## Follow-ups
+
+- *Each state has 8 neighbours:* turn any of 4 wheels up or down, wrapping 9 to 0.
+- *Dead ends are blocked* from the start, and if `0000` is a dead end the answer is -1.
+- *Bidirectional search* shrinks the explored set.
