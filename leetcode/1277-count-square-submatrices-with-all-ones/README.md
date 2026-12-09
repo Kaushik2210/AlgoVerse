@@ -57,3 +57,8 @@ The center cell ends both a `1 × 1` and a `2 × 2` square, so it contributes tw
 - Use the minimum of the top, left, and diagonal values. All three directions must support an expansion.
 - Add the whole DP value to the total. A largest side of two contributes one square of each side length from one to two.
 - Keep a zero cell at zero, even if larger squares end at nearby cells.
+
+## Follow-ups
+
+- *Same recurrence as* Maximal Square: `dp = 1 + min(up, left, up-left)` when the cell is 1.
+- *Total squares:* the sum of all `dp` values, since each value counts the squares ending there.
