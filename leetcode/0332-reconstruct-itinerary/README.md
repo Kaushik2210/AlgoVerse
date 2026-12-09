@@ -55,3 +55,8 @@ The complete itinerary starts with the round trip through `NRT` and takes the de
 ## Pitfall
 
 Two tickets with identical endpoints are still two edges. Keep both in the heap so each can be consumed separately.
+
+## Follow-ups
+
+- *Eulerian path:* run a depth-first search that takes tickets in lexical order and appends an airport only when it has no tickets left. Reverse the result.
+- *Why lexical order is safe:* dead-end branches finish first and end up at the tail.
