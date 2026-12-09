@@ -40,3 +40,8 @@ In `[1,1,2,1,1]` with k = 3, the fourth element makes the first three-odd window
 
 - Reset the count of starts when an odd arrives.
 - Keep all leading-even start choices, even though they contribute no odds.
+
+## Follow-ups
+
+- *Cleaner formulation:* the answer is `atMost(k) - atMost(k - 1)`, where `atMost` is a plain sliding window over the odd count.
+- *Same idea, different array:* map each value to 0 or 1 by parity and this becomes Subarray Sum Equals K with prefix counts.
