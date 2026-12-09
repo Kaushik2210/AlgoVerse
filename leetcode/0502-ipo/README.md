@@ -31,6 +31,8 @@ At every step, the greedy move is: among all the projects currently affordable w
 
 To make "the most profitable currently-affordable project" fast to find repeatedly, use two structures: sort all projects by required capital ascending, and maintain a **max-heap keyed by profit** for the projects that have become affordable. Repeat up to `k` times: first, pour every project whose capital requirement is <= current `w` into the max-heap (advancing a pointer through the capital-sorted list so each project enters the heap exactly once, whenever it first becomes affordable); then pop the heap's top (the most profitable affordable project) and add its profit to `w`. If the heap is ever empty when it's time to pick, no more projects are affordable at all, so stop early.
 
+Python skips zero-profit projects. They cannot unlock new options and there is no requirement to use all k picks. If every remaining project is already affordable and fits in the pick budget, add all their profits directly.
+
 **Time complexity:** O(n log n) — sorting by capital is O(n log n), and each of the n projects is pushed/popped from the heap at most once across the whole run, each operation O(log n).
 
 **Space complexity:** O(n) for the sorted list and the heap.
