@@ -26,18 +26,18 @@ Since you can only prepend characters (never remove or reorder anything already 
 
 The brute-force way to find that longest palindromic prefix is to check, for each length from `len(s)` down to 0, whether `s[:length]` is a palindrome, and stop at the first one that works — O(n^2).
 
-The efficient way reuses the KMP failure function. Build the string `s + '#' + reverse(s)` (the separator prevents any overlap between the two halves from being mistaken for a real match) and compute its KMP failure array — the array where each position records the length of the longest prefix of the whole string that is also a suffix ending at that position. The value at the very last position tells you the longest prefix of `s` that matches a suffix of `reverse(s)`, which is exactly the longest palindromic prefix of `s` (since a suffix of `reverse(s)` is a reversed prefix of `s`, and a prefix of `s` matching a reversed prefix of itself is precisely a palindrome). Everything in `s` after that palindromic prefix, reversed, is what needs to be prepended.
+The Python solution builds the KMP prefix table for `s` alone, then streams its characters in reverse as the search text. After the final character, the match length gives the longest prefix of `s` that is also a suffix of its reverse. That suffix is itself the reverse of a prefix of `s`, so the match identifies the longest palindromic prefix. Reverse and prepend the unmatched suffix.
 
-**Time complexity:** O(n) — building the combined string and computing the KMP failure array are both linear.
-
-**Space complexity:** O(n) for the combined string and the failure array.
+**Time complexity:** O(n) for the prefix table and reverse scan.
+**Space complexity:** O(n) for the prefix table, excluding the result. The reverse scan does not allocate a second string.
 
 ## Walkthrough
 
-For `s = "abacde"`, the code builds `abacde#edcaba`. The prefix match first reaches length `1` at the `a` in `aba`, then falls to `0` on the following `c` because it expected `b`. After the separator, the final `aba` grows the match from `1` to `3`, so `fail[-1]` gives a palindromic prefix of length `3`. The method reverses the remaining `cde` to `edc`, prepends it, and returns `"edcabacde"`.
+For `s = "abacde"`, the reverse scan sees `e,d,c,a,b,a`. The first three letters cannot start a match. The final three match the prefix `"aba"`, so the final match length is three. Reverse the unmatched suffix `"cde"` and put it in front to get `"edcabacde"`.
 
 ## Common mistakes
 
-- Keep a separator outside the input alphabet to prevent a match from crossing the boundary.
+- Use the match length after reading the whole reverse. Earlier matches may end before the suffix.
+
 - On a mismatch, follow `fail[length - 1]` while a shorter candidate prefix exists.
-- Slice from `fail[-1]` to get the suffix, then reverse that slice before prepending it.
+- Slice at the final match length, then reverse that suffix before prepending it.

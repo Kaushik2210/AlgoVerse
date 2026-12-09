@@ -3,18 +3,20 @@ class Solution:
         if not s:
             return s
 
-        combined = s + "#" + s[::-1]
-        n = len(combined)
-        fail = [0] * n
-
-        for i in range(1, n):
-            length = fail[i - 1]
-            while length > 0 and combined[i] != combined[length]:
-                length = fail[length - 1]
-            if combined[i] == combined[length]:
+        failure = [0] * len(s)
+        for i in range(1, len(s)):
+            length = failure[i - 1]
+            while length and s[length] != s[i]:
+                length = failure[length - 1]
+            if s[length] == s[i]:
                 length += 1
-            fail[i] = length
+            failure[i] = length
 
-        longest_palindrome_prefix = fail[-1]
-        suffix_to_prepend = s[longest_palindrome_prefix:][::-1]
-        return suffix_to_prepend + s
+        matched = 0
+        for char in reversed(s):
+            while matched and s[matched] != char:
+                matched = failure[matched - 1]
+            if s[matched] == char:
+                matched += 1
+
+        return s[matched:][::-1] + s
