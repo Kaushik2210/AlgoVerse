@@ -47,3 +47,8 @@ Read `"CDXLIX"` from left to right. Each symbol contributes its value with a min
 - Look only at the immediate successor. The rule concerns a pair of neighbors.
 - Add equal adjacent symbols. In `"III"`, each `I` contributes `1`.
 - Always add the final symbol because it has no successor.
+
+## Follow-ups
+
+- *Rule:* subtract a symbol when the next symbol is larger, otherwise add it.
+- *Alternative:* scan right to left and subtract whenever the current value is below the previous one.
