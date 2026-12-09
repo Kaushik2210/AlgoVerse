@@ -52,3 +52,8 @@ Starting at the bottom-left, count entries at most 4. Column 0 contributes 3 ent
 
 - When a cell qualifies, count all cells above it in the same column, then move right. Counting only that cell misses valid entries.
 - Count repeated values as separate cells. Both copies of 4 contribute at threshold 4.
+
+## Follow-ups
+
+- *Search on value:* count entries at most `mid` with a staircase walk from a corner. That is O(n log range).
+- *Heap version:* seed a min-heap with the first column and pop k times.
