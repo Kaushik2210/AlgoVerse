@@ -38,9 +38,12 @@ Define `dp[i]` as the fewest coins needed to make exactly the amount `i`. `dp[0]
 
 By the time you reach `dp[amount]`, you've built up the optimal answer for every smaller amount along the way, so the recurrence always has correct data to pull from. If `dp[amount]` is still infinity at the end, no combination of coins reaches that amount exactly, so return `-1`.
 
-**Time complexity:** O(amount * len(coins)) — for every amount from 1 to the target, try every coin once.
+Python drops coins larger than the target and computes the greatest common divisor of the remaining denominations. If that divisor does not divide the target, every denomination sum misses it. Otherwise, divide the target and denominations by it. Scaling preserves the number of coins in each valid combination and can shrink the table.
 
-**Space complexity:** O(amount) — the dp array.
+The Python loops process one coin at a time and visit amounts in increasing order. A smaller amount updated by the current coin can contribute again, which permits unlimited copies. Use `target + 1` as the unreachable value because a reachable target can use at most `target` positive coins.
+
+**Python time complexity:** O(C * T) for the table, plus the greatest-common-divisor calculation. C is the number of eligible coins and T is the scaled target.
+**Python space complexity:** O(T + C).
 
 ## Walkthrough
 
@@ -53,10 +56,12 @@ coins    0  1  2  1  1  2  2
 
 Greedy takes `4 + 1 + 1` (three coins). The table finds `3 + 3`.
 
+For `coins = [4,6]` and `amount = 14`, divide by two to get `[2,3]` and target 7. The solution uses `2 + 2 + 3`, or three coins. Amount 7 with the original coins is rejected immediately because both denominations are even.
+
 ## Common mistakes
 
-- Return `-1` when the amount stays unreachable.
-- Amount `0` needs `0` coins.
+- Return `-1` when the amount stays unreachable. Divisibility by the greatest common divisor is necessary, and the table still has to check whether the amount is reachable.
+- Process totals in increasing order to reuse a denomination. Amount zero needs zero coins.
 
 ## Follow-ups
 
