@@ -45,3 +45,8 @@ For `[13,1,10,4,7]` with three balls, the span is 12. Two gaps must fit into tha
 - Sort the positions and measure each candidate gap from the basket that received the last ball.
 - Place a ball when the gap is at least the trial distance, including equality.
 - Use the upper midpoint so raising `lo` to a feasible `mid` makes progress when the bounds differ by one.
+
+## Follow-ups
+
+- *Sort the baskets,* binary search the minimum gap, and greedily place balls at least that far apart.
+- *Check:* feasible if you can place `m` balls.
