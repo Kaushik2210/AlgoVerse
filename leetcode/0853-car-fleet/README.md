@@ -57,3 +57,8 @@ The cars at 8 and 10 meet exactly at position 12. They count as one fleet, so th
 
 - Start a new fleet only when the time is strictly greater than the fleet ahead. Equal times are a meeting at the target.
 - Sort position-speed pairs together. Sorting the two arrays independently would assign speeds to the wrong cars.
+
+## Follow-ups
+
+- *Sort by starting position descending,* compute each car's arrival time, and count a new fleet whenever a car arrives later than the fleet ahead.
+- *A car that would arrive earlier* is blocked and merges into the fleet in front of it.
