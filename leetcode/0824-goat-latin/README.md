@@ -50,3 +50,8 @@ The output is `"Eggmaa anpmaaa Upmaaaa"`.
 
 - Check uppercase vowels and preserve the original capitalization when rotating a word.
 - Count the extra `a` characters by one-based word position. The `a` already in `"ma"` is part of the base suffix.
+
+## Follow-ups
+
+- *Per word:* if it starts with a vowel add `ma`, otherwise move the first letter to the end first, then add `a` repeated `index + 1` times.
+- *Vowels* include uppercase letters.
