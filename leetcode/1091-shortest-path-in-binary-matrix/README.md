@@ -32,27 +32,25 @@ Explanation: The starting cell (0,0) itself is blocked.
 
 ## Approach
 
-Every move costs exactly 1 step regardless of direction (even diagonals), so this is unweighted shortest path — which means plain BFS, not Dijkstra. BFS naturally explores the grid in expanding "rings" of distance, so the first time it reaches the bottom-right cell, that's guaranteed to be via the shortest possible path.
+Every horizontal, vertical, or diagonal step has equal cost. Start breadth-first search from both endpoints, then expand one full layer of whichever frontier is smaller. Check for a connection to the opposite frontier before rejecting visited cells. Each expansion adds one move to the potential route. The first meeting gives the shortest route.
 
-Start by checking the two trivial dead ends: if the start or end cell is blocked (`1`), return `-1` immediately. Otherwise seed a BFS queue with `(0, 0)` at distance 1 (counting the starting cell itself, per the problem's definition of path length), and mark it visited. Standard BFS from there: pop a cell, and if it's the target, return its distance. Otherwise push every one of its up-to-8 neighbors that's in bounds, unvisited, and clear (`0`), marking each as visited *at push time* (not pop time) to avoid queueing the same cell multiple times before it's processed. If the queue empties without ever reaching the target, no clear path exists, so return `-1`.
+Return -1 for a blocked endpoint or when either frontier empties. An open one-cell grid has path length one.
 
-**Time complexity:** O(n^2) — each of the n^2 cells is visited and enqueued at most once, with a constant 8 neighbors checked per cell.
-
-**Space complexity:** O(n^2) for the visited set and BFS queue.
+**Time complexity:** O(n^2) in the worst case.
+**Space complexity:** O(n^2) for both frontiers and visited bytes.
 
 ## Walkthrough
 
-Use this grid with zero-based coordinates.
-
 ```text
-0  1  1
-1  0  1
-1  0  0
+0 1 1
+1 0 1
+1 0 0
 ```
 
-The start `(0,0)` has path length 1. Its only open neighbor is the diagonal cell `(1,1)`, giving length 2. From there, the destination `(2,2)` is one more diagonal move away, so the answer is 3.
+The top-left frontier can reach only the center. From the center, the search reaches the opposite frontier at the bottom-right corner. The path visits three cells in two moves.
 
 ## Common mistakes
 
-- Allow all eight directions. The first move in this example is diagonal because both orthogonal neighbors are blocked.
-- Count cells on the path, including the starting cell. The shown path has two moves and length three.
+- Count cells, including both endpoints when they differ.
+- Allow diagonal movement.
+- Check for a meeting before discarding a visited neighbor.
