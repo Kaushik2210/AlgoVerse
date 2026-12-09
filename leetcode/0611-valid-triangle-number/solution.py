@@ -3,15 +3,17 @@ from typing import List
 
 class Solution:
     def triangleNumber(self, nums: List[int]) -> int:
-        nums.sort()
-        n = len(nums)
+        sides = sorted(value for value in nums if value > 0)
+        n = len(sides)
         count = 0
         for k in range(n - 1, 1, -1):
+            if sides[k - 2] + sides[k - 1] <= sides[k]:
+                continue
             i, j = 0, k - 1
             while i < j:
-                if nums[i] + nums[j] > nums[k]:
-                    # nums[i..j-1] paired with nums[j] all work too,
-                    # since they're all >= nums[i].
+                if sides[i] + sides[j] > sides[k]:
+                    # sides[i..j-1] paired with sides[j] all work too,
+                    # since they're all >= sides[i].
                     count += j - i
                     j -= 1
                 else:
