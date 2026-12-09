@@ -62,3 +62,8 @@ The bottom-middle cell has distance 3 after the forward sweep. In the backward s
 - Keep zero cells at distance zero as potential sources.
 - Sweep in reverse row and column order during the second pass.
 - This shortcut relies on an open grid. Obstacles can force a shortest path to alternate directions more than these two sweeps allow.
+
+## Follow-ups
+
+- *Multi-source breadth-first search:* queue every zero first, so each cell is reached first by its nearest zero.
+- *Two-pass DP alternative:* sweep top-left then bottom-right taking the minimum neighbour plus one.
