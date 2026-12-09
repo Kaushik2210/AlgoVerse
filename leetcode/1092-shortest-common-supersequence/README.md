@@ -54,3 +54,8 @@ The backward sequence is `b,c,a`. Reverse it to get `"acb"`. Choosing the other 
 
 - Keep the unmatched character before moving past it. The task needs both full strings as subsequences, including letters outside their common subsequence.
 - Append any leftover prefix once one string is exhausted, then reverse the full reconstruction.
+
+## Follow-ups
+
+- *Length:* `len(a) + len(b) - LCS`.
+- *Construction:* walk the LCS table backward, emitting shared characters once and others as they come.
