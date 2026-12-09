@@ -50,3 +50,8 @@ The two middle nodes are 3 and 4. The final slow pointer is at 4, as required wh
 
 - Check both that the fast pointer exists and that it has a successor before advancing it twice.
 - Return the slow node itself, with its original successor links. The task asks for the node at the start of the remaining list.
+
+## Follow-ups
+
+- *Even length:* the problem wants the second of the two middle nodes, which the usual slow/fast loop gives.
+- *For the first middle,* stop when `fast.next.next` is null instead.
