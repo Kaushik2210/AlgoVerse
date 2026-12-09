@@ -65,3 +65,8 @@ Each 4 can extend `[1,3]` or `[1,2]`. The 4 at index 3 cannot extend to the equa
 
 - Replace the count when a strictly longer candidate appears. Add counts only when the candidate ties the current best length.
 - Query ranks strictly below the current value. Equal ending values can represent distinct index choices, so accumulate their counts when the lengths match.
+
+## Follow-ups
+
+- *Two arrays:* the LIS length ending at each index and the number of ways to reach it.
+- *Update rule:* if a longer chain is found, replace the count. If an equal length is found, add to the count.
