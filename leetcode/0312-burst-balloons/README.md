@@ -58,3 +58,8 @@ The best order is `3, 2, 4`. Bursting 3 earns `2*3*4 = 24`. Then 2 earns `1*2*4 
 ## Pitfall
 
 The interval boundaries stay in place while you solve the interior. If you include a boundary among the burst candidates, the two subproblems no longer have fixed neighbors.
+
+## Follow-ups
+
+- *Choose the last balloon to burst in each range,* not the first. Then the neighbours are fixed and the two sides become independent.
+- *Pad both ends with 1* so edge balloons have neighbours. The DP is O(n^3).
