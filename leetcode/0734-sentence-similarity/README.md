@@ -61,3 +61,8 @@ The output is `false`.
 - Check the lengths before zipping the sentences. Zip stops at the shorter sentence and can hide an extra word.
 - Accept identical words immediately, even when neither word appears in the pair list.
 - Require an explicit pair for different words. A chain of pairs is insufficient.
+
+## Follow-ups
+
+- *Store pairs in both orders* in a set, then compare words position by position.
+- *Not transitive:* contrast with Sentence Similarity II.
