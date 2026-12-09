@@ -26,15 +26,14 @@ Output: 2
 
 The number of flips needed to connect the islands is exactly the shortest 4-directional path (measured in water cells) between the two islands — so this is a shortest-path problem once we know where both islands are.
 
-First, find one of the two islands with a simple scan-and-flood-fill: the moment you spot a `1`, flood fill outward (DFS is fine here) to mark every cell of that island as visited, collecting all of its coordinates. Now treat every one of those coordinates as a simultaneous starting point for a multi-source breadth-first search: push them all into a queue at distance 0, and expand outward one ring at a time across water cells. The first time this BFS reaches a cell belonging to the *other* island (a `1` that wasn't part of the island you started from), the number of water cells it crossed to get there is the answer — BFS explores in increasing distance order, so the first hit is guaranteed to be the shortest bridge.
+Flood-fill one island to mark every land cell in that component. While filling it, queue each neighboring water cell once. All those water cells can be reached with exactly one flip. Interior land does not need to enter the breadth-first queue.
 
-**Time complexity:** O(n^2) — the initial flood fill and the BFS both visit each cell at most once.
+Expand from the queued water in increasing flip count. Moving to a new water cell adds one flip. The first unmarked land cell belongs to the other island, so return the current flip count when you see it.
 
-**Space complexity:** O(n^2) for the visited tracking and the BFS queue.
+**Time complexity:** O(n^2), with each cell visited at most once.
+**Space complexity:** O(n^2) for visited flags, the flood-fill stack, and the water queue.
 
 ## Walkthrough
-
-Consider this grid with zero-based coordinates.
 
 ```text
 1 0 0 0
@@ -43,10 +42,10 @@ Consider this grid with zero-based coordinates.
 0 0 0 1
 ```
 
-Flood-fill the first island and seed the BFS with its three cells `(0,0)`, `(1,0)`, and `(1,1)` at distance zero. One shortest route from `(1,1)` crosses water at `(1,2)`, `(1,3)`, and `(2,3)` before reaching land at `(3,3)`. Those three water cells occupy BFS layers one, two, and three, so the bridge needs `3` flips.
+The first flood fill marks three land cells. The initial water queue contains `[(0,1),(1,2),(2,0),(2,1)]` in some order. One shortest route crosses water at `(1,2)`, `(1,3)`, and `(2,3)` before reaching the second island at `(3,3)`. Return 3.
 
 ## Common mistakes
 
-- Seed BFS with the whole first island. Its closest edge may be far from the cell that started the flood fill.
+- Seed the first layer with water adjacent to the entire first island, including shoreline far from the initial land cell.
 - Count crossed water cells. The final step onto the second island costs zero flips.
 - Use only horizontal and vertical neighbors for both phases. Diagonal contact does not connect land in this problem.

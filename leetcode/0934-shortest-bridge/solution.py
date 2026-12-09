@@ -5,38 +5,38 @@ from typing import List
 class Solution:
     def shortestBridge(self, grid: List[List[int]]) -> int:
         n = len(grid)
-        visited = [[False] * n for _ in range(n)]
+        start = next(((r, c) for r in range(n) for c in range(n) if grid[r][c]), None)
+        if start is None:
+            return -1
 
-        def find_first_island():
-            for r in range(n):
-                for c in range(n):
-                    if grid[r][c] == 1:
-                        return r, c
-            return -1, -1
+        directions = ((1, 0), (-1, 0), (0, 1), (0, -1))
+        visited = [bytearray(n) for _ in range(n)]
+        visited[start[0]][start[1]] = 1
+        island = [start]
+        water = deque()
 
-        sr, sc = find_first_island()
-        stack = [(sr, sc)]
-        visited[sr][sc] = True
-        queue = deque()
-        queue.append((sr, sc, 0))
+        while island:
+            row, col = island.pop()
+            for dr, dc in directions:
+                r, c = row + dr, col + dc
+                if 0 <= r < n and 0 <= c < n and not visited[r][c]:
+                    visited[r][c] = 1
+                    if grid[r][c]:
+                        island.append((r, c))
+                    else:
+                        water.append((r, c))
 
-        while stack:
-            r, c = stack.pop()
-            for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                nr, nc = r + dr, c + dc
-                if 0 <= nr < n and 0 <= nc < n and not visited[nr][nc] and grid[nr][nc] == 1:
-                    visited[nr][nc] = True
-                    stack.append((nr, nc))
-                    queue.append((nr, nc, 0))
-
-        while queue:
-            r, c, dist = queue.popleft()
-            for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                nr, nc = r + dr, c + dc
-                if 0 <= nr < n and 0 <= nc < n and not visited[nr][nc]:
-                    if grid[nr][nc] == 1:
-                        return dist
-                    visited[nr][nc] = True
-                    queue.append((nr, nc, dist + 1))
+        flips = 1
+        while water:
+            for _ in range(len(water)):
+                row, col = water.popleft()
+                for dr, dc in directions:
+                    r, c = row + dr, col + dc
+                    if 0 <= r < n and 0 <= c < n and not visited[r][c]:
+                        if grid[r][c]:
+                            return flips
+                        visited[r][c] = 1
+                        water.append((r, c))
+            flips += 1
 
         return -1
