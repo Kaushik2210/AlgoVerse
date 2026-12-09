@@ -54,3 +54,8 @@ Node 20 cannot extend either run through child 6 because the values differ by 14
 - Extend an increasing run with the child's increasing length and a decreasing run with the child's decreasing length.
 - Subtract one when joining both runs because both lengths include the current node.
 - Update the best length at every node so a path entirely inside a subtree can win.
+
+## Follow-ups
+
+- *Simpler cousin:* Binary Tree Longest Consecutive Sequence only goes parent to child. Here a path can turn at a node, so track an increasing and a decreasing run per node.
+- *Combine at the node:* the best path through it is `inc + dec - 1`, because the node itself is counted in both runs.
