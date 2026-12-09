@@ -51,3 +51,8 @@ At price 3, buying again after the first sale would leave `1 - 3 = -2`, which is
 
 - Charge the fee exactly once per completed trade. Charging on both the buy and the sell undercounts the profit.
 - Compare holding through a dip with selling and buying back. A small dip may be cheaper than paying another fee.
+
+## Follow-ups
+
+- *Two states:* holding and cash. Subtract the fee once when selling (or buying).
+- *Greedy cannot* replace this, because small gains may not cover the fee.
