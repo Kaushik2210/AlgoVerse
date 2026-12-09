@@ -64,3 +64,8 @@ The cheaper overall route uses the copy of `a` at index 5. Reaching it takes two
 
 - Keep a cost for every possible ending index. The nearest occurrence of the current letter can leave the pointer farther from the next one.
 - Charge a button press for every letter, including a letter already aligned with the pointer.
+
+## Follow-ups
+
+- *State:* the ring position and the next key character. Try each position of that character.
+- *Cost of a move:* the smaller of clockwise and anticlockwise steps, plus one press.
