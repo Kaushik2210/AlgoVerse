@@ -45,3 +45,8 @@ For `n = 3`, `build(3, 3)` asks `build(1, 3)` for the center digits `"0"`, `"1"`
 - Keep `"0"` in the one-digit base case so it can appear in the middle.
 - Use `[""]` for an empty core so an even-length number can wrap that core with a pair.
 - Skip the `0` pair only at the outermost layer.
+
+## Follow-ups
+
+- *Recursive construction:* wrap each smaller result with a rotation pair.
+- *No leading zero* on the outermost layer unless the number is a single digit.
