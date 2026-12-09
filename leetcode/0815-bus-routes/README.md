@@ -55,3 +55,8 @@ Board route 0, transfer at stop 3, and take route 1 to stop 8. Transferring at s
 
 - Count a boarded bus as one BFS step. Visiting a new stop on the current bus does not increase the count.
 - Mark routes when enqueuing them. Several stops may discover the same route, and the first discovery already has the fewest boardings.
+
+## Follow-ups
+
+- *Nodes are routes, not stops:* map stops to routes and expand by transferring to unvisited routes.
+- *Answer:* the number of buses taken.
