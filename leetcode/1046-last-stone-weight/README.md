@@ -48,3 +48,8 @@ The last stone weighs 1. In the second round, the new 3 goes back into the heap 
 
 - Discard both stones when they have equal weight. There is no zero-weight stone to put back.
 - If using a min-heap with negated weights, convert back to positive weights before finding the difference.
+
+## Follow-ups
+
+- *Max-heap:* pop two, push back the difference if non-zero.
+- *Python's heap is a min-heap,* so store negated weights.
