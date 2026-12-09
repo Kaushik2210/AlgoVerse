@@ -42,3 +42,8 @@ For `n = 9` with version `6` as the first bad version, the search starts with bo
 - Start the search at version `1` so every queried midpoint is a valid version.
 - Keep a bad midpoint in the search range by assigning `hi = mid`.
 - Move past a good midpoint by assigning `lo = mid + 1`.
+
+## Follow-ups
+
+- *Avoid overflow:* compute `lo + (hi - lo) // 2`.
+- *Keep the boundary:* when the middle is bad, the answer may be the middle itself, so set `hi = mid`.
