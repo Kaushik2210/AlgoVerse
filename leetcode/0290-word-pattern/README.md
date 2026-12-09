@@ -57,3 +57,8 @@ The mapping succeeds. Changing the pattern to `"abca"` fails at position 2 becau
 
 - Compare the pattern length with the number of words before pairing them. A zip-like loop can stop early when the lengths differ.
 - Check word-to-character uniqueness as well as character-to-word consistency. Otherwise two pattern letters could share one word.
+
+## Follow-ups
+
+- *Bijection check:* each pattern letter maps to one word and each word to one letter.
+- *Length mismatch* between pattern and words returns false right away.
