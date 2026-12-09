@@ -75,3 +75,8 @@ Create a queue with capacity `2`. Enqueue `7` and `4` to fill it as `[7, 4]`, so
 
 - Recheck the queue predicate in a loop after a wakeup. Another thread may have taken the newly available item or slot first.
 - Notify a consumer after appending an item and a producer after removing one. Pair both conditions with the lock that guards the queue.
+
+## Follow-ups
+
+- *Wait while full on enqueue and while empty on dequeue,* using condition variables or semaphores.
+- *Use `while`, not `if`,* around the wait to survive spurious wakeups.
