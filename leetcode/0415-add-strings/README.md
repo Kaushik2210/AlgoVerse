@@ -54,3 +54,8 @@ The collected digits are `[2,0,0,1]`. Reverse them to return `"1002"`.
 
 - Use zero for a missing digit after the shorter input ends.
 - Continue while a carry remains. Stopping as soon as both input strings are exhausted would lose the leading 1.
+
+## Follow-ups
+
+- *No padding needed:* iterate indices from the right and treat a missing digit as 0.
+- *Final carry:* add a leading 1 if one remains after the loop.
