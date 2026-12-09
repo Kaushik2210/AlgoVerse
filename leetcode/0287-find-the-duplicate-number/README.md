@@ -44,3 +44,8 @@ Use `nums = [2, 4, 1, 4, 3]`. The code initializes `(slow, fast)` to `(2, 1)`. T
 
 - Use the value at the current index as the next index for every step.
 - Reset `slow` to index 0 after the first meeting, then move both pointers one step per iteration.
+
+## Follow-ups
+
+- *Floyd's method:* treat `nums[i]` as a pointer. The duplicate is where the cycle starts, found without modifying the array.
+- *Binary search alternative:* count values less than or equal to the middle value, O(n log n), also without changing the array.
