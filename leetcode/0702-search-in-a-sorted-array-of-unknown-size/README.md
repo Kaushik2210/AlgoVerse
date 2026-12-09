@@ -30,24 +30,21 @@ Explanation: 2 does not exist in array so return -1.
 
 Normal binary search needs to know `hi` up front, but here the array's length is hidden. Scanning linearly with `get` to find the end first would be O(n), which blows the required O(log n) bound. The fix is exponential (galloping) search: find a bound that's guaranteed to overshoot the target (or fall past the end of the array) in O(log n) steps instead of O(n).
 
-Start with `bound = 1` and keep doubling it as long as `reader.get(bound) < target`. Doubling is what keeps this logarithmic — after `k` doublings, `bound = 2^k`, so it takes only `O(log(index of target))` steps to find a window that brackets the target. When the target isn't in the array, `reader.get` eventually returns `2^31 - 1` for an out-of-bounds index, which is never less than any valid `target` (since `target <= 10^4`), so the doubling loop always terminates.
+Probe indices 1, 2, 4, 8, and so on. On an exact match, return immediately. When a probe is below the target, all indices through that probe can be excluded. When a probe is above the target, exclude that index and everything after it. Run binary search on the indices still unresolved. Index zero remains in the initial search range until a lower probe rules it out.
 
-Once doubling stops, the target (if present) must lie in `[bound / 2, bound]` — the previous bound didn't overshoot, but this one did (or hit the array's edge). Run ordinary binary search over that window.
+An out-of-bounds read returns `2^31 - 1`, greater than every valid target. It can therefore serve as the first probe above the target.
 
-Verified against a mock `ArrayReader` wrapping a Python list (returning `2**31 - 1` past the end): `target = 9` in `[-1,0,3,5,9,12]` -> index 4, `target = 2` (absent) -> -1, a single-element array `[5]` with `target = 5` -> 0, `target = -1` (the very first element) -> 0, `target` at index 0 of a 10-element array -> 0, and a target near index 9999 of a 10000-element array -> 9999 — all match.
-
-**Time complexity:** O(log(n + 1)) worst case for an array of length n. Doubling bounds the target or reaches the sentinel, then binary search reduces that bounded range.
-
+**Time complexity:** O(log(n + 1)) API calls for an array of length n.
 **Space complexity:** O(1).
 
 ## Walkthrough
 
-Search for `14` in `[1, 4, 7, 11, 14, 19]`. The bounds `1` and `2` give values below `14`. Bound `4` contains `14`, so the doubling stops and binary search starts in `[2, 4]`. Index `3` contains `11`, so the next search checks index `4` and returns it.
+For target 14 in `[1,4,7,11,14,19]`, probes 1 and 2 return 4 and 7. Probe 4 matches, so return 4 after three API calls.
 
-For target `20`, bound `4` is too low, and bound `8` returns the out-of-bounds sentinel. Binary search in `[4, 8]` probes `6`, then `4`, then `5`. It reaches an empty search interval and returns `-1`.
+For target 20 in the same array, the probe at 4 is below the target and the one at 8 returns the sentinel. Search only indices 5 through 7. Index 6 returns the sentinel, then index 5 returns 19. The remaining range is empty, so return -1.
 
 ## Common mistakes
 
-- Include the final bound in the binary search. An exact match can land on a power of two, as `14` does here.
-- Use integer division when starting the lower bound at `bound / 2`. If the first probe stops the expansion, the range must include index `0`.
-- Treat the sentinel as greater than any valid target. During binary search, it moves the upper bound left.
+- Handle an exact match during expansion. The target can be at a power-of-two index.
+- Preserve index zero when the first probe is already too large.
+- Exclude the last probed indices from the binary-search range once their values are known.

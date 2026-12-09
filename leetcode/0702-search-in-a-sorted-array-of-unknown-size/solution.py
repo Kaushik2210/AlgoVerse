@@ -1,27 +1,29 @@
-# """
-# This is ArrayReader's API interface.
-# You should not implement it, or speculate about its implementation.
-# """
-# class ArrayReader:
-#     def get(self, index: int) -> int:
+# ArrayReader is supplied by LeetCode.
 
 
 class Solution:
     def search(self, reader: 'ArrayReader', target: int) -> int:
-        # Exponential (galloping) search to find an upper bound that
-        # either overshoots the target or falls off the end of the array.
-        bound = 1
-        while reader.get(bound) < target:
-            bound *= 2
+        if target >= (1 << 31) - 1:
+            return -1
 
-        lo, hi = bound // 2, bound
-        while lo <= hi:
-            mid = lo + (hi - lo) // 2
-            val = reader.get(mid)
-            if val == target:
+        low, high = 0, 1
+        while True:
+            value = reader.get(high)
+            if value == target:
+                return high
+            if value > target:
+                break
+            low = high + 1
+            high *= 2
+
+        high -= 1  # The last probe is already known to be too large.
+        while low <= high:
+            mid = (low + high) // 2
+            value = reader.get(mid)
+            if value == target:
                 return mid
-            elif val < target:
-                lo = mid + 1
+            if value < target:
+                low = mid + 1
             else:
-                hi = mid - 1
+                high = mid - 1
         return -1
