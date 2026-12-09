@@ -11,27 +11,31 @@ class TreeNode:
 
 class Solution:
     def countNodes(self, root: Optional[TreeNode]) -> int:
-        if root is None:
-            return 0
-
         def left_height(node: Optional[TreeNode]) -> int:
-            h = 0
+            height = 0
             while node is not None:
-                h += 1
+                height += 1
                 node = node.left
-            return h
+            return height
 
-        def right_height(node: Optional[TreeNode]) -> int:
-            h = 0
-            while node is not None:
-                h += 1
+        height = left_height(root)
+        right_height = 0
+        node = root
+        while node is not None:
+            right_height += 1
+            node = node.right
+        if height == right_height:
+            return (1 << height) - 1
+
+        total = 0
+        node = root
+        while node is not None:
+            if left_height(node.right) == height - 1:
+                total += 1 << (height - 1)
                 node = node.right
-            return h
+            else:
+                total += 1 << (height - 2)
+                node = node.left
+            height -= 1
 
-        lh = left_height(root)
-        rh = right_height(root)
-
-        if lh == rh:
-            return (1 << lh) - 1
-
-        return 1 + self.countNodes(root.left) + self.countNodes(root.right)
+        return total

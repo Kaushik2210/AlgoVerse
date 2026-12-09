@@ -32,20 +32,22 @@ Just walking the whole tree and counting every node is O(n) and always correct, 
 
 The key fact about a complete binary tree: for any node, compute the height of its *leftmost* spine (always going left) and the height of its *rightmost* spine (always going right). If those two heights are equal, the subtree rooted there is a **perfect** binary tree — every level completely filled — and its node count is exactly `2^height - 1`, computable in O(1) without visiting a single other node.
 
-If the two spine heights differ, the subtree isn't perfect (the last level is partially filled somewhere inside it), so recurse: count `1` for the current node, plus a recursive count of the left subtree, plus a recursive count of the right subtree. Because the tree is guaranteed complete, at least one of those two children's subtrees is guaranteed perfect and gets resolved in O(1) — only the side that still isn't perfect needs further recursion. That means at each level of recursion, only one of the two branches actually keeps recursing, giving O(log n) recursive levels instead of O(n) total node visits.
+Python follows just one child at each level. Let `height` count the levels of the current subtree. Measure the left spine of its right child.
 
-Computing a spine height is O(log n) (just walking down one path), and it's done O(log n) times (once per recursive level that doesn't short-circuit), giving O(log^2 n) overall — a real improvement over O(n) for large trees.
+- If the right child reaches height `height - 1`, the last level has nodes on the right. Completeness guarantees that the left subtree is full. Count it and the current node together as `1 << (height - 1)`, then descend right.
+- Otherwise the right subtree has exactly `height - 2` full levels. Count it and the current node as `1 << (height - 2)`, then descend left.
 
-**Time complexity:** O(log^2 n) — O(log n) levels of recursion, each doing O(log n) work to compute the two spine heights.
+The initial equal-spine check resolves a perfect tree immediately. The remaining walk reduces the known height by one after every descent.
 
-**Space complexity:** O(log n) for the recursion stack.
+**Time complexity:** O(log^2 n) worst case, with a spine scan at each level.
+**Space complexity:** O(1), since the walk is iterative.
 
 ## Walkthrough
 
-Use `root = [10, 20, 30, 40, 50]` in level order. The left spine `10 → 20 → 40` has height `3` and the right spine `10 → 30` has height `2`, so the method recurses into both children. At `20`, the two spine heights are `2`, giving `(1 << 2) - 1 = 3`. At `30`, both heights are `1`, giving `1`. Adding the root yields `1 + 3 + 1 = 5`.
+For `[10,20,30,40,50]`, the root has height 3 and its right subtree has height 1. Count the root and the full right subtree together as 2, then descend to 20. Its right child reaches the lowest level, so count 20 and its full left subtree together as 2. The remaining leaf 50 contributes one, giving 5.
 
 ## Common mistakes
 
 - Count nodes along each spine, so a leaf has height `1`.
 - Use the perfect-subtree formula only when both spine heights agree under the complete-tree guarantee.
-- Include the current root once when adding the two recursive counts.
+- Include the current node with the full subtree you skip. Then descend into the other child.
