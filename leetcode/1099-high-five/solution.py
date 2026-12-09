@@ -10,9 +10,10 @@ class Solution:
         heaps = defaultdict(list)
         for student_id, score in items:
             heap = heaps[student_id]
-            heapq.heappush(heap, score)
-            if len(heap) > 5:
-                heapq.heappop(heap)
+            if len(heap) < 5:
+                heapq.heappush(heap, score)
+            elif score > heap[0]:
+                heapq.heapreplace(heap, score)
 
         result = []
         for student_id in sorted(heaps.keys()):

@@ -29,7 +29,7 @@ Output: [[1,100],[7,100]]
 
 ## Approach
 
-Rather than collecting every score per student and sorting the whole list just to grab the top 5, keep a min-heap of size at most 5 per student. Push every incoming score onto its student's heap, and whenever the heap grows past 5 entries, pop the smallest — this way the heap holds up to five of the highest scores seen so far for that student, keeping all scores until there are five (the "worst" of the current top five is the first thing evicted when a better score needs room).
+Rather than collecting every score per student and sorting the whole list just to grab the top 5, keep a min-heap of size at most 5 per student. Push until the heap holds five scores. In Python, compare later scores with the root and replace it only if the new score is higher. Equal scores already retained occupy separate slots. Replacing an equal root would leave the same five score values.
 
 After processing every item, each student's heap holds exactly their top five scores. Sum each heap and divide by 5 (integer division, matching the required rounding). Since answers must be sorted by student id, iterate over the student ids in sorted order when building the result.
 
@@ -39,7 +39,7 @@ After processing every item, each student's heap holds exactly their top five sc
 
 ## Walkthrough
 
-Process `items = [[8, 72], [2, 50], [8, 99], [2, 80], [8, 40], [2, 80], [8, 86], [2, 91], [8, 90], [2, 93], [8, 83]]`. Student `8` has five scores before `83` arrives. Adding `83` grows that heap to six, so `40` is removed. The five retained scores total `430`, giving `430 // 5 = 86`. Student `2` keeps all five scores, including both `80` entries, for `394 // 5 = 78`. The output in student ID order is `[[2, 78], [8, 86]]`.
+Process `items = [[8, 72], [2, 50], [8, 99], [2, 80], [8, 40], [2, 80], [8, 86], [2, 91], [8, 90], [2, 93], [8, 83]]`. Student `8` has five scores before `83` arrives. Python compares `83` to the minimum, `40`, and replaces the root in one operation. Scores at or below a full heap's root leave the top five unchanged. The five retained scores total `430`, giving `430 // 5 = 86`. Student `2` keeps all five scores, including both `80` entries, for `394 // 5 = 78`. The output in student ID order is `[[2, 78], [8, 86]]`.
 
 ## Common mistakes
 
