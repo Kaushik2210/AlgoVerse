@@ -63,3 +63,8 @@ The output is `4`.
 
 - Keep blocked or unreachable states separate from states that collect zero cherries. Only reachable predecessors can extend a path.
 - Count a shared cell once, including the start and destination. At a fixed step, equal row indices imply equal column indices.
+
+## Follow-ups
+
+- *Two walkers moving at once:* state is `(step, row1, row2)`, which avoids counting a cherry twice.
+- *Blocked grids:* return 0 if no path exists.
