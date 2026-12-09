@@ -23,24 +23,9 @@ at most `n-1` choose `3` ways), then check if the resulting 4 segments are all v
 Works, but it wastes time building and checking splits that were doomed from the first
 segment onward.
 
-## The actual approach
+## Approach
 
-This is backtracking, but with pruning built in from the start:
-
-1. Keep a running list of segments already chosen and a `start` index into the string.
-2. At each step, try taking the next segment as length 1, 2, or 3 characters.
-3. A segment is valid only if: it doesn't have a leading zero (unless it's exactly
-   `"0"`), and its integer value is between 0 and 255.
-4. If a segment is valid, add it to the list and recurse further into the string. If
-   the recursive branch doesn't pan out, pop the segment back off and try the next
-   length — that's the "backtrack" part.
-5. Stop successfully once you've placed exactly 4 segments AND consumed the entire
-   string — both conditions matter, since 4 segments that don't use every character
-   isn't a real answer.
-
-One extra pruning trick that keeps this fast: if the remaining characters can't
-possibly fit in the remaining segment slots (more than `3 * segments_left` characters
-left), bail out of that branch immediately instead of exploring it.
+Backtrack with the current digit position and remaining segment count. Reject a state with too few digits to give every segment one digit or too many to give every segment at most three. Try only segment widths that leave enough digits for the later segments. A segment starting with zero must have length one. Stop accepting longer widths once the value exceeds 255.
 
 ## Complexity
 
@@ -53,9 +38,9 @@ left), bail out of that branch immediately instead of exploring it.
 
 ## Walkthrough
 
-Try `s = "12005"`. The search chooses segment lengths from 1 through 3. Starting with `1` and then `2`, it can take the next `0` as a segment. The remaining `05` cannot form the last segment because of its leading zero. Using just `0` there would reach four segments with `5` still unused.
+For `"12005"`, choosing `1` then `2` leaves `"005"` for two segments. A leading zero must stand alone, leaving `"05"` as the last segment, which is invalid. Choosing `1` then `20` leaves `0` and `5`, producing `"1.20.0.5"`.
 
-Backtracking to the second segment lets the method take `20`, then `0`, then `5`, saving `"1.20.0.5"`. Starting with `12` yields `"12.0.0.5"`. The remaining first-segment choice `120` leaves too few digits for three more segments, so that branch yields nothing. The method returns `["1.20.0.5", "12.0.0.5"]`.
+Starting with `12` leaves `0,0,5`, producing `"12.0.0.5"`. A first segment of length three is skipped because it would leave only two digits for three segments.
 
 ## Common mistakes
 

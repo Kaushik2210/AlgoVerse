@@ -3,32 +3,33 @@ from typing import List
 
 class Solution:
     def restoreIpAddresses(self, s: str) -> List[str]:
-        result = []
         n = len(s)
-        segments = []
+        result = []
+        parts = []
 
-        def valid(segment: str) -> bool:
-            if len(segment) > 1 and segment[0] == '0':
-                return False
-            return 0 <= int(segment) <= 255
-
-        def backtrack(start: int) -> None:
-            if len(segments) == 4:
+        def search(start: int, slots: int) -> None:
+            if slots == 0:
                 if start == n:
-                    result.append('.'.join(segments))
+                    result.append(".".join(parts))
                 return
 
-            if n - start > (4 - len(segments)) * 3:
+            remaining = n - start
+            if not slots <= remaining <= 3 * slots:
                 return
 
-            for length in range(1, 4):
-                if start + length > n:
+            shortest = max(1, remaining - 3 * (slots - 1))
+            longest = min(3, remaining - (slots - 1))
+            if s[start] == "0":
+                longest = min(longest, 1)
+
+            for width in range(shortest, longest + 1):
+                end = start + width
+                part = s[start:end]
+                if int(part) > 255:
                     break
-                segment = s[start:start + length]
-                if valid(segment):
-                    segments.append(segment)
-                    backtrack(start + length)
-                    segments.pop()
+                parts.append(part)
+                search(end, slots - 1)
+                parts.pop()
 
-        backtrack(0)
+        search(0, 4)
         return result
