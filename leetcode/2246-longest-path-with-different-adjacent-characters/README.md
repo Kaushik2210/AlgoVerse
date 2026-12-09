@@ -34,11 +34,11 @@ Do a post-order traversal (children fully processed before their parent). For ea
 
 Track the best and second-best such child chain lengths (`best1` and `best2`) among valid children. `longest_down[u] = 1 + best1` (just `u` extended by its best usable child). The best path with `u` as its peak connects both branches: `1 + best1 + best2` — `u` itself plus its two best distinct valid downward chains. Update the running answer with this value at every node, since the true longest path's peak could be anywhere in the tree.
 
-Because n can reach 10^5, the post-order traversal is done iteratively (record a parent-before-child order with a stack, then process that order in reverse) rather than with plain recursion, avoiding a stack overflow on a long skinny tree.
+The Python implementation gets post-order by counting unprocessed children. Start with the leaves. Each ready node updates its parent, then removes one child from the parent's count, even if their characters match. When the count reaches zero, the parent is ready to pass its result upward. The parent already stores its best chain from previously processed children, so combine that chain with the current child before updating the stored value.
 
-**Time complexity:** O(n) — every node and every parent-child edge is visited a constant number of times.
+**Time complexity:** O(n). Each child contributes once.
 
-**Space complexity:** O(n) for the children lists, the traversal order, and the `longest_down` array.
+**Space complexity:** O(n) for pending child counts, the ready stack, and downward chain lengths. The parent array supplies all the edges needed for upward traversal.
 
 ## Walkthrough
 
