@@ -47,3 +47,8 @@ Only four points remain after the first anchor, so no later anchor can improve t
 - Divide both differences by their GCD and flip both signs when the reduced `dx` is negative so opposite directions share a key.
 - Reserve `(0, 1)` for vertical lines and count it using the same bucket update as other slopes.
 - Add one to the bucket count for the anchor and start a fresh map whenever the anchor changes.
+
+## Follow-ups
+
+- *Avoid floating point:* represent the slope as a reduced pair `(dy / g, dx / g)` with a fixed sign convention.
+- *Per anchor point:* count slopes in a map. Duplicates of the anchor count toward every line.
