@@ -53,3 +53,8 @@ At minimum `3`, the scan cuts pieces with sums `3, 7, 3, 6`. Combine the last tw
 - Check for at least `k + 1` pieces. Adjacent qualifying pieces can be merged to reach the exact count.
 - Cut as soon as a piece reaches the minimum. That leaves the most chocolate available for later pieces.
 - Use the upper midpoint when keeping a feasible midpoint as the new lower bound. The interval must shrink even when it has only two values.
+
+## Follow-ups
+
+- *Binary search the minimum sweetness* and greedily count how many pieces reach it. You need `k + 1` pieces.
+- *Mirror of* Split Array Largest Sum.
