@@ -46,3 +46,8 @@ As the pointers advance, the even chain ends after 7. Attach the tail of the odd
 
 - Group by position. In this example, the odd-position values happen to be even numbers.
 - Save the original even head. By the end of the scan, the moving even pointer no longer points to the beginning of that chain.
+
+## Follow-ups
+
+- *Two chains:* build an odd chain and an even chain in one pass, then attach the even chain's head after the odd chain's tail.
+- *Positions, not values:* the grouping is by node index.
