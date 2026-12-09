@@ -48,3 +48,8 @@ The output is `10`.
 
 - Reset the sum and maximum when the color changes. Separated runs of the same color get their own survivor.
 - Keep the balloon with the highest removal cost in each run. A run of three or more still needs just one survivor.
+
+## Follow-ups
+
+- *Per run of equal colors:* keep the most expensive balloon and remove the rest, so the cost is run total minus run maximum.
+- *One pass:* track the running sum and maximum, and settle the cost when the color changes.
