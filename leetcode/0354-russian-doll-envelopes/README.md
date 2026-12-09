@@ -47,3 +47,8 @@ Use `envelopes = [[3, 4], [2, 2], [2, 5], [4, 6], [3, 3]]`. Sorting in place giv
 - Sort equal-width envelopes by descending height so the height search cannot extend a chain within that group.
 - Use `bisect_left` so equal heights replace an existing tail.
 - Return `len(tails)`, which is the length of the best chain.
+
+## Follow-ups
+
+- *Sort by width ascending and height descending,* then find the longest increasing subsequence of heights. The descending tie-break prevents equal widths from nesting.
+- *O(n log n)* with patience sorting.
