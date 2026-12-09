@@ -55,3 +55,8 @@ The balance at index 4 repeats the one at index 0, so indices 1 through 4 are ba
 
 - Keep the earliest index for each balance. Overwriting it with a later index can shorten the best interval.
 - Seed balance 0 at index `-1` so intervals that begin at index 0 are counted.
+
+## Follow-ups
+
+- *Reduction:* treat 0 as -1. A balanced subarray is then one whose sum is 0, which is a prefix-sum match.
+- *Store only the first index* of each prefix sum for the longest span.
