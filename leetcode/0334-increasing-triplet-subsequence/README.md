@@ -60,3 +60,8 @@ The updated first value 1 is to the right of 5. The two variables need not descr
 
 - Do not reset the second value when the first value decreases. The earlier pair is still available to extend.
 - Use non-strict comparisons when updating the two candidates. Equal input values cannot form a strictly increasing triplet.
+
+## Follow-ups
+
+- *Two variables:* the smallest value so far and the smallest second element of a pair. Any later value above both completes a triplet.
+- *Not necessarily consecutive,* and the stored pair may not be a real pair after updates but the logic still holds.
