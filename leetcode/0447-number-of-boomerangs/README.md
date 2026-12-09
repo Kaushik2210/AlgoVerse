@@ -43,3 +43,8 @@ The distance-4 bucket contributes `2 * 1 = 2`, one for each ordering of the adja
 
 - Reset the distance counts for each pivot so each pair shares the same starting point.
 - Multiply the bucket size by one less than itself to count ordered pairs of distinct points.
+
+## Follow-ups
+
+- *Per point:* count other points at each squared distance. A group of `c` equal-distance points forms `c * (c - 1)` ordered pairs.
+- *Squared distances* avoid floating-point comparison.
