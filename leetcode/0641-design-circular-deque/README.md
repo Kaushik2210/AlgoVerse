@@ -76,3 +76,8 @@ The first front insertion wraps index 0 backward to index 2. After the final ins
 
 - Wrap indices in both directions. A front insertion at index 0 moves to the last physical slot.
 - Use the size to distinguish empty from full and calculate the rear. Old values can remain in unused physical slots.
+
+## Follow-ups
+
+- *Fixed array with a count,* moving front backward on `insertFront` and rear forward on `insertLast`, both modulo capacity.
+- *Full and empty* come from the count.
