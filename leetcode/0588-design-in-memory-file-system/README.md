@@ -69,3 +69,8 @@ The results are `["a.txt","z.txt"]` for `ls("/lab/run")`, `["z.txt"]` for `ls("/
 - Filter empty path components so the leading slash and root path resolve correctly.
 - When listing a directory, sort its immediate child names. When listing a file, return a list containing its basename.
 - Append new content to the existing string when the file already exists.
+
+## Follow-ups
+
+- *Trie of directories:* each node holds children and optional file content.
+- *`ls` on a file path* returns that file's name only, not its parent's contents.
