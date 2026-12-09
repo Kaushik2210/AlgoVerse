@@ -49,3 +49,8 @@ Output: [1, 3, 2, 4, 5, 6, 10, 9, 8, 7, 12, 11]
 - Count the nodes available in the group before checking parity.
 - Save the first node after the group and use it as the initial previous pointer during reversal.
 - After reversal, set `prev` to the old group head, which is now the tail.
+
+## Follow-ups
+
+- *Last group may be short:* count how many nodes are actually left. Its parity, not the nominal group size, decides whether to reverse.
+- *Cheaper reversal:* reversing node values within the group avoids re-linking and gives the same result.
