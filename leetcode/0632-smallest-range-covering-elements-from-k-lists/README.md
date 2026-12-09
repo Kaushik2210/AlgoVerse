@@ -56,3 +56,8 @@ At the last row, the list holding 5 is exhausted. The result is `[4,6]`, which h
 
 - Evaluate the range before checking whether the popped list can advance. The final selection still contains a value from each list.
 - Preserve the smaller start on equal widths. The heap visits left endpoints in nondecreasing order, so only a strictly narrower range should replace the best.
+
+## Follow-ups
+
+- *Min-heap of one element per list,* tracking the current maximum. The range is `[heap min, max]`.
+- *Advance the list that owns the minimum;* stop when any list runs out.
