@@ -52,3 +52,8 @@ Evaluate `12+3*(8-(2+1))+(1-8)/3`.
 - Apply multiplication and division to the current term. Earlier additive terms are already represented by the total.
 - Divide the magnitudes and then restore the sign. For example, `7/(2-5)` evaluates to `-2`.
 - Save the pending outer operator before entering parentheses. The saved operator determines how to combine the inner result with the outer term.
+
+## Follow-ups
+
+- *Recursion:* treat a parenthesized group as a single number evaluated by a recursive call.
+- *Or two stacks:* one for numbers and one for operators, with operator precedence.
