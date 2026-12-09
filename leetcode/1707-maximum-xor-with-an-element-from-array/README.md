@@ -51,3 +51,8 @@ Output: [14, -1, 6]
 - Insert values using `nums[idx] <= m` so a value equal to the limit stays eligible.
 - Keep the original index of each query when sorting by limit.
 - Check that the trie contains a number before following any bit branches.
+
+## Follow-ups
+
+- *Offline queries:* sort queries by limit and insert array values into a binary trie as they become allowed.
+- *Query the trie* for the best XOR, or -1 if empty.
