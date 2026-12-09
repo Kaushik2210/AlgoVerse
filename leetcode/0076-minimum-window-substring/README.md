@@ -30,31 +30,21 @@ Explanation: t needs two 'a's but s only has one, so no window can satisfy it.
 
 ## Approach
 
-Brute force would check every substring of `s` and test whether it contains all of `t` — that's O(n^2) substrings, each expensive to validate, so it's way too slow.
+Track a balance for each character required by the target. A positive balance means the window still needs copies. A zero means it has exactly enough, and a negative value counts extras. Ignore characters outside the target map.
 
-This is a classic sliding window problem. Keep a frequency count of what characters `t` needs (`need`). Expand a window over `s` with a `right` pointer, and every time a character you add is one `t` cares about, decrement its need and, if that character's need just hit zero, increment a `formed` counter. Once `formed` equals the number of *distinct* characters `t` requires, the window is currently valid — now try to shrink it from the `left` as much as possible while it stays valid, recording the smallest valid window seen. Shrinking works the same way in reverse: as you remove the character at `left`, if removing it would break validity (need for that char goes from 0 to positive), stop shrinking and record the window if it's the best one so far, then continue expanding `right`.
+Add characters at the right edge until every required occurrence is present. While the window is valid, record its length and remove characters from the left. A window as short as the target is already optimal, so return immediately.
 
-The key insight is that both pointers only ever move forward — each character is added to the window once and removed at most once, so the whole scan is linear despite looking like a nested loop.
-
-**Time complexity:** O(|s| + |t|) — building the need-count is O(|t|), and each pointer sweeps across `s` at most once.
-
-**Space complexity:** O(|t|) — for the character count maps (bounded by the alphabet size, 52 letters, so effectively O(1) in practice).
+**Time complexity:** O(len(s) + len(t)).
+**Space complexity:** O(U) for U distinct target characters, excluding the returned slice.
 
 ## Walkthrough
 
-`s = "ADOBECODEBANC"`, `t = "ABC"`
+For `s = "ADOBECODEBANC"` and `t = "ABC"`, the first valid window is `"ADOBEC"`. Later, the suffix `"BANC"` supplies the three required letters in just four positions. Removing the leading B makes the window invalid, so return `"BANC"`.
 
-```
-first valid window   "ADOBEC"   length 6
-next after shrink    "CODEBA"   length 6
-next after shrink    "BANC"     length 4  -> answer
-```
+For `s = "abxxxx"` and `t = "ab"`, the first two characters form a length-two match. No shorter window can contain both required characters.
 
 ## Common mistakes
 
-- Count duplicates: `t = "aa"` needs two `a`s, so a set of required letters is not enough.
-- Increase `formed` only when a count **reaches** the requirement, not every time it goes past it.
-
-## Follow-ups
-
-- *`s` is huge and mostly irrelevant characters.* First filter it to `(index, char)` pairs for characters in `t`, then slide over those.
+- Count required occurrences, including repeats.
+- A surplus copy can leave without creating a deficit.
+- Keep positions in the original string so the returned slice still includes intervening characters.

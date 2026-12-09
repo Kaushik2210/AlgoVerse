@@ -3,32 +3,34 @@ from collections import Counter
 
 class Solution:
     def minWindow(self, s: str, t: str) -> str:
-        if not s or not t:
+        if not t or len(t) > len(s):
             return ""
 
-        need = Counter(t)
-        required = len(need)
-        formed = 0
-        window = {}
+        balance = Counter(t)
+        missing = len(t)
+        start = best_start = 0
+        best_length = len(s) + 1
 
-        best_len = float("inf")
-        best_left = 0
-        left = 0
+        for end, char in enumerate(s):
+            if char in balance:
+                if balance[char] > 0:
+                    missing -= 1
+                balance[char] -= 1
 
-        for right, char in enumerate(s):
-            window[char] = window.get(char, 0) + 1
-            if char in need and window[char] == need[char]:
-                formed += 1
+            while missing == 0:
+                length = end - start + 1
+                if length < best_length:
+                    best_start, best_length = start, length
+                    if length == len(t):
+                        return s[start:end + 1]
 
-            while formed == required:
-                if right - left + 1 < best_len:
-                    best_len = right - left + 1
-                    best_left = left
+                outgoing = s[start]
+                if outgoing in balance:
+                    balance[outgoing] += 1
+                    if balance[outgoing] > 0:
+                        missing += 1
+                start += 1
 
-                left_char = s[left]
-                window[left_char] -= 1
-                if left_char in need and window[left_char] < need[left_char]:
-                    formed -= 1
-                left += 1
-
-        return "" if best_len == float("inf") else s[best_left:best_left + best_len]
+        if best_length > len(s):
+            return ""
+        return s[best_start:best_start + best_length]
