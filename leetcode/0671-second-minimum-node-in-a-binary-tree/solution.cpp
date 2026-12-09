@@ -1,3 +1,5 @@
+#include <algorithm>
+
 // Definition for a binary tree node.
 struct TreeNode {
     int val;
@@ -36,6 +38,6 @@ private:
         if (right == -1) {
             return left;
         }
-        return min(left, right);
+        return std::min(left, right);
     }
 };
