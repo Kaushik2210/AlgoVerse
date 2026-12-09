@@ -44,3 +44,8 @@ For `costs = [[2, 7, 5], [3, 6, 1], [4, 2, 8]]`, the first row initializes the r
 - Exclude the current color when choosing the previous house's total.
 - Compute all three new totals from the previous row before updating `red`, `blue`, and `green`.
 - Take the minimum of the final running totals, which include the earlier houses.
+
+## Follow-ups
+
+- *State:* the cost of painting house `i` with color `c` is its own cost plus the cheaper of the other two colors for the house before.
+- *Only the previous row matters,* so three numbers suffice.
