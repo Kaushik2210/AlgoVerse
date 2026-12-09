@@ -44,3 +44,8 @@ The first two zeroes are written to indices 2 and 3. The third zero now matches 
 - Compare against two positions before write in the compacted prefix.
 - Advance write only after keeping an element so it stays equal to the valid prefix length.
 - Use the returned length when verifying the prefix because slots after it can still contain old values.
+
+## Follow-ups
+
+- *Rule:* write the current value when the array is shorter than 2 or it differs from the element two places behind the write position.
+- *Generalizes* to any allowed count k by looking k places behind.
