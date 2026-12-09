@@ -30,37 +30,17 @@ Output: "abcabccdcdcdef"
 
 ## Approach
 
-Nested brackets mean nested repeat contexts — exactly the shape a stack handles well, since entering a `[` needs to "freeze" the current progress and start fresh, while a `]` needs to "resume" whatever was frozen.
+Use a stack of frames for open brackets. Each frame keeps a list of fragments for the containing level and the repeat count for the child. Append literals to the current list. On a closing bracket, join the child's fragments once, repeat the completed string, and append it to its parent. This avoids rebuilding a growing prefix on every literal.
 
-Walk the string once, maintaining a running `current_string` (what's been built so far at the current nesting level) and `current_num` (digits accumulated so far for the next repeat count):
-
-- On a digit, accumulate it into `current_num` (multiply by 10 and add, since multi-digit counts are possible).
-- On `[`, push `(current_string, current_num)` onto the stack — this snapshot is "what to return to and how many times to repeat what comes next" — then reset `current_string = ""` and `current_num = 0` to start building the bracket's contents fresh.
-- On `]`, pop `(prev_string, num)` off the stack; the just-finished `current_string` gets repeated `num` times and appended onto `prev_string`, which becomes the new `current_string`.
-- On any other character, just append it to `current_string`.
-
-At the end, `current_string` holds the fully decoded result (the stack is empty since brackets are balanced).
-
-**Time complexity:** O(n * k) where n is the length of the decoded output in the worst case — building the final string necessarily costs time proportional to its length, which can be exponential in nesting depth per the constraints.
-
-**Space complexity:** O(n) for the stack and the strings being built, bounded by the same output-size consideration.
+**Time complexity:** O(n + W) for input length n and W characters copied by joins and repeats, including intermediate expansions.
+**Space complexity:** O(n + W) as an upper bound on active frames and decoded fragments.
 
 ## Walkthrough
 
-`"3[a2[c]]"`
-
-```
-3[       save ("", 3)
-a2[      save ("a", 2)
-c]       "a" + "c" * 2 = "acc"
-]        "" + "acc" * 3 = "accaccacc"
-```
+For `"3[a2[c]]"`, start an outer frame with repeat count three. Save the literal `a` and open an inner frame for two copies of `c`. Close it and append `cc` to the parent fragments. The next close joins `a` and `cc`, then repeats `acc` three times to produce `"accaccacc"`.
 
 ## Common mistakes
 
-- Counts can have several digits.
-- Save both the prefix and repeat count when opening a bracket. At its close, expand the completed fragment and attach it to that saved prefix.
-
-## Follow-ups
-
-- *Only the k-th character* (LeetCode 880): track the decoded length and work backwards without building the string.
+- Build multi-digit repeat counts before entering their bracket.
+- Save the parent fragment list as well as the count so a nested fragment attaches in the correct sequence.
+- Joining fragments avoids repeated prefix copies, but nested expansions still have a cost.

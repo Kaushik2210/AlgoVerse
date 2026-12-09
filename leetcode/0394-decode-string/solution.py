@@ -1,20 +1,22 @@
 class Solution:
     def decodeString(self, s: str) -> str:
-        stack = []  # (previous_string, repeat_count)
-        current_string = ""
-        current_num = 0
+        frames = []
+        parts = []
+        repeat = 0
 
-        for ch in s:
-            if ch.isdigit():
-                current_num = current_num * 10 + int(ch)
-            elif ch == '[':
-                stack.append((current_string, current_num))
-                current_string = ""
-                current_num = 0
-            elif ch == ']':
-                prev_string, num = stack.pop()
-                current_string = prev_string + current_string * num
+        for char in s:
+            if char.isdigit():
+                repeat = repeat * 10 + int(char)
+            elif char == "[":
+                frames.append((parts, repeat))
+                parts = []
+                repeat = 0
+            elif char == "]":
+                parent, count = frames.pop()
+                if count:
+                    parent.append("".join(parts) * count)
+                parts = parent
             else:
-                current_string += ch
+                parts.append(char)
 
-        return current_string
+        return "".join(parts)
