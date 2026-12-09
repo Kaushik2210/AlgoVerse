@@ -31,41 +31,25 @@ Output: [[0,3],[5,0]]
 
 ## Approach
 
-Sweep line, tracking the tallest active building at every x-coordinate that could matter. The skyline only changes at a building's left or right edge, so those are the only x-coordinates worth examining.
+The skyline height is the tallest building that covers the current coordinate. Sweep over building starts in order and keep a max-heap keyed by height. A heap entry remains eligible only while its right edge is greater than the sweep coordinate.
 
-Collect every distinct left and right edge from all buildings, sorted ascending — these are the candidate "event" x-coordinates. Also sort the buildings themselves by their left edge so they can be pulled into consideration in order using a simple pointer.
+The Python sweep chooses the next building start or the end of the current tallest building, whichever comes first. A shorter building ending while the tallest one remains active cannot change the skyline. At each chosen coordinate, add all buildings starting there, then discard expired buildings from the heap top. Record a point only when the maximum changes.
 
-Maintain a max-heap of `(-height, end)` for every building that has started but might not have ended yet. Rather than generating a separate "end" event and doing an O(log n) removal for the exact building that expired, use lazy deletion: pushed buildings just sit in the heap, and whenever the current maximum's `end` is `<= current x`, it's popped off (its right edge has passed, treating the right edge as exclusive — a building spans `[left, right)`).
-
-For each candidate x-coordinate, in order:
-1. Push every building whose left edge is `<= x` into the heap (advancing the pointer over the start-sorted list).
-2. Pop from the heap any building whose right edge is `<= x` — it's no longer active.
-3. The current skyline height at x is the tallest surviving building's height (or 0 if the heap is empty).
-4. If that height differs from the last height recorded, `x` is a genuine key point — append `[x, height]`.
-
-Processing starts (via the pointer sweep) *before* checking expirations at the same x ensures a building starting exactly where another ends is picked up before the old one is discarded, so a height-0 sentinel dip doesn't appear on the timeline. And because the tallest active building is always what determines the true skyline height, buildings entirely overshadowed by a taller one never contribute a key point — the heap naturally makes them invisible until the taller building expires.
-
-**Time complexity:** O(n log n) — sorting the events and buildings is O(n log n), and each building is pushed and popped from the heap at most once, each O(log n).
-
-**Space complexity:** O(n) for the heap, the sorted event list, and the output.
+**Time complexity:** O(n log n), including sorting the starts and pushing and popping each building once.
+**Space complexity:** O(n) for the sorted building references and the heap, excluding the result.
 
 ## Walkthrough
 
-Buildings `[2,9,10]` and `[3,7,15]`
+For buildings `[2,9,10]` and `[3,7,15]`, the starts produce `[2,10]` and `[3,15]`. When the height-15 building ends at 7, its neighbor still covers that coordinate, so record `[7,10]`. At 9 the last building ends and the skyline drops to zero: `[9,0]`.
 
-```
-x = 2   height 10   record [2,10]
-x = 3   height 15   record [3,15]
-x = 7   15 expires  record [7,10]
-x = 9   nothing     record [9,0]
-```
+For adjacent buildings `[0,2,3]` and `[2,5,3]`, process both edges at 2 before recording the height. The skyline stays at 3, so the only points are `[0,3]` and `[5,0]`.
 
 ## Common mistakes
 
-- Record a point only when the height changes.
-- Expired buildings are removed lazily, only when they reach the top of the heap.
 - A building ending at `x` no longer counts at `x`.
+- Process all starts and expirations at a coordinate before recording its height.
+- When the tallest building ends, keep popping expired entries until the top is active.
 
 ## Follow-ups
 
-- *Other approaches:* divide and conquer by merging skylines, or a segment tree over compressed coordinates.
+- Divide and conquer can compute the same result by merging two partial skylines.
