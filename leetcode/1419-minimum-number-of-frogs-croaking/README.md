@@ -53,3 +53,8 @@ Read `"ccrrooaakkcroak"`. The first two letters start two croaks. Each pair `rr`
 - For any letter after `c`, require a waiting frog at the previous stage. Matching total letter counts cannot catch an invalid order.
 - Release a frog at `k` so later croaks can reuse it.
 - Reject a stream that ends with frogs waiting. For example, `"croakcroa"` is missing a final `k`.
+
+## Follow-ups
+
+- *Counts per letter:* each letter's count must never exceed the previous letter's count.
+- *Answer:* the peak number of simultaneously active croaks, and invalid if any croak is unfinished.
