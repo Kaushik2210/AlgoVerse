@@ -39,9 +39,12 @@ For each `i`, look back at every earlier index `j < i` with `nums[j] < nums[i]` 
 
 After filling both arrays, find `maxLen = max(length)`, then sum `count[i]` for every `i` where `length[i] == maxLen` — those are all the ways to build a subsequence of the overall maximum length.
 
-**Time complexity:** O(n^2) — for each index, scan all earlier indices.
+The Python implementation computes the same states by value rank. Compress the distinct values into sorted ranks 1 through U. A Fenwick tree stores the best pair `(length, count)` for each of its rank ranges. When combining pairs, keep the longer length or add the counts if the lengths tie.
 
-**Space complexity:** O(n) for the two auxiliary arrays.
+Scan the input from left to right. For an element of rank `r`, query the prefix through `r - 1` so equal values cannot extend one another. Add one to the resulting length. If there was no predecessor, start a subsequence with count one. Merge the resulting pair into the tree at rank `r`. At the end, query through rank U to count all subsequences with the maximum length.
+
+**Python time complexity:** O(n log(U + 1)), including sorting and Fenwick queries.
+**Python space complexity:** O(U) for the rank map and Fenwick tree.
 
 ## Walkthrough
 
@@ -61,4 +64,4 @@ Each 4 can extend `[1,3]` or `[1,2]`. The 4 at index 3 cannot extend to the equa
 ## Common mistakes
 
 - Replace the count when a strictly longer candidate appears. Add counts only when the candidate ties the current best length.
-- Sum over every ending index that reaches the global best length. Equal ending values can still represent distinct index choices.
+- Query ranks strictly below the current value. Equal ending values can represent distinct index choices, so accumulate their counts when the lengths match.

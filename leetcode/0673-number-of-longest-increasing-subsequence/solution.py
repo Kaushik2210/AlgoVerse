@@ -3,21 +3,27 @@ from typing import List
 
 class Solution:
     def findNumberOfLIS(self, nums: List[int]) -> int:
-        n = len(nums)
-        if n == 0:
-            return 0
+        rank = {value: i for i, value in enumerate(sorted(set(nums)), 1)}
+        tree = [(0, 0)] * (len(rank) + 1)
 
-        length = [1] * n
-        count = [1] * n
+        def merge(first: tuple[int, int], second: tuple[int, int]) -> tuple[int, int]:
+            if first[0] != second[0]:
+                return first if first[0] > second[0] else second
+            return first[0], first[1] + second[1]
 
-        for i in range(n):
-            for j in range(i):
-                if nums[j] < nums[i]:
-                    if length[j] + 1 > length[i]:
-                        length[i] = length[j] + 1
-                        count[i] = count[j]
-                    elif length[j] + 1 == length[i]:
-                        count[i] += count[j]
+        def best_through(index: int) -> tuple[int, int]:
+            best = (0, 0)
+            while index > 0:
+                best = merge(best, tree[index])
+                index -= index & -index
+            return best
 
-        max_len = max(length)
-        return sum(c for l, c in zip(length, count) if l == max_len)
+        for value in nums:
+            index = rank[value]
+            length, count = best_through(index - 1)
+            ending_here = (length + 1, count if length else 1)
+            while index < len(tree):
+                tree[index] = merge(tree[index], ending_here)
+                index += index & -index
+
+        return best_through(len(rank))[1]
