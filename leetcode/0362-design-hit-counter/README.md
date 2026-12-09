@@ -58,3 +58,8 @@ Record hits at `10,11,12`. Queries at 309, 310, and 312 return `3,2,0`. At time 
 - Expire hits exactly 300 seconds old.
 - Subtract all hits at an expired timestamp.
 - Prune during writes as well as reads so a long sequence of writes cannot grow an expired backlog.
+
+## Follow-ups
+
+- *Fixed 300 buckets:* use `timestamp % 300` plus the stored timestamp to detect a stale slot. Memory is constant.
+- *High traffic:* a queue that stores one entry per hit grows with traffic, so prefer buckets.
