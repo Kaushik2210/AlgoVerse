@@ -46,3 +46,8 @@ The output is `0 + 0 + 1 + 1 + 1 = 3`.
 - Query through `rank - 1` for the strictly smaller count. Subtract the prefix through `rank` to get the strictly greater count.
 
 - Add one occurrence to the tree after computing the current cost. Every duplicate still needs its own update.
+
+## Follow-ups
+
+- *Fenwick tree over values:* the cost is the smaller of the count of strictly smaller and strictly greater elements.
+- *Take the modulus* on the total.
