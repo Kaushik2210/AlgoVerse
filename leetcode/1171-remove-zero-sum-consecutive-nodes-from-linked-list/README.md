@@ -45,3 +45,8 @@ For `[1,2,-3,3,1]`, the first three inputs produce prefixes 1, 3, and 0. The rep
 - Seed zero using a dummy so a removable range can begin at the head.
 - Remove stale prefixes when cutting nodes out.
 - Keep the earlier node for the prefix that triggered the cut.
+
+## Follow-ups
+
+- *Why it works:* two equal prefix sums mean the nodes between them add to zero. The same observation powers Subarray Sum Equals K.
+- *Which survivor:* when several zero-sum spans overlap, keeping the last occurrence of each prefix sum removes the longest span first.
