@@ -47,3 +47,8 @@ Convert `2464` by taking the largest available token that fits the remaining val
 - Include subtractive tokens such as `CD` and `IV` in the descending table so they are chosen before smaller pieces.
 - Keep taking a token while it fits. A single pass that takes each token at most once would lose the second `M`.
 - Subtract the full value of a token when appending it. `CD` accounts for `400`.
+
+## Follow-ups
+
+- *Greedy works because* the table includes 900, 400, 90, 40, 9 and 4 as their own entries.
+- *Reverse direction:* Roman to Integer subtracts a symbol when a larger one follows it.
