@@ -50,3 +50,8 @@ Use `mat = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]` and `k = 1`. At zero-b
 - Clip rectangle bounds to the matrix before querying the prefix table.
 - Translate an inclusive bottom or right boundary to the padded prefix index by adding one.
 - Add back the upper-left overlap. It was subtracted as part of both strips.
+
+## Follow-ups
+
+- *Rectangle formula:* `P[r2][c2] - P[r1][c2] - P[r2][c1] + P[r1][c1]`, adding back the doubly subtracted corner.
+- *Clamp the bounds:* near the edges, cap the rectangle to the matrix instead of padding.
