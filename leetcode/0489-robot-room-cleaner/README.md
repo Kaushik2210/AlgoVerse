@@ -53,3 +53,8 @@ All three open cells are cleaned once. The robot ends at `(1,0)` facing up.
 - Check the virtual neighbor against `visited` before calling `move()`.
 - On return from a child, restore both the parent position and the heading used to enter the child before turning toward the next neighbor.
 - Size the traversal for the full room. An open 100-by-200 grid has 20,000 cells, and a single DFS branch can run past Python's recursion limit.
+
+## Follow-ups
+
+- *Backtrack physically:* after exploring a neighbour, turn around, step back, and turn to the original facing so the robot's state matches the recursion.
+- *Visited by relative coordinates,* since the robot's true position is unknown.
