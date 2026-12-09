@@ -60,3 +60,8 @@ Rate 5 lets the heap drop quality 8. The two chosen workers receive 20 and 10, m
 
 - Set the group's rate using its largest minimum rate. The smallest rate in the group can underpay another worker.
 - Remove the largest quality when the heap exceeds capacity. Once a rate is fixed, the total quality determines the pay.
+
+## Follow-ups
+
+- *Sort by wage/quality ratio;* the current ratio is the pay rate for the group. Keep the k smallest qualities in a max-heap.
+- *Cost:* total quality of the group times the current ratio.
