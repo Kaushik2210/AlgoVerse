@@ -50,3 +50,8 @@ Use `rooms = [[0, INF, INF], [-1, INF, 0]]`, where `INF` is `2147483647`. Scanni
 - Enqueue every gate before taking the first BFS step.
 - Write the distance when enqueuing a room so another neighbor cannot enqueue it again.
 - Check bounds and require `INF` before writing to a neighbor.
+
+## Follow-ups
+
+- *Multi-source breadth-first search:* seed the queue with all gates so each room is reached first by its nearest gate.
+- *No visited set needed* if only rooms still marked as the empty value are updated.
