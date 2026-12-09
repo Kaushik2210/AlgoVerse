@@ -23,29 +23,23 @@ Explanation: 13 = 4 + 9
 
 ## Approach
 
-This is structurally identical to the coin change problem (322) — perfect squares up to `n` (1, 4, 9, 16, ...) play the role of "coin denominations," and the question is the minimum count of them needed to sum exactly to `n`. Once you see that framing, the same bottom-up DP applies directly.
+A bottom-up solution treats the squares as coin denominations and minimizes the number used for each sum. The Python solution uses number theory to decide the answer with a shorter search.
 
-Build a `dp` array of size `n + 1`, where `dp[i]` is the fewest perfect squares summing to `i`. `dp[0] = 0` (zero squares needed for a sum of zero). For every `i` from 1 to `n`, try every perfect square `j*j <= i` as the "last square used," and take `dp[i] = min(dp[i], dp[i - j*j] + 1)` over all valid `j`. This works because if the optimal decomposition of `i` uses some perfect square `j*j` as one of its terms, removing that term leaves an optimal decomposition of `i - j*j` — the classic optimal-substructure argument that justifies DP here.
+1. Use the integer square root to check for a one-square answer.
+2. Lagrange's four-square theorem guarantees that four squares suffice. Legendre's three-square theorem says a positive integer needs four exactly when it has the form `4^a * (8b + 7)`. Divide out factors of four, then check the remainder modulo eight.
+3. Try each possible first square. If the difference from `n` is also a square, return two. Otherwise three squares are sufficient, and the earlier checks have ruled out one and two.
 
-**Time complexity:** O(n * sqrt(n)) — for each of the n values, try up to sqrt(n) candidate perfect squares.
-
-**Space complexity:** O(n) — for the dp array.
+**Time complexity:** O(sqrt(n)) integer square-root checks.
+**Space complexity:** O(1) auxiliary variables.
 
 ## Walkthrough
 
-For `n = 18`, compare every legal last square. Each candidate adds one square to a smaller solved state.
+For `n = 18`, the integer square root is 4, so it is not a square. The form test does not require four squares. Trying `a = 3` leaves `18 - 9 = 9`, another square. The answer is two, from `9 + 9`.
 
-```text
-last square    remaining value    best for remainder    total
-1              17                 2                     3
-4              14                 3                     4
-9               9                 1                     2
-16              2                 2                     3
-```
-
-The best choice uses `9 + 9`, for a count of 2. Greedily taking the largest square first gives `16 + 1 + 1` and uses three squares.
+For `n = 28`, divide by four to get 7. Since `7 % 8 = 7`, the answer is four. One valid decomposition is `16 + 4 + 4 + 4`.
 
 ## Common mistakes
 
-- Try all squares that fit the current value. The largest available square can leave an expensive remainder.
-- Set `dp[0] = 0`. The empty sum needs zero squares and lets a perfect square be counted with one transition.
+- Strip every factor of four before the modulo-eight test.
+- Use an exact integer square check: compute the integer square root and square it again.
+- A greedy pick of the largest square can use too many terms. For 18 it picks 16 first and needs three squares.

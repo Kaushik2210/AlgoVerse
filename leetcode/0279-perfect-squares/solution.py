@@ -1,11 +1,25 @@
+from math import isqrt
+
+
 class Solution:
     def numSquares(self, n: int) -> int:
-        dp = [0] + [float("inf")] * n
+        if n <= 1:
+            return n
 
-        for i in range(1, n + 1):
-            j = 1
-            while j * j <= i:
-                dp[i] = min(dp[i], dp[i - j * j] + 1)
-                j += 1
+        root = isqrt(n)
+        if root * root == n:
+            return 1
 
-        return dp[n]
+        reduced = n
+        while reduced % 4 == 0:
+            reduced //= 4
+        if reduced % 8 == 7:
+            return 4
+
+        for a in range(1, root + 1):
+            remainder = n - a * a
+            b = isqrt(remainder)
+            if b * b == remainder:
+                return 2
+
+        return 3
