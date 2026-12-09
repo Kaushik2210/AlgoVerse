@@ -75,3 +75,8 @@ Push 4, then 2. Pop and visit 2 when there is no further left child. Its right c
 
 - Resume at the popped node's right subtree before popping another ancestor. Otherwise a right child such as 3 can end up in the wrong place.
 - Continue while the current node exists or the stack has an ancestor to visit. Either can contain pending work.
+
+## Follow-ups
+
+- *O(1) extra space:* Morris traversal temporarily threads each in-order predecessor back to its ancestor, then removes the thread.
+- *Iterative with a stack:* go left as far as possible, pop and visit, then move right.
