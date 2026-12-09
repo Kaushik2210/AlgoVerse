@@ -45,3 +45,8 @@ With capacities `4` and `6`, the combined limit is `10` and the gcd is `2`. To m
 
 - Check divisibility even when the requested amount fits. A target of `5` is at most `10`, but it is unreachable with these jugs because it is odd.
 - Check combined capacity even when the gcd divides the target. A target of `12` passes divisibility but exceeds the total capacity.
+
+## Follow-ups
+
+- *Bezout's identity:* the target is reachable if it does not exceed `x + y` and is a multiple of `gcd(x, y)`.
+- *Edge cases:* a target of zero is always reachable, and one empty jug needs the target to equal the other capacity.
