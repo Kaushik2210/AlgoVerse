@@ -47,3 +47,8 @@ The total is `8`, with the minimum allocation `[1, 3, 2, 1, 1]`.
 
 - Use strict `>` comparisons so equal adjacent ratings leave that direction's count at its baseline.
 - Keep the climb length at the peak until the fall ends. Raise the peak only after the fall exceeds that climb.
+
+## Follow-ups
+
+- *Two passes:* give 1 to everyone, raise ratings left to right, then fix right to left with `max`.
+- *O(1) space:* track the length of the current rising and falling slope instead of using an array.
