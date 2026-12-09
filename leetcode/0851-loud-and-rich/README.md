@@ -46,3 +46,8 @@ Let `richer = [[1, 0], [2, 0], [3, 1]]` and `quiet = [3, 2, 1, 0]`. From person 
 - For a pair `[a, b]`, add the traversal edge from `b` to `a`. The search starts with the poorer person.
 - Compare quiet scores and store person IDs. Person `3` has score `0`, so the result stores `3`.
 - Include the starting person as an eligible candidate. A person with no richer neighbors returns their own ID.
+
+## Follow-ups
+
+- *Depth-first search with memoization:* a person's answer is the quietest among themselves and everyone richer.
+- *Equivalent:* topological order over the "richer than" graph.
