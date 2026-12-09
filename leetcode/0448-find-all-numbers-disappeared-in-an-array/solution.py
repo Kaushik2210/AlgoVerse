@@ -8,4 +8,10 @@ class Solution:
             if nums[idx] > 0:
                 nums[idx] = -nums[idx]
 
-        return [i + 1 for i, x in enumerate(nums) if x > 0]
+        missing = []
+        for i, value in enumerate(nums):
+            if value > 0:
+                missing.append(i + 1)
+            else:
+                nums[i] = -value
+        return missing

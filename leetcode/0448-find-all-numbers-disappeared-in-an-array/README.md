@@ -48,7 +48,10 @@ distinct seen value    newly marked index
 
 The final signs are `[+, -, -, +, -]`. Positive indices 0 and 3 give the missing values `[1,4]`.
 
+Python restores any negative signs during the final scan after checking whether each slot is positive.
+
 ## Common mistakes
 
 - Read each value with `abs` before using it as an index. Its cell may already be marked by an earlier value.
 - Make a cell negative only if it is currently positive. Flipping its sign a second time would erase the mark for a duplicate.
+- Restore a slot only after reading its final marker.
