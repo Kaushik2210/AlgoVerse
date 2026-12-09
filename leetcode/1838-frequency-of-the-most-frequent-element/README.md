@@ -27,11 +27,10 @@ Explanation: Turn [1] into [4] (3 ops, matching 4), or [8] into [13] (5 ops, mat
 
 Since we can only increment (never decrement), the cheapest way to make a group of numbers equal is to raise every one of them up to the value of the **largest** number in the group. So sort `nums` first — then any contiguous window in the sorted array becomes a candidate group, and the cost to equalize a window `[left, right]` is `nums[right] * windowLength - sum(window)`, i.e. how far every element in the window is from the window's max, summed up.
 
-That cost never decreases as the window widens (both because more elements need raising and because the target ceiling can only increase), so it's monotonic — a textbook variable-size sliding window. Expand with `right`, adding to a running window sum; whenever the cost of equalizing the current window exceeds `k`, shrink from the left until it's affordable again. At each valid state, the window length is a candidate for the answer.
+Python scans a sorted copy and tracks the equalization cost directly. When the endpoint increases from the old target to the new one, add that increase once per existing window element. The new endpoint is already at the target. When removing the leftmost value, subtract the cost of raising that value to the current target.
 
-**Time complexity:** O(n log n) — dominated by the sort; the sliding window itself is O(n).
-
-**Space complexity:** O(1) extra (beyond the sort, which may use O(log n) or O(n) depending on the implementation) — just a running sum and pointers.
+**Time complexity:** O(n log n) for sorting and O(n) to scan.
+**Space complexity:** O(n) for the sorted copy.
 
 ## Walkthrough
 
@@ -47,5 +46,5 @@ Output: 3
 ## Common mistakes
 
 - Sort the array before forming windows and use the rightmost value as the target.
-- Subtract each departing value from the running sum and keep shrinking while the cost exceeds `k`.
+- Subtract each departing value's contribution from the cost and keep shrinking while the cost exceeds `k`.
 - Accept a window whose cost equals `k` and update the best length after shrinking.
