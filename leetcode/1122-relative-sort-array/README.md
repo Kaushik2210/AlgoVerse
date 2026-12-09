@@ -49,3 +49,8 @@ The result is `[4,4,7,7,2,2,3,9]). The leftover values are sorted within the tai
 
 - Emit every copy of each priority value before moving to the next one.
 - Delete an emitted value from the remaining counts. Otherwise it can appear again in the sorted tail.
+
+## Follow-ups
+
+- *Counting sort:* count values, emit in the reference order, then emit the rest ascending.
+- *Values are bounded,* so counts fit a small array.
