@@ -26,31 +26,16 @@ Output: 1859
 
 ## Approach
 
-A brute force trying every way to split 2n people into two groups of n is combinatorially explosive. The greedy insight comes from looking not at each person's absolute costs, but at the *difference* between their two costs.
+Start with the cost of sending everyone to B. Moving one person from B to A changes the total by `a - b`. Exactly half must move, so choose the smallest half of those signed changes. Sorting the changes preserves the input cost pairs.
 
-If sending person `i` to city A costs 10 and to city B costs 20, the "penalty" for sending them to B instead of A is +10 — they clearly belong in the group headed to A if there's a free slot. Conversely, someone with A-cost 400 and B-cost 50 desperately wants to go to B. So define each person's score as `cost[i][0] - cost[i][1]`: the most negative scores are the people who benefit the most from going to A, and the most positive scores benefit the most from going to B.
-
-Sort everyone by this difference ascending. The first `n` people (smallest, most negative differences — the ones who save the most by going to A relative to B) are sent to city A; the remaining `n` (largest differences — the ones who save the most by going to B) are sent to city B. This is optimal because any alternative assignment that swaps someone from the "A group" with someone from the "B group" can be shown to only increase or keep equal the total cost, since the A group members all have a difference less than or equal to any B group member's difference by construction of the sort.
-
-**Time complexity:** O(n log n) for the sort, dominating the O(n) summation pass.
-
-**Space complexity:** O(1) extra (O(log n) for the sort's recursion, ignoring the input array itself).
+**Time complexity:** O(n log n).
+**Space complexity:** O(n) for the signed changes.
 
 ## Walkthrough
 
-Send two people to each city using costs `[[10,12],[40,100],[20,21],[50,3]]`. Sort by the change in cost from sending each person to A instead of B.
-
-```text
-cost A    cost B    A minus B    assigned city
-40        100       -60          A
-10         12        -2          A
-20         21        -1          B
-50          3        47          B
-```
-
-The total is `40 + 10 + 21 + 3 = 74`. The person costing 40 in A saves 60 compared with B, so that assignment matters more than sending someone to A whose absolute fare is lower.
+For `[[20,21],[40,100],[50,3],[10,12]]`, the B-only baseline is `21 + 100 + 3 + 12 = 136`. The changes are `-1,-60,47,-2`. Choose `-60` and `-2`, giving `136 - 62 = 74`.
 
 ## Common mistakes
 
-- Sort by the signed cost difference. Sorting by the absolute fare to A ignores what you would pay in B.
-- Send exactly half of the people to each city. Picking each person's cheaper city independently can break the quotas.
+- Compare the difference between cities, since the B fare is the baseline.
+- Choose exactly half the changes, even if some chosen changes are positive.
