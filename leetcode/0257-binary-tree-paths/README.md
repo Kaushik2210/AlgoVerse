@@ -48,3 +48,8 @@ The left branch builds `"4->-2"`, then continues to `"4->-2->5"` because -2 has 
 
 - Check that both children are missing before recording a path. A node with just one child is still internal.
 - Keep a separate path per branch, either by passing the path string or by undoing additions to a mutable buffer when returning.
+
+## Follow-ups
+
+- *Backtracking:* append to one shared path and pop on return, copying only at a leaf.
+- *Strings:* if you pass the prefix string down, there is no pop to undo.
