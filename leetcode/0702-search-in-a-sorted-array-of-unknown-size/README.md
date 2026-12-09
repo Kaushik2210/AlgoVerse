@@ -48,3 +48,8 @@ For target 20 in the same array, the probe at 4 is below the target and the one 
 - Handle an exact match during expansion. The target can be at a power-of-two index.
 - Preserve index zero when the first probe is already too large.
 - Exclude the last probed indices from the binary-search range once their values are known.
+
+## Follow-ups
+
+- *Find a bound:* double the right index until the value there is at least the target. Then binary search inside.
+- *Cost:* O(log position of the target).
