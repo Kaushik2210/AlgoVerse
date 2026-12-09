@@ -54,3 +54,8 @@ The reverse query works because the graph stores a reciprocal edge for every equ
 
 - Multiply weights along the path. Intermediate variables cancel in a product of ratios.
 - Check that the variable exists before returning 1 for a self-query. Use a fresh visited set for each query.
+
+## Follow-ups
+
+- *Alternative to graph search:* weighted union-find stores each variable's ratio to its root, so each query is two finds and one division after the build.
+- *Unknown variables:* answer -1 when either name never appeared in an equation, even if the two names are equal.
