@@ -69,3 +69,8 @@ The next `..` pops `tmp`. The exact `.` component is skipped, while `..draft` is
 - Compare whole components to the exact strings '.' and '..' so dotted names survive.
 - Check that the stack has a component before popping for '..'.
 - Add the leading slash even when all components have been removed.
+
+## Follow-ups
+
+- *Stack of names:* skip empty parts and `.`, pop on `..`, and ignore `..` at the root.
+- *Trap:* a part like `...` is an ordinary directory name, not a navigation command.
