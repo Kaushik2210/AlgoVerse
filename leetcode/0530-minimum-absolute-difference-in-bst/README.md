@@ -40,3 +40,8 @@ For the BST `[9, 4, 13, 2, 7, 12, 18]` in level order, the in-order traversal yi
 
 - Compare consecutive values in in-order traversal across subtree boundaries. For example, in `[10, 4, 16, null, 9]`, the closest values are `9` and `10`, which are not a parent–child pair.
 - Compare the current value with the previous value before updating the previous value. Updating first makes every computed gap zero.
+
+## Follow-ups
+
+- *In-order is sorted,* so the minimum difference is between adjacent values. Track the previous node as you go.
+- *No extra array needed.*
