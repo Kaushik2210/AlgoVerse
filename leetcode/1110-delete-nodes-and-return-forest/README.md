@@ -42,3 +42,8 @@ Start with the level-order tree `[1, 2, 3, 4, 5, 6, 7]` and delete `[1, 3, 6]`. 
 - Add a potential root only if it survives.
 - Keep traversing through deleted nodes. Their surviving descendants can become separate trees.
 - Save a child on the traversal stack before removing its link. Otherwise its surviving descendants can be lost.
+
+## Follow-ups
+
+- *Post-order:* process children first and return null for a deleted node. Add its surviving children to the result.
+- *Root special case:* a root that is not deleted joins the forest.
