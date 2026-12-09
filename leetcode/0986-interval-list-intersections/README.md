@@ -51,3 +51,8 @@ The first list is now exhausted. Return `[[2, 4], [6, 6], [8, 9]]`.
 - Use `lo <= hi` for closed intervals. The shared endpoint at `6` is a valid result.
 - Advance the interval that ends first. The longer-lived interval may still intersect the next one in the other list.
 - Stop when either list runs out. Every output interval needs one current interval from each list.
+
+## Follow-ups
+
+- *Intersection:* `max(starts)` to `min(ends)`, kept if non-empty.
+- *Pointer move:* advance the list whose interval ends first.
