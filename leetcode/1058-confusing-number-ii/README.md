@@ -42,3 +42,8 @@ Set `n = 18`. The single-digit candidates `1`, `6`, `8`, and `9` contribute `6` 
 
 - Apply the upper bound to the original candidate. `18` counts even though its rotation is `81`.
 - Check each positive prefix as a candidate as soon as it is built. Counting only leaves would miss valid numbers such as `6`.
+
+## Follow-ups
+
+- *Backtracking with digits from `{0, 1, 6, 8, 9}`:* count numbers up to `n` whose rotation differs from the original.
+- *Do not enumerate every integer;* the digit restriction prunes heavily.
