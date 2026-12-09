@@ -49,3 +49,8 @@ The fast pointer reaches 1, so 7 is happy. By contrast, starting at 4 gives `4 -
 
 - Square each digit separately. For example, `49` maps to `4*4 + 9*9 = 97`.
 - Distinguish reaching 1 from meeting in another cycle. The fast pointer can reach 1 before the slow pointer does.
+
+## Follow-ups
+
+- *Two outcomes:* the sequence reaches 1 or enters a cycle. A set or Floyd's tortoise and hare finds the cycle.
+- *Constant space* with the two-pointer approach.
