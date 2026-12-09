@@ -69,3 +69,8 @@ Price 85 absorbs both 80 days through one stack entry. The 100 remains because i
 
 - Pop on equality as well as on a lower price. Consecutive equal prices contribute to the span.
 - Add the stored span of each popped entry. Adding one per pop would lose days compressed into earlier entries.
+
+## Follow-ups
+
+- *Stack of `(price, span)`:* pop entries with a price at most the new one and add their spans.
+- *Amortized O(1)* per call.
