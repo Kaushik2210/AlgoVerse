@@ -24,36 +24,23 @@ Explanation: sorted descending it's [6,5,5,4,3,3,2,2,1], and the 4th largest is 
 
 ## Approach
 
-The obvious brute force is to sort the whole array and index into it — that works and is easy to verify, but it's O(n log n) when you don't actually need the full ordering, just one value.
+The kth largest value is at index `n - k` in ascending order. Quickselect finds that index without sorting every element. Partition the current range around a randomly chosen pivot, moving values smaller than the pivot to the left and larger values to the right. Equal values occupy the interval between them.
 
-A better way is to keep a min-heap capped at size `k`. Walk through the array and push every number onto the heap. Whenever the heap grows past size `k`, pop the smallest element off. The idea: you only ever want to remember the `k` largest numbers seen so far, and the smallest among those `k` is always the first one to get evicted when a bigger number shows up. By the time you've processed the whole array, the heap holds exactly the `k` largest numbers, and the smallest of those — sitting at the top of the min-heap — is the `k`th largest overall.
+If the target index is in the equal interval, return the pivot. Otherwise continue on only the side containing the target. Grouping equal values resolves their entire rank interval in one pass. Python partitions a copy so the input order is preserved.
 
-This is more efficient than a full sort because the heap never grows past size `k`, so each push/pop is O(log k) instead of O(log n).
-
-(A quickselect partition-based approach gets this down to average O(n), but the heap version is simpler to reason about and plenty fast for the constraints here.)
-
-**Time complexity:** O(n log k) — n pushes/pops, each O(log k) since the heap is capped at size k.
-
-**Space complexity:** O(k) — the heap never holds more than k elements.
+**Time complexity:** O(n) expected with random pivots and O(n^2) worst case.
+**Space complexity:** O(n) for the input copy, with constant state for the iterative partition.
 
 ## Walkthrough
 
-`[3,2,1,5,6,4]`, `k = 2`
-
-```
-read 3, 2   heap {2,3}
-read 1      push then drop 1   {2,3}
-read 5      drop 2             {3,5}
-read 6      drop 3             {5,6}
-read 4      drop 4             {5,6}  -> answer 5
-```
+For `[3,2,1,5,6,4]` with `k = 2`, the target ascending index is 4. If the first pivot is 4, the left values are 3, 2, and 1, and the right values are 5 and 6. The pivot itself occupies index 3. Continue on the right side and return 5 at index 4.
 
 ## Common mistakes
 
-- Duplicates count separately: this is the k-th largest element, not the k-th distinct value.
-- Use a min-heap for the retained top k values. Its root is the kth largest as soon as the heap has k entries.
+- Convert the kth largest to index `n - k`, using zero-based indexing.
+- Count equal values as separate ranks.
+- When swapping a larger value out of the scan position, examine the replacement before advancing the scan.
 
 ## Follow-ups
 
-- *Faster on average:* quickselect with a random pivot is O(n), with an O(n^2) worst case.
-- *Streaming input* (LeetCode 703): keep this same heap between calls.
+- A bounded min-heap uses O(k) space and is suitable for streaming input (LeetCode 703).
