@@ -57,3 +57,8 @@ At price 0, `hold[2]` becomes 4 because you can use the profit from buying at 2 
 
 - Fund the next buy from `cash[t - 1]`. Using `cash[t]` lets a state spend proceeds from the very transaction it is supposed to be opening.
 - Return the cash balance. A holding state still has an open position.
+
+## Follow-ups
+
+- *If `k >= n / 2`,* transactions are unlimited, so sum the positive differences.
+- *Otherwise* keep buy and sell arrays of length `k`.
