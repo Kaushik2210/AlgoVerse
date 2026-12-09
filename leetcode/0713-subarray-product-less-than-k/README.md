@@ -52,3 +52,8 @@ At index `2`, removing the first `2` leaves product `15`. Remove `3` too because
 - Shrink on `product >= k`, including equality.
 - Count every valid suffix ending at the current index. The two additions at the last step are `[5, 2]` and `[2]`, each ending at index `3`.
 - Handle `k <= 1` before scanning. All nonempty products are at least `1`.
+
+## Follow-ups
+
+- *Each right end* adds `right - left + 1` new valid subarrays after the window is shrunk.
+- *`k <= 1`:* no subarray qualifies, since all values are positive integers.
