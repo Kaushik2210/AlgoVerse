@@ -59,3 +59,8 @@ After skipping a node, the pointer stays where it is so it can inspect the new s
 
 - Advance only when the successor is retained. Moving after a deletion can skip a consecutive match.
 - Return the dummy node's successor. The original head may have been the first node deleted.
+
+## Follow-ups
+
+- *Dummy head:* removes the special case where the head itself has the target value.
+- *Do not advance after a delete:* the new next node may also match.
