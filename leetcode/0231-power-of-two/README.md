@@ -48,3 +48,8 @@ For `n = 12`, the positivity check passes. In binary, `n` is `1100` and `n - 1` 
 - Keep the positivity check so zero fails before the bitwise test.
 - Subtract `1` from `n` before taking the bitwise AND.
 - Compare the entire AND result to zero to detect whether any bit survives.
+
+## Follow-ups
+
+- *Single expression:* `n > 0 and n & (n - 1) == 0`, since a power of two has exactly one set bit.
+- *Reject non-positive* values first, as zero would pass the AND test.
