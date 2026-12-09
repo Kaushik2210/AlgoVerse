@@ -27,26 +27,16 @@ Output: (a fully filled valid board)
 
 ## Approach
 
-This is classic constraint-satisfaction backtracking. The brute-force idea of trying all 9^(number of empty cells) fills is astronomically slow, but pruning as soon as a placement is invalid (rather than filling the whole board and checking at the end) keeps the search fast in practice.
+Record the used digits of each row, column, and 3-by-3 box. Python represents each set of digits with nine bits. To find a blank's allowed digits, take the union of the three used masks, invert it, and keep only the nine digit bits.
 
-**Fast validity tracking:** instead of re-scanning the row/column/box every time we want to check if a digit is placeable (which would be O(9) per check), maintain three arrays of sets (or bitmasks) — `rows[9]`, `cols[9]`, `boxes[9]` — where `rows[r]` holds the digits already present in row `r`, and similarly for columns and 3x3 boxes (box index computed as `(r // 3) * 3 + c // 3`). Placing or removing a digit is then an O(1) set update, and checking whether a digit is legal at `(r, c)` is an O(1) membership check across the three sets.
+At each search step, choose a blank with the fewest allowed digits. A blank with no candidates fails the branch immediately. Try the selected blank's allowed digits one at a time, updating the board and masks before recursing. If a trial fails, restore the dot and clear its bits. If every blank is filled, keep the solved board and stop.
 
-**Backtracking walk:** collect the coordinates of all empty cells up front. Recurse through them in order (or scan the grid for the next `'.'` at each step):
-1. If no empty cells remain, the board is solved — done.
-2. For the current empty cell `(r, c)`, try each digit `1-9`. If it's not already in `rows[r]`, `cols[c]`, or `boxes[b]`, place it (update the board and the three tracking sets), and recurse to solve the rest of the board.
-3. If the recursive call succeeds, propagate success up.
-4. If it fails, **undo** the placement (remove the digit from the board and the three tracking sets — this is the "undo on a failed branch" that makes backtracking correct) and try the next digit.
-5. If no digit `1-9` works, this branch is a dead end — return failure so an earlier caller backtracks further.
-
-Because the puzzle is guaranteed to have exactly one solution, the first successful fill found is *the* answer, so the recursion can stop and unwind immediately once solved (implemented by having the recursive function return a boolean "solved" signal that short-circuits further attempts).
-
-**Time complexity:** worst case exponential in the number of empty cells (bounded by 9^k for k empty cells), but the O(1) constraint checks via the tracking sets, combined with immediate pruning of invalid branches, make this fast in practice for real puzzles (which have a unique solution and heavy constraints).
-
-**Space complexity:** O(1) beyond the input board — the three tracking-set arrays hold at most 9 sets of up to 9 digits each, and the recursion depth is bounded by 81 (number of cells).
+**Time complexity:** Exponential in the number of blanks k. Scanning candidates takes O(k) per search state, for a loose O(k * 9^k) upper bound.
+**Space complexity:** O(k) for blank coordinates and recursion, plus the fixed row, column, and box arrays.
 
 ## Walkthrough
 
-Use the following board, with each line representing one row of character cells.
+The following board has two blanks.
 
 ```text
 .23456789
@@ -60,12 +50,10 @@ Use the following board, with each line representing one row of character cells.
 91234567.
 ```
 
-The scan collects `(0, 0)` and `(8, 8)` in that order. At `(0, 0)`, row 0 already contains digits 2 through 9, and column 0 and box 0 both allow `1`. The solver writes `"1"` and adds it to the three sets. At `(8, 8)`, digits 1 through 7 are already in row 8, and digit 9 is at `(8, 0)`. Column 8 and box 8 allow `8`, so the solver writes `"8"`.
-
-The next recursive call has processed both blanks and signals success. The original board now has first row `123456789` and last row `912345678`, with all seven middle rows unchanged.
+The upper-left blank allows only 1 because the other eight digits occur in its row. Write 1 and set its bit in row 0, column 0, and box 0. The bottom-right blank allows only 8. Write 8 there to finish with first row `123456789` and last row `912345678`.
 
 ## Common mistakes
 
-- Record a placement in the board and all three sets before recursing.
-- When a branch fails, restore the dot and remove the digit from all three sets before trying again.
-- Read the solved cells from the input board after the call.
+- Use bit `digit - 1` for a digit. The bit length of a single set bit gives the original digit.
+- Undo failed placements in the board and all three masks. Restore the selected blank's list position when backing out of the search step.
+- Update the supplied board in place. The method returns no solved copy.

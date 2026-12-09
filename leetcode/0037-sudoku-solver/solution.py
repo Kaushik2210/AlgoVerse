@@ -3,49 +3,61 @@ from typing import List
 
 class Solution:
     def solveSudoku(self, board: List[List[str]]) -> None:
-        """
-        Do not return anything, modify board in-place instead.
-        """
-        rows = [set() for _ in range(9)]
-        cols = [set() for _ in range(9)]
-        boxes = [set() for _ in range(9)]
-        empties = []
+        rows = [0] * 9
+        cols = [0] * 9
+        boxes = [0] * 9
+        empty = []
+        all_digits = (1 << 9) - 1
 
-        for r in range(9):
-            for c in range(9):
-                val = board[r][c]
-                if val == ".":
-                    empties.append((r, c))
+        for row in range(9):
+            for col in range(9):
+                box = (row // 3) * 3 + col // 3
+                value = board[row][col]
+                if value == ".":
+                    empty.append((row, col, box))
                 else:
-                    b = (r // 3) * 3 + c // 3
-                    rows[r].add(val)
-                    cols[c].add(val)
-                    boxes[b].add(val)
+                    bit = 1 << (int(value) - 1)
+                    rows[row] |= bit
+                    cols[col] |= bit
+                    boxes[box] |= bit
 
-        def backtrack(idx: int) -> bool:
-            if idx == len(empties):
+        def solve(depth: int) -> bool:
+            if depth == len(empty):
                 return True
 
-            r, c = empties[idx]
-            b = (r // 3) * 3 + c // 3
+            best_index = depth
+            best_count = 10
+            choices = 0
+            for i in range(depth, len(empty)):
+                row, col, box = empty[i]
+                available = all_digits & ~(rows[row] | cols[col] | boxes[box])
+                count = available.bit_count()
+                if count == 0:
+                    return False
+                if count < best_count:
+                    best_index, best_count, choices = i, count, available
+                    if count == 1:
+                        break
 
-            for digit in "123456789":
-                if digit in rows[r] or digit in cols[c] or digit in boxes[b]:
-                    continue
+            empty[depth], empty[best_index] = empty[best_index], empty[depth]
+            row, col, box = empty[depth]
+            while choices:
+                bit = choices & -choices
+                choices ^= bit
+                board[row][col] = str(bit.bit_length())
+                rows[row] |= bit
+                cols[col] |= bit
+                boxes[box] |= bit
 
-                board[r][c] = digit
-                rows[r].add(digit)
-                cols[c].add(digit)
-                boxes[b].add(digit)
-
-                if backtrack(idx + 1):
+                if solve(depth + 1):
                     return True
 
-                board[r][c] = "."
-                rows[r].discard(digit)
-                cols[c].discard(digit)
-                boxes[b].discard(digit)
+                rows[row] ^= bit
+                cols[col] ^= bit
+                boxes[box] ^= bit
+                board[row][col] = "."
 
+            empty[depth], empty[best_index] = empty[best_index], empty[depth]
             return False
 
-        backtrack(0)
+        solve(0)
