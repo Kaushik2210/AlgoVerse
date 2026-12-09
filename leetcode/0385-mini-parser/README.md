@@ -29,28 +29,16 @@ This is the reverse of problem 341's flattening — instead of reading a `Nested
 
 If `s` doesn't start with `[`, it's just a bare integer — parse it directly and return.
 
-Otherwise, walk the string character by character, keeping a "current" `NestedInteger` list being built and a stack of its ancestors:
-- On `[`: if there's already a current list in progress, push it onto the stack (it's now this new list's parent); start a fresh empty list as current.
-- On a digit or `-`: accumulate it into a running number buffer, since numbers can be multi-digit and negative.
-- On `,` or `]`: if there's a pending number in the buffer, wrap it in a `NestedInteger` and add it to the current list, then clear the buffer. `]` additionally means "this list is done" — if there's a parent on the stack, pop it, add the just-finished list to the parent, and make the parent current again.
+The Python parser keeps a stack of the open lists. On `[`, push a new `NestedInteger`. When a digit or minus sign starts a number, remember its index. At a comma or closing bracket, convert the complete number token once and add it to the open list.
 
-By the end, `current` holds the fully assembled top-level `NestedInteger`.
+On `]`, also pop the completed list. Append it to the parent if one is still open. If the stack is empty, the completed list is the answer. Use the `NestedInteger` supplied by the judge.
 
-**Time complexity:** O(n) where n is the length of `s` — each character is processed once.
-
-**Space complexity:** O(d) for the stack, where d is the maximum nesting depth, plus O(n) for the constructed output structure itself.
+**Time complexity:** O(n) for n characters.
+**Space complexity:** O(d) for nesting depth d, excluding the constructed output and bounded integer tokens.
 
 ## Walkthrough
 
-`s = "[123,[456]]"`
-
-```
-[      current = outer list
-123,   add 123 to outer
-[      push outer, current = inner list
-456]   add 456, then attach inner to outer
-]      done
-```
+For `"[123,[456]]"`, open the outer list and read 123 at the first comma. Open the inner list. Its closing bracket first flushes 456, then attaches the finished inner list to the outer one. The final bracket returns the outer list, equivalent to `[123,[456]]`.
 
 ## Common mistakes
 
