@@ -53,3 +53,8 @@ The selected indices `1,4,5` are in increasing order, so the answer is true.
 
 - Skip unmatched characters of `t` without moving the pointer in `s`. The next required letter may appear later.
 - Accept an empty candidate. It is already fully matched before scanning any characters.
+
+## Follow-ups
+
+- *Greedy match:* advance through `t` and move in `s` only on a match.
+- *Many `s` queries against one `t`:* store indices per letter and binary search for the next position.
