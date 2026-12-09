@@ -43,3 +43,8 @@ Take `n = 7` and `ranges = [1, 2, 0, 1, 0, 2, 0, 0]`. At the left boundary, tap 
 - Compute a tap's start from its position and radius. Tap `5` can extend coverage when the frontier reaches `3`.
 - Consider intervals that start exactly at the current boundary. The two selected intervals meet at `3` without a gap.
 - Return `-1` when no eligible interval extends the frontier. Counting a zero-length tap cannot cover a gap.
+
+## Follow-ups
+
+- *Each tap* covers `[i - r, i + r]`. Record the farthest reach from each start and greedily extend, like Jump Game II.
+- *Fail* if a gap cannot be covered.
