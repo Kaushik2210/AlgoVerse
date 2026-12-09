@@ -57,3 +57,8 @@ For `nums = [8, -5, 4, -2, 3]`, the total is `8` and the best ordinary subarray 
 - Compare the wrapped candidate with the best ordinary sum. For `[-2, 5, -1]`, the single value `5` is optimal.
 - Handle all-negative inputs. For `[-4, -2, -7]`, removing the minimum segment would remove the entire array and give an illegal empty run. Return `-2`.
 - Subtract a single contiguous minimum segment. Removing several disconnected negative pieces can leave a disconnected result.
+
+## Follow-ups
+
+- *Two cases:* the best subarray is either regular, or wraps around and equals the total minus the minimum subarray.
+- *If all numbers are negative,* return the regular answer, since total minus minimum would be empty.
