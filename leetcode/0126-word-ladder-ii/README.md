@@ -60,3 +60,8 @@ While expanding layer 3, both `dog` and `log` reach `cog`. Record both parents b
 ## Pitfall
 
 Finishing as soon as the first edge reaches the target loses shortest paths. Finish expanding the current layer, then stop the BFS.
+
+## Follow-ups
+
+- *Two phases:* a breadth-first search records each word's distance and parents, then a backtracking pass rebuilds only the shortest paths.
+- *Speed-up:* searching from both ends cuts the explored frontier substantially.
