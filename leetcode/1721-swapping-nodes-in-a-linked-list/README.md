@@ -46,3 +46,8 @@ Output: [8, 9, 6, 1, 3, 4]
 - Advance `first` exactly `k - 1` links because the head is position `1`.
 - Stop advancing both pointers when `runner.next` is empty to keep `second` at the correct offset from the tail.
 - Swap the two `val` fields and leave their `next` links in place.
+
+## Follow-ups
+
+- *Find the kth node from the start,* then move a second pointer so it ends on the kth from the end. Swap values.
+- *Swapping values* is simpler than relinking nodes.
