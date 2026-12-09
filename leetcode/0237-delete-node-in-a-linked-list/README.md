@@ -43,3 +43,8 @@ Start with `7 → 2 → 8 → 3` and pass the node holding `2`. The method copie
 - Copy the successor's value before updating `node.next`.
 - Assign `node.next.next` to `node.next` so the list keeps any nodes after the successor.
 - Apply the copy-and-skip steps to a node with a successor, as guaranteed by the input.
+
+## Follow-ups
+
+- *You only have the node itself:* copy the next node's value into it and bypass the next node.
+- *Limitation:* it cannot delete the tail, which is why the problem excludes it.
