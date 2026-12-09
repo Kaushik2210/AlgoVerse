@@ -69,3 +69,8 @@ At length `6`, the remainder would be zero, so the loop stops. The answer is `4`
 - Count the one-term representation. It is valid for every positive `n`.
 - Require a positive start. The six-term sequence starting at zero is outside the problem's rules.
 - Test divisibility before dividing. Truncating `9 / 4` would suggest a start that does not sum to `15`.
+
+## Follow-ups
+
+- *Count `k` terms:* `n - k(k - 1) / 2` must be positive and divisible by `k`.
+- *Loop `k` while* `k(k + 1) / 2 <= n`.
