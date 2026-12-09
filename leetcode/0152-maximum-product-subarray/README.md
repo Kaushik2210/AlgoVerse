@@ -48,3 +48,8 @@ The method returns `72`, the product of all four entries.
 - Build all three candidates before changing either running product so both extensions use the previous position's state.
 - Include the current number on its own so a subarray can start at any position.
 - Keep the overall best separately so a later position with a smaller ending maximum cannot erase it.
+
+## Follow-ups
+
+- *Why two values:* a negative number turns the smallest product into the largest, so keep both the running max and min.
+- *Zeros:* a zero resets both, because no product can span it usefully.
