@@ -36,15 +36,14 @@ Next check whether the new head lands on the current food's coordinates (only th
 
 Then check self-collision against the body set — but with one carve-out: the current tail cell is about to be vacated this same move (unless the snake is growing, in which case the tail stays put), so a move onto the tail is legal when that cell will be vacated. Any other occupied cell is always a genuine collision.
 
-On a legal move without food, Python removes the old tail from both structures before adding the head. The two coordinates can coincide. If food was eaten, the tail stays in place and the score increases.
+On a legal move without food, remove the old tail from both structures before adding the new head. The two coordinates can coincide. When food is eaten, keep the tail and advance the food index, which is also the score. Once a move causes a collision, future moves return -1 without changing the body.
 
-**Time complexity:** O(1) per `move` call (hash set operations on coordinate tuples are O(1) on average).
-
-**Space complexity:** O(n) where n is the snake's current length, for the deque and the mirrored hash set.
+**Time complexity:** O(1) expected per move.
+**Space complexity:** O(N + F) for a snake of length N and the F food coordinates copied at setup.
 
 ## Walkthrough
 
-Create `SnakeGame(2, 2, [[0, 1], [1, 0]])` and play `R`, `D`, `L`, `R`. From `(0, 0)`, `R` eats at `(0, 1)` and keeps the tail. `D` moves to `(1, 1)` and removes `(0, 0)`, leaving the score at 1. `L` eats at `(1, 0)`, so the deque from tail to head is `[(0, 1), (1, 1), (1, 0)]`. The final `R` targets the occupied interior cell `(1, 1)`, so the collision check returns `-1`. The moves return `[1, 1, 2, -1]`.
+Create `SnakeGame(2, 2, [[0, 1], [1, 0]])` and play `R`, `D`, `L`, `R`. From `(0, 0)`, `R` eats at `(0, 1)` and keeps the tail. `D` moves to `(1, 1)` and removes `(0, 0)`, leaving the score at 1. `L` eats at `(1, 0)`, so the deque from tail to head is `[(0, 1), (1, 1), (1, 0)]`. The final `R` targets the occupied interior cell `(1, 1)`, so the collision check returns `-1`. The moves return `[1, 1, 2, -1]`. Any later move still returns `-1`.
 
 ## Common mistakes
 
