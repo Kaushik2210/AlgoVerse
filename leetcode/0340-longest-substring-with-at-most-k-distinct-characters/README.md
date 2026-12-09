@@ -26,31 +26,18 @@ Explanation: the substring is "aa", with length 2
 
 ## Approach
 
-Checking every substring for its distinct-character count would be O(n^2) or worse, but "longest substring satisfying some running condition" is exactly the shape of a sliding window problem — grow a window from the right, and only shrink it from the left when the condition breaks.
+Store the most recent index of each character in the current window. Keep this map ordered by recency. When a character reappears, update its index and move it to the end.
 
-Keep a hash map of character counts within the current window `[left, right]`. Expand the window by moving `right` forward one character at a time, incrementing that character's count in the map. After each expansion, check whether the window now has more than `k` distinct characters (the map's size exceeds `k`). If it does, shrink from the left: decrement the count of `s[left]`, remove it from the map entirely if its count hits 0, and advance `left` — repeat until the distinct count is back to `k` or fewer.
+When a new character would increase the number of distinct values above k, remove the least recently seen character and jump the left endpoint just past its last occurrence. All remaining characters still have an occurrence in the window. This finds the longest valid suffix at each right endpoint without rereading the string.
 
-At every point where the window is valid (at most `k` distinct characters), its length `right - left + 1` is a candidate for the answer — track the maximum seen. Since `left` only ever moves forward and never backward, and `right` sweeps the string once, this stays linear despite looking like a nested loop.
-
-**Time complexity:** O(n) — both `left` and `right` traverse the string at most once each, so the total work across all shrink operations is bounded by n.
-
-**Space complexity:** O(k) — the hash map holds at most k+1 distinct characters at any point (k plus the one that just triggered a shrink).
+**Time complexity:** O(n) expected.
+**Space complexity:** O(min(n, k + 1)) for the recency map.
 
 ## Walkthrough
 
-`s = "eceba"`, `k = 2`
-
-```
-"ece"    2 distinct, length 3
-add b    3 distinct -> drop from the left until "eb"
-add a    drop e -> "ba"        best 3
-```
+For `"eceba"` with k = 2, the first three characters form `"ece"`. Adding b makes c the least recent type. Its last index is 1, so move the start to 2, leaving `"eb"`. Adding a then discards e and leaves `"ba"`. The best length is three.
 
 ## Common mistakes
 
-- Delete a key when its count reaches zero, or the distinct count stays too high.
-- Update the best window length after shrinking back to at most k distinct values.
-
-## Follow-ups
-
-- *Exactly k distinct* (LeetCode 992): `atMost(k) - atMost(k - 1)`.
+- Update a character's recency even when it already belongs to the window.
+- Advance past the removed character's last occurrence.
