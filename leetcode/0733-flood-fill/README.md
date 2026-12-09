@@ -51,3 +51,8 @@ If the requested color is already 1, Python returns the original image immediate
 
 - Follow only same-color neighbors in the four allowed directions. Diagonal contact does not connect the two groups.
 - Return early when the replacement color equals the original color. In-place recoloring cannot mark progress in that case.
+
+## Follow-ups
+
+- *Edge case:* if the new color equals the starting color, return immediately, or the search never marks cells as new and may loop.
+- *Search choice:* depth-first or breadth-first both work.
