@@ -49,3 +49,8 @@ Verify that 2 knows neither 0 nor 1, and that both 1 and 3 know 2. The result is
 - The elimination pass leaves a possibility. Verify all directions that the pass did not already establish.
 - Skip the candidate's own label.
 - Leave the judge-provided API in scope when pasting the solution.
+
+## Follow-ups
+
+- *Candidate pass:* if A knows B, A cannot be the celebrity, otherwise B cannot be. That narrows to one candidate in n - 1 calls.
+- *Verify the candidate,* since the elimination pass does not prove the candidate is known by all.
