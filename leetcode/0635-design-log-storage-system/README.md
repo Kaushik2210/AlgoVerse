@@ -47,17 +47,12 @@ logSystem.retrieve("2016:01:01:01:01:01", "2017:01:01:23:00:00", "Hour"); // [1,
 
 ## Approach
 
-The key trick to "ignore anything finer than the given granularity" is to realize a timestamp is naturally a 6-field tuple `(year, month, day, hour, minute, second)`, and comparing two timestamps at a coarser granularity is exactly the same as comparing only a **prefix** of that tuple. `"Year"` granularity compares just `(year,)`, `"Hour"` granularity compares `(year, month, day, hour)`, and so on — this is ordinary lexicographic tuple comparison, truncated to however many fields the requested granularity covers.
+The timestamp fields are fixed-width, zero-padded, and ordered from largest unit to smallest. That makes ordinary string order agree with chronological order. Compare only the prefix through the requested field, including both bounds. For example, day granularity compares the first ten characters, `YYYY:MM:DD`.
 
-**`put(id, timestamp)`** just parses the colon-separated string into a 6-element integer array and appends `(id, parts)` to a flat list — no indexing structure needed given the small constraints (at most 500 logs, 500 calls total).
+Python saves the original timestamp string at insertion and compares prefixes directly during retrieval. A scan is sufficient for at most 500 calls. It also returns matching IDs in insertion order.
 
-**`retrieve(start, end, granularity)`** parses `start` and `end` into their own 6-element arrays, then figures out how many leading fields to compare based on the granularity (`"Year"` -> compare 1 field, `"Second"` -> compare all 6). For every stored log, truncate its parsed timestamp to that many fields and check whether it's lexicographically between the truncated `start` and `end` — Python's native list/tuple comparison already does exactly this ordering, so `start_parts <= truncated <= end_parts` is the entire check; the Java/C++ versions replicate it with an explicit field-by-field comparison function.
-
-Given the tiny constraints (<=500 total calls), a full linear scan per `retrieve` call is simple and plenty fast — there's no need for anything like a sorted index or trie keyed by timestamp prefix that a much larger log volume might call for.
-
-**Time complexity:** O(1) for `put`. O(n) for `retrieve`, where n is the number of logs stored so far — each does a single truncated tuple comparison against both bounds.
-
-**Space complexity:** O(n) to store all logs, where n is the total number of `put` calls.
+**Time complexity:** O(1) for `put` and O(n) for `retrieve`, with fixed-width timestamps and n saved entries.
+**Space complexity:** O(n) for the stored logs, excluding results.
 
 ## Walkthrough
 
