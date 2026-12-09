@@ -39,3 +39,8 @@ For `n = 13`, the flag positions represent `[1,3,5,7,9,11]`. Clear 1 immediately
 
 - Stop marking before the input bound. The task counts primes less than `n`, so 13 itself is excluded here.
 - Start at the prime's square. Smaller multiples already have a smaller prime factor and were handled in earlier passes.
+
+## Follow-ups
+
+- *Sieve of Eratosthenes:* cross off multiples of each prime starting at its square.
+- *Stop at the square root* of `n` for the outer loop.
