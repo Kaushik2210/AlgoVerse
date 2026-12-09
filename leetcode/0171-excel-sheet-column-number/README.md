@@ -53,3 +53,8 @@ So `"AZ"` is column 52. The next title, `"BA"`, gives `2 * 26 + 1 = 53`.
 
 - Use letter values from 1 through 26. A zero-based letter code needs one added before inclusion.
 - Shift the accumulated prefix before adding each letter. Simply summing letter values loses position information.
+
+## Follow-ups
+
+- *Left to right:* `result = result * 26 + letter value`, where `A` is 1.
+- *Inverse:* Excel Sheet Column Title.
