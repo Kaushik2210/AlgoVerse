@@ -54,3 +54,8 @@ Edge `[1,3]` closes the cycle because the path `1 -> 2 -> 3` already exists. Edg
 - Compare the endpoints' representatives. Immediate parent pointers can differ for nodes in the same component.
 - Update the size of the surviving root after each union. Later unions rely on that size to choose which component to attach.
 - Keep the input edge order. The task chooses the last edge on the cycle in that order, which is the one that first closes the cycle during the scan.
+
+## Follow-ups
+
+- *Return the first edge whose endpoints are already connected,* which closes the only cycle.
+- *Later edge on the cycle:* the answer is the last such edge in the input, which this scan gives.
