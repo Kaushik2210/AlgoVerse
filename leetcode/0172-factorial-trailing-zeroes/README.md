@@ -45,3 +45,8 @@ For `n = 26`, the first division by `5` leaves `n = 5` and sets `count = 5`. The
 
 - Use floor division to count whole multiples at each step.
 - Keep dividing the current quotient by `5` to capture factors contributed by higher powers of `5`.
+
+## Follow-ups
+
+- *Zeros come from pairs of 2 and 5,* and twos are plentiful, so count factors of 5: `n/5 + n/25 + n/125 + ...`.
+- *Do not compute the factorial.*
