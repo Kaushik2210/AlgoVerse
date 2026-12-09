@@ -40,3 +40,8 @@ The prefixes `[1,2]` and `[2,1]` have the same used mask, `0b011`. Both need to 
 - Positions start at one. Bit indices start at zero.
 - Check divisibility in both directions and remove already used values from the candidate mask.
 - Cache the number of completions. A global visited set would discard distinct prefixes that share a mask.
+
+## Follow-ups
+
+- *Faster than raw backtracking:* use `dp[mask]` where the position being filled is `popcount(mask) + 1`. That is O(2^n * n).
+- *Order matters for pruning:* filling positions from the end, or the most constrained numbers first, cuts dead branches early.
