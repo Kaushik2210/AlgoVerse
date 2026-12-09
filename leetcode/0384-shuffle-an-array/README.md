@@ -35,3 +35,8 @@ Create `Solution([8, 3, 5])`. In one possible call to `shuffle()`, the draw for 
 - Draw from the inclusive range `[0, i]` to allow the current value to stay in place.
 - Shrink the range on each iteration so finalized positions stay fixed.
 - Keep the stored original separate from the working array used by `shuffle()` and `reset()`.
+
+## Follow-ups
+
+- *Fisher-Yates:* for each position, swap with a uniformly random position at or after it. This gives each permutation probability 1/n!.
+- *Common bug:* swapping with any index in the array each time produces a biased result.
