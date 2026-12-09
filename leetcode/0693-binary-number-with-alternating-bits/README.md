@@ -49,3 +49,7 @@ The binary form of `42` is `101010`. Shift it right once to get `010101`. XOR gi
 - Compare adjacent bits using a shift of one position.
 - Check that the XOR is a run of low-order ones. A bit count does not tell you where the zeros are.
 - Parenthesize the bitwise AND before testing equality in languages where equality has higher precedence.
+
+## Follow-ups
+
+- *Constant-time check:* let `x = n ^ (n >> 1)`. If the bits alternate, `x` is all ones, so `x & (x + 1) == 0`.
