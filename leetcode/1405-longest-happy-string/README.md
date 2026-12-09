@@ -43,3 +43,8 @@ With `a = 6`, `b = 1`, and `c = 0`, start by placing `aa`. Another `a` would for
 - Check the last two output characters before adding the candidate letter.
 - Keep the blocked letter's count unchanged while using a different letter.
 - Stop when the only remaining letter would make a triple. A longest valid answer can leave letters unused.
+
+## Follow-ups
+
+- *Greedy with a heap:* append from the letter with the largest remaining count unless it would make three in a row, then use the second.
+- *Stop* when neither can be placed.
