@@ -66,3 +66,8 @@ On `"aa"`, the same lookups give `lo = 1` and `hi = 0`. The interval has no inte
 - Count each resulting string once even if several index selections produce it.
 - Treat empty intervals as zero so the recurrence handles adjacent endpoints.
 - Normalize the result after subtraction into the range from 0 through `10^9 + 6`.
+
+## Follow-ups
+
+- *Interval DP:* when the end characters differ, add the two sub-intervals and subtract the overlap. When they match, count the repeats inside.
+- *Use a modulus* since the counts grow large.
