@@ -32,32 +32,19 @@ Explanation: The zero-run on the left ([0,0]) contributes 3 subarrays with sum 0
 
 ## Approach
 
-A direct sliding window for "sum exactly equals goal" doesn't work cleanly, because shrinking the window when the sum is too big can also skip past valid windows when zeros are involved. The standard fix is the "exactly = at most(goal) - at most(goal - 1)" trick: count subarrays with sum **at most** k using a normal sliding window (which does work cleanly for "at most", since all values are non-negative and the sum is monotonic in window size), then get the exact count by subtracting the at-most-(goal-1) count from the at-most-goal count. Every subarray with sum exactly `goal` is counted in the first term but not the second, and everything else cancels.
+For each right endpoint, maintain two windows together. One allows a sum at most the goal. The stricter one requires a sum below the goal. Every start accepted by the wider window and rejected by the stricter one gives the exact goal. Add the difference between their left boundaries.
 
-`at_most(k)` is the same window-counting idea as Subarray Product Less Than K: expand with `right`, shrink from the left while the running sum exceeds `k`, and add `right - left + 1` to the count at each step, since every subarray ending at `right` and starting from `left` onward has sum at most `k`.
+For goal zero, count subarrays in runs of zeros directly. Each new zero contributes one subarray for every zero in its current run.
 
-Guard `k < 0` to return 0 directly — this matters when `goal` is 0, since `at_most(-1)` must contribute nothing.
-
-**Time complexity:** O(n) — two linear passes (one per `at_most` call).
-
-**Space complexity:** O(1) — a running sum and pointers.
+**Time complexity:** O(n), since each pointer moves forward only.
+**Space complexity:** O(1).
 
 ## Walkthrough
 
-Take `nums = [0, 1, 0, 1, 0]` and `goal = 1`. The table shows how many subarrays ending at each index satisfy each threshold.
-
-| Right index | At most 1 | At most 0 | Exactly 1 |
-| --- | --- | --- | --- |
-| 0 | 1 | 1 | 0 |
-| 1 | 2 | 0 | 2 |
-| 2 | 3 | 1 | 2 |
-| 3 | 2 | 0 | 2 |
-| 4 | 3 | 1 | 2 |
-
-Subtract `3` from `11` to get `8`. At index `2`, the starts at `0` and `1` both yield sum `1`, while starting at `2` yields sum `0`.
+For `[0,1,0,1,0]` and goal 1, the five right endpoints contribute `[0,2,2,2,2]`. At index 2, the looser window begins at 0 and the stricter window begins at 2. The starts 0 and 1 both give sum one. The final answer is 8.
 
 ## Common mistakes
 
-- Count all valid starts for each right endpoint. Leading zeros allow several starts to give the same sum.
-- Define the count at a negative threshold as zero. This is needed when `goal = 0`.
-- Shrink a threshold window only when its sum is greater than the threshold. Equality is allowed in an at-most count.
+- The wider window allows equality. The narrower window removes it.
+- Count all valid starts ending at an index, including starts that add leading zeros.
+- For goal zero, only consecutive zeros contribute.
