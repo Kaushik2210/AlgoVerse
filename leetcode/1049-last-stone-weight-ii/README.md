@@ -52,3 +52,8 @@ Choose `4 + 5 = 9` on one side and `2 + 8 = 10` on the other. The smallest diffe
 - Extend only the sums from before the current stone. Extending a sum created at the same step could use one stone twice.
 - Include zero as the starting sum. It represents choosing no stones yet.
 - Return the difference between both sides, `total - 2 * best`. The best subset sum itself is just one side's weight.
+
+## Follow-ups
+
+- *Partition into two groups* with sums as close as possible. The answer is `total - 2 * best subset sum`.
+- *Subset DP:* iterate sums downward up to `total / 2`.
