@@ -34,7 +34,7 @@ Computing every pair's Hamming distance directly is O(n^2), which is too slow fo
 
 For a single bit position, a pair of numbers contributes 1 to the total exactly when one of them has a 0 there and the other has a 1. If there are `ones` numbers in the array with a 1 at that position and `n - ones` with a 0, every one of the `ones * (n - ones)` cross pairs disagrees at that position and contributes 1 to the total distance — pairs that share the same bit contribute nothing there. So the total over all pairs, summed over just this one bit position, is `ones * (n - ones)`.
 
-Do this independently for each of the up to 30 relevant bit positions (since nums[i] <= 10^9 < 2^30) and add up the contributions. This turns an O(n^2) pairwise comparison into an O(n * 30) counting pass.
+In Python, the maximum value determines how many bit positions to scan. Every higher bit is zero for every value and contributes nothing. For an all-zero array, there are no positions to scan. The problem's bound keeps the scan to at most 30 positions.
 
 **Time complexity:** O(n * 30) = O(n), where n is the length of nums, since the bit width is a constant.
 
