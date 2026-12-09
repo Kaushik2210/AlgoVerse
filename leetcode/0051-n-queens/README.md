@@ -22,29 +22,28 @@ Output: [["Q"]]
 
 ## Approach
 
-Trying every possible placement of `n` queens on `n^2` squares independently is wildly wasteful. The first real simplification: since no two queens can share a row, exactly one queen goes in each row. So instead of deciding "which squares hold queens," the problem reduces to "which column does the queen in row 0 go in, which column for row 1," and so on — one decision per row, backtracking when a choice conflicts with an earlier one.
+Place exactly one queen per row. A bit represents each column. Keep three masks: occupied columns, diagonal attacks advancing toward higher columns, and diagonal attacks advancing toward lower columns. For the current row, remove all attacked bits from the board mask.
 
-The remaining question is how to check conflicts quickly. A shared column is just `col` already used. Diagonals are the trickier part: on the same "/"-diagonal (top-right to bottom-left, i.e. `\` direction), `row - col` is constant for every square on it. On the same "\"-diagonal, `row + col` is constant. So three hash sets — used columns, used `row - col` values, used `row + col` values — let every conflict check happen in O(1), instead of scanning the board.
+Pick a column from the available bits and record it. When moving down a row, shift the two diagonal masks in opposite directions. The occupied-column bits stay in place. Each recursive call receives its own masks, so backtracking only needs to remove the chosen column from the placement list.
 
-Backtrack row by row: for the current row, try every column not already flagged in one of the three sets, mark all three sets, recurse into the next row, then unmark them on the way back out to try the next column. When `row == n`, every queen has been placed validly — reconstruct the board strings from the recorded column-per-row array and add that arrangement to the results.
-
-**Time complexity:** O(n!) in the worst case — the first row has n choices, the next row has at most n - 1 valid remaining columns, and so on, though the diagonal/column pruning cuts this down heavily in practice.
-
-**Space complexity:** O(n) for the recursion depth and the three tracking sets, aside from the space used to store the output boards.
+**Time complexity:** O(n! + B * n^2) as a loose bound for B output boards, including time to write every board.
+**Space complexity:** O(n) recursion and placement entries excluding the returned boards, counting board-width masks as one word under the input limits.
 
 ## Walkthrough
 
+For `n = 4`, placing the first queen in column 1 allows column 3 in the next row. Continue with columns 0 and 2.
+
+```text
+.Q..
+...Q
+Q...
+..Q.
 ```
-cells on one diagonal share    row - col
-cells on the other share       row + col
-n = 4: starting in column 0 dead-ends; column 1 gives a solution
-```
+
+When the search returns from this board, it removes the final placement and tries any other available columns. The other complete board uses columns `[2,0,3,1]`.
 
 ## Common mistakes
 
-- Remove all three markers when backtracking.
-- One queen per row means rows need no set.
-
-## Follow-ups
-
-- *Only the count* (LeetCode 52): use three bitmasks and `available & -available` to pick columns.
+- Mask available columns to the board width after complementing the attacked positions.
+- Shift the diagonal attacks in opposite directions when advancing a row.
+- Copy the completed arrangement into board strings before changing the placement list.
