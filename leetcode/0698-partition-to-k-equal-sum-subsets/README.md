@@ -56,3 +56,8 @@ Use `nums = [2, 5, 4, 6, 3, 5, 2]` and `k = 3`. The total is `27`, so each bucke
 - Treat repeated values as separate elements. Both copies of `5` and both copies of `2` are required here.
 - Restore the bucket's previous sum after a recursive branch fails.
 - Scope the set of tried bucket sums to the current recursive call. Deeper calls have a different next element.
+
+## Follow-ups
+
+- *Bitmask DP:* `dp[mask]` is the sum modulo the target, checking whether every addition fits.
+- *Backtracking* sorts numbers descending and prunes duplicate states.
