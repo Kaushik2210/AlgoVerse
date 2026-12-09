@@ -50,3 +50,8 @@ For `[2, -2, 2, -2, 2]`, all five indices balance. The scan returns `0` at the f
 - Exclude the pivot value from both sides. Compute the right sum and compare before adding the current value to the left sum.
 - Treat the empty side at either endpoint as zero.
 - Return as soon as both sides match. Saving the last match would return `4` in the second example.
+
+## Follow-ups
+
+- *Left sum equals `total - left - nums[i]`* at the pivot.
+- *One pass* with a running left sum, and zero is a valid left sum for index 0.
