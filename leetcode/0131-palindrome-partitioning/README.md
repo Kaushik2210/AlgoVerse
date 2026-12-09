@@ -44,3 +44,8 @@ The method returns `[["a", "b", "b", "a"], ["a", "bb", "a"], ["abba"]]`.
 
 - Test `end - 1` as the inclusive right endpoint while slicing with the exclusive endpoint `end`.
 - Save a copy of `path` only after consuming all characters. Pop the last piece when returning to try the next endpoint.
+
+## Follow-ups
+
+- *Palindrome table:* fill `is_pal[i][j]` once, so each backtracking step checks a prefix in O(1).
+- *Output size:* the number of partitions can be exponential, so the output dominates the cost.
