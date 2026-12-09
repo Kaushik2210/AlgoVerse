@@ -45,3 +45,8 @@ Station `2` adds `2`, leaving `current_tank = 2` and `total_tank = 0`. The metho
 
 - Reset only `current_tank` when a candidate fails. Keep every station's difference in `total_tank` for the feasibility check.
 - Move the candidate to `i + 1` only when the running tank is strictly negative. Zero fuel after a leg is valid.
+
+## Follow-ups
+
+- *One pass:* if the running tank goes negative at station `i`, none of the stations up to `i` can be the start, so try `i + 1`.
+- *Feasible only if* total gas is at least total cost.
