@@ -31,9 +31,10 @@ Let `prefix_sum[i]` be the sum of everything up to index `i`. The sum of any sub
 
 Track a running prefix sum while walking the array once, and keep a hash map counting how many times each prefix sum value has occurred so far. At each step, look up `prefix_sum - k` in the map and add its count to the answer — that's the number of subarrays ending here that sum to `k`. Then record the current prefix sum in the map before moving on. Seed the map with `{0: 1}` up front, which is what correctly accounts for subarrays starting at index 0 (a prefix sum of exactly `k` needs a "sum of 0 before the array started" to subtract against).
 
-**Time complexity:** O(n) — one pass with O(1) average hash map operations.
+In Python, use a lookup with a zero default that leaves the map unchanged when the requested prefix is absent. Only prefix sums that actually occurred need entries.
 
-**Space complexity:** O(n) — the map can hold up to n distinct prefix sums.
+**Time complexity:** O(n) expected for a single pass with hash lookups.
+**Space complexity:** O(P) for P distinct prefix sums, including the empty prefix.
 
 ## Walkthrough
 
