@@ -44,3 +44,8 @@ The output is `18`.
 
 - Compute the secondary column as `n - 1 - i` in zero-based row `i`.
 - Check whether the two column indices coincide. Equal values in different cells still contribute separately.
+
+## Follow-ups
+
+- *Sum both diagonals,* then subtract the center once when `n` is odd.
+- *O(n)* for an `n x n` matrix.
