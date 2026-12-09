@@ -39,3 +39,8 @@ For `[[20,21],[40,100],[50,3],[10,12]]`, the B-only baseline is `21 + 100 + 3 + 
 
 - Compare the difference between cities, since the B fare is the baseline.
 - Choose exactly half the changes, even if some chosen changes are positive.
+
+## Follow-ups
+
+- *Sort by `costA - costB`;* send the first half to A and the rest to B.
+- *Why it works:* the difference measures how much cheaper A is for each person.
