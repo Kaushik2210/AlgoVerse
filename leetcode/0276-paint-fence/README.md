@@ -48,4 +48,4 @@ For `n = 4` and `k = 2`, the first post initializes `(same, diff)` to `(0, 2)`. 
 ## Follow-ups
 
 - *Two states:* ways where the last two posts have the same color and ways where they differ.
-- *Recurrence:* `same = prev_diff` and `diff = (same + diff) * (k - 1)`.
+- *Recurrence:* the new `same` equals the old `diff`, and the new `diff` equals `(old same + old diff) * (k - 1)`.
