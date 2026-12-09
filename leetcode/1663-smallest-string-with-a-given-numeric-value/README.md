@@ -45,3 +45,8 @@ The output is `"aczz"`.
 
 - Subtract the baseline `n` before assigning any surplus. Every position already has value 1.
 - Assign at most 25 extra points per position and fill from right to left so the earliest possible letters stay small.
+
+## Follow-ups
+
+- *Greedy:* start with all `a`s, then upgrade positions from the end to as large a letter as the remaining value allows.
+- *Reserve one point* for each earlier position.
