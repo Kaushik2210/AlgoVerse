@@ -53,3 +53,8 @@ The 2 at the end finds its answer only after wrapping. Neither 3 resolves the ot
 
 - Pop only for a strictly greater value. Equal values must stay unresolved.
 - Store indices to distinguish repeated values. On the second pass, use the current value to resolve indices without pushing those indices again.
+
+## Follow-ups
+
+- *Circular array:* iterate indices from 0 to `2n - 1` using `i % n`, pushing indices only in the first pass.
+- *Elements left on the stack* have no greater value, so keep -1.
