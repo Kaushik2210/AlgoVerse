@@ -62,3 +62,8 @@ The output is the subtree rooted at node 4, serialized as `[4, 2, 6, 1, null, nu
 
 - Use a consistent height convention. With empty children at height 0, a leaf returns height 1.
 - When one child has greater height, propagate its existing candidate. The child itself may sit above the smallest qualifying subtree.
+
+## Follow-ups
+
+- *Post-order returning `(depth, node)`:* if both children have equal depth, the current node is the answer.
+- *Otherwise* take the deeper child's answer.
