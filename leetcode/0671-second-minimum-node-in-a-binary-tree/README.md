@@ -48,3 +48,7 @@ Use the level-order tree `[3, 3, 8, 3, 5, 8, 10]`.
 
 - Continue through nodes equal to the root value. They can have descendants with larger values.
 - Handle the `-1` sentinel before taking the minimum of the two results so a valid candidate survives.
+
+## Follow-ups
+
+- *Prune:* the root is the global minimum, so any subtree whose root equals it only needs searching below, and any larger root is a candidate that needs no further descent.
