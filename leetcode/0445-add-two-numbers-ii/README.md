@@ -60,3 +60,8 @@ The final result represents 100.
 
 - Keep processing while a carry remains, even after both stacks are empty.
 - Prepend each digit as it is computed. Appending would put the least significant digit first.
+
+## Follow-ups
+
+- *Two stacks:* push both lists' digits, then add while popping and build the answer by prepending.
+- *Without stacks or reversal:* align the lengths and recurse, carrying back up.
