@@ -59,3 +59,8 @@ Create a `Leaderboard` and call `addScore(7, 18)`, `addScore(2, 25)`, `addScore(
 
 - Accumulate new points on the player's stored total. Overwriting player `7` with `12` would select the wrong top two.
 - Remove the player's entry on reset so a later score starts a fresh total.
+
+## Follow-ups
+
+- *Map for scores:* `top(K)` sorts values or uses a heap of size K.
+- *Reset* removes the player's entry.
