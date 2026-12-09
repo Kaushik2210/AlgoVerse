@@ -45,3 +45,8 @@ Use `customers = [4, 2, 8, 3, 6]`, `grumpy = [0, 1, 0, 1, 1]`, and `minutes = 2`
 - Add only grumpy-minute customers to the window gain. Other customers are already included in the baseline.
 - Subtract the outgoing minute's contribution when the window grows beyond the allowed length.
 - Choose one contiguous window. Combining separate grumpy minutes could use the technique more than once.
+
+## Follow-ups
+
+- *Base satisfaction:* count customers during calm minutes, then slide a window of length `minutes` maximizing the extra from grumpy minutes.
+- *Answer:* base plus best extra.
