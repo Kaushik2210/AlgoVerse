@@ -55,3 +55,8 @@ The bounds meet at index 3. Inserting 10 there puts it between 8 and 11.
 
 - Start the upper bound at `len(nums)` with this search convention. A target larger than every value belongs at that index.
 - When the midpoint value is at least the target, keep the midpoint as the upper bound. It may be the first qualifying index.
+
+## Follow-ups
+
+- *When the loop ends,* `lo` is the insertion index, the first position whose value is not less than the target.
+- *Same boundary logic* as lower bound.
