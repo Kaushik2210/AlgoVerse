@@ -42,3 +42,8 @@ In `[[[],0,[1],[]],2]`, the iterator skips the first empty list, then buffers 0.
 - Treat zero as a valid buffered value. Use an explicit empty-buffer check.
 - Resume the parent iterator when its child finishes.
 - Keep a value buffered until `next()` consumes it.
+
+## Follow-ups
+
+- *Lazy approach:* keep a stack of iterators and flatten only inside `hasNext`. Eager flattening costs O(total elements) memory up front.
+- *Why `hasNext` does the work:* empty nested lists mean the next integer may be several levels away, so `next` alone cannot know.
