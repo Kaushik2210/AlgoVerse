@@ -53,3 +53,8 @@ For `["cat","go"]`, width 5, and three rows, the repeated text is `"cat go "`. T
 - Include the trailing separator so wrapping still starts a new word.
 - Keep the cursor cumulative. Use modulo only to look up offsets and detect repeated states.
 - Record both the row and the cumulative cursor when detecting cycles. Both must advance when skipping ahead.
+
+## Follow-ups
+
+- *Join the sentence with spaces* into one long string and advance a pointer by the column width per row, backing up to the previous space if the cut lands inside a word.
+- *Answer:* pointer divided by the string length.
