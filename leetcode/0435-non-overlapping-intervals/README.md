@@ -41,7 +41,7 @@ Sorting by end coordinate is what makes the greedy choice correct: always keepin
 
 **Time complexity:** O(n log n) for the sort, O(n) for the single greedy pass.
 
-**Space complexity:** The Python scan advances by index and uses constant space after sorting. Sorting can use O(n) auxiliary space.
+**Space complexity:** Python sorts a copy in O(n) auxiliary space and makes no changes to the input. The scan counts how many intervals it can keep, then subtracts that count from the original length.
 
 ## Walkthrough
 
