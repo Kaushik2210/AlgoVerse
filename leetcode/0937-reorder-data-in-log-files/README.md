@@ -48,3 +48,8 @@ The output is `["b1 blue sky", "a7 red moon", "z2 red moon", "d9 9 0", "d2 1 2"]
 
 - Split only at the first space to retain the full content as the primary sort key.
 - Keep digit-logs in encounter order. Sorting them by identifier or numeric content can change the result.
+
+## Follow-ups
+
+- *Key for letter logs:* the content, then the identifier. Digit logs keep their original order after all letter logs.
+- *Stable sort* preserves that order.
