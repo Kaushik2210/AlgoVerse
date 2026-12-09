@@ -50,3 +50,8 @@ The sixth entry is 4. The count jumps from 5 to 7 because 4 appears twice, at `1
 
 - Count table cells, including repeated values. Deduplicating values changes their ranks.
 - Cap each row's contribution at the column count. For instance, row 1 has only four entries even at threshold 6.
+
+## Follow-ups
+
+- *Count entries at most `x`:* sum `min(x // i, n)` over rows.
+- *Search the smallest `x`* whose count reaches `k`.
