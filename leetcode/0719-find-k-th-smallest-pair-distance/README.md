@@ -40,7 +40,9 @@ This count is monotonic in `d` — a larger `d` only ever admits more pairs. Tha
 
 **Time complexity:** O(n log n) to sort, plus O(n log(max - min)) for the binary search, each step doing an O(n) sliding-window count.
 
-**Space complexity:** O(log n) for the sort, O(1) extra otherwise.
+**Space complexity:** O(n) for Python's sorted copy.
+
+Python stops counting at a threshold once it has found at least k pairs. Later pairs can only add to the count. The table below gives full counts to show how the predicate works.
 
 ## Walkthrough
 
