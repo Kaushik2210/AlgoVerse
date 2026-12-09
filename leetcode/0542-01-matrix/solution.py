@@ -1,24 +1,24 @@
-from collections import deque
 from typing import List
 
 
 class Solution:
     def updateMatrix(self, mat: List[List[int]]) -> List[List[int]]:
         rows, cols = len(mat), len(mat[0])
-        dist = [[-1] * cols for _ in range(rows)]
-        queue = deque()
+        far = rows + cols
+        distance = [[0 if value == 0 else far for value in row] for row in mat]
 
-        for r in range(rows):
-            for c in range(cols):
-                if mat[r][c] == 0:
-                    dist[r][c] = 0
-                    queue.append((r, c))
+        for row in range(rows):
+            for col in range(cols):
+                if row > 0:
+                    distance[row][col] = min(distance[row][col], distance[row - 1][col] + 1)
+                if col > 0:
+                    distance[row][col] = min(distance[row][col], distance[row][col - 1] + 1)
 
-        while queue:
-            r, c = queue.popleft()
-            for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
-                if 0 <= nr < rows and 0 <= nc < cols and dist[nr][nc] == -1:
-                    dist[nr][nc] = dist[r][c] + 1
-                    queue.append((nr, nc))
+        for row in range(rows - 1, -1, -1):
+            for col in range(cols - 1, -1, -1):
+                if row + 1 < rows:
+                    distance[row][col] = min(distance[row][col], distance[row + 1][col] + 1)
+                if col + 1 < cols:
+                    distance[row][col] = min(distance[row][col], distance[row][col + 1] + 1)
 
-        return dist
+        return distance

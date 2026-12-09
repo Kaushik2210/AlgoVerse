@@ -39,30 +39,26 @@ Output:
 
 ## Approach
 
-This is the exact same shape of problem as Walls and Gates and Rotting Oranges: rather than doing a separate search outward from every `1` cell to find its nearest `0` (which would repeat work across overlapping search areas), reverse it and run one multi-source BFS starting from every `0` cell simultaneously.
+A multi-source BFS from all zeros is one solution. Python uses two sweeps of the output matrix to propagate distances without allocating a queue. Start with distance zero at each zero cell and a value greater than the largest possible Manhattan distance elsewhere.
 
-Seed a queue with every cell that's already `0`, with distance 0, and mark all of them visited. Every other cell starts unvisited. Run level-by-level BFS: for each cell dequeued, check its 4 neighbors; any unvisited neighbor gets its distance set to current distance + 1, gets marked visited, and gets pushed onto the queue. Since BFS processes cells in strictly increasing distance order, the first time any `1` cell is reached is guaranteed to be via the shortest path to the closest `0` — no need to compare against other candidate `0`s or ever revisit a cell.
+The forward sweep considers the top and left neighbors. The backward sweep considers the bottom and right neighbors. On a grid with no obstacles, a shortest path can use the required down or right moves first, followed by the required up or left moves. The forward sweep handles the first moves and the backward sweep handles the rest.
 
-The answer matrix can be built by mutating the input in place (using the original `0`s as already correct, and overwriting `1`s with their computed distance as BFS reaches them) or with a separate distance grid.
-
-**Time complexity:** O(m*n) — every cell is enqueued and processed at most once.
-
-**Space complexity:** O(m*n) for the BFS queue and the visited/distance tracking.
+**Time complexity:** O(m * n) for two scans.
+**Space complexity:** O(1) auxiliary space excluding the returned distance matrix.
 
 ## Walkthrough
 
-Start BFS from both zeroes in this grid. Coordinates are zero-based.
-
 ```text
-input          distances to the nearest zero
+input          final distances
 0  1  1        0  1  1
 1  1  0        1  1  0
 1  1  1        2  2  1
 ```
 
-The sources `(0,0)` and `(1,2)` start in the same distance-0 layer. The bottom-middle cell is first reached at distance 2 through `(2,2)` or `(1,1)). The first visit is enough because BFS processes each layer before the next one.
+The bottom-middle cell has distance 3 after the forward sweep. In the backward sweep its right neighbor has distance 1 from the zero above it, so the bottom-middle cell improves to 2.
 
 ## Common mistakes
 
-- Enqueue all zeroes before expanding the queue. Starting from a single zero can assign a distance that is too large.
-- Mark cells when enqueuing them. Two sources can discover the same neighbor in the same layer.
+- Keep zero cells at distance zero as potential sources.
+- Sweep in reverse row and column order during the second pass.
+- This shortcut relies on an open grid. Obstacles can force a shortest path to alternate directions more than these two sweeps allow.
