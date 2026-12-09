@@ -189,11 +189,11 @@ src/
     comparison and swap counters per algorithm. All six verified to
     produce a correctly sorted array independent of the
     step-sequence/visualization code.
-- Twenty-one pattern pages: **Two Pointers**, **Sliding Window**, **Tree BFS**,
+- Twenty-two pattern pages: **Two Pointers**, **Sliding Window**, **Tree BFS**,
   **Fast & Slow Pointers**, **Monotonic Stack**, **Merge Intervals**, **Top K
   Elements**, **Modified Binary Search**, **Subsets (Backtracking)**, **Bit
   Manipulation**, **Two Heaps**, **Cyclic Sort**, **K-way Merge**, **Prefix Sum**, **Greedy**, **Grid Traversal**, **Binary Search on the
-  Answer**, **Topological Ordering**, **Connected Components**, **Prefix Search**, **In-place List Reversal** —
+  Answer**, **Topological Ordering**, **Connected Components**, **Prefix Search**, **In-place List Reversal**, **Tree Depth-First Search** —
   recognition signals, a visual blueprint, an annotated code template, and
   curated LeetCode problems.
 - **635+ LeetCode solutions** — full approach write-ups plus Python, Java & C++
@@ -224,12 +224,12 @@ quietly dropped:
 - **N-ary trees** — a minor omission. Every other tree variant (BST, AVL,
   Red-Black, Segment, Fenwick) is built; general N-ary trees were never
   circled back to.
-- **The rest of the pattern library** — 21 patterns are built (Two Pointers,
+- **The rest of the pattern library** — 22 patterns are built (Two Pointers,
   Sliding Window, Tree BFS, Fast & Slow Pointers, Monotonic Stack, Merge
   Intervals, Top K Elements, Modified Binary Search, Subsets/Backtracking,
   Bit Manipulation, Two Heaps, Cyclic Sort, K-way Merge, Prefix Sum, Greedy,
   Grid Traversal, Binary Search on the Answer, Topological Ordering,
-  Connected Components, Prefix Search, In-place List Reversal). Roughly a dozen
+  Connected Components, Prefix Search, In-place List Reversal, Tree Depth-First Search). Roughly a dozen
   more from the standard LeetCode pattern list, mostly DP-focused, are not
   started.
 - **Monaco-based live code editor** — code panels are static,
