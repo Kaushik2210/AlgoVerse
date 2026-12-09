@@ -2,8 +2,6 @@
 
 **Commonly asked at:** Amazon, Google, Snowflake
 
-[Open the problem on LeetCode](https://leetcode.com/problems/parallel-courses-ii/description/)
-
 You have `n` courses labeled `1` to `n`. `relations[i] = [prevCourse, nextCourse]` means `prevCourse` must be completed before `nextCourse`. You can take at most `k` courses in a single semester, but only courses whose prerequisites are all already completed. Return the minimum number of semesters needed to complete all courses.
 
 **Example 1:**
@@ -64,3 +62,5 @@ The Python DP tries each two-course choice from the empty completed mask. Taking
 
 - Determine availability using the mask at the start of the semester. A prerequisite completed this term unlocks its dependent course next term.
 - Explore the choice of available courses when their count exceeds the limit. Taking the first `k` by number can waste a semester.
+
+[Open the problem on LeetCode](https://leetcode.com/problems/parallel-courses-ii/description/)
