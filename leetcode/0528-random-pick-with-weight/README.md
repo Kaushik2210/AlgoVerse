@@ -35,3 +35,8 @@ For a draw of 6, the search starts with `lo = 0` and `hi = 2`. Index 1 has prefi
 - Keep the random draw one-based and include the total weight as a possible draw.
 - On equality, keep the midpoint in the search range by setting `hi = mid`.
 - Stub the draw in tests to verify both sides of a prefix boundary deterministically.
+
+## Follow-ups
+
+- *Standard approach:* prefix sums and binary search for the first prefix above a random target. That is O(log n) per pick.
+- *Faster picks:* the alias method gives O(1) per pick after an O(n) build.
