@@ -54,3 +54,8 @@ For `nums = [1, 2, 3, 4, 4, 5, 5, 6]`, start with `[1, 2, 3]`, reserving the `2`
 - Prefer extending a sequence ending at `x - 1` before starting a new one at `x`.
 - Reserve both `x + 1` and `x + 2` when starting a subsequence.
 - Track multiplicity. A single occurrence can belong to only one subsequence.
+
+## Follow-ups
+
+- *Two maps:* remaining counts and the number of chains ending at each value. Extend a chain if possible, otherwise start a new chain of length three.
+- *Fail* if neither is possible.
