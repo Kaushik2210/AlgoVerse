@@ -61,3 +61,8 @@ Use capacity 2. Push 1 through 5 to create `[1,2] [3,4] [5]`. Calling `popAtStac
 - Push into the leftmost stack with capacity. Appending to the right would leave a usable gap.
 - Add a popped stack's index only when the stack was previously full. Repeated pushes and pops on one stack can otherwise accumulate duplicate heap entries.
 - Discard trimmed indices when they reach the heap top, before appending a new stack.
+
+## Follow-ups
+
+- *Min-heap of non-full stack indices* for `push`, and the rightmost non-empty stack for `pop`.
+- *Lazy deletion:* skip heap entries that became stale.
