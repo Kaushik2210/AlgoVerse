@@ -43,3 +43,8 @@ For `[73,74,75,71,69,72,76,73]`, 76 has no warmer day. At 69, the next day at 72
 
 - An equal temperature is too cool for this query.
 - Detect days with no warmer successor before following jumps. Their zero waits would never advance the search.
+
+## Follow-ups
+
+- *Stack version:* keep indices of days still waiting for a warmer day. When today is warmer, pop and record the gap.
+- *Related problems:* Next Greater Element I and II use the same stack with different traversal rules.
