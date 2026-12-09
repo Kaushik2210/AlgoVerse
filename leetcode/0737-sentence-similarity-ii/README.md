@@ -54,3 +54,8 @@ The output is `true`.
 
 - Call find before comparing words from the pair list. Immediate parents can differ within the same component.
 - Check for identical words before requiring a pair-list entry. A word can match itself outside the union-find map.
+
+## Follow-ups
+
+- *Transitive similarity:* union every similar pair, then compare two sentences word by word with `find`.
+- *Length mismatch:* sentences of different lengths are never similar, so check that before touching the pairs.
