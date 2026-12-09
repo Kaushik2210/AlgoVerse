@@ -734,5 +734,43 @@
       "url": "https://leetcode.com/problems/word-search-ii/",
       "note": "The trie prunes a grid search."
     }
+  ],
+  "list-reversal": [
+    {
+      "title": "Reverse Linked List",
+      "difficulty": "Easy",
+      "url": "https://leetcode.com/problems/reverse-linked-list/",
+      "note": "The demo above, in its plain form."
+    },
+    {
+      "title": "Reverse Linked List II",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/reverse-linked-list-ii/",
+      "note": "Reverse only a section between two positions."
+    },
+    {
+      "title": "Swap Nodes in Pairs",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/swap-nodes-in-pairs/",
+      "note": "Reverse every block of two."
+    },
+    {
+      "title": "Palindrome Linked List",
+      "difficulty": "Easy",
+      "url": "https://leetcode.com/problems/palindrome-linked-list/",
+      "note": "Find the middle, reverse the second half, compare."
+    },
+    {
+      "title": "Reorder List",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/reorder-list/",
+      "note": "Reverse the back half, then interleave the two halves."
+    },
+    {
+      "title": "Reverse Nodes in k-Group",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+      "note": "Reverse each block of k, leaving a short tail untouched."
+    }
   ]
 }

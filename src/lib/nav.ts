@@ -351,6 +351,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "A trie shares prefixes so word lookups and autocomplete cost only the word's length",
   },
   {
+    slug: "list-reversal",
+    title: "In-place List Reversal",
+    href: "/patterns/list-reversal",
+    category: "pattern",
+    description: "Flip links one node at a time using three pointers and no extra memory",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",
