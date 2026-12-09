@@ -59,3 +59,8 @@ At index 0, the single 6 is divisible by 6 but too short. At index 2, the repeat
 
 - Check that the matching prefix indices differ by at least two. A single multiple does not satisfy the length requirement.
 - Keep the earliest index for each remainder. It gives the longest possible interval for every later match.
+
+## Follow-ups
+
+- *Prefix remainders:* two prefixes with the same remainder mod `k` enclose a subarray divisible by `k`, if they are at least two apart.
+- *Keep the earliest index* of each remainder, and seed remainder 0 at index -1.
