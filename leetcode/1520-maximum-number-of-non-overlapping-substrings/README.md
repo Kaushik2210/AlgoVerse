@@ -46,3 +46,8 @@ This produces a set of candidate intervals, each one the smallest valid "closed"
 - Keep scanning through any newly added positions when a character extends the right endpoint.
 - Discard a candidate as soon as an enclosed character first occurs before the start.
 - Compare total selected length when two selections have the same maximum count.
+
+## Follow-ups
+
+- *For each letter,* expand its interval to include all letters inside. Discard intervals that depend on an earlier start.
+- *Then pick greedily by end,* preferring shorter intervals.
