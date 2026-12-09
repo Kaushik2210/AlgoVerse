@@ -46,3 +46,8 @@ The method creates `pointer` at the head and leaves `slow` at index `3`. Moving 
 - Compare nodes with `is` so repeated values cannot create a false meeting.
 - After the first meeting, start a pointer at the head and advance both pointers one link per step to locate the entry.
 - Check `fast` and `fast.next` before the two-link advance so acyclic lists can terminate safely.
+
+## Follow-ups
+
+- *Why the entrance is found:* the distance from the head to the entrance equals the distance from the meeting point to the entrance, going round the cycle.
+- *So reset one pointer to the head* and move both one step at a time.
