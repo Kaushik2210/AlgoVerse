@@ -49,3 +49,8 @@ The leaf traversal visits 5 and then 16. The right boundary starts at 17, falls 
 - Use the other child when the preferred boundary child is missing, and exclude leaves from both boundary lists.
 - Collect leaves from left to right and reverse only the collected right boundary.
 - For a single-node tree, let the leaf traversal add the root once.
+
+## Follow-ups
+
+- *Three pieces:* the left boundary excluding leaves, all leaves left to right, and the right boundary excluding leaves in reverse order.
+- *Do not repeat* the root or a leaf that is also on a boundary.
