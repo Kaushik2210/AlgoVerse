@@ -51,3 +51,8 @@ Return `[1,2,3]`. The matching windows overlap, so the window still advances by 
 
 - Compare counts as well as membership. A repeated letter in the pattern has to occur the same number of times in the window.
 - Record the start index of each match. If the scan index points at the right end, subtract the window length minus one.
+
+## Follow-ups
+
+- *Boolean version* (LeetCode 567): return true on the first matching window.
+- *Constant-time compare:* keep a count of letters whose window frequency equals the target, instead of comparing all 26 counts at every step.
