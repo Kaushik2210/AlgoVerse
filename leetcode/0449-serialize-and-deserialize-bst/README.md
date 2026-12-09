@@ -47,3 +47,8 @@ The round trip returns the tree `[8,3,12,null,5]`.
 
 - Push the right child first during serialization so the left child is visited first.
 - Attach a right child to the last node popped during deserialization. Popping only one node can place the child in the wrong subtree.
+
+## Follow-ups
+
+- *Preorder alone is enough:* the BST property tells you where each subtree ends, so no null markers are needed.
+- *Rebuild with bounds:* consume values while they fit between the current lower and upper limits.
