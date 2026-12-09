@@ -51,3 +51,8 @@ Leaves 5 and 6 return a depth of 1, and nodes 3 and 4 return a depth of 2. At no
 
 - Update the best diameter at every node. The longest path can lie entirely below the root.
 - Return only the deeper branch plus one to the parent. The parent can extend one downward branch through this child, while the sum of both branches is a candidate answer.
+
+## Follow-ups
+
+- *Return the actual path:* store the deepest chain and its end node per subtree, and stitch the two best chains at the winning node.
+- *Same shape, different value:* Binary Tree Maximum Path Sum uses the identical bottom-up structure with node values instead of edge counts.
