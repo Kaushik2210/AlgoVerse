@@ -41,3 +41,8 @@ Visit `[(1, -2), (-2, 0), (-2, 4), (0, 3)]` in order. The first leg needs three 
 - Use the larger absolute coordinate difference for each leg. A single diagonal move can reduce both differences.
 - Sum costs between consecutive points. The visit order is fixed.
 - Use absolute differences so moving left or down still costs time.
+
+## Follow-ups
+
+- *Each leg takes `max(|dx|, |dy|)`* since diagonal moves cover both axes.
+- *Sum the legs* in order.
