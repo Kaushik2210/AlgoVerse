@@ -47,3 +47,8 @@ The output is `false`.
 
 - Move one row down and one column right to check a diagonal neighbor.
 - Stop the loops one row and one column before the boundary when looking southeast. A one-row or one-column matrix has no such pairs.
+
+## Follow-ups
+
+- *Each cell equals the one diagonally above and to its left;* check every cell with `i, j > 0`.
+- *Follow-up on memory:* read one row at a time and compare it with the previous row.
