@@ -29,13 +29,12 @@ Explanation: 0 -> 1 -> 2 costs 200 with exactly 1 stop.
 
 The tempting move is plain Dijkstra, but that's actually wrong here: Dijkstra finalizes the cheapest distance to each node the first time it's popped, with no regard for how many edges (stops) it took to get there. A route that's cheap but uses too many stops could get finalized first and block a slightly pricier route that fits within `k` stops from ever being considered. The stop-count limit means this isn't a pure shortest-path problem anymore — it's shortest path *bounded by hop count*, which calls for a Bellman-Ford-style relaxation instead.
 
-Run up to `k + 1` relaxation rounds because a route with at most `k` stops uses at most `k + 1` flights. Initialize the cost to reach the source to zero and every other cost to infinity. In each round, read from the previous distance array and write improvements to a copy. The copy preserves routes using fewer flights, and reading only the previous array allows each round to add at most one flight.
+Run at most `k + 1` rounds, since a route with k intermediate stops can use k + 1 flights. In Python, process only the cities whose prices improved in the previous round. Their outgoing flights are the only ones that can offer a newly cheaper route. Start with the source active at cost zero.
 
-Python stops early if a complete round finds no improvement anywhere. The next round would start with the same costs and run the same relaxations, so every later round would leave the costs unchanged. The final cost at the destination is the answer, or `-1` if the destination is still unreachable.
+Collect every improvement for a round in a separate map. Publish those costs together after processing the active cities so a path can gain only one flight in that round. If the map is empty, no more improvements are possible.
 
-**Time complexity:** O((k + 1) · (n + E)) worst case. Each round copies `n` distances and scans `E` flights.
-
-**Space complexity:** O(n) for the distance arrays.
+**Time complexity:** O(n + E + (k + 1) * E) worst case, including building the adjacency lists. A round scans edges only from its active cities.
+**Space complexity:** O(n + E) for adjacency lists, costs, and tentative updates.
 
 ## Walkthrough
 
