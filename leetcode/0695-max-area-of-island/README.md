@@ -54,3 +54,8 @@ Mark each cell as visited when pushing it, then increment the current island's a
 
 - Mark a cell when pushing it onto the stack so different neighbors cannot schedule it twice.
 - Reset the area for every flood and keep the largest result. The goal is the size of one island.
+
+## Follow-ups
+
+- *Return the area from the search itself,* adding one for each newly visited land cell.
+- *Mark visited in place* by overwriting the cell if mutation is allowed.
