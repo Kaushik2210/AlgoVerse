@@ -1,52 +1,51 @@
-import string
 from collections import defaultdict
 from typing import List
 
 
 class Solution:
     def findLadders(self, beginWord: str, endWord: str, wordList: List[str]) -> List[List[str]]:
-        word_set = set(wordList)
-        if endWord not in word_set:
+        unseen = set(wordList)
+        if endWord not in unseen:
             return []
+        if beginWord == endWord:
+            return [[beginWord]]
+        unseen.discard(beginWord)
 
-        # parents[word] = set of words that can reach `word` in one step
-        # on some shortest path from beginWord.
-        parents = defaultdict(set)
+        def patterns(word: str):
+            for i in range(len(word)):
+                yield word[:i] + "*" + word[i + 1:]
 
-        current_layer = {beginWord}
-        word_set.discard(beginWord)
-        found = False
+        buckets = defaultdict(list)
+        for word in unseen:
+            for pattern in patterns(word):
+                buckets[pattern].append(word)
 
-        while current_layer and not found:
-            # Words newly discovered while expanding this layer. Collected
-            # separately so a word discovered by two different parents in
-            # the same layer keeps both parent edges before being removed
-            # from word_set.
-            next_layer = defaultdict(set)
+        parents = defaultdict(list)
+        layer = {beginWord}
+        while layer:
+            next_layer = set()
+            scanned = set()
+            for word in layer:
+                for pattern in patterns(word):
+                    if pattern in buckets:
+                        scanned.add(pattern)
+                        for neighbor in buckets[pattern]:
+                            if neighbor in unseen:
+                                parents[neighbor].append(word)
+                                next_layer.add(neighbor)
 
-            for word in current_layer:
-                for i in range(len(word)):
-                    for c in string.ascii_lowercase:
-                        if c == word[i]:
-                            continue
-                        candidate = word[:i] + c + word[i + 1:]
-                        if candidate in word_set:
-                            next_layer[candidate].add(word)
+            if endWord in next_layer:
+                break
 
-            for word in next_layer:
-                word_set.discard(word)
-                parents[word] |= next_layer[word]
-                if word == endWord:
-                    found = True
-
-            current_layer = set(next_layer.keys())
-
-        if not found:
+            unseen.difference_update(next_layer)
+            for pattern in scanned:
+                del buckets[pattern]
+            layer = next_layer
+        else:
             return []
 
         results = []
         path = [endWord]
-        # Each iterator resumes where its word left off after a branch.
         stack = [iter(parents[endWord])]
         while stack:
             parent = next(stack[-1], None)

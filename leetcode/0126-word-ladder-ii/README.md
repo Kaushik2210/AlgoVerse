@@ -29,19 +29,14 @@ Explanation: endWord "cog" is not in wordList, so no valid sequence exists.
 
 ## Approach
 
-Finding *a* shortest path is a straightforward BFS (that's problem 127). Finding *all* shortest paths needs a bit more bookkeeping, done in two phases.
+Treat words as vertices and run breadth-first search from the starting word. Index dictionary words by patterns that replace one letter with a wildcard. For example, `h*t` connects `hit` and `hot`. Only words from the dictionary and one position away are considered as new states.
 
-**Phase 1 — BFS layer by layer, recording parents.** Do a standard BFS from `beginWord`, but process it **one full layer (BFS level) at a time** rather than word by word, and for every word discovered, record which word(s) in the *previous* layer could reach it — its `parents` map. The critical subtlety: a word must only be marked "visited" (removed from the candidate word set) after its *entire* layer finishes processing, not immediately when first reached. This matters because two different words in the same layer might both be able to reach the same word in the next layer — both are valid shortest-path parents, and removing the candidate word too early (after only one predecessor claims it) would silently drop that second valid parent link. So: collect all `(child, parent)` edges found while expanding the current layer into a temporary set first, then after the whole layer is done, merge those into the permanent `parents` map and remove the newly-discovered children from the pool of remaining candidate words all at once.
+While expanding a layer, record every edge to an unseen word as a shortest-path parent edge. Keep those words eligible until the whole layer ends so two parents can discover the same child. Then remove the discovered words and drop all wildcard buckets scanned by that layer. Every previously unseen word in those buckets already received its earliest distance.
 
-Stop the BFS as soon as `endWord` is found in the layer just processed — going further would only find longer (non-shortest) paths.
+Once the target is found, finish the current layer and stop. Trace recorded parents back to the starting word with an explicit stack.
 
-**Phase 2 — reconstruct shortest ladders.** Start at `endWord` and follow the recorded parents back toward `beginWord`. In Python, an explicit stack holds an iterator over each active word's parents. Append a parent to the current reverse path when descending, and pop the word when its parent iterator is exhausted. When a branch reaches `beginWord`, emit the completed ladder in forward order. Java and C++ use recursive backtracking over the same parent map.
-
-If BFS never reaches `endWord`, return an empty list.
-
-**Python time complexity:** O(N × L² × 26 + S), where N is the dictionary size, L is the word length, and S is the total number of word entries across all returned ladders. BFS tries 26 letters at each position and constructs and hashes each candidate in O(L). Reconstruction spends O(S) time enumerating and emitting the paths.
-
-**Python space complexity:** O(N + E + D) auxiliary space when counting references to the input words, where E is the number of recorded shortest-path parent edges and D is the maximum active path length. The output holds O(S) word references.
+**Python time complexity:** O(N * L^2 + E + S) for N dictionary words of length L under the fixed lowercase alphabet, where E is the number of parent edges and S is the total number of word entries emitted. Each wildcard bucket can be scanned by at most 26 words before being retired.
+**Python space complexity:** O(N * L^2 + E) auxiliary space for wildcard keys, parent edges, and traversal state, excluding output.
 
 ## Walkthrough
 
