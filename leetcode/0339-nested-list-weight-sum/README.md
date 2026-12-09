@@ -44,3 +44,8 @@ Use `nestedList = [3, [-2, [4]], 1]`. The outer call at depth 1 adds `3`. The ne
 - Start the outer call at depth 1 and increase depth only when descending into a child list.
 - Call `isInteger()` before choosing `getInteger()` or `getList()`.
 - Carry the sign through multiplication when an integer is negative.
+
+## Follow-ups
+
+- *Inverse weights* (Nested List Weight Sum II): the deepest level gets weight 1. Track the sum of each level and add the running total repeatedly.
+- *Depth-first or breadth-first both work:* pass the depth down or process a level at a time.
