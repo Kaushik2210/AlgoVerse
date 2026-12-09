@@ -53,3 +53,8 @@ Speed 4 meets the time limit and is the minimum.
 
 - Round per pile. Koko cannot use spare time from one hour on another pile.
 - Treat finishing earlier than the limit as feasible too. The search finds the first speed with hours used at most `h`.
+
+## Follow-ups
+
+- *Hours for speed `s`:* the sum of `ceil(pile / s)`. It is monotone in `s`, so binary search works.
+- *Bounds:* speed from 1 to the largest pile.
