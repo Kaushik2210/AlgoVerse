@@ -56,3 +56,8 @@ Capacity 6 works with one load per day. Capacity 5 needs four days, so 6 is the 
 
 - Keep packages in input order. Sorting changes the legal daily loads.
 - Start a new day only if the next package would exceed capacity. A load equal to the capacity is valid.
+
+## Follow-ups
+
+- *Search range:* the largest package up to the total weight. Greedily count days for each capacity.
+- *Same template as* Koko Eating Bananas and Split Array Largest Sum.
