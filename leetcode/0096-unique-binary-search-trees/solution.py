@@ -1,8 +1,6 @@
 class Solution:
     def numTrees(self, n: int) -> int:
-        dp = [0] * (n + 1)
-        dp[0] = 1
+        catalan = 1
         for nodes in range(1, n + 1):
-            for left in range(nodes):
-                dp[nodes] += dp[left] * dp[nodes - 1 - left]
-        return dp[n]
+            catalan = catalan * (4 * nodes - 2) // (nodes + 1)
+        return catalan

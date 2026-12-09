@@ -27,18 +27,17 @@ Crucially, the actual values used don't matter, only how many of them there are 
 
 Brute-forcing this by actually building trees and counting is exponential and wasteful; the dp table computes it bottom-up in one pass, reusing smaller subproblems instead of recomputing them. This is the Catalan number recurrence in disguise.
 
-**Time complexity:** O(n^2) — for each of the n table entries, the inner loop tries up to n root positions.
+The recurrence gives the Catalan numbers. For size `i`, the closed form is `C(2*i, i) / (i + 1)`. Comparing consecutive closed forms and canceling common factors gives `Catalan(i) = Catalan(i - 1) * (4*i - 2) / (i + 1)`. Python uses this ratio to build the next count directly.
 
-**Space complexity:** O(n) — one dp array of size n + 1.
+**Python time complexity:** O(n) integer arithmetic steps.
+**Python space complexity:** O(1) auxiliary integer variables.
 
 ## Walkthrough
 
-For `n = 4`, start with `dp[0] = 1`. The loop gets `dp[1] = 1` from the empty-left and empty-right product. For two nodes the products are `1 * 1` and `1 * 1`, giving `dp[2] = 2`. For three nodes the products are `1 * 2`, `1 * 1`, and `2 * 1`, giving `dp[3] = 5`.
-
-For four nodes, the loop tries left sizes 0, 1, 2, and 3. The corresponding right sizes are 3, 2, 1, and 0 because the root uses one node. The products are 5, 2, 2, and 5. Their sum is `14`, which the method returns.
+Start with the empty-tree count 1. The first four ratio steps give `1 * 2 / 2 = 1`, `1 * 6 / 3 = 2`, `2 * 10 / 4 = 5`, and `5 * 14 / 5 = 14`. Thus four distinct keys have 14 valid BST shapes.
 
 ## Common mistakes
 
-- Initialize dp[0] to one so a choice with an empty subtree still contributes.
-- Subtract one for the root when computing the right subtree size.
-- Multiply the independent choices for each pair of subtree sizes and sum those products across root positions.
+- Count the empty tree as one shape so a missing subtree still contributes one way.
+- Multiply before dividing to keep the Catalan ratio exact.
+- In the root-split recurrence, subtract one for the root before counting the remaining nodes.
