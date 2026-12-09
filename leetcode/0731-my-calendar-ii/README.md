@@ -32,30 +32,18 @@ cal.book(25, 55); // true, double books [25,40) and [50,55) but never a triple
 
 ## Approach
 
-Track two lists: `bookings` (every event that's been accepted) and `overlaps` (every region that's currently double-booked). When a new `[start, end)` request comes in:
+A request creates a triple booking if it intersects any already double-booked interval. Those double-booked intervals have disjoint interiors. Keep them sorted by start, so a binary search needs to check only the two intervals beside the request's start.
 
-1. Check it against `overlaps`. If it intersects any existing double-booked region, accepting it would push that region to a triple booking, so reject it (`return false`).
-2. Otherwise, it's safe. For every existing booking in `bookings` that this new interval overlaps, add their intersection to `overlaps` — those regions are now double-booked because of this new event.
-3. Add the new interval to `bookings` and return `true`.
+If both checks pass, intersect the request with existing bookings. Scan bookings in start order so the new intersections also arrive sorted. Merge them into the double-booked list and insert the accepted booking.
 
-The insight is that we don't need to track the exact overlap count everywhere, just where the count hits exactly 2, since anything trying to land inside an already-double-booked region is the only thing that can create a triple booking. New events that only single-book (or double-book fresh territory) are always safe to add.
-
-**Time complexity:** O(n) per `book` call, O(n^2) for n total calls.
-
-**Space complexity:** O(n) for the bookings and overlaps lists.
+**Time complexity:** O(log n) to reject a request, O(n) worst case to accept it, with n existing bookings.
+**Space complexity:** O(n). With no triple bookings, each stored double intersection has a distinct start boundary segment among the bookings' endpoints.
 
 ## Walkthrough
 
-Book `[2, 6)`, `[4, 8)`, `[5, 7)`, and `[6, 9)` in that order.
-
-1. Accept `[2, 6)`. The list of double-booked intervals is empty.
-2. Accept `[4, 8)` and record the intersection `[4, 6)`.
-3. Reject `[5, 7)` because it intersects `[4, 6)` on `[5, 6)`. The calendar keeps its previous state.
-4. Accept `[6, 9)`. It touches the end of `[4, 6)` and creates a new double-booked interval `[6, 8)`.
-
-The four calls return `[true, true, false, true]`.
+Accept `[2,6)` and `[4,8)`, recording `[4,6)` as double-booked. Reject `[5,7)` because it overlaps that region. Accept `[6,9)` and record `[6,8)`. Time 6 is a shared endpoint, so it does not create a triple booking. The results are `[true,true,false,true]`.
 
 ## Common mistakes
 
-- Use strict inequalities for intersection. Two half-open intervals that share only an endpoint can both be booked.
-- Check all existing double-booked intervals before mutating either list. A rejected request must leave future bookings unaffected.
+- Check for a triple booking before changing either list.
+- Keep equal starts in the successor check, and allow a request to touch an interval's end.
