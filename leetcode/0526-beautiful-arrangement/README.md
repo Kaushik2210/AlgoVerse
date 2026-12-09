@@ -22,28 +22,21 @@ Output: 1
 
 ## Approach
 
-With `n` up to 15, brute-force generating all `n!` permutations and checking each one is way too slow (15! is over a trillion). The key improvement is to **backtrack while filling positions left to right, pruning as soon as a placement is invalid**, instead of building a full permutation before checking anything.
+A placement is legal when its value divides the one-based position or the position divides its value. Precompute the legal values for each position as a bitmask, with bit `value - 1` representing that value.
 
-Fill positions 1, 2, ..., n one at a time. At position `pos`, try every unused number `num` from 1 to n; if `num % pos == 0 or pos % num == 0`, place it (mark it used), recurse to fill `pos + 1`, then backtrack (unmark it) to try the next candidate. Because the divisibility check happens *before* recursing deeper, an invalid branch is abandoned immediately rather than after wastefully filling out the rest of the permutation — this cuts the search space down enormously in practice, since later positions have progressively fewer valid numbers to try (a prime like 13 can only ever go in position 1 or 13, for instance). When `pos` exceeds `n`, every position has been successfully filled, so this is one complete beautiful arrangement — increment the count.
+When counting completions, remember the mask of values already used. The number of set bits determines the next position. The order of the earlier values cannot change which values are still available, so prefixes with the same mask can reuse one completion count. The full mask has one completion: leave the finished arrangement as it is.
 
-**Time complexity:** Bounded above by O(n!) in the absolute worst case, but the divisibility pruning makes the actual explored search tree far smaller in practice — well within range for n <= 15.
-
-**Space complexity:** O(n) for the recursion depth and the `used` array.
+**Time complexity:** O(n^2 + n * 2^n). There are at most 2^n masks with up to n transitions apiece.
+**Space complexity:** O(2^n) for memoized counts and O(n) for the recursion and allowed masks.
 
 ## Walkthrough
 
-`n = 3`
+With `n = 3`, placing 1 first leaves a single valid completion, `[1,2,3]`. Starting with 2 gives `[2,1,3]`, and starting with 3 gives `[3,2,1]`. The total is 3.
 
-```
-valid     [1,2,3]  [2,1,3]  [3,2,1]
-count 3
-```
+The prefixes `[1,2]` and `[2,1]` have the same used mask, `0b011`. Both need to fill position 3 using only the value 3. The cached result is one completion, and it contributes once for each distinct prefix.
 
 ## Common mistakes
 
-- Positions start at 1, not 0.
-- Check divisibility before recursing, so dead branches are never explored.
-
-## Follow-ups
-
-- *Memoise:* the position is implied by how many numbers are used, so a bitmask is the whole state: O(n * 2^n).
+- Positions start at one. Bit indices start at zero.
+- Check divisibility in both directions and remove already used values from the candidate mask.
+- Cache the number of completions. A global visited set would discard distinct prefixes that share a mask.

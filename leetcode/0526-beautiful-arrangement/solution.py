@@ -1,17 +1,28 @@
+from functools import cache
+
+
 class Solution:
     def countArrangement(self, n: int) -> int:
-        used = [False] * (n + 1)
-        self.count = 0
+        allowed = [0] * (n + 1)
+        for position in range(1, n + 1):
+            for value in range(1, n + 1):
+                if value % position == 0 or position % value == 0:
+                    allowed[position] |= 1 << (value - 1)
 
-        def backtrack(pos: int) -> None:
-            if pos > n:
-                self.count += 1
-                return
-            for num in range(1, n + 1):
-                if not used[num] and (num % pos == 0 or pos % num == 0):
-                    used[num] = True
-                    backtrack(pos + 1)
-                    used[num] = False
+        full = (1 << n) - 1
 
-        backtrack(1)
-        return self.count
+        @cache
+        def count(used: int) -> int:
+            if used == full:
+                return 1
+
+            position = used.bit_count() + 1
+            choices = allowed[position] & ~used
+            total = 0
+            while choices:
+                pick = choices & -choices
+                total += count(used | pick)
+                choices ^= pick
+            return total
+
+        return count(0)
