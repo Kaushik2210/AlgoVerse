@@ -48,3 +48,8 @@ For `n = 610`, peel digits in the order `0`, `1`, `6`. The rotation map sends th
 
 - Read the source digits from right to left as you append to the accumulator. Rotation reverses their order.
 - Compare numeric values after rotating, so leading zeroes in the rotated digits drop out. An unchanged value such as `0` returns `false`.
+
+## Follow-ups
+
+- *Digit map:* 0, 1, 8 stay, 6 and 9 swap, all others invalidate.
+- *Build the rotated number* reversed and compare it with the original.
