@@ -52,3 +52,8 @@ Starting from `[1,10]`, the binary search checks 5, 8, and 9. Each is too small,
 
 - Subtract multiples of the least common multiple once. This is essential when one divisor is a multiple of the other.
 - Apply the modulus after the search. Reducing candidates early breaks the ordering that binary search needs.
+
+## Follow-ups
+
+- *Count multiples at most `x`:* `x // a + x // b - x // lcm(a, b)`.
+- *Binary search* the smallest `x` whose count reaches `n`.
