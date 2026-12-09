@@ -48,3 +48,8 @@ For `s = "abxxxx"` and `t = "ab"`, the first two characters form a length-two ma
 - Count required occurrences, including repeats.
 - A surplus copy can leave without creating a deficit.
 - Keep positions in the original string so the returned slice still includes intervening characters.
+
+## Follow-ups
+
+- *Track a single counter:* count how many distinct required characters are fully satisfied, so each step is O(1) instead of comparing two maps.
+- *Characters must appear in order* (LeetCode 727): the window becomes a subsequence match, and the greedy expand-then-shrink needs a two-pass scan.
