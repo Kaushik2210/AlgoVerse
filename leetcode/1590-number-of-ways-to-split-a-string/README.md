@@ -51,3 +51,8 @@ The output is `2 * 3 = 6`.
 - Count the gap between adjacent boundary ones as their index difference. Adjacent ones give one possible cut.
 - Handle all-zero strings by choosing two distinct internal gaps, then take the result modulo `10^9 + 7`.
 - Return zero early when the total number of ones is indivisible by three.
+
+## Follow-ups
+
+- *If total ones is not divisible by 3,* return 0. All zeros: choose two cut points from `n - 1` places.
+- *Otherwise* multiply the gaps between the groups, plus one each.
