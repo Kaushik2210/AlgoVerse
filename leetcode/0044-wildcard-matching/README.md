@@ -74,3 +74,8 @@ At `("a", "a*")`, the star can consume zero characters, so copy the cell to the 
 ## Pitfall
 
 An empty text can match `"*"` or `"**"`, but it cannot match `"a*"`. The leading literal still needs a character.
+
+## Follow-ups
+
+- *Greedy with one backtrack point:* remember the last star and how much of the text it has swallowed.
+- *Differs from Regular Expression Matching,* where `*` repeats the preceding character instead of matching any sequence.
