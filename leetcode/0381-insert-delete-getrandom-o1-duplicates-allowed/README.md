@@ -44,3 +44,8 @@ Removing 7 moves the tail 4 from array index 2 to index 1. That entry points to 
 - Keep every occurrence in the array. Sampling distinct keys would give 4 and 7 equal probabilities in the initial state.
 - Update the moved occurrence at its stored position. This keeps its array index correct even when both occurrences have the same value.
 - Use a lookup that leaves the map alone on a miss, and delete a value's mapping after removing its last occurrence.
+
+## Follow-ups
+
+- *Map value to a set of indices.* A removal swaps with the last element and updates both sets.
+- *Return value of `insert`:* true only when the value was not present before.
