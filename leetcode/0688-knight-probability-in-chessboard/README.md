@@ -51,3 +51,8 @@ Each first-step square has two legal exits, and both can return to the starting 
 
 - Divide probability by eight even at the edge. Illegal directions lose their probability mass.
 - Add contributions when two paths reach the same square. Overwriting the starting corner's second contribution would undercount paths.
+
+## Follow-ups
+
+- *DP over steps:* the probability of being at a square after `i` moves is the sum of eight predecessors each divided by 8.
+- *Answer:* the total probability still on the board after `k` moves.
