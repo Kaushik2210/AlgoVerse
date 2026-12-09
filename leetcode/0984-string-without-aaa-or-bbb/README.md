@@ -41,3 +41,8 @@ With `a = 2` and `b = 5`, choose `b` twice, leaving `(2, 3)` copies of `(a, b)`.
 
 - Check the final two characters before choosing the most plentiful letter. With prefix `bb` and three `b` characters left, the next letter must still be `a`.
 - Continue until both counts reach zero. At `a = 0, b = 2`, the full answer is `"bb"`.
+
+## Follow-ups
+
+- *Greedy:* add the letter with more remaining unless the last two characters are already that letter.
+- *When counts are equal* alternate, which avoids runs of three.
