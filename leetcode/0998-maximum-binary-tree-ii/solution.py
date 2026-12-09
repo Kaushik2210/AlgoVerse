@@ -11,18 +11,15 @@ class TreeNode:
 
 class Solution:
     def insertIntoMaxTree(self, root: Optional[TreeNode], val: int) -> Optional[TreeNode]:
-        if root is None:
-            return TreeNode(val)
+        added = TreeNode(val)
+        if root is None or val > root.val:
+            added.left = root
+            return added
 
-        if val > root.val:
-            # val becomes the new overall max, so it becomes the new root,
-            # and the whole previous tree hangs off its left (everything in
-            # it came before val in the original array)
-            new_node = TreeNode(val)
-            new_node.left = root
-            return new_node
+        parent = root
+        while parent.right is not None and parent.right.val > val:
+            parent = parent.right
 
-        # val belongs somewhere in the right subtree, since it was appended
-        # after everything already in this tree
-        root.right = self.insertIntoMaxTree(root.right, val)
+        added.left = parent.right
+        parent.right = added
         return root

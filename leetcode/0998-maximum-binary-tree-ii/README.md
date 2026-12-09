@@ -27,23 +27,18 @@ Explanation: 3 is smaller than the root (5), so it belongs somewhere in the righ
 
 ## Approach
 
-Because `val` is appended to the *end* of the array, it only ever needs to be compared against values along the tree's **right spine** — root, then root's right child, then that node's right child, and so on — since each right subtree represents the portion of the array after its root value.
+Appending a value affects only the right spine. A larger existing maximum stays in place. Follow its right link, because the new value occurs after it in the original array.
 
-Walk down: if `val` is bigger than the current node's value, `val` becomes the new maximum of the current subtree's array segment with `val` appended, so it takes over as this node's replacement — a new node with `val` becomes the parent, and the entire current subtree becomes its left child (since everything in that subtree came from array positions before `val`, matching how problem 654 builds left subtrees from the elements before the maximum).
+Stop at the first subtree whose root is smaller than the new value, or at an empty right link. Place the new node there and attach the displaced subtree as its left child. The old elements in that subtree all occur before the appended value. If the new value exceeds the root, it becomes the new root.
 
-If `val` is smaller, it can't unseat this node as a local maximum, so it must belong further right, recursively inserted into the right subtree the same way. Since it's simply appended to the end, it never needs to touch anything left of the current node.
-
-Base case: recursing into a `None` right child means there's nowhere left to compare against, so `val` becomes a new leaf there.
-
-**Time complexity:** O(h) where h is the height of the tree — the recursion only ever walks down the right spine, never branching left.
-
-**Space complexity:** O(h) for the recursion stack.
+**Time complexity:** O(h) for the right-spine walk.
+**Space complexity:** O(1) auxiliary space in Python, excluding the new node.
 
 ## Walkthrough
 
-Use `root = [9, 3, 6, null, null, 4, 2]` in level order and append `val = 7`. At `9`, follow the right link because `7 < 9`. At `6`, insert a new node because `7 > 6`. Its left child is the whole subtree rooted at `6`, which still has children `4` and `2`. Attach `7` as the right child of `9`. The level-order output is `[9, 3, 7, null, null, 6, null, 4, 2]`.
+With `[9,3,6,null,null,4,2]` and `val = 7`, keep 9 as the root. Insert 7 between 9 and 6. The entire subtree rooted at 6 becomes the left child of 7. The level-order result is `[9,3,7,null,null,6,null,4,2]`.
 
 ## Common mistakes
 
-- Follow right links while the existing node is larger. The appended value follows the original array elements in the tree's inorder traversal.
-- When a new node takes over a subtree, attach the old subtree on its left and return the new subtree root to the caller.
+- Preserve the displaced subtree by attaching it to the new node before overwriting the parent's right link.
+- Return the new node only when it becomes the root of the whole tree.
