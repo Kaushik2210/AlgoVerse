@@ -51,3 +51,8 @@ When index 4 enters, the window holds two zeroes. Drop index 0 and then the zero
 
 - Shrink until the zero count is back within budget. Removing just one element may remove a 1 and leave too many zeroes.
 - Update the best length after restoring validity. Before shrinking, the two-zero window in this example is too long to qualify.
+
+## Follow-ups
+
+- *Window may contain at most `k` zeros:* shrink from the left when it exceeds that.
+- *Same shape as* Longest Repeating Character Replacement.
