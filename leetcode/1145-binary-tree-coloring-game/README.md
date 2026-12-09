@@ -25,23 +25,18 @@ Output: false
 
 ## Approach
 
-Once player one colors `x`, the tree effectively splits from `x`'s point of view into exactly three regions, since a node can only ever be reached by expanding from a colored node to its direct neighbors: `x`'s left subtree, `x`'s right subtree, and everything reachable through `x`'s parent (the rest of the tree). Player two's only winning move is to color one of `x`'s three direct neighbors — its left child, right child, or parent — because doing so lets player two claim that entire region and permanently cuts `x` off from ever reaching into it (colored nodes block movement, so `x` can never cross into a region whose entry point player two owns).
+Player one's starting node separates the tree into up to three regions. A second player can start at a neighboring node, block that entrance, and take the entire region beyond it. The winning choice is a region containing more than half the nodes.
 
-So the problem reduces to: compute the size of each of those three regions, and check whether any one of them is bigger than all the others combined — i.e., bigger than `n // 2` (since `n` is odd, no region can tie with the rest).
+Find node `x` with an explicit stack. Count the sizes of its left and right subtrees, also with a stack. Compute the parent-side size by subtracting those sizes and node `x` itself from the total.
 
-A single DFS computes this: recursively count each subtree's size, and when the node equal to `x` is reached, record its left and right subtree sizes. The third region's size falls out arithmetically: `n - left_size - right_size - 1` (everything except `x` itself and its two subtrees).
-
-If the largest of the three regions exceeds `n // 2`, player two wins by claiming it.
-
-**Time complexity:** O(n) — one DFS pass over the tree.
-
-**Space complexity:** O(h) for the recursion stack, where h is the tree's height (up to O(n) for a skewed tree).
+**Time complexity:** O(n).
+**Space complexity:** O(h) for the explicit stacks, where h is tree height.
 
 ## Walkthrough
 
-Use `root = [1, 2, 3, 4, 5, null, null, 6, 7]` in level order, with `n = 7` and `x = 4`. Removing node `4` leaves one node on each child side, `6` and `7`, and `7 - 1 - 1 - 1 = 4` nodes on the parent side. Starting at node `2` gives player two access to `2`, `5`, `1`, and `3`, while player two's starting node `2` blocks player one from entering that region. Four nodes form a majority, so the output is `true`.
+Use `[1,2,3,4,5,null,null,6,7]` and `x = 4`. The left and right regions contain nodes 6 and 7 respectively. The parent-side region contains nodes 2, 5, 1, and 3, for four out of seven nodes. Start at 2 to claim that majority.
 
 ## Common mistakes
 
-- Count the component reached through the parent as well as both child subtrees. The winning region can include the root.
-- Subtract the first player's starting node from the parent-side count and require a strict majority.
+- Count the parent-side region even when both child subtrees are small.
+- Subtract the first player's starting node before computing the size of the parent-side region.

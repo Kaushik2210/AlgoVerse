@@ -11,22 +11,30 @@ class TreeNode:
 
 class Solution:
     def btreeGameWinningMove(self, root: Optional[TreeNode], n: int, x: int) -> bool:
-        left_size = right_size = 0
+        pending = [root] if root is not None else []
+        while pending:
+            current = pending.pop()
+            if current.val == x:
+                break
+            if current.left is not None:
+                pending.append(current.left)
+            if current.right is not None:
+                pending.append(current.right)
+        else:
+            return False
 
-        def count(node):
-            nonlocal left_size, right_size
-            if node is None:
-                return 0
-            left = count(node.left)
-            right = count(node.right)
-            if node.val == x:
-                left_size, right_size = left, right
-            return left + right + 1
+        def size(node: Optional[TreeNode]) -> int:
+            work = [node] if node is not None else []
+            total = 0
+            while work:
+                item = work.pop()
+                total += 1
+                if item.left is not None:
+                    work.append(item.left)
+                if item.right is not None:
+                    work.append(item.right)
+            return total
 
-        count(root)
-        parent_size = n - left_size - right_size - 1
-
-        # the second player wins by grabbing whichever of the three regions
-        # around x (left subtree, right subtree, everything through the parent)
-        # is bigger than everything else combined
-        return max(left_size, right_size, parent_size) > n // 2
+        left = size(current.left)
+        right = size(current.right)
+        return max(left, right, n - left - right - 1) > n // 2
