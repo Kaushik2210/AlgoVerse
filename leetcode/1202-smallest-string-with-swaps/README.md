@@ -52,3 +52,8 @@ The first component can put its smallest letter at index 0, then its next smalle
 
 - Finish the unions before collecting components. Indirect connections allow characters to move beyond their original pair.
 - Sort and place letters only within the same component. Sorting the whole string could move a letter to an unreachable index.
+
+## Follow-ups
+
+- *Union indices linked by swaps;* inside each component sort the characters and assign them to the sorted indices.
+- *Any order of swaps works,* since connected indices can reach every permutation.
