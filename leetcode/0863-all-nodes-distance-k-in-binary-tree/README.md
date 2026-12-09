@@ -41,3 +41,8 @@ In the tree `[1,2,3,4,5,null,null,6]`, start at node 4. At distance one, reach c
 - Include upward edges along the target's ancestor chain.
 - Do not go directly back to the node that supplied the current frontier entry.
 - If the frontier empties early, no node is at the requested distance.
+
+## Follow-ups
+
+- *Parent map:* treat the tree as an undirected graph so a breadth-first search from the target reaches ancestors too.
+- *Visited set* prevents walking back to where you came from.
