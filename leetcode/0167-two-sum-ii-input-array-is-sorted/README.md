@@ -47,3 +47,8 @@ For `numbers = [-4, 1, 3, 6, 10]` and `target = 7`, the endpoint values `-4` and
 - Move the left pointer for a sum below the target and the right pointer for a sum above it.
 - Keep the loop condition `left < right` so each pair uses two distinct positions.
 - Convert both positions to one-based indices when returning the pair.
+
+## Follow-ups
+
+- *Two pointers:* if the sum is too small move the left pointer right, if too large move the right pointer left.
+- *Constant space,* unlike the hash map used for the unsorted version.
