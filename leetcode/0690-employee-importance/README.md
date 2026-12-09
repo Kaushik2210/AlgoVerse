@@ -47,3 +47,8 @@ Each record lists an employee ID, importance, and direct reports. Use `[[42, 6, 
 
 - Look up employee IDs in the map. IDs such as `42` and `99` are independent of input positions.
 - Include the queried employee's own importance and carry negative contributions through the sum.
+
+## Follow-ups
+
+- *Hash map by id,* then a depth-first or breadth-first sum over subordinates.
+- *Ids are not indices,* so a direct list lookup can be wrong.
