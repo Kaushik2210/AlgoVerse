@@ -49,3 +49,8 @@ level [5,4]    see 4
 
 - Following only right children fails when the left subtree is deeper.
 - With a LIFO stack, push the left child first so the right child is processed first.
+
+## Follow-ups
+
+- *Level-order version:* run a breadth-first pass and keep the last node of each level.
+- *Left side view:* visit left before right and keep the first node seen at each new depth, or take the first node of each level.
