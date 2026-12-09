@@ -42,3 +42,8 @@ Take `coordinates = [[4, -2], [4, 1], [4, 7], [5, 9]]`. The first two points giv
 
 - Check every point after the first two. Three aligned points can be followed by one that breaks the line.
 - Use differences from the same anchor in both vectors. Integer cross products handle a zero horizontal difference directly.
+
+## Follow-ups
+
+- *Cross product with the first two points* avoids slope division and vertical-line special cases.
+- *Two points* are always collinear.
