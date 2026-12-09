@@ -45,3 +45,8 @@ Use `length = 4` and `updates = [[0, 2, 3], [2, 3, -2]]`. The first update adds 
 - Cancel the increment at `end + 1` to keep the update active at the inclusive endpoint.
 - Reserve the extra slot so an update through the final index can record its cancellation.
 - Accumulate boundary writes and stop the final prefix pass after `length` entries.
+
+## Follow-ups
+
+- *Difference array:* add at the start, subtract just after the end, then prefix-sum once. That is O(n + updates).
+- *Related:* Car Pooling and Corporate Flight Bookings use the same trick.
