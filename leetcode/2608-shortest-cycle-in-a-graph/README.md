@@ -53,3 +53,8 @@ Start BFS from 1. Nodes 2 and 4 are at depth 1. If 2 discovers 3 at depth 2, the
 - Ignore an edge back to the current node's BFS parent to avoid counting the same undirected edge twice.
 - Start with fresh distances and parents at every root and keep the minimum candidate across all roots.
 - Add one for the closing edge when computing `dist[u] + dist[v] + 1`.
+
+## Follow-ups
+
+- *Breadth-first search from each node:* a non-tree edge closes a cycle of length `dist[u] + dist[v] + 1`.
+- *Cost:* O(V * (V + E)). Ignore the edge to the parent.
