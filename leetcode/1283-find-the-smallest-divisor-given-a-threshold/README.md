@@ -41,3 +41,8 @@ For `[2,5,9]` and threshold 6, the initial lower bound is `ceil(16 / 6) = 3` and
 - Round each quotient up before adding. Rounding just the final total changes the predicate.
 - Treat equality with the threshold as feasible.
 - Keep a feasible midpoint in the search. It might be the smallest valid divisor.
+
+## Follow-ups
+
+- *Sum of ceilings* is monotone decreasing in the divisor.
+- *Range:* 1 to the largest number.
