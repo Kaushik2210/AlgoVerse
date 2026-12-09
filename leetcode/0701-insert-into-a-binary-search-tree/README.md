@@ -44,3 +44,8 @@ For `root = [8, 4, 12, 2, 6, 10, 14]`, insert `5`. Move left at `8`, right at `4
 - Attach the leaf to the correct child of the last existing node. Changing only the traversal variable leaves the tree untouched.
 - Return the original root after insertion into a nonempty tree.
 - When the starting tree is empty, the newly created node itself becomes the root.
+
+## Follow-ups
+
+- *Always valid to insert as a new leaf,* so descend to a null link and attach the node.
+- *No rebalancing:* the tree can become skewed after sorted inserts.
