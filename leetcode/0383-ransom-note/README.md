@@ -52,3 +52,8 @@ Return false as soon as the second `a` is requested. The magazine has a `b`, but
 
 - Count copies rather than checking whether a letter appears. A repeated request consumes a separate copy.
 - Build the supply from the magazine, then spend it in any note order. The original positions of available letters do not restrict construction.
+
+## Follow-ups
+
+- *Count the magazine's letters* and subtract the note's. Any negative count means failure.
+- *Fixed alphabet:* a 26-element array is faster than a map.
