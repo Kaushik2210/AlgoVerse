@@ -27,7 +27,7 @@ For every bar, imagine it's the *shortest* bar in some rectangle — then that r
 
 The faster way uses a monotonic increasing stack of bar *indices*. As you scan left to right, whenever the current bar is shorter than the bar at the top of the stack, that top bar can no longer extend any further right — so its rectangle is now fully determined. Pop it off, and compute its area: the height is the popped bar's height, and the width is the distance between the current index and the index now exposed at the top of the stack (that's the nearest shorter bar on the left; if the stack is empty afterward, the popped bar extended all the way to index 0). Push the current index. This way each bar is pushed once and popped once.
 
-To flush out bars still sitting on the stack at the end (ones that extend all the way to the right edge), append a sentinel bar of height 0 to the end of the array — it's guaranteed to be shorter than everything, forcing every remaining bar to be popped and resolved.
+Bars still on the stack can reach the right edge. Python feeds a virtual zero-height bar to the iteration after the last real bar, so it can resolve those widths without copying the array. The pop condition also handles equal heights, including real bars of height zero.
 
 **Time complexity:** O(n) — each index is pushed onto and popped off the stack exactly once.
 
