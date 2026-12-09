@@ -68,3 +68,8 @@ The last `a` extends each of `a`, `b`, and `ab`, and also contributes the single
 
 - Replace the old bucket for the current character. Adding the two buckets would count repeated strings more than once.
 - Include one for the singleton when building the new bucket. The running total counts only nonempty subsequences.
+
+## Follow-ups
+
+- *Recurrence:* `count = 2 * count - last[c]`, where `last[c]` is the count before the previous occurrence of the same character.
+- *Exclude the empty subsequence* at the end and use a modulus.
