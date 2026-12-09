@@ -52,3 +52,8 @@ Use `data = [65, 226, 130, 172]`. ASCII byte `65` starts with `0`, so `remaining
 - When `remaining` is positive, apply the continuation-byte mask before considering any leading-byte pattern.
 - Set `remaining` to the number of bytes still needed after the lead byte.
 - Check `remaining == 0` at the end to reject a truncated character.
+
+## Follow-ups
+
+- *Read the leading byte's prefix:* it tells you how many continuation bytes (starting `10`) must follow.
+- *Reject* leading prefixes of five or more ones and any stray continuation byte.
