@@ -63,3 +63,8 @@ Output: 16
 - Keep the input order and assign signs according to the positions in the selected subsequence.
 - Include the old value of each state in its maximum so the current number can be skipped.
 - Compute both transitions using the state values from before the current number.
+
+## Follow-ups
+
+- *Two running values:* best sum ending with an added element, and ending with a subtracted element.
+- *Greedy view:* the sum of every rise between consecutive values, plus the first value if needed.
