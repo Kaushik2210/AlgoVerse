@@ -51,3 +51,8 @@ For `num = "91816"`, the outer check maps `9` to the final `6`. The next check m
 - Map `6` to `9` and `9` to `6` before comparing the mirrored digits.
 - Include the center index in an odd-length string so it must map to itself.
 - Check that a digit is in the rotation map before looking up its partner.
+
+## Follow-ups
+
+- *Two pointers:* each pair must be a valid rotation pair such as `6` and `9`.
+- *Middle digit* must be one that looks the same upside down: 0, 1 or 8.
