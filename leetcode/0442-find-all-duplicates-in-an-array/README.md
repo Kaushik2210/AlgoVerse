@@ -35,7 +35,7 @@ Walk through the array once. For each value `x`, look at index `abs(x) - 1`. If 
 
 Using `abs(x)` at every step matters, since by the time you reach the second occurrence of a value, the array might have already flipped the sign of the very slot you're now reading `x` from.
 
-**Time complexity:** O(n) — one pass, with O(1) work per element.
+**Time complexity:** O(n). Python restores the positive signs in a second pass.
 
 **Space complexity:** O(1) extra, not counting the output array — duplicates are detected by mutating the input in place.
 
@@ -49,4 +49,4 @@ The third value is now `-3`. Its absolute value still targets slot 2, whose nega
 
 - Take the absolute value of each element as you read it, since an earlier iteration can have changed its sign.
 - Map value `v` to index `v - 1` and append `v` when that slot is already negative.
-- Pass a copy when the caller still needs the original array values after the call.
+- Restore signs after identifying every duplicate so another call can read the same input.

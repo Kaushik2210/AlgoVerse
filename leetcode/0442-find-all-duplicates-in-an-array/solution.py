@@ -12,4 +12,6 @@ class Solution:
             else:
                 nums[idx] = -nums[idx]
 
+        for i, value in enumerate(nums):
+            nums[i] = abs(value)
         return result
