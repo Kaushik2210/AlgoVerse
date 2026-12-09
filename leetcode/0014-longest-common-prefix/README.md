@@ -44,3 +44,8 @@ For `strs = ["flight", "flip", "flute"]`, start with prefix limit 6. Comparing w
 - Carry the shortened candidate into the next comparison. A mismatch found earlier rules out that longer prefix permanently.
 - Compare from the beginning of each string. A sequence occurring later is a substring and cannot extend the common prefix.
 - Stop if the candidate becomes empty. An empty input word forces that result for the whole list.
+
+## Follow-ups
+
+- *Two strings are enough:* the common prefix of the lexicographically smallest and largest strings is the prefix of all of them.
+- *Many queries:* build a trie once and walk down while a node has exactly one child.
