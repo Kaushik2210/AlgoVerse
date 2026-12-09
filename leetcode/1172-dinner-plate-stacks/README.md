@@ -45,26 +45,16 @@ The obvious brute force — scanning left to right on every `push` to find the f
 
 Keep a list of stacks and a min-heap with one index per non-full stack. `push` first discards heap entries for stacks already trimmed from the right. Then it removes the smallest available index and pushes the plate there. If the heap is empty, it appends a new stack. It puts the chosen index back on the heap only if the stack still has room.
 
-`popAtStack(index)` removes the top value if present. It adds the index to the heap only when the stack was full before the pop. A stack that already had room already has a heap entry. `pop()` trims empty stacks from the right and delegates to `popAtStack` on the rightmost remaining stack. A trimmed index can stay in the heap until it reaches the top. Appending a new stack requires an empty heap, so every stale entry is discarded before its index can be reused.
+`popAtStack(index)` adds the index to the heap only when its stack was full before the pop. Remove empty stacks immediately from the right after a pop. Keep interior gaps, since their indices are still meaningful. Now `pop()` can delegate directly to the last index.
 
-**Time complexity:** O(log(n + 1)) amortized per operation, where n is the maximum number of stack slots held at once. Each operation adds at most one heap entry, and a stale entry can be removed only once. Each tail trim is paid for by an earlier stack creation.
+Trimmed indices can remain in the heap until they reach the top. When the heap grows beyond twice the number of active stack positions, filter out stale indices and heapify again. Since there is at most one live entry per stack, such a rebuild eliminates more than half the old entries. Appending a new stack still requires the heap to be empty, so stale indices cannot collide with a reused index.
 
-**Space complexity:** O(n + p), where p is the number of stored plates. Stack slots and heap entries use O(n) space, and the heap has at most one entry per index, including trimmed indices awaiting cleanup.
+**Time complexity:** O(log(n + 1)) amortized per operation for n peak stack positions. Each created slot can be trimmed once, and each stale entry pays for its eventual removal.
+**Space complexity:** O(n + p) at a snapshot, for n retained stack positions and p stored plates.
 
 ## Walkthrough
 
-Use stack capacity 2. Push 1 through 5 to get three stacks, then alternate direct and rightmost pops.
-
-```text
-operation                  result    stacks (left to right)
-push 1, 2, 3, 4, 5         -         [1,2] [3,4] [5]
-popAtStack(0)              2         [1] [3,4] [5]
-push(6)                    -         [1,6] [3,4] [5]
-pop()                      5         [1,6] [3,4] []
-pop()                      4         [1,6] [3]
-```
-
-The push fills the newly opened slot at stack 0 even though stack 2 also has room. After removing 5, the next rightmost pop skips the empty final stack.
+Use capacity 2. Push 1 through 5 to create `[1,2] [3,4] [5]`. Calling `popAtStack(0)` returns 2, and `push(6)` fills that same slot. Then `pop()` returns 5 and removes the now-empty last stack. The next `pop()` returns 4 from stack 1.
 
 ## Common mistakes
 

@@ -27,24 +27,26 @@ class DinnerPlates:
             heapq.heappush(self.available, index)
 
     def pop(self) -> int:
-        # Trim any empty stacks off the end (only the ones actually at the
-        # end matter for "rightmost non-empty stack").
-        while self.stacks and not self.stacks[-1]:
-            self.stacks.pop()
-
-        if not self.stacks:
-            return -1
-
         return self.popAtStack(len(self.stacks) - 1)
 
     def popAtStack(self, index: int) -> int:
-        if index >= len(self.stacks) or not self.stacks[index]:
+        if not (0 <= index < len(self.stacks)) or not self.stacks[index]:
             return -1
 
         stack = self.stacks[index]
         if len(stack) == self.capacity:
             heapq.heappush(self.available, index)
-        return stack.pop()
+        value = stack.pop()
+
+        while self.stacks and not self.stacks[-1]:
+            self.stacks.pop()
+
+        size = len(self.stacks)
+        if len(self.available) > 2 * size:
+            self.available = [i for i in self.available if i < size]
+            heapq.heapify(self.available)
+
+        return value
 
 
 # Your DinnerPlates object will be instantiated and called as such:
