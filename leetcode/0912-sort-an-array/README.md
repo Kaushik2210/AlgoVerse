@@ -46,3 +46,8 @@ Use `nums = [3, -2, 3, 0, -1]`.
 
 - Append the unused tail when one side of a merge is exhausted. Every duplicate still needs an output position.
 - For a stable merge, take from the left run when keys tie. The left copy occurred earlier in the input.
+
+## Follow-ups
+
+- *Merge sort or heap sort* give worst-case O(n log n). Quicksort needs a random pivot to avoid worst cases on sorted input.
+- *Counting sort* works when the value range is small.
