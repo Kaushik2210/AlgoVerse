@@ -74,3 +74,8 @@ The final write uses `(1 + 2) % 3 = 0`, reusing the old front slot. The queue is
 
 - Wrap the write index with modulo after adding the live size to the front index.
 - Use the live size for empty and full checks. The backing array still holds values in slots that have been removed.
+
+## Follow-ups
+
+- *Track a count* (or leave one slot unused), since `head == tail` alone cannot say whether the queue is full or empty.
+- *Wrap indices with modulo* the capacity.
