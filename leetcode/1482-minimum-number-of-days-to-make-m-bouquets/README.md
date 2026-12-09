@@ -52,3 +52,8 @@ For `bloomDay = [1, 6, 2, 3, 7, 4, 5]`, take `m = 2` and `k = 2`. On day `4`, th
 - Reset the run when an unbloomed flower interrupts it. Blooms on either side cannot be combined into one bouquet.
 - Reset the run after forming a bouquet so its flowers cannot be reused.
 - Check `m * k` against the array length before searching. If demand exceeds supply, even the last bloom day fails.
+
+## Follow-ups
+
+- *Monotone check:* for a given day, count runs of `k` adjacent bloomed flowers.
+- *Impossible when `m * k` exceeds the number of flowers.*
