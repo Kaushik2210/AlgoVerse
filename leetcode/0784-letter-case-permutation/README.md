@@ -51,3 +51,8 @@ One output order is `["7qa", "7qA", "7Qa", "7QA"]`.
 
 - Branch twice at each letter, even if the input letter starts uppercase. Digits contribute one branch each.
 - Join the character buffer when saving each result. Storing the mutable buffer itself would let later branches overwrite earlier results.
+
+## Follow-ups
+
+- *Branch at letters only;* digits have one choice.
+- *Output size:* `2^letters`, so the output dominates.
