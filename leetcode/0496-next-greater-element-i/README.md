@@ -56,3 +56,8 @@ For `nums1 = [3,2,5]`, look up each value in that order and return `[5,4,-1]`. T
 
 - Pop all smaller stack entries when a greater value arrives. One input value can resolve several pending queries.
 - Return answers in the order given by `nums1`. Its order need not match the scan order in `nums2`.
+
+## Follow-ups
+
+- *Monotonic stack over `nums2`,* storing next greater values in a map, then answer queries from the map.
+- *Brute force* is O(n * m) and is fine for the small constraints.
