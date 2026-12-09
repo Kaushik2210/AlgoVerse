@@ -54,3 +54,8 @@ Minute 1 infects the two fresh oranges beside the ends. Minute 2 infects the top
 - Put every original source into the initial frontier.
 - Mark an infection before enqueuing it so two sources cannot count it twice.
 - Oranges in the next frontier spread in the next minute.
+
+## Follow-ups
+
+- *Multi-source breadth-first search:* queue all rotten oranges at time zero, process level by level, and count levels.
+- *Fresh oranges left over* mean the answer is -1.
