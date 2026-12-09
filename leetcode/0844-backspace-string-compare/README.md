@@ -58,3 +58,8 @@ Both texts finish as `"c"`. The two leading backspaces in the second text have n
 
 - Ignore a backspace on an empty stack. It does not carry over and erase a future character.
 - Apply consecutive backspaces individually. Two backspaces can erase two earlier characters.
+
+## Follow-ups
+
+- *O(1) space:* walk both strings from the right, skipping characters cancelled by `#`, and compare the next live characters.
+- *Stack version* is simpler but uses O(n) space.
