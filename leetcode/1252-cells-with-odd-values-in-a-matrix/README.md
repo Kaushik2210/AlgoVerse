@@ -44,3 +44,8 @@ Use `m = 3`, `n = 4`, and `indices = [[0, 1], [0, 3], [2, 1]]`. The row hit coun
 
 - Count both increments at the intersection of the targeted row and column. The two increments cancel in parity.
 - Multiply odd rows by even columns and even rows by odd columns. Pairing an odd row with an odd column gives an even cell.
+
+## Follow-ups
+
+- *Track row and column increment parities:* a cell is odd when exactly one of its row or column count is odd.
+- *Formula:* `odd_rows * (n - odd_cols) + odd_cols * (m - odd_rows)`.
