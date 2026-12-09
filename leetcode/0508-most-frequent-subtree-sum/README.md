@@ -51,3 +51,8 @@ The left leaf and the entire tree contribute separate occurrences of sum 2. The 
 
 - Record one sum per real node. A null child contributes zero to its parent but does not create a subtree to count.
 - Return every sum tied for the highest frequency. Frequency determines the result, regardless of the magnitude of the sums.
+
+## Follow-ups
+
+- *Ties:* return every sum that reaches the maximum frequency, not just one.
+- *Traversal order:* postorder, so both child sums exist before the parent sum is computed.
