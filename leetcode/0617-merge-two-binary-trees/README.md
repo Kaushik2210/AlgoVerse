@@ -50,3 +50,8 @@ The merged root is `2 + 3 = 5` and its left child is `4 + 1 = 5`. The node 6 and
 
 - Pair corresponding positions. Do not move a node to a different branch to find a partner.
 - Preserve the nonempty subtree when the other node is missing. Returning null in that case would lose all of its descendants.
+
+## Follow-ups
+
+- *Reuse structure:* when one side is missing, return the other subtree directly instead of copying it.
+- *Mutating the first tree* gives O(1) extra space beyond recursion if that is allowed.
