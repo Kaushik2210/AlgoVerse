@@ -48,3 +48,8 @@ The XOR has a 1 exactly where the two inputs differ. Clearing its lowest set bit
 
 - Count set bits in the XOR. Adding the two individual bit counts also counts positions where both inputs have a 1.
 - Apply `v & (v - 1)` to the current XOR value after each step. Each iteration clears just one set bit.
+
+## Follow-ups
+
+- *`x ^ y`* has a one wherever the numbers differ, so the answer is its popcount.
+- *Fast popcount:* `n &= n - 1` removes one set bit per step.
