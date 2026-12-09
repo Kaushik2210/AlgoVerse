@@ -45,3 +45,8 @@ Index 1 contributes reach 1, so `farthest` remains 2. Index 2 extends it to 5. T
 - Update the running maximum reach for every scanned index, including indices before the boundary.
 - Increment the jump count only when the scan reaches the current boundary.
 - End the scan before the destination so reaching it does not count as another jump.
+
+## Follow-ups
+
+- *Levels view:* each jump extends reach to a new range of indices. Count how many times the current range ends.
+- *Reachability is guaranteed,* so no unreachable-case check is required.
