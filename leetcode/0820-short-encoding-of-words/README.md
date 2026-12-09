@@ -48,3 +48,8 @@ For `words = ["bell", "ell", "ll", "cat", "at", "bell"]`, `"bell"` covers `"ell"
 - Remove a word only if it is a proper suffix of another word. For `["car", "ar", "ca"]`, `"ca"` still needs its own delimiter because reading from the start of `"car#"` gives `"car"`.
 - Deduplicate exact repeats. Both copies of `"bell"` can start at the same reference index.
 - Add one character for each retained word's delimiter, including the final one.
+
+## Follow-ups
+
+- *Set removal:* delete every word that is a proper suffix of another word. The answer is the sum of remaining lengths plus one `#` each.
+- *Reverse trie* is the alternative.
