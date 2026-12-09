@@ -39,3 +39,8 @@ For `[[3,1,5],[2,5,7],[1,3,6]]`, occupancy at stops 1, 3, 5, 6, and 7 is respect
 
 - Combine pickups and drop-offs at the same stop before checking capacity.
 - Reject a count only if it exceeds capacity.
+
+## Follow-ups
+
+- *Add passengers at pickup and subtract at drop-off;* sweep the running total and compare with capacity.
+- *Same trick as* Range Addition.
