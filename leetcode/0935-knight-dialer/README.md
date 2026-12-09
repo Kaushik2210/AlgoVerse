@@ -42,9 +42,12 @@ For each additional digit needed (`n - 1` more steps), build a new counts array:
 
 After `n - 1` rounds, the total number of valid dial sequences of length `n` is the sum across all ten digits of how many sequences end there, taken modulo `10^9 + 7`.
 
-**Time complexity:** O(n) since each of the `n - 1` rounds does O(1) work (10 digits, each with at most 3 outgoing moves).
+Python uses keypad symmetry to keep four per-digit counts: corners `{1,3,7,9}`, vertical middle digits `{2,8}`, horizontal middle digits `{4,6}`, and `0`. Each digit within a group has the same number of moves to every other group. The knight graph is undirected, so the same counts describe moves arriving from those groups.
 
-**Space complexity:** O(1), just the fixed-size 10-entry counts array and move table.
+A corner receives one vertical and one horizontal contribution. A vertical digit receives two corner contributions. A horizontal digit receives two corner contributions and one from zero. Zero receives both horizontal contributions. Apply all four updates together using the previous counts. Finish by multiplying each count by its group size. Handle length one separately so digit 5 is counted.
+
+**Time complexity:** O(n) with four constant-size updates per round.
+**Space complexity:** O(1) for the four counters.
 
 ## Walkthrough
 
@@ -61,4 +64,4 @@ The second row sums to 20. Digit 5 contributes a one-digit number but has no leg
 ## Common mistakes
 
 - Use `n - 1` moves to produce `n` digits. The starting position already counts as a digit.
-- Write each round into a fresh count array. In-place updates can fold more than one move into a single round.
+- Replace all four counts simultaneously so each transition uses the previous length. Multiply per-digit counts by group sizes only when forming the result.
