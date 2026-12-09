@@ -60,3 +60,8 @@ Each real node uses one slot and opens two. Each null marker only uses a slot. T
 - Check that a slot exists before reading each token. Reaching zero in the middle means the tree is already complete.
 - Require zero remaining slots at the end. A positive count means one or more children are missing.
 - Count each token once. The string `"-23,#,#"` represents one value and two null children.
+
+## Follow-ups
+
+- *Slot counting:* start with one slot; each token uses one, and each non-null node adds two.
+- *Valid when* slots never run out early and end at zero.
