@@ -40,3 +40,8 @@ For example, the column sequence `[0,2,4,1,3]` reflects to `[4,2,0,3,1]`.
 - Apply the board mask after complementing attacked columns.
 - Count the center branch once on an odd board.
 - Add one only after placing a queen in every row.
+
+## Follow-ups
+
+- *Counting only:* use column and diagonal markers, with bitmasks for speed.
+- *Symmetry:* for the first row, count half the columns and double, with care for odd `n`.
