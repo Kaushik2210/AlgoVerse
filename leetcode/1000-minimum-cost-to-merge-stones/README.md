@@ -64,3 +64,8 @@ The middle triple gives cost 25. A window of length two has no legal move when `
 
 - Check `(n - 1) % (k - 1)` before building the table. Four piles cannot become one when each move lowers the count by two.
 - Charge the interval sum only for a legal merge into one pile. Charging it for a two-pile window would count a move that never happens.
+
+## Follow-ups
+
+- *Feasibility:* possible only if `(n - 1) % (k - 1) == 0`.
+- *Interval DP:* `dp[i][j]` minimizes cost with `m` piles remaining, using prefix sums for the merge cost.
