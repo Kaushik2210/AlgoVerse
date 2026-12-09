@@ -44,3 +44,8 @@ For `n = 4` and `k = 2`, the first post initializes `(same, diff)` to `(0, 2)`. 
 - Use only the old `diff` count when extending with the same color.
 - Multiply the full previous total by `k - 1` when extending with a different color.
 - Compute both new counts before overwriting either previous count.
+
+## Follow-ups
+
+- *Two states:* ways where the last two posts have the same color and ways where they differ.
+- *Recurrence:* `same = prev_diff` and `diff = (same + diff) * (k - 1)`.
