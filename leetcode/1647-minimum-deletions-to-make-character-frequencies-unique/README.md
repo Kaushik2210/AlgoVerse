@@ -56,3 +56,8 @@ The output is `1 + 2 + 1 = 4`.
 
 - Keep lowering a colliding frequency while it is positive and occupied. Charge one deletion for each decrement.
 - Store only positive frequencies in the used set so several letters can be deleted entirely.
+
+## Follow-ups
+
+- *Process frequencies from high to low:* lower any duplicate to the next free value, counting deletions.
+- *A frequency of zero* can repeat.
