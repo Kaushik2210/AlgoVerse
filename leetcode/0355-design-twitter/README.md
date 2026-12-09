@@ -65,3 +65,8 @@ The feed for user 1 is `[2,5,20,80]`. After user 1 unfollows user 2, the feed be
 
 - Order by posting time. Tweet IDs do not encode recency.
 - Include the reader's own posts and stop after ten tweets. Advance only the author whose tweet was just popped.
+
+## Follow-ups
+
+- *News feed:* a k-way merge. Push each followed user's latest tweet into a heap and pop up to ten.
+- *Timestamps:* use a global counter so tweets from different users compare by recency.
