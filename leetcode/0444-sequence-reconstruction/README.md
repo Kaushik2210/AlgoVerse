@@ -60,3 +60,8 @@ The queue starts with just 2. Removing 2 frees 1 and drops the in-degree of 4 fr
 - Increment in-degree only when inserting a new edge into the adjacency set.
 - Check that the zero-in-degree queue contains exactly one node before each removal.
 - Compare the completed order with `nums` to catch an incomplete traversal or a different order.
+
+## Follow-ups
+
+- *Unique only if the queue never has two nodes at once;* two ready nodes mean two valid orderings.
+- *Sequence must match* the one produced and include every number from 1 to n.
