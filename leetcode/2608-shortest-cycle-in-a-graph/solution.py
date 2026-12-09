@@ -1,5 +1,5 @@
-from typing import List
 from collections import deque
+from typing import List
 
 
 class Solution:
@@ -9,26 +9,42 @@ class Solution:
             graph[a].append(b)
             graph[b].append(a)
 
-        best = float('inf')
+        degree = [len(neighbors) for neighbors in graph]
+        leaves = deque(node for node, count in enumerate(degree) if count <= 1)
+        while leaves:
+            node = leaves.popleft()
+            degree[node] = 0
+            for neighbor in graph[node]:
+                if degree[neighbor] > 1:
+                    degree[neighbor] -= 1
+                    if degree[neighbor] == 1:
+                        leaves.append(neighbor)
 
-        # Run a BFS rooted at every node. Any edge found connecting two
-        # already-visited nodes (other than the tree edge to the node's own
-        # parent) closes a cycle whose length is the sum of both nodes'
-        # BFS depths plus that one connecting edge.
-        for start in range(n):
-            dist = [-1] * n
+        best = n + 1
+        for start, count in enumerate(degree):
+            if count < 2:
+                continue
+
+            distance = [-1] * n
             parent = [-1] * n
-            dist[start] = 0
+            distance[start] = 0
             queue = deque([start])
-
             while queue:
-                u = queue.popleft()
-                for v in graph[u]:
-                    if dist[v] == -1:
-                        dist[v] = dist[u] + 1
-                        parent[v] = u
-                        queue.append(v)
-                    elif v != parent[u]:
-                        best = min(best, dist[u] + dist[v] + 1)
+                node = queue.popleft()
+                depth = distance[node]
+                if 2 * depth >= best:
+                    break
 
-        return -1 if best == float('inf') else best
+                for neighbor in graph[node]:
+                    if degree[neighbor] < 2:
+                        continue
+                    if distance[neighbor] == -1:
+                        distance[neighbor] = depth + 1
+                        parent[neighbor] = node
+                        queue.append(neighbor)
+                    elif neighbor != parent[node]:
+                        best = min(best, depth + distance[neighbor] + 1)
+                        if best == 3:
+                            return 3
+
+        return -1 if best == n + 1 else best

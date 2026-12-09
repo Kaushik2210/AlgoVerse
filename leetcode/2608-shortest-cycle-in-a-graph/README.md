@@ -34,22 +34,19 @@ The edge `u-v` and the BFS tree path between its endpoints form a simple cycle. 
 
 Running BFS from every vertex covers every component and yields an exact candidate for a shortest cycle. With a root on such a cycle of length `L`, at least one of the cycle's edges is outside the BFS tree. For any such edge, the two BFS distances are bounded by the distances along the cycle from the root, whose sum is at most `L - 1`. Its candidate is therefore at most `L`. Every candidate is at least the length of the cycle it represents, so the minimum is exactly `L`.
 
-Return `-1` if every BFS finishes without a cycle candidate.
+Python first removes vertices with at most one remaining neighbor. Repeat when removing a vertex exposes a new leaf. No removed vertex can be on a cycle, since every cycle vertex has at least two neighbors on that cycle. Run BFS only from the vertices left after this pass.
 
-**Time complexity:** O(n * (n + e)), where n is the number of nodes and e is the number of edges — one full BFS per starting node.
+Stop an individual BFS when twice the current depth reaches the best candidate. The other endpoint of any edge is at most one level closer to the root, so deeper layers cannot improve the result. Return immediately for a triangle, the smallest possible cycle in a simple graph. Return `-1` when no cycle is found.
 
-**Space complexity:** O(n + e) for the adjacency list, plus O(n) per BFS for the distance and parent arrays.
+**Time complexity:** O(n + e) to peel leaves, then at most O(n + e) per remaining root. The worst case remains O(n * (n + e)).
+
+**Space complexity:** O(n + e) for the graph, degrees, and the BFS state.
 
 ## Walkthrough
 
-```text
-Input: n = 6, edges = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 1], [4, 5]]
-Output: 4
-```
+Use `n = 6` and `edges = [[0,1],[1,2],[2,3],[3,4],[4,1],[4,5]]`. Remove leaves 0 and 5. The remaining vertices are 1, 2, 3, and 4.
 
-1. BFS from `0` first. Node `1` has depth `1`, nodes `2` and `4` have depth `2`, and node `3` is discovered from `2` at depth `3`. The non-tree edge `4 -> 3` gives the candidate `2 + 3 + 1 = 6`, which includes the shared prefix from `0` to `1` twice.
-2. BFS from `1`. Nodes `2` and `4` have depth `1`. Node `3` is discovered from `2` at depth `2`, so the edge `4 -> 3` gives `1 + 2 + 1 = 4`.
-3. The remaining roots yield no smaller candidate. The graph's cycle `1 -> 2 -> 3 -> 4 -> 1` has length `4`.
+Start BFS from 1. Nodes 2 and 4 are at depth 1. If 2 discovers 3 at depth 2, the edge from 4 to 3 gives `1 + 2 + 1 = 4`. The shortest cycle is `1 -> 2 -> 3 -> 4 -> 1`.
 
 ## Common mistakes
 
