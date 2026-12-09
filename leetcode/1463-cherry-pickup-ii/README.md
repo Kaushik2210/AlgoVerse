@@ -49,3 +49,8 @@ Start in columns `(0,2)` and collect 2. Both robots can move to column 1 on the 
 
 - When both columns are equal, add the cell value once.
 - Allow the robots to separate after sharing a cell. A shared position affects the current score and both robots still get an independent move on the next row.
+
+## Follow-ups
+
+- *State:* `(row, col1, col2)` with each robot moving to one of three columns.
+- *Roll over rows,* and count shared cells once.
