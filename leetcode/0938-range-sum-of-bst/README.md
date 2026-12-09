@@ -46,3 +46,8 @@ The output is `11 + 24 + 14 = 49`.
 ## Common mistakes
 
 - Include nodes equal to either bound. With unique values, Python skips the left subtree at or below `low` and the right subtree at or above `high`.
+
+## Follow-ups
+
+- *Skip the left subtree* when the node value is at most `low`, and the right subtree when it is at least `high`.
+- *Cost:* proportional to the part of the tree inside the range plus the path to it.
