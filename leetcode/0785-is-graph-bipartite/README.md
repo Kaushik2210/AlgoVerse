@@ -54,3 +54,8 @@ The answer is false because the triangle cannot alternate colors all the way aro
 
 - Start a search from every uncolored node. A successful first component says nothing about a disconnected one.
 - Check edges to already colored neighbors. That comparison is where the odd cycle becomes visible.
+
+## Follow-ups
+
+- *Two colors:* start a search from every uncolored node and fail on an edge joining equal colors.
+- *Disconnected graphs* need the outer loop.
