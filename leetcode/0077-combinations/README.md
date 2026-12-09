@@ -45,3 +45,8 @@ Returning to `[1]`, try `[1, 3]` to get `[1, 3, 4]`. Python skips `[1, 4]` becau
 - Pass num plus one as the next start to prohibit repeated picks and different orders of the same combination.
 - Save a copy at length k so subsequent pops leave the stored combination intact.
 - Pop the last choice after every recursive call, including calls that run out of candidates.
+
+## Follow-ups
+
+- *Prune:* stop when the numbers left cannot fill the remaining slots, i.e. when `n - start + 1 < k - len(path)`.
+- *Order:* choosing in increasing order with a start index prevents duplicate subsets.
