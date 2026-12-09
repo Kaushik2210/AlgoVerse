@@ -53,3 +53,8 @@ The third square overlaps both earlier squares, so the taller top at height 3 se
 
 - Use strict overlap for half-open intervals. Sharing an endpoint gives a square no support.
 - Append the running maximum after each drop. The last square's own top can be lower than a tower already on the board.
+
+## Follow-ups
+
+- *For each square:* find the maximum height over its span, place it on top, and update the span's height.
+- *Efficient version:* use a segment tree, or coordinate compression with a sorted list.
