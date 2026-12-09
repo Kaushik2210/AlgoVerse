@@ -42,3 +42,8 @@ For `citations = [0, 2, 2, 4, 7, 9]`, the search starts at `lo = 0`, `hi = 6`. A
 - Use `n - mid` for the suffix size, including the paper at `mid`.
 - Set `hi = mid` when the test passes so the midpoint remains a possible answer.
 - Allow the bounds to meet at `n` so an array with no qualifying paper returns `0`.
+
+## Follow-ups
+
+- *Sorted ascending:* find the first position where `citations[i] >= n - i`. The answer is `n - i`.
+- *O(log n)* by binary search.
