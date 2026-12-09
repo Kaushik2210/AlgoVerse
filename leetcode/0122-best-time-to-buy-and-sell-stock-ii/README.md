@@ -51,3 +51,8 @@ The drop from `5` to `1` is skipped. The final rise from `1` to `3` adds `2`. Th
 
 - Compare each price with the immediately preceding price. A new rise can start right after a drop.
 - Add the size of each positive difference so a large increase contributes its full gain.
+
+## Follow-ups
+
+- *Equivalent view:* the profit is the sum of all positive day-to-day differences.
+- *With a fee or cooldown:* the greedy no longer works, so use a hold/sold state DP.
