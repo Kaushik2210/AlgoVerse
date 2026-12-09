@@ -43,3 +43,8 @@ Take `s = "aabbbaac"` and `k = 3`. The first two `a` characters form a run of le
 - Compare each incoming character with the current stack top. Removing a run can bring together characters that were separated in the input.
 - Pop a run as soon as its count reaches `k`. If the next character is the same, it starts a new run.
 - Expand each surviving run by its count when rebuilding the string.
+
+## Follow-ups
+
+- *Stack of `(char, count)`:* increment on a match, pop the entry when the count reaches `k`.
+- *Rebuild the string* by expanding the remaining entries.
