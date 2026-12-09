@@ -52,3 +52,8 @@ The search never finds equality, so the answer is false. The closest squares, 25
 
 - Return true only for exact equality. Finding the floor of the root is a different task.
 - Check the last candidate with inclusive bounds. A loop through `lo <= hi` still tests the singleton interval.
+
+## Follow-ups
+
+- *Binary search* with `mid * mid <= num`, or Newton's method.
+- *No floating point:* integer arithmetic avoids rounding errors near large squares.
