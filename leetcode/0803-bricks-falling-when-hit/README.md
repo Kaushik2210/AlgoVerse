@@ -62,3 +62,8 @@ In the original hit order, the output is `[0, 4, 0]`.
 - Track the size of the roof component. Joining two floating groups does not make either group stable.
 - Subtract the restored brick from the increase and clamp at zero. A brick restored away from the roof can leave the component size unchanged.
 - Write each count at the original hit index while processing the hits backward.
+
+## Follow-ups
+
+- *Add the hits back in reverse,* and count how many bricks join the roof-connected component each time.
+- *Subtract one* for the restored brick itself.
