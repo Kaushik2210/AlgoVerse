@@ -46,3 +46,8 @@ Let `n = 6` and `dislikes = [[1, 2], [3, 4], [4, 5], [5, 3]]`. In the first comp
 - Restart from every unassigned person. A search from person `1` misses the triangle entirely.
 - Store each dislike in both adjacency lists. The pair constrains both people.
 - Check previously assigned neighbors too. That is where an odd cycle exposes two people in the same group.
+
+## Follow-ups
+
+- *Bipartite check:* build the dislike graph and try to 2-color it with breadth-first or depth-first search.
+- *Disconnected graph:* start a search from every uncolored node.
