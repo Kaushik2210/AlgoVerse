@@ -50,3 +50,8 @@ When sliding from `"bab"` to `"aba"`, remove the outgoing `b` and add the incomi
 
 - Compare frequencies rather than character sets. Every row has the same two distinct letters, but only the third row has the required multiplicities.
 - Check the initial window before sliding. It may already be a match or be the only possible window.
+
+## Follow-ups
+
+- *Window of length `len(s1)`:* compare letter counts, or keep a counter of matching letters for O(1) updates.
+- *Return true* as soon as one window matches.
