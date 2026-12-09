@@ -42,3 +42,8 @@ For `nums = [2, 1, 2, 3, 1, 1, 2]`, both `1` and `2` appear three times, so the 
 - Preserve the first occurrence and update only the last occurrence as repeats arrive.
 - Compare spans for every value tied for the degree.
 - Include both endpoints when counting the subarray length.
+
+## Follow-ups
+
+- *One pass:* store each value's count, first index and last index. The answer is the smallest `last - first + 1` among values with the highest count.
+- *Several values* can tie for the degree.
