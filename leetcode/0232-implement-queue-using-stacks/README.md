@@ -67,3 +67,8 @@ The newly pushed 9 waits in the input stack until the older items have left the 
 
 - Transfer only when the output stack is empty. Transferring early puts newcomers ahead of older items.
 - Check both stacks in `empty()`. Either stack can hold queued items.
+
+## Follow-ups
+
+- *Two stacks:* move elements from the input stack to the output stack only when the output stack is empty.
+- *Amortized O(1):* each element is moved at most once.
