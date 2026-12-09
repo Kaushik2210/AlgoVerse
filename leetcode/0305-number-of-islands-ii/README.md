@@ -48,3 +48,8 @@ Use a `1 x 3` grid and `positions = [[0, 0], [0, 2], [0, 1], [0, 1]]`. The two e
 - Use the column count as the stride in `row * n + col`.
 - Decrease the count only when a union succeeds. Two neighboring cells may already belong to the same island.
 - Append the current count even when an addition repeats an existing land cell.
+
+## Follow-ups
+
+- *Union-find over added cells:* each new land cell adds one island, then every successful union with a neighbour removes one.
+- *Duplicate additions:* ignore a cell that is already land.
