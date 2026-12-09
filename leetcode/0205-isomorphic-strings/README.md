@@ -62,3 +62,8 @@ Every source character has a consistent, unique target, so the strings are isomo
 
 - Check both directions. A consistent forward mapping can still send two different source characters to the same target.
 - Verify existing mappings before writing new ones. Overwriting a map entry hides an earlier contradiction.
+
+## Follow-ups
+
+- *Two maps or one map and a set:* each character maps to exactly one other and no two characters share an image.
+- *Equivalent check:* compare each character's first-occurrence index pattern.
