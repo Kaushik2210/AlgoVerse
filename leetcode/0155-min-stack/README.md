@@ -52,3 +52,8 @@ Push `-2`, `0`, and `-3`. The auxiliary entries are `[-2, 1]` and `[-3, 1]`. Pop
 
 - Keep older minimum entries so they can be restored after a pop.
 - Count duplicate minima. Popping one copy removes the minimum only if it was the last copy.
+
+## Follow-ups
+
+- *Simpler variant:* store `(value, minimum so far)` on every push. It uses O(n) space always but needs no count bookkeeping.
+- *Also support the maximum:* keep a parallel structure for the maximum. Popping the maximum from the middle (LeetCode 716) needs a linked list plus a sorted structure.
