@@ -42,3 +42,8 @@ Book `[3,8)` and `[8,11)`. Both are accepted because the first interval excludes
 
 - An exact boundary touch is allowed for half-open intervals.
 - Check both the predecessor's end and the successor's start before inserting.
+
+## Follow-ups
+
+- *Overlap test:* two bookings conflict when `start < other_end` and `other_start < end`, with exclusive ends.
+- *Faster than a list scan:* use a sorted structure and check only the neighbours.
