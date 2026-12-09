@@ -59,3 +59,8 @@ When deleting `12`, link `8` directly to the tail sentinel in both directions an
 - Handle `addAtIndex(size, val)` through tail insertion. The index at `size` has no data node to look up.
 - Update both neighboring links when deleting a node so traversal works from either end.
 - Validate a read or deletion with `0 <= index < size` so a sentinel stays outside the data range.
+
+## Follow-ups
+
+- *Dummy head* removes the special cases for adding or deleting at index 0.
+- *Check the index first:* adding at index equal to the size appends, but deleting at that index is invalid.
