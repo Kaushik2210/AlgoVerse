@@ -50,3 +50,8 @@ The read pointer passes zeroes without moving the write pointer. The nonzero ord
 
 - Move the write pointer only after handling a nonzero value. Advancing it for zeroes would leave gaps in the compacted prefix.
 - Scan from left to right while filling the compacted prefix. Swapping zeroes with elements from the end can reorder the nonzero values.
+
+## Follow-ups
+
+- *Swap only when needed:* when the read and write pointers are equal, skip the swap to avoid pointless writes.
+- *Order of non-zeros* must stay unchanged, so a two-ended swap does not work.
