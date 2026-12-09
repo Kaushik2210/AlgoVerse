@@ -45,3 +45,8 @@ Use `words = ["ab", "cab", "ba"]`. Insert `"ba"`, `"bac"`, and `"ab"` into the t
 - Require a terminal marker. After `x, c, a`, the node reached by reading just `a` represents part of the reversed word `"ab"`.
 - Accept a match at an internal terminal node. Here the reversed path for `"ab"` also continues to the longer match `"cab"`.
 - Start with the newest character on every query. The answer is about a suffix of the current stream.
+
+## Follow-ups
+
+- *Reversed trie:* walk the most recent characters backward to see if a word ends there.
+- *Keep only* as many recent characters as the longest word.
