@@ -49,3 +49,8 @@ For `s = "cabca"`, the ends differ. Mirroring the first `c` leaves `"abca"` to s
 - When endpoints match, carry over the inner cost without adding an insertion.
 - When endpoints differ, evaluate both ways of adding a matching endpoint.
 - Keep the original characters in order. The two inserted characters complete the palindrome without moving any original character.
+
+## Follow-ups
+
+- *Answer:* `len(s) - longest palindromic subsequence`.
+- *Direct DP:* `dp[i][j]` equals the inner value when the ends match, otherwise one plus the smaller neighbour.
