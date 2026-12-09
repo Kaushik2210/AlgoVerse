@@ -3,6 +3,9 @@ from typing import List
 
 class Solution:
     def validateStackSequences(self, pushed: List[int], popped: List[int]) -> bool:
+        if len(pushed) != len(popped):
+            return False
+
         stack = []
         pop_index = 0
 
@@ -12,4 +15,4 @@ class Solution:
                 stack.pop()
                 pop_index += 1
 
-        return not stack
+        return pop_index == len(popped)

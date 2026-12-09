@@ -50,3 +50,4 @@ All requests succeed. For `[3,1,2,4]`, after popping 3 the 2 still covers 1. The
 
 - Use a loop after each push. One insertion can enable several consecutive pops.
 - Match against the stack top only. A requested value somewhere deeper cannot be removed yet.
+- Check that every requested pop was consumed. For example, pushes `[1]` cannot fulfill pops `[1,2]`.
