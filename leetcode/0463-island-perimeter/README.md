@@ -47,3 +47,8 @@ The three land cells contribute 12 sides before accounting for shared edges. The
 
 - Check only right and down neighbors when subtracting two sides per shared edge. Checking all four directions would remove each shared edge twice.
 - Keep sides along the grid border. They are exposed just like sides next to water.
+
+## Follow-ups
+
+- *Formula:* four sides per land cell, minus two for every pair of adjacent land cells.
+- *Only look right and down* when counting pairs so each pair is counted once.
