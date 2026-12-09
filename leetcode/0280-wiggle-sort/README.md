@@ -39,3 +39,8 @@ Start with `nums = [4, 1, 3, 2]`. At index 0, `4 > 1` violates the valley compar
 - Use the left index of each adjacent pair to choose the comparison direction.
 - Swap only on a strict violation so equal neighbors remain valid.
 - Read the final order from the input array after the call.
+
+## Follow-ups
+
+- *One pass:* at each index, swap with the previous element if the pair is in the wrong order for that parity.
+- *Swapping preserves* the earlier relationship.
