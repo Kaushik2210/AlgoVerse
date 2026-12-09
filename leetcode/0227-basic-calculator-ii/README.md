@@ -63,3 +63,9 @@ Division truncates `-7 / 2` toward zero, producing `-3`. Multiplication gives a 
 
 - Truncate toward zero when dividing a signed term. Divide its magnitude using integer division, then restore the sign.
 - Apply the last pending operator at the end of the string, including when the input has trailing spaces.
+
+## Follow-ups
+
+- *Apply multiply and divide at once;* push additions and subtractions as signed numbers and sum them at the end.
+- *Constant space:* keep only the last term and the running total.
+- *Division:* truncate toward zero, which differs from floor division for negatives in some languages.
