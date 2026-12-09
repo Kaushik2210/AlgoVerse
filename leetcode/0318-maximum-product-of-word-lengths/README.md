@@ -59,3 +59,8 @@ The first pair has no shared letter and yields 8. The mask for `aabb` records ju
 
 - Use bitwise OR when building a mask. XOR would clear a letter's bit when the letter appears twice.
 - Multiply the original word lengths. The number of set bits counts distinct letters only.
+
+## Follow-ups
+
+- *One bitmask per word* (26 bits). Two words share no letter if the masks AND to zero.
+- *Keep the longest word per mask* to reduce comparisons.
