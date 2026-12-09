@@ -51,3 +51,8 @@ Take `n = 4` and `trust = [[1, 4], [2, 4], [3, 4], [1, 2]]`. Starting from zeroe
 
 - Subtract from the trust giver and add to the receiver. Checking only incoming trust can accept someone who also trusts another person.
 - Scan every label from `1` through `n`, even when the trust list is empty. The sole resident qualifies when `n = 1`.
+
+## Follow-ups
+
+- *Trust balance:* add one for each person trusted and subtract one for each person who trusts. The judge ends with `n - 1`.
+- *Only one candidate* can have that score.
