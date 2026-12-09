@@ -42,3 +42,8 @@ Use `root = [10, 4, 15, 2, 8, null, null, null, null, 7]` in level order and `ta
 - Compare absolute distances before updating the saved value.
 - Use the comparison with the current node to choose the next child.
 - Return the saved closest value when the search reaches an empty child.
+
+## Follow-ups
+
+- *Walk like a search:* update the closest value, then go left or right depending on the target.
+- *Cost:* O(height), no full traversal.
