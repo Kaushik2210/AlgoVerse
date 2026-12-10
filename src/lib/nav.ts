@@ -365,6 +365,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Go all the way down one branch before the next, letting each call return what its subtree knows",
   },
   {
+    slug: "bfs-shortest-path",
+    title: "Breadth-First Shortest Path",
+    href: "/patterns/bfs-shortest-path",
+    category: "pattern",
+    description: "Explore a graph one layer at a time so the first time you reach a node is by the fewest steps",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",

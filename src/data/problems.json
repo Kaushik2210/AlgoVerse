@@ -810,5 +810,43 @@
       "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
       "note": "Return one branch upward, record both branches as a candidate."
     }
+  ],
+  "bfs-shortest-path": [
+    {
+      "title": "Binary Tree Level Order Traversal",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+      "note": "Each ring is one level."
+    },
+    {
+      "title": "Rotting Oranges",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/rotting-oranges/",
+      "note": "Start from every rotten orange together."
+    },
+    {
+      "title": "Open the Lock",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/open-the-lock/",
+      "note": "Each lock state is a node with eight neighbours."
+    },
+    {
+      "title": "Word Ladder",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/word-ladder/",
+      "note": "Words one letter apart are connected."
+    },
+    {
+      "title": "01 Matrix",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/01-matrix/",
+      "note": "Spread outward from all zeros at once."
+    },
+    {
+      "title": "Shortest Path in Binary Matrix",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/shortest-path-in-binary-matrix/",
+      "note": "Eight directions, count the layers."
+    }
   ]
 }
