@@ -386,6 +386,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Decide for each item whether to take it, tracking the best result for every budget",
   },
   {
+    slug: "two-sequence-dp",
+    title: "Two-Sequence Dynamic Programming",
+    href: "/patterns/two-sequence-dp",
+    category: "pattern",
+    description: "Compare two strings with a grid where each cell answers the question for a pair of prefixes",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",
