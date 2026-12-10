@@ -379,6 +379,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Fill a one-dimensional table where each entry is built from a few earlier ones",
   },
   {
+    slug: "knapsack-dp",
+    title: "Knapsack (Take or Skip)",
+    href: "/patterns/knapsack-dp",
+    category: "pattern",
+    description: "Decide for each item whether to take it, tracking the best result for every budget",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",
