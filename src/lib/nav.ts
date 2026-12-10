@@ -372,6 +372,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Explore a graph one layer at a time so the first time you reach a node is by the fewest steps",
   },
   {
+    slug: "linear-dp",
+    title: "Linear Dynamic Programming",
+    href: "/patterns/linear-dp",
+    category: "pattern",
+    description: "Fill a one-dimensional table where each entry is built from a few earlier ones",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",

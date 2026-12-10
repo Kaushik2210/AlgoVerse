@@ -848,5 +848,43 @@
       "url": "https://leetcode.com/problems/shortest-path-in-binary-matrix/",
       "note": "Eight directions, count the layers."
     }
+  ],
+  "linear-dp": [
+    {
+      "title": "Climbing Stairs",
+      "difficulty": "Easy",
+      "url": "https://leetcode.com/problems/climbing-stairs/",
+      "note": "The same recurrence as the demo."
+    },
+    {
+      "title": "Min Cost Climbing Stairs",
+      "difficulty": "Easy",
+      "url": "https://leetcode.com/problems/min-cost-climbing-stairs/",
+      "note": "Take the cheaper of the last two steps."
+    },
+    {
+      "title": "House Robber",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/house-robber/",
+      "note": "Take this house and skip one, or skip this house."
+    },
+    {
+      "title": "Coin Change",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/coin-change/",
+      "note": "Look back by each coin value."
+    },
+    {
+      "title": "Decode Ways",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/decode-ways/",
+      "note": "Look back one or two characters."
+    },
+    {
+      "title": "Longest Increasing Subsequence",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/longest-increasing-subsequence/",
+      "note": "Look back at every smaller element."
+    }
   ]
 }
