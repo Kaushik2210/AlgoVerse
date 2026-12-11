@@ -1076,5 +1076,43 @@
       "url": "https://leetcode.com/problems/longest-valid-parentheses/",
       "note": "Store indices so lengths can be measured."
     }
+  ],
+  "hash-lookup": [
+    {
+      "title": "Two Sum",
+      "difficulty": "Easy",
+      "url": "https://leetcode.com/problems/two-sum/",
+      "note": "Look up the missing partner."
+    },
+    {
+      "title": "Contains Duplicate",
+      "difficulty": "Easy",
+      "url": "https://leetcode.com/problems/contains-duplicate/",
+      "note": "Membership is the whole question."
+    },
+    {
+      "title": "Valid Anagram",
+      "difficulty": "Easy",
+      "url": "https://leetcode.com/problems/valid-anagram/",
+      "note": "Compare letter counts."
+    },
+    {
+      "title": "Group Anagrams",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/group-anagrams/",
+      "note": "Choose a key shared by a whole group."
+    },
+    {
+      "title": "Longest Consecutive Sequence",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/longest-consecutive-sequence/",
+      "note": "Start counting only at the beginning of a run."
+    },
+    {
+      "title": "Subarray Sum Equals K",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+      "note": "Count earlier prefix sums."
+    }
   ]
 }

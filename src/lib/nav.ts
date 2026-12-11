@@ -414,6 +414,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Push each opening symbol and pop it when its partner arrives",
   },
   {
+    slug: "hash-lookup",
+    title: "Hash Map Lookup",
+    href: "/patterns/hash-lookup",
+    category: "pattern",
+    description: "Remember what you have seen so that finding it again takes constant time",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",
