@@ -456,6 +456,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "For each position, extend the best earlier sequence that ends in a smaller value",
   },
   {
+    slug: "interval-dp",
+    title: "Interval Dynamic Programming",
+    href: "/patterns/interval-dp",
+    category: "pattern",
+    description: "Solve every sub-range from short to long, trying each place to split it",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",

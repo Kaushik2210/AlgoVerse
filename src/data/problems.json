@@ -1266,5 +1266,43 @@
       "url": "https://leetcode.com/problems/russian-doll-envelopes/",
       "note": "Sort one side, then run this on the other."
     }
+  ],
+  "interval-dp": [
+    {
+      "title": "Longest Palindromic Subsequence",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/longest-palindromic-subsequence/",
+      "note": "Shrink the range from both ends."
+    },
+    {
+      "title": "Minimum Score Triangulation of Polygon",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/minimum-score-triangulation-of-polygon/",
+      "note": "Choose the third corner as the split."
+    },
+    {
+      "title": "Predict the Winner",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/predict-the-winner/",
+      "note": "Take from either end."
+    },
+    {
+      "title": "Burst Balloons",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/burst-balloons/",
+      "note": "Choose which balloon bursts last."
+    },
+    {
+      "title": "Minimum Cost to Cut a Stick",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/minimum-cost-to-cut-a-stick/",
+      "note": "Choose the first cut in each piece."
+    },
+    {
+      "title": "Strange Printer",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/strange-printer/",
+      "note": "Merge ends that share a letter."
+    }
   ]
 }
