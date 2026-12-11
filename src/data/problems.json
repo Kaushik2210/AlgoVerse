@@ -1304,5 +1304,43 @@
       "url": "https://leetcode.com/problems/strange-printer/",
       "note": "Merge ends that share a letter."
     }
+  ],
+  "state-machine-dp": [
+    {
+      "title": "Best Time to Buy and Sell Stock",
+      "difficulty": "Easy",
+      "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+      "note": "One transaction."
+    },
+    {
+      "title": "Best Time to Buy and Sell Stock II",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/",
+      "note": "Unlimited transactions."
+    },
+    {
+      "title": "Best Time to Buy and Sell Stock with Cooldown",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/",
+      "note": "The demo above."
+    },
+    {
+      "title": "Best Time to Buy and Sell Stock with Transaction Fee",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/",
+      "note": "Subtract the fee on each sale."
+    },
+    {
+      "title": "Wiggle Subsequence",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/wiggle-subsequence/",
+      "note": "Two states: going up and going down."
+    },
+    {
+      "title": "Best Time to Buy and Sell Stock III",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/",
+      "note": "At most two transactions."
+    }
   ]
 }

@@ -463,6 +463,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Solve every sub-range from short to long, trying each place to split it",
   },
   {
+    slug: "state-machine-dp",
+    title: "State Machine Dynamic Programming",
+    href: "/patterns/state-machine-dp",
+    category: "pattern",
+    description: "Track the best result for each state you could be in, and update them step by step",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",
