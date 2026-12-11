@@ -91,18 +91,16 @@ src/
 - Reusable **Visualizer Engine** — step-sequence driven playback controls (play/pause/
   step/scrub/speed), narration panel, live stats readout, and an optional highlighted
   code panel — shared by every visualization instead of bespoke per-topic code.
-- Twenty-five fully fleshed out reference modules: **Arrays & Sorting**,
+- Twenty-six fully fleshed out reference modules: **Arrays & Sorting**,
   **Linked Lists**, **Binary Search Trees**, **Stacks**, **Queues**, **Hash
   Tables**, **Heaps**, **Graphs**, **Tries**, **Union-Find**, **Shortest
   Paths (Dijkstra)**, **Backtracking**, **AVL Trees**, **Red-Black Trees**,
   **Segment Trees**, **Fenwick Trees**, **Skip Lists**, **Bloom Filters**,
   **LRU Cache**, **Minimum Spanning Tree (Prim's & Kruskal's)**,
   **Topological Sort**, **Bellman-Ford**, **Floyd-Warshall**, **Dynamic
-  Programming**, **Sorting Algorithms** — theory, complexity tables,
-  pitfalls, a live custom-input visualizer, JS/Python/Java/C++ code tabs, and
-  a quiz. This completes the originally-planned Data Structures track
-  (N-ary trees remain a minor, intentionally deferred omission — see
-  roadmap).
+  Programming**, **Sorting Algorithms**, **N-ary Trees** — theory, complexity
+  tables, pitfalls, a live visualizer, JS/Python/Java/C++ code tabs, and a
+  quiz. This completes the originally-planned Data Structures track.
   - Stacks cover push/pop/peek plus a balanced-parentheses LIFO demo.
   - Queues cover a simple queue and a circular queue with a live wraparound
     visualization.
@@ -221,9 +219,6 @@ complete — every core structure and graph algorithm from the initial scope
 is built, verified, and shipped. What's left is genuinely deferred, not
 quietly dropped:
 
-- **N-ary trees** — a minor omission. Every other tree variant (BST, AVL,
-  Red-Black, Segment, Fenwick) is built; general N-ary trees were never
-  circled back to.
 - **The rest of the pattern library** — 32 patterns are built (Two Pointers,
   Sliding Window, Tree BFS, Fast & Slow Pointers, Monotonic Stack, Merge
   Intervals, Top K Elements, Modified Binary Search, Subsets/Backtracking,
