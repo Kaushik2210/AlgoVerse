@@ -1000,5 +1000,43 @@
       "url": "https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/",
       "note": "Count ties while relaxing."
     }
+  ],
+  "spanning-tree": [
+    {
+      "title": "Min Cost to Connect All Points",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/min-cost-to-connect-all-points/",
+      "note": "Every pair of points is a candidate edge."
+    },
+    {
+      "title": "Connecting Cities With Minimum Cost",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/connecting-cities-with-minimum-cost/",
+      "note": "A direct application."
+    },
+    {
+      "title": "Optimize Water Distribution in a Village",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/optimize-water-distribution-in-a-village/",
+      "note": "Model each well as an edge to a virtual node."
+    },
+    {
+      "title": "Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/",
+      "note": "Force or ban one edge at a time."
+    },
+    {
+      "title": "Checking Existence of Edge Length Limited Paths",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/",
+      "note": "Add edges in order while answering sorted queries."
+    },
+    {
+      "title": "Remove Max Number of Edges to Keep Graph Fully Traversable",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/remove-max-number-of-edges-to-keep-graph-fully-traversable/",
+      "note": "Keep shared edges first."
+    }
   ]
 }

@@ -400,6 +400,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Always settle the closest unvisited node next, using a priority queue",
   },
   {
+    slug: "spanning-tree",
+    title: "Minimum Spanning Tree",
+    href: "/patterns/spanning-tree",
+    category: "pattern",
+    description: "Connect every node at the lowest total cost by taking cheap edges that do not form a cycle",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",
