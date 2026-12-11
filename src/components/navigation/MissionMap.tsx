@@ -4,11 +4,17 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Boxes, Waypoints, Check } from "lucide-react";
+import { ChevronLeft, ChevronRight, Boxes, Waypoints, Check, Terminal, Swords, Sigma } from "lucide-react";
 import { STRUCTURE_ITEMS, PATTERN_ITEMS } from "@/lib/nav";
 import { useProgressStore } from "@/lib/store/progress";
 import { useMounted } from "@/lib/hooks/useMounted";
 import { cn } from "@/lib/utils";
+
+const TOOLS = [
+  { href: "/playground", title: "Code Playground", icon: Terminal },
+  { href: "/challenge", title: "Boss Battles", icon: Swords },
+  { href: "/complexity", title: "Complexity Proofs", icon: Sigma },
+];
 
 export default function MissionMap() {
   const [collapsed, setCollapsed] = useState(false);
@@ -33,6 +39,21 @@ export default function MissionMap() {
       </button>
 
       <nav className="flex flex-col gap-6 px-3 pb-6">
+        <ul className="flex flex-col gap-1">
+          {TOOLS.map(({ href, title, icon: Icon }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                aria-label={collapsed ? title : undefined}
+                aria-current={pathname === href ? "page" : undefined}
+                className="flex min-h-9 items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-text-muted transition-colors hover:bg-white/5 hover:text-foreground aria-[current=page]:bg-cyan/10 aria-[current=page]:text-cyan"
+              >
+                <Icon size={16} aria-hidden className="mx-1 shrink-0" />
+                {!collapsed && <span className="truncate">{title}</span>}
+              </Link>
+            </li>
+          ))}
+        </ul>
         <MapSection
           title="Data Structures"
           icon={Boxes}
