@@ -187,11 +187,11 @@ src/
     comparison and swap counters per algorithm. All six verified to
     produce a correctly sorted array independent of the
     step-sequence/visualization code.
-- Thirty-two pattern pages: **Two Pointers**, **Sliding Window**, **Tree BFS**,
+- Thirty-six pattern pages: **Two Pointers**, **Sliding Window**, **Tree BFS**,
   **Fast & Slow Pointers**, **Monotonic Stack**, **Merge Intervals**, **Top K
   Elements**, **Modified Binary Search**, **Subsets (Backtracking)**, **Bit
   Manipulation**, **Two Heaps**, **Cyclic Sort**, **K-way Merge**, **Prefix Sum**, **Greedy**, **Grid Traversal**, **Binary Search on the
-  Answer**, **Topological Ordering**, **Connected Components**, **Prefix Search**, **In-place List Reversal**, **Tree Depth-First Search**, **Breadth-First Shortest Path**, **Linear DP**, **Knapsack**, **Two-Sequence DP**, **Weighted Shortest Path**, **Minimum Spanning Tree**, **Stack Matching**, **Hash Map Lookup**, **Range Queries**, **Combined Structures** —
+  Answer**, **Topological Ordering**, **Connected Components**, **Prefix Search**, **In-place List Reversal**, **Tree Depth-First Search**, **Breadth-First Shortest Path**, **Linear DP**, **Knapsack**, **Two-Sequence DP**, **Weighted Shortest Path**, **Minimum Spanning Tree**, **Stack Matching**, **Hash Map Lookup**, **Range Queries**, **Combined Structures**, **Grid DP**, **Longest Increasing Subsequence**, **Interval DP**, **State Machine DP** —
   recognition signals, a visual blueprint, an annotated code template, and
   curated LeetCode problems.
 - **635+ LeetCode solutions** — full approach write-ups plus Python, Java & C++
@@ -219,13 +219,13 @@ complete — every core structure and graph algorithm from the initial scope
 is built, verified, and shipped. What's left is genuinely deferred, not
 quietly dropped:
 
-- **The rest of the pattern library** — 32 patterns are built (Two Pointers,
+- **The rest of the pattern library** — 36 patterns are built (Two Pointers,
   Sliding Window, Tree BFS, Fast & Slow Pointers, Monotonic Stack, Merge
   Intervals, Top K Elements, Modified Binary Search, Subsets/Backtracking,
   Bit Manipulation, Two Heaps, Cyclic Sort, K-way Merge, Prefix Sum, Greedy,
   Grid Traversal, Binary Search on the Answer, Topological Ordering,
-  Connected Components, Prefix Search, In-place List Reversal, Tree Depth-First Search, Breadth-First Shortest Path, Linear DP, Knapsack, Two-Sequence DP, Weighted Shortest Path, Minimum Spanning Tree, Stack Matching, Hash Map Lookup, Range Queries, Combined Structures). Several
-  more from the standard LeetCode pattern list, including more advanced DP forms, are not
+  Connected Components, Prefix Search, In-place List Reversal, Tree Depth-First Search, Breadth-First Shortest Path, Linear DP, Knapsack, Two-Sequence DP, Weighted Shortest Path, Minimum Spanning Tree, Stack Matching, Hash Map Lookup, Range Queries, Combined Structures, Grid DP, Longest Increasing Subsequence, Interval DP, State Machine DP). Several
+  more from the standard LeetCode pattern list, such as bitmask and tree DP, are not
   started.
 - **Monaco-based live code editor** — code panels are static,
   syntax-highlighted (Shiki), not editable/runnable.
