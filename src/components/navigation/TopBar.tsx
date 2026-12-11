@@ -27,7 +27,7 @@ export default function TopBar() {
 
   return (
     <header className="sticky top-0 z-40 glass border-b border-glass-border-token">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2 group">
           <Orbit size={20} className="text-cyan group-hover:animate-spin-slow" />
           <span className="font-mono-data text-sm font-bold tracking-wider">
@@ -39,7 +39,7 @@ export default function TopBar() {
           <CommandPalette />
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 xl:gap-3">
           <Link
             href="/dashboard"
             title={`Level ${level.level} · ${level.rank}`}
@@ -64,7 +64,7 @@ export default function TopBar() {
             }`}
           >
             <Code2 size={14} />
-            LeetCode
+            <span className="sr-only xl:not-sr-only">LeetCode</span>
           </Link>
           <Link
             href="/roadmap"
@@ -76,7 +76,7 @@ export default function TopBar() {
             }`}
           >
             <Map size={14} />
-            Roadmap
+            <span className="sr-only xl:not-sr-only">Roadmap</span>
           </Link>
           <Link
             href="/challenge"
@@ -88,7 +88,7 @@ export default function TopBar() {
             }`}
           >
             <Swords size={14} />
-            Battle
+            <span className="sr-only xl:not-sr-only">Battle</span>
           </Link>
           <Link
             href="/leaderboard"
@@ -99,7 +99,7 @@ export default function TopBar() {
             }`}
           >
             <Trophy size={14} />
-            Leaderboard
+            <span className="sr-only xl:not-sr-only">Leaderboard</span>
           </Link>
           <Link
             href="/dashboard"
