@@ -17,6 +17,7 @@ import CodePanel from "@/components/visualizers/CodePanel";
 import CodeTabs from "@/components/ui/CodeTabs";
 import type { StepSequence } from "@/lib/algorithms/types";
 import type { CodeSamples } from "@/lib/codeSamples/types";
+import { playStep, playSuccess } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
 interface VisualizerEngineProps<T> {
@@ -56,6 +57,8 @@ export default function VisualizerEngine<T>({
     (i: number) => {
       const clamped = Math.max(0, Math.min(lastIndex, i));
       setIndex(clamped);
+      if (clamped === lastIndex) playSuccess();
+      else playStep(clamped / lastIndex);
       if (clamped === lastIndex && !completedRef.current) {
         completedRef.current = true;
         onComplete?.();
