@@ -134,6 +134,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Prefix tree insert & search with word-path highlighting",
   },
   {
+    slug: "n-ary-trees",
+    title: "N-ary Trees",
+    href: "/dsa/n-ary-trees",
+    category: "structure",
+    description: "Preorder, postorder and level-order traversal of trees with any number of children",
+  },
+  {
     slug: "merge-intervals",
     title: "Merge Intervals",
     href: "/patterns/merge-intervals",
