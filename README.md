@@ -207,6 +207,9 @@ src/
 - **Real auth + gamification (Supabase-backed)** — email/password auth, XP and
   levels, unlockable badges with shareable certificate pages, daily streaks,
   a GitHub-style activity heatmap, and a global leaderboard.
+- **Boss Battles** (`/challenge`) — timed quizzes against three bosses on
+  complexity, data structure choice and pattern recognition. Six hits wins,
+  three misses loses, and the timer can be turned off.
 - **Mission Map** — collapsible skill-tree sidebar tracking per-module progress.
 - **Command palette** (`Ctrl/Cmd K`) to jump to any structure, pattern, or page.
 - Optional sound effects, off by default, with a toggle in the top bar.
@@ -232,9 +235,6 @@ quietly dropped:
   syntax-highlighted (Shiki), not editable/runnable.
 - **KaTeX** for formal complexity proofs — complexity is currently shown as
   plain tables + prose, not rendered math notation.
-- **Gamified "boss battle" challenge mode** — XP/streak tracking and a
-  leaderboard exist as a foundation, but there's no distinct challenge-mode
-  game loop built on top of it.
 
 ## License
 
