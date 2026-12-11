@@ -207,6 +207,9 @@ src/
 - **Real auth + gamification (Supabase-backed)** — email/password auth, XP and
   levels, unlockable badges with shareable certificate pages, daily streaks,
   a GitHub-style activity heatmap, and a global leaderboard.
+- **Code Playground** (`/playground`) — a Monaco editor with starter solutions
+  that run in a Web Worker with a three-second time limit.
+- **Complexity Proofs** (`/complexity`) — six short proofs, typeset with KaTeX.
 - **Boss Battles** (`/challenge`) — timed quizzes against three bosses on
   complexity, data structure choice and pattern recognition. Six hits wins,
   three misses loses, and the timer can be turned off.
@@ -231,10 +234,8 @@ quietly dropped:
   Connected Components, Prefix Search, In-place List Reversal, Tree Depth-First Search, Breadth-First Shortest Path, Linear DP, Knapsack, Two-Sequence DP, Weighted Shortest Path, Minimum Spanning Tree, Stack Matching, Hash Map Lookup, Range Queries, Combined Structures, Grid DP, Longest Increasing Subsequence, Interval DP, State Machine DP). Several
   more from the standard LeetCode pattern list, such as bitmask and tree DP, are not
   started.
-- **Monaco-based live code editor** — code panels are static,
-  syntax-highlighted (Shiki), not editable/runnable.
-- **KaTeX** for formal complexity proofs — complexity is currently shown as
-  plain tables + prose, not rendered math notation.
+- **Playground languages** — the code playground runs JavaScript only. Python,
+  Java and C++ remain read-only code tabs.
 
 ## License
 
