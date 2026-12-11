@@ -442,6 +442,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Pair a hash map with a linked list so that every operation takes constant time",
   },
   {
+    slug: "grid-dp",
+    title: "Grid Dynamic Programming",
+    href: "/patterns/grid-dp",
+    category: "pattern",
+    description: "Solve path problems on a grid by combining the answers from the cell above and the cell to the left",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",

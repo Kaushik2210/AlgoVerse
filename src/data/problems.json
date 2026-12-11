@@ -1190,5 +1190,43 @@
       "url": "https://leetcode.com/problems/all-oone-data-structure/",
       "note": "A linked list of count buckets."
     }
+  ],
+  "grid-dp": [
+    {
+      "title": "Unique Paths",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/unique-paths/",
+      "note": "Add the two neighbours instead of taking the minimum."
+    },
+    {
+      "title": "Unique Paths II",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/unique-paths-ii/",
+      "note": "Blocked cells contribute zero."
+    },
+    {
+      "title": "Minimum Path Sum",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/minimum-path-sum/",
+      "note": "The demo above."
+    },
+    {
+      "title": "Triangle",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/triangle/",
+      "note": "Work from the bottom row upward."
+    },
+    {
+      "title": "Maximal Square",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/maximal-square/",
+      "note": "Look at three neighbours."
+    },
+    {
+      "title": "Dungeon Game",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/dungeon-game/",
+      "note": "Fill from the end backwards."
+    }
   ]
 }
