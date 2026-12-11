@@ -189,11 +189,11 @@ src/
     comparison and swap counters per algorithm. All six verified to
     produce a correctly sorted array independent of the
     step-sequence/visualization code.
-- Twenty-six pattern pages: **Two Pointers**, **Sliding Window**, **Tree BFS**,
+- Thirty-two pattern pages: **Two Pointers**, **Sliding Window**, **Tree BFS**,
   **Fast & Slow Pointers**, **Monotonic Stack**, **Merge Intervals**, **Top K
   Elements**, **Modified Binary Search**, **Subsets (Backtracking)**, **Bit
   Manipulation**, **Two Heaps**, **Cyclic Sort**, **K-way Merge**, **Prefix Sum**, **Greedy**, **Grid Traversal**, **Binary Search on the
-  Answer**, **Topological Ordering**, **Connected Components**, **Prefix Search**, **In-place List Reversal**, **Tree Depth-First Search**, **Breadth-First Shortest Path**, **Linear DP**, **Knapsack**, **Two-Sequence DP** —
+  Answer**, **Topological Ordering**, **Connected Components**, **Prefix Search**, **In-place List Reversal**, **Tree Depth-First Search**, **Breadth-First Shortest Path**, **Linear DP**, **Knapsack**, **Two-Sequence DP**, **Weighted Shortest Path**, **Minimum Spanning Tree**, **Stack Matching**, **Hash Map Lookup**, **Range Queries**, **Combined Structures** —
   recognition signals, a visual blueprint, an annotated code template, and
   curated LeetCode problems.
 - **635+ LeetCode solutions** — full approach write-ups plus Python, Java & C++
@@ -224,12 +224,12 @@ quietly dropped:
 - **N-ary trees** — a minor omission. Every other tree variant (BST, AVL,
   Red-Black, Segment, Fenwick) is built; general N-ary trees were never
   circled back to.
-- **The rest of the pattern library** — 26 patterns are built (Two Pointers,
+- **The rest of the pattern library** — 32 patterns are built (Two Pointers,
   Sliding Window, Tree BFS, Fast & Slow Pointers, Monotonic Stack, Merge
   Intervals, Top K Elements, Modified Binary Search, Subsets/Backtracking,
   Bit Manipulation, Two Heaps, Cyclic Sort, K-way Merge, Prefix Sum, Greedy,
   Grid Traversal, Binary Search on the Answer, Topological Ordering,
-  Connected Components, Prefix Search, In-place List Reversal, Tree Depth-First Search, Breadth-First Shortest Path, Linear DP, Knapsack, Two-Sequence DP). Several
+  Connected Components, Prefix Search, In-place List Reversal, Tree Depth-First Search, Breadth-First Shortest Path, Linear DP, Knapsack, Two-Sequence DP, Weighted Shortest Path, Minimum Spanning Tree, Stack Matching, Hash Map Lookup, Range Queries, Combined Structures). Several
   more from the standard LeetCode pattern list, including more advanced DP forms, are not
   started.
 - **Monaco-based live code editor** — code panels are static,
