@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Flame, Moon, Sun, Orbit, Code2, LayoutDashboard, Trophy, Map } from "lucide-react";
+import { Flame, Moon, Sun, Orbit, Code2, LayoutDashboard, Trophy, Map, Volume2, VolumeX } from "lucide-react";
+import { useSoundStore } from "@/lib/store/sound";
 import CommandPalette from "@/components/ui/CommandPalette";
 import UserMenu from "@/components/navigation/UserMenu";
 import { useThemeStore } from "@/lib/store/theme";
@@ -12,6 +13,8 @@ import { useMounted } from "@/lib/hooks/useMounted";
 export default function TopBar() {
   const theme = useThemeStore((s) => s.theme);
   const toggleTheme = useThemeStore((s) => s.toggleTheme);
+  const soundOn = useSoundStore((s) => s.enabled);
+  const toggleSound = useSoundStore((s) => s.toggle);
   const { streak } = useStreakInfo();
   const level = useLevelProgress();
   const mounted = useMounted();
@@ -93,6 +96,15 @@ export default function TopBar() {
             <Flame size={14} className="text-amber" />
             <span>{mounted ? streak : 0}</span>
           </Link>
+          <button
+            onClick={toggleSound}
+            aria-label="Sound effects"
+            aria-pressed={mounted && soundOn}
+            title={mounted && soundOn ? "Sound effects on" : "Sound effects off"}
+            className="rounded-lg border border-glass-border-token p-2 hover:border-cyan/50 hover:text-cyan transition-colors aria-pressed:text-cyan aria-pressed:border-cyan/50"
+          >
+            {mounted && soundOn ? <Volume2 size={15} /> : <VolumeX size={15} />}
+          </button>
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
