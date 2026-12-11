@@ -1038,5 +1038,43 @@
       "url": "https://leetcode.com/problems/remove-max-number-of-edges-to-keep-graph-fully-traversable/",
       "note": "Keep shared edges first."
     }
+  ],
+  "bracket-matching": [
+    {
+      "title": "Valid Parentheses",
+      "difficulty": "Easy",
+      "url": "https://leetcode.com/problems/valid-parentheses/",
+      "note": "The demo above."
+    },
+    {
+      "title": "Remove All Adjacent Duplicates In String",
+      "difficulty": "Easy",
+      "url": "https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/",
+      "note": "A pair cancels as soon as it meets."
+    },
+    {
+      "title": "Minimum Add to Make Parentheses Valid",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/",
+      "note": "Count what cannot be matched."
+    },
+    {
+      "title": "Decode String",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/decode-string/",
+      "note": "Push the outer state on each opening bracket."
+    },
+    {
+      "title": "Asteroid Collision",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/asteroid-collision/",
+      "note": "A new item may pop several."
+    },
+    {
+      "title": "Longest Valid Parentheses",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/longest-valid-parentheses/",
+      "note": "Store indices so lengths can be measured."
+    }
   ]
 }

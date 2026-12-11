@@ -407,6 +407,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Connect every node at the lowest total cost by taking cheap edges that do not form a cycle",
   },
   {
+    slug: "bracket-matching",
+    title: "Stack Matching",
+    href: "/patterns/bracket-matching",
+    category: "pattern",
+    description: "Push each opening symbol and pop it when its partner arrives",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",
