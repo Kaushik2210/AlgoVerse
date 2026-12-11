@@ -428,6 +428,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Store sums of segments in a tree so any range can be assembled from a few pieces",
   },
   {
+    slug: "lru-design",
+    title: "Combined Structures (LRU Cache)",
+    href: "/patterns/lru-design",
+    category: "pattern",
+    description: "Pair a hash map with a linked list so that every operation takes constant time",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",

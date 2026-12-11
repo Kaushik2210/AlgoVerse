@@ -1152,5 +1152,43 @@
       "url": "https://leetcode.com/problems/the-skyline-problem/",
       "note": "Track the maximum height over ranges."
     }
+  ],
+  "lru-design": [
+    {
+      "title": "LRU Cache",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/lru-cache/",
+      "note": "The demo above."
+    },
+    {
+      "title": "Design HashMap",
+      "difficulty": "Easy",
+      "url": "https://leetcode.com/problems/design-hashmap/",
+      "note": "Build the lookup half yourself."
+    },
+    {
+      "title": "Min Stack",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/min-stack/",
+      "note": "A second stack tracks the minimum."
+    },
+    {
+      "title": "Insert Delete GetRandom O(1)",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/insert-delete-getrandom-o1/",
+      "note": "A map plus an array."
+    },
+    {
+      "title": "LFU Cache",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/lfu-cache/",
+      "note": "One list per frequency."
+    },
+    {
+      "title": "All O`one Data Structure",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/all-oone-data-structure/",
+      "note": "A linked list of count buckets."
+    }
   ]
 }
