@@ -962,5 +962,43 @@
       "url": "https://leetcode.com/problems/regular-expression-matching/",
       "note": "The star can consume zero or more characters."
     }
+  ],
+  "weighted-shortest-path": [
+    {
+      "title": "Network Delay Time",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/network-delay-time/",
+      "note": "The longest of the shortest distances."
+    },
+    {
+      "title": "Path With Minimum Effort",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/path-with-minimum-effort/",
+      "note": "The cost is the largest step, not the sum."
+    },
+    {
+      "title": "Path with Maximum Probability",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/path-with-maximum-probability/",
+      "note": "Multiply, and pop the largest first."
+    },
+    {
+      "title": "Cheapest Flights Within K Stops",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
+      "note": "The number of stops becomes part of the state."
+    },
+    {
+      "title": "Swim in Rising Water",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/swim-in-rising-water/",
+      "note": "Minimise the highest cell on the route."
+    },
+    {
+      "title": "Number of Ways to Arrive at Destination",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/",
+      "note": "Count ties while relaxing."
+    }
   ]
 }

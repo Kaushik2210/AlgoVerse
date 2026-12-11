@@ -393,6 +393,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Compare two strings with a grid where each cell answers the question for a pair of prefixes",
   },
   {
+    slug: "weighted-shortest-path",
+    title: "Weighted Shortest Path",
+    href: "/patterns/weighted-shortest-path",
+    category: "pattern",
+    description: "Always settle the closest unvisited node next, using a priority queue",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",
