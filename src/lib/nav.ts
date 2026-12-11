@@ -36,6 +36,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "75 Essential Problems — a hand-ordered study plan through every core pattern",
   },
   {
+    slug: "challenge",
+    title: "Boss Battles",
+    href: "/challenge",
+    category: "page",
+    description: "Timed algorithm quizzes against three bosses",
+  },
+  {
     slug: "arrays",
     title: "Arrays & Sorting",
     href: "/dsa/arrays",

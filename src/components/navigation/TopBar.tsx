@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Flame, Moon, Sun, Orbit, Code2, LayoutDashboard, Trophy, Map, Volume2, VolumeX } from "lucide-react";
+import { Flame, Moon, Sun, Orbit, Code2, LayoutDashboard, Trophy, Map, Volume2, VolumeX, Swords } from "lucide-react";
 import { useSoundStore } from "@/lib/store/sound";
 import CommandPalette from "@/components/ui/CommandPalette";
 import UserMenu from "@/components/navigation/UserMenu";
@@ -23,6 +23,7 @@ export default function TopBar() {
   const onDashboard = pathname?.startsWith("/dashboard");
   const onLeaderboard = pathname?.startsWith("/leaderboard");
   const onRoadmap = pathname?.startsWith("/roadmap");
+  const onChallenge = pathname?.startsWith("/challenge");
 
   return (
     <header className="sticky top-0 z-40 glass border-b border-glass-border-token">
@@ -76,6 +77,18 @@ export default function TopBar() {
           >
             <Map size={14} />
             Roadmap
+          </Link>
+          <Link
+            href="/challenge"
+            title="Boss battles — timed algorithm quizzes"
+            className={`hidden lg:flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-mono-data transition-colors ${
+              onChallenge
+                ? "border-cyan/60 text-cyan bg-cyan/10"
+                : "border-glass-border-token text-text-muted hover:text-cyan hover:border-cyan/40"
+            }`}
+          >
+            <Swords size={14} />
+            Battle
           </Link>
           <Link
             href="/leaderboard"
