@@ -209,6 +209,7 @@ src/
   a GitHub-style activity heatmap, and a global leaderboard.
 - **Mission Map** — collapsible skill-tree sidebar tracking per-module progress.
 - **Command palette** (`Ctrl/Cmd K`) to jump to any structure, pattern, or page.
+- Optional sound effects, off by default, with a toggle in the top bar.
 - Light/dark theme toggle, `prefers-reduced-motion` support, keyboard-navigable
   visualizer controls.
 
@@ -231,8 +232,6 @@ quietly dropped:
   syntax-highlighted (Shiki), not editable/runnable.
 - **KaTeX** for formal complexity proofs — complexity is currently shown as
   plain tables + prose, not rendered math notation.
-- **Audio/sound design toggle** — not implemented; there is no sound in the
-  app at all yet.
 - **Gamified "boss battle" challenge mode** — XP/streak tracking and a
   leaderboard exist as a foundation, but there's no distinct challenge-mode
   game loop built on top of it.
