@@ -50,6 +50,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Edit and run JavaScript solutions in your browser",
   },
   {
+    slug: "complexity",
+    title: "Complexity Proofs",
+    href: "/complexity",
+    category: "page",
+    description: "Short proofs of the bounds every interview assumes",
+  },
+  {
     slug: "arrays",
     title: "Arrays & Sorting",
     href: "/dsa/arrays",
