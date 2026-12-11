@@ -43,6 +43,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Timed algorithm quizzes against three bosses",
   },
   {
+    slug: "playground",
+    title: "Code Playground",
+    href: "/playground",
+    category: "page",
+    description: "Edit and run JavaScript solutions in your browser",
+  },
+  {
     slug: "arrays",
     title: "Arrays & Sorting",
     href: "/dsa/arrays",
