@@ -421,6 +421,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Remember what you have seen so that finding it again takes constant time",
   },
   {
+    slug: "range-queries",
+    title: "Range Queries with a Segment Tree",
+    href: "/patterns/range-queries",
+    category: "pattern",
+    description: "Store sums of segments in a tree so any range can be assembled from a few pieces",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",

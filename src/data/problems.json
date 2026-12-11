@@ -1114,5 +1114,43 @@
       "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
       "note": "Count earlier prefix sums."
     }
+  ],
+  "range-queries": [
+    {
+      "title": "Range Sum Query - Mutable",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/range-sum-query-mutable/",
+      "note": "The direct application."
+    },
+    {
+      "title": "Range Sum Query - Immutable",
+      "difficulty": "Easy",
+      "url": "https://leetcode.com/problems/range-sum-query-immutable/",
+      "note": "The no-update case, for contrast."
+    },
+    {
+      "title": "My Calendar I",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/my-calendar-i/",
+      "note": "Ask whether a range is already taken."
+    },
+    {
+      "title": "Count of Smaller Numbers After Self",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/",
+      "note": "Index the tree by value."
+    },
+    {
+      "title": "Reverse Pairs",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/reverse-pairs/",
+      "note": "Count earlier values above a threshold."
+    },
+    {
+      "title": "The Skyline Problem",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/the-skyline-problem/",
+      "note": "Track the maximum height over ranges."
+    }
   ]
 }
