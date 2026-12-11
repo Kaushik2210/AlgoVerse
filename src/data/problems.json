@@ -1228,5 +1228,43 @@
       "url": "https://leetcode.com/problems/dungeon-game/",
       "note": "Fill from the end backwards."
     }
+  ],
+  "increasing-subsequence": [
+    {
+      "title": "Longest Increasing Subsequence",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/longest-increasing-subsequence/",
+      "note": "The demo above."
+    },
+    {
+      "title": "Number of Longest Increasing Subsequence",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/number-of-longest-increasing-subsequence/",
+      "note": "Track counts beside lengths."
+    },
+    {
+      "title": "Largest Divisible Subset",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/largest-divisible-subset/",
+      "note": "Sort, then chain by divisibility."
+    },
+    {
+      "title": "Maximum Length of Pair Chain",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/maximum-length-of-pair-chain/",
+      "note": "Pairs instead of numbers."
+    },
+    {
+      "title": "Longest String Chain",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/longest-string-chain/",
+      "note": "A word follows one with a letter removed."
+    },
+    {
+      "title": "Russian Doll Envelopes",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/russian-doll-envelopes/",
+      "note": "Sort one side, then run this on the other."
+    }
   ]
 }

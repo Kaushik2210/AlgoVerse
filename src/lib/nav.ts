@@ -449,6 +449,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Solve path problems on a grid by combining the answers from the cell above and the cell to the left",
   },
   {
+    slug: "increasing-subsequence",
+    title: "Longest Increasing Subsequence",
+    href: "/patterns/increasing-subsequence",
+    category: "pattern",
+    description: "For each position, extend the best earlier sequence that ends in a smaller value",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",
