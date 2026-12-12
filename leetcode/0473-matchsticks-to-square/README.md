@@ -35,6 +35,8 @@ Recurse stick by stick, and for each one try adding it to each of the four sides
 
 Placing every stick successfully means every side landed exactly on `side`, since the total was already confirmed divisible by 4.
 
+The Java and C++ tabs use subset DP. For each used-stick or used-number mask, the remainder is the amount in the current group. Add an unused value only when it fits. A remainder of zero closes the group. The full mask is reachable exactly when all groups can be completed. This variant takes O(n × 2ⁿ) time and O(2ⁿ) auxiliary space.
+
 **Time complexity:** Exponential in the worst case (roughly O(4^n)), but the descending sort and empty-side pruning keep it practical for the given constraints (n <= 15).
 
 **Space complexity:** O(n) for recursion depth and the Python sorted copy. The four side sums take constant space.
