@@ -13,6 +13,10 @@ public:
         int full = (1 << n) - 1;
         vector<int> dp(1 << n, INT_MAX);
         dp[0] = 0;
+        vector<int> courseCount(1 << n);
+        for (int mask = 1; mask <= full; ++mask) {
+            courseCount[mask] = courseCount[mask >> 1] + (mask & 1);
+        }
 
         for (int mask = 0; mask <= full; mask++) {
             if (dp[mask] == INT_MAX) continue;
@@ -28,7 +32,7 @@ public:
             if (available == 0) continue;
 
             for (int sub = available; sub > 0; sub = (sub - 1) & available) {
-                if (__builtin_popcount(sub) <= k) {
+                if (courseCount[sub] <= k) {
                     int newMask = mask | sub;
                     if (dp[mask] + 1 < dp[newMask]) {
                         dp[newMask] = dp[mask] + 1;
