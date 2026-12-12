@@ -2,6 +2,7 @@ export interface PlaygroundExample {
   id: string;
   title: string;
   code: string;
+  python: string;
 }
 
 export const PLAYGROUND_EXAMPLES: PlaygroundExample[] = [
@@ -20,6 +21,19 @@ export const PLAYGROUND_EXAMPLES: PlaygroundExample[] = [
 
 console.log(twoSum([2, 7, 11, 15], 9)); // expect [0,1]
 console.log(twoSum([3, 2, 4], 6)); // expect [1,2]
+`,
+    python: `def two_sum(nums, target):
+    seen = {}
+    for i, n in enumerate(nums):
+        partner = target - n
+        if partner in seen:
+            return [seen[partner], i]
+        seen[n] = i
+    return None
+
+
+print(two_sum([2, 7, 11, 15], 9))  # expect [0, 1]
+print(two_sum([3, 2, 4], 6))  # expect [1, 2]
 `,
   },
   {
@@ -40,6 +54,22 @@ console.log(twoSum([3, 2, 4], 6)); // expect [1,2]
 
 console.log("found at", search([1, 3, 5, 7, 9, 11, 13], 11)); // expect 5
 `,
+    python: `def search(sorted_list, target):
+    lo, hi = 0, len(sorted_list) - 1
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        print("looking at index", mid, "value", sorted_list[mid])
+        if sorted_list[mid] == target:
+            return mid
+        if sorted_list[mid] < target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1
+
+
+print("found at", search([1, 3, 5, 7, 9, 11, 13], 11))  # expect 5
+`,
   },
   {
     id: "sliding-window",
@@ -59,6 +89,20 @@ console.log("found at", search([1, 3, 5, 7, 9, 11, 13], 11)); // expect 5
 
 console.log(longestUnique("abcabcbb")); // expect 3
 console.log(longestUnique("pwwkew")); // expect 3
+`,
+    python: `def longest_unique(s):
+    last_seen = {}
+    start = best = 0
+    for end, ch in enumerate(s):
+        if ch in last_seen:
+            start = max(start, last_seen[ch] + 1)
+        last_seen[ch] = end
+        best = max(best, end - start + 1)
+    return best
+
+
+print(longest_unique("abcabcbb"))  # expect 3
+print(longest_unique("pwwkew"))  # expect 3
 `,
   },
   {
@@ -89,6 +133,32 @@ function distances(start) {
 
 console.log(distances("A"));
 `,
+    python: `from collections import deque
+
+graph = {
+    "A": ["B", "C"],
+    "B": ["D"],
+    "C": ["D", "E"],
+    "D": ["F"],
+    "E": ["F"],
+    "F": [],
+}
+
+
+def distances(start):
+    dist = {start: 0}
+    queue = deque([start])
+    while queue:
+        node = queue.popleft()
+        for nxt in graph[node]:
+            if nxt not in dist:
+                dist[nxt] = dist[node] + 1
+                queue.append(nxt)
+    return dist
+
+
+print(distances("A"))
+`,
   },
   {
     id: "coin-change",
@@ -105,6 +175,18 @@ console.log(distances("A"));
 
 console.log(fewestCoins([1, 2, 5], 11)); // expect 3
 console.log(fewestCoins([2], 3)); // expect -1
+`,
+    python: `def fewest_coins(coins, amount):
+    dp = [0] + [float("inf")] * amount
+    for a in range(1, amount + 1):
+        for coin in coins:
+            if coin <= a:
+                dp[a] = min(dp[a], dp[a - coin] + 1)
+    return -1 if dp[amount] == float("inf") else dp[amount]
+
+
+print(fewest_coins([1, 2, 5], 11))  # expect 3
+print(fewest_coins([2], 3))  # expect -1
 `,
   },
 ];
