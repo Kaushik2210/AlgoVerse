@@ -1,3 +1,6 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 /**
  * Definition for a binary tree node.
  * public class TreeNode {
@@ -14,23 +17,21 @@
  * }
  */
 class Solution {
-    private Integer prev = null;
-    private int minDiff = Integer.MAX_VALUE;
-
     public int getMinimumDifference(TreeNode root) {
-        inorder(root);
-        return minDiff;
-    }
-
-    private void inorder(TreeNode node) {
-        if (node == null) {
-            return;
+        Deque<TreeNode> stack = new ArrayDeque<>();
+        TreeNode node = root;
+        TreeNode previous = null;
+        int minimum = Integer.MAX_VALUE;
+        while (node != null || !stack.isEmpty()) {
+            while (node != null) {
+                stack.push(node);
+                node = node.left;
+            }
+            node = stack.pop();
+            if (previous != null) minimum = Math.min(minimum, node.val - previous.val);
+            previous = node;
+            node = node.right;
         }
-        inorder(node.left);
-        if (prev != null) {
-            minDiff = Math.min(minDiff, node.val - prev);
-        }
-        prev = node.val;
-        inorder(node.right);
+        return minimum;
     }
 }

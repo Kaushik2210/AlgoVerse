@@ -1,4 +1,6 @@
+#include <algorithm>
 #include <climits>
+#include <vector>
 
 /**
  * Definition for a binary tree node.
@@ -12,24 +14,23 @@
  * };
  */
 class Solution {
-    bool hasPrev = false;
-    int prev = 0;
-    int minDiff = INT_MAX;
-
-    void inorder(TreeNode* node) {
-        if (node == nullptr) return;
-        inorder(node->left);
-        if (hasPrev) {
-            minDiff = std::min(minDiff, node->val - prev);
-        }
-        prev = node->val;
-        hasPrev = true;
-        inorder(node->right);
-    }
-
 public:
     int getMinimumDifference(TreeNode* root) {
-        inorder(root);
-        return minDiff;
+        std::vector<TreeNode*> stack;
+        TreeNode* node = root;
+        TreeNode* previous = nullptr;
+        int minimum = INT_MAX;
+        while (node != nullptr || !stack.empty()) {
+            while (node != nullptr) {
+                stack.push_back(node);
+                node = node->left;
+            }
+            node = stack.back();
+            stack.pop_back();
+            if (previous != nullptr) minimum = std::min(minimum, node->val - previous->val);
+            previous = node;
+            node = node->right;
+        }
+        return minimum;
     }
 };

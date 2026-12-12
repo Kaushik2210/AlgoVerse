@@ -26,11 +26,11 @@ The brute-force way is to collect every node's value into a list, sort it, and s
 
 An in-order traversal of a BST visits node values in strictly ascending order. That means the sorted list from the brute-force approach falls out naturally just by walking the tree in-order — no separate sort step needed. And since the values come out sorted, the minimum absolute difference between *any* two nodes must occur between some pair of *adjacent* values in that sorted order (any non-adjacent pair has a gap at least as large, since everything in between only adds distance). So it's enough to track the previous value seen during the in-order walk and, at each step, compare the current node's value against it, keeping a running minimum.
 
-Python pushes the left path onto a stack, then pops the next node in sorted order. Compare it with the previous value, update the previous value, and continue from its right child. Java and C++ use recursive in-order traversal with the same adjacent-value comparison.
+Each implementation pushes the left path onto a stack, then pops the next node in sorted order. Compare it with the previous value, update the previous value, and continue from its right child. The stack and previous value are local to each call.
 
 **Time complexity:** O(n) — every node is visited exactly once.
 
-**Space complexity:** O(h) for the Python traversal stack or the Java and C++ call stack, where h is the tree's height (O(log n) balanced, O(n) worst case skewed).
+**Space complexity:** O(h) for the traversal stack, where h is the tree's height (O(log n) balanced, O(n) worst case skewed).
 
 ## Walkthrough
 
