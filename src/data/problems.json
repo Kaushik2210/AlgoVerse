@@ -1380,5 +1380,43 @@
       "url": "https://leetcode.com/problems/number-of-ways-to-wear-different-hats-to-each-other/",
       "note": "Mask over the people."
     }
+  ],
+  "tree-dp": [
+    {
+      "title": "House Robber III",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/house-robber-iii/",
+      "note": "The demo above."
+    },
+    {
+      "title": "Binary Tree Maximum Path Sum",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+      "note": "Report the best downward path, update the best bent path."
+    },
+    {
+      "title": "Diameter of Binary Tree",
+      "difficulty": "Easy",
+      "url": "https://leetcode.com/problems/diameter-of-binary-tree/",
+      "note": "Report the height, update the longest bend."
+    },
+    {
+      "title": "Binary Tree Cameras",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/binary-tree-cameras/",
+      "note": "Three states per node."
+    },
+    {
+      "title": "Longest Univalue Path",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/longest-univalue-path/",
+      "note": "Extend only through equal values."
+    },
+    {
+      "title": "Sum of Distances in Tree",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/sum-of-distances-in-tree/",
+      "note": "A second pass pushes results back down."
+    }
   ]
 }

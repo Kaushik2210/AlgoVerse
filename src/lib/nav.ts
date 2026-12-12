@@ -498,6 +498,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Use the bits of a number to record which items are already used, and build up from smaller sets",
   },
   {
+    slug: "tree-dp",
+    title: "Tree Dynamic Programming",
+    href: "/patterns/tree-dp",
+    category: "pattern",
+    description: "Let every node report a few numbers to its parent, computed from its children first",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",
