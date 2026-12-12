@@ -39,7 +39,7 @@ Python uses a DFS stack of `(node, index)` pairs to match the tree and array in 
 
 **Space complexity:** O(min(h, m)) for the explicit DFS stack, where h is the tree height and m is the array length.
 
-Java and C++ use recursive DFS with the same matching and leaf checks.
+Java and C++ also store the node and matched index on an explicit stack.
 
 ## Walkthrough
 

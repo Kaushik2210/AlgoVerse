@@ -1,4 +1,7 @@
+#include <algorithm>
+#include <utility>
 #include <vector>
+
 using namespace std;
 
 /**
@@ -23,18 +26,20 @@ struct TreeNode {
 
 class Solution {
 public:
-    bool isValidSequence(TreeNode* root, vector<int>& arr) {
-        return dfs(root, arr, 0);
-    }
-
-private:
-    bool dfs(TreeNode* node, vector<int>& arr, int i) {
-        if (node == nullptr || i >= (int)arr.size() || node->val != arr[i]) {
-            return false;
+    bool isValidSequence(TreeNode* root, const std::vector<int>& arr) {
+        if (!root || arr.empty()) return false;
+        std::vector<std::pair<TreeNode*, std::size_t>> stack{{root, 0}};
+        while (!stack.empty()) {
+            auto [node, index] = stack.back();
+            stack.pop_back();
+            if (node->val != arr[index]) continue;
+            if (index + 1 == arr.size()) {
+                if (!node->left && !node->right) return true;
+                continue;
+            }
+            if (node->right) stack.emplace_back(node->right, index + 1);
+            if (node->left) stack.emplace_back(node->left, index + 1);
         }
-        if (i == (int)arr.size() - 1) {
-            return node->left == nullptr && node->right == nullptr;
-        }
-        return dfs(node->left, arr, i + 1) || dfs(node->right, arr, i + 1);
+        return false;
     }
 };
