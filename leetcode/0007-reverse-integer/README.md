@@ -24,6 +24,7 @@ Output: 21
 
 **Constraints:**
 - -2^31 <= x <= 2^31 - 1
+- The fixed-width solutions may use only 32-bit integers.
 
 ## Approach
 
