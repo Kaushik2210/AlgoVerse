@@ -1,3 +1,5 @@
+#include <utility>
+#include <vector>
 #include <algorithm>
 using namespace std;
 
@@ -14,21 +16,31 @@ struct TreeNode {
 class Solution {
 public:
     int diameterOfBinaryTree(TreeNode* root) {
-        best = 0;
-        depth(root);
-        return best;
-    }
-
-private:
-    int best;
-
-    int depth(TreeNode* node) {
-        if (node == nullptr) {
-            return 0;
+        if (!root) return 0;
+        int best = 0;
+        vector<pair<TreeNode*, bool>> frames{{root, false}};
+        vector<int> results;
+        while (!frames.empty()) {
+            auto [node, childrenDone] = frames.back();
+            frames.pop_back();
+            if (!childrenDone) {
+                frames.emplace_back(node, true);
+                if (node->right) frames.emplace_back(node->right, false);
+                if (node->left) frames.emplace_back(node->left, false);
+                continue;
+            }
+            int right = 0, left = 0;
+            if (node->right) {
+                right = results.back();
+                results.pop_back();
+            }
+            if (node->left) {
+                left = results.back();
+                results.pop_back();
+            }
+            best = max(best, left + right);
+            results.push_back(1 + max(left, right));
         }
-        int left = depth(node->left);
-        int right = depth(node->right);
-        best = max(best, left + right);
-        return 1 + max(left, right);
+        return best;
     }
 };

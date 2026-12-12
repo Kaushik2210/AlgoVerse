@@ -1,3 +1,6 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 /**
  * Definition for a binary tree node.
  * public class TreeNode {
@@ -14,21 +17,28 @@
  * }
  */
 class Solution {
-    private int best;
+    private record Frame(TreeNode node, boolean childrenDone) {}
 
     public int diameterOfBinaryTree(TreeNode root) {
-        best = 0;
-        depth(root);
-        return best;
-    }
-
-    private int depth(TreeNode node) {
-        if (node == null) {
-            return 0;
+        if (root == null) return 0;
+        int best = 0;
+        Deque<Frame> frames = new ArrayDeque<>();
+        Deque<Integer> results = new ArrayDeque<>();
+        frames.push(new Frame(root, false));
+        while (!frames.isEmpty()) {
+            Frame frame = frames.pop();
+            TreeNode node = frame.node();
+            if (!frame.childrenDone()) {
+                frames.push(new Frame(node, true));
+                if (node.right != null) frames.push(new Frame(node.right, false));
+                if (node.left != null) frames.push(new Frame(node.left, false));
+                continue;
+            }
+            int right = node.right == null ? 0 : results.pop();
+            int left = node.left == null ? 0 : results.pop();
+            best = Math.max(best, left + right);
+            results.push(1 + Math.max(left, right));
         }
-        int left = depth(node.left);
-        int right = depth(node.right);
-        best = Math.max(best, left + right);
-        return 1 + Math.max(left, right);
+        return best;
     }
 }
