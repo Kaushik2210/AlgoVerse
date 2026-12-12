@@ -39,6 +39,8 @@ Maintain a `buckets` array of size `k` and recurse over the sorted elements by i
 
 The recursion succeeds when every number has been placed. The bucket sums total `k * target` and each is at most `target`, so every bucket must reach `target` exactly.
 
+The Java and C++ tabs use subset DP. For each used-stick or used-number mask, the remainder is the amount in the current group. Add an unused value only when it fits. A remainder of zero closes the group. The full mask is reachable exactly when all groups can be completed. This variant takes O(n × 2ⁿ) time and O(2ⁿ) auxiliary space.
+
 **Time complexity:** Sorting takes O(n log n). For k >= 2, the search takes O(k^n) in the worst case. With one bucket, Python checks the total and returns without sorting or searching. For multiple buckets it sorts a copy, preserving the input order.
 
 **Space complexity:** O(nk + n + k) as an upper bound for the per-call sets of tried sums, recursion stack, and buckets.
