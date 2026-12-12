@@ -1,3 +1,6 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 /**
  * Definition for a binary tree node.
  * public class TreeNode {
@@ -14,24 +17,28 @@
  * }
  */
 class Solution {
-    private int best;
+    private record Frame(TreeNode node, boolean childrenDone) {}
 
     public int maxPathSum(TreeNode root) {
-        best = Integer.MIN_VALUE;
-        dfs(root);
-        return best;
-    }
-
-    private int dfs(TreeNode node) {
-        if (node == null) {
-            return 0;
+        if (root == null) return Integer.MIN_VALUE;
+        int best = Integer.MIN_VALUE;
+        Deque<Frame> frames = new ArrayDeque<>();
+        Deque<Integer> results = new ArrayDeque<>();
+        frames.push(new Frame(root, false));
+        while (!frames.isEmpty()) {
+            Frame frame = frames.pop();
+            TreeNode node = frame.node();
+            if (!frame.childrenDone()) {
+                frames.push(new Frame(node, true));
+                if (node.right != null) frames.push(new Frame(node.right, false));
+                if (node.left != null) frames.push(new Frame(node.left, false));
+                continue;
+            }
+            int right = node.right == null ? 0 : results.pop();
+            int left = node.left == null ? 0 : results.pop();
+            best = Math.max(best, node.val + left + right);
+            results.push(Math.max(0, node.val + Math.max(left, right)));
         }
-
-        int left = Math.max(dfs(node.left), 0);
-        int right = Math.max(dfs(node.right), 0);
-
-        best = Math.max(best, node.val + left + right);
-
-        return node.val + Math.max(left, right);
+        return best;
     }
 }

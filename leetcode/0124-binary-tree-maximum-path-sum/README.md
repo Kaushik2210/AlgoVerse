@@ -31,7 +31,7 @@ At each node, compute two sums after processing its children. A missing child co
 
 Python uses a postorder work stack to revisit each node after its children. A second stack holds the completed child gains until the parent consumes them. At each node, update the running maximum with the second sum and push the first sum, clipped to zero, for its parent. Initialize the maximum to negative infinity so an all-negative tree returns its largest node value.
 
-Java and C++ compute the same two sums with recursive postorder traversal.
+Java and C++ use the same explicit postorder stack.
 
 **Time complexity:** O(n), with constant work per node.
 
