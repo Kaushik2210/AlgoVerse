@@ -1,3 +1,5 @@
+#include <algorithm>
+#include <bitset>
 #include <vector>
 #include <queue>
 using namespace std;
@@ -14,10 +16,11 @@ public:
         vector<int> answer(n - 1, 0);
 
         for (int mask = 1; mask < (1 << n); mask++) {
-            int count = __builtin_popcount(mask);
+            int count = static_cast<int>(bitset<15>(mask).count());
             if (count < 2) continue;
 
-            int start = __builtin_ctz(mask);
+            int start = 0;
+            while (!(mask & (1 << start))) ++start;
             vector<int> dist = bfs(graph, start, mask, n);
 
             int reached = 0, farthestNode = start, farthestDist = 0;
