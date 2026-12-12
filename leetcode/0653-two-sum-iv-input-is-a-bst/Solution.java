@@ -1,3 +1,5 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -18,18 +20,17 @@ import java.util.Set;
  */
 class Solution {
     public boolean findTarget(TreeNode root, int k) {
+        if (root == null) return false;
         Set<Integer> seen = new HashSet<>();
-        return dfs(root, k, seen);
-    }
-
-    private boolean dfs(TreeNode node, int k, Set<Integer> seen) {
-        if (node == null) {
-            return false;
+        Deque<TreeNode> stack = new ArrayDeque<>();
+        stack.push(root);
+        while (!stack.isEmpty()) {
+            TreeNode node = stack.pop();
+            if (seen.contains(k - node.val)) return true;
+            seen.add(node.val);
+            if (node.right != null) stack.push(node.right);
+            if (node.left != null) stack.push(node.left);
         }
-        if (seen.contains(k - node.val)) {
-            return true;
-        }
-        seen.add(node.val);
-        return dfs(node.left, k, seen) || dfs(node.right, k, seen);
+        return false;
     }
 }
