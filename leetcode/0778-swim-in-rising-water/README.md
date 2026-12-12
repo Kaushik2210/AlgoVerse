@@ -37,6 +37,8 @@ At time t, precisely the cells at elevation t or below are passable. Activate th
 
 The n-by-n grid contains every distinct elevation from 0 through n squared minus one. Store each cell's position directly at its elevation index to recover activation order without comparison sorting.
 
+The Java and C++ versions store raw cell elevations in their heaps and keep the largest popped elevation in a separate variable. A cell enters the frontier only after an adjacent cell is reachable, so this running maximum is the lowest water level reached so far.
+
 **Time complexity:** O(n^2 * alpha(n^2)), using path compression and union by size.
 **Space complexity:** O(n^2) for cell positions and components.
 
