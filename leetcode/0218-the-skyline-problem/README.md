@@ -35,6 +35,8 @@ The skyline height is the tallest building that covers the current coordinate. S
 
 The Python sweep chooses the next building start or the end of the current tallest building, whichever comes first. A shorter building ending while the tallest one remains active cannot change the skyline. At each chosen coordinate, add all buildings starting there, then discard expired buildings from the heap top. Record a point only when the maximum changes.
 
+The Java and C++ tabs sort the start and end events, then update an ordered collection of active heights. Apply all events at each x-coordinate before checking the new maximum. Grouping tied events keeps a shared endpoint from creating a spurious drop or rise. This version also takes O(n log n) time and O(n) auxiliary space.
+
 **Time complexity:** O(n log n), including sorting the starts and pushing and popping each building once.
 **Space complexity:** O(n) for the sorted building references and the heap, excluding the result.
 
