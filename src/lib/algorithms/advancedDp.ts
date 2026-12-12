@@ -190,7 +190,136 @@ export function stockCooldownSteps(prices: number[]): StepSequence<DPVizState> {
   return steps;
 }
 
+// ---------------------------------------------------------------------------
+// Bitmask DP: give each worker one job at the lowest total cost.
+// ---------------------------------------------------------------------------
+
+/** ASSIGN_COSTS[worker][job] */
+export const ASSIGN_COSTS = [
+  [9, 2, 7],
+  [6, 4, 3],
+  [5, 8, 1],
+];
+
+export function assignmentSteps(cost: number[][]): StepSequence<DPVizState> {
+  const n = cost.length;
+  const size = 1 << n;
+  const labels = Array.from({ length: size }, (_, m) => m.toString(2).padStart(n, "0"));
+  const { grid, steps, push } = recorder(["cost"], labels);
+  grid[0][0] = 0;
+  push("Each column is a set of taken jobs, one bit per job. With no jobs taken the cost is 0.", 3, {
+    current: [0, 0],
+  });
+
+  for (let mask = 1; mask < size; mask++) {
+    const deps: Cell[] = [];
+    const jobs: number[] = [];
+    for (let job = 0; job < n; job++) if (mask & (1 << job)) jobs.push(job);
+    const worker = jobs.length - 1;
+    let best = Infinity;
+    let bestJob = jobs[0];
+    for (const job of jobs) {
+      const before = mask ^ (1 << job);
+      deps.push([0, before]);
+      const total = (grid[0][before] as number) + cost[worker][job];
+      if (total < best) {
+        best = total;
+        bestJob = job;
+      }
+    }
+    grid[0][mask] = best;
+    push(`Set ${labels[mask]}: worker ${worker} does the last of these jobs. Giving them job ${bestJob} costs ${best}.`, 9, {
+      current: [0, mask],
+      deps,
+    });
+  }
+
+  push(`With every job taken, the cheapest assignment costs ${grid[0][size - 1]}.`, 13, {
+    resultCell: [0, size - 1],
+  });
+  return steps;
+}
+
+// ---------------------------------------------------------------------------
+// Tree DP: the most money from a tree of houses without robbing a parent and
+// its child. Each node reports two numbers to its parent.
+// ---------------------------------------------------------------------------
+
+export interface HouseNode {
+  name: string;
+  value: number;
+  children: HouseNode[];
+}
+
+const house = (name: string, value: number, children: HouseNode[] = []): HouseNode => ({ name, value, children });
+
+export const HOUSE_TREE: HouseNode = house("F", 3, [
+  house("C", 4, [house("A", 1), house("B", 3)]),
+  house("E", 5, [house("D", 1)]),
+]);
+
+export function treeRobSteps(root: HouseNode): StepSequence<DPVizState> {
+  const order: HouseNode[] = [];
+  const collect = (node: HouseNode) => {
+    node.children.forEach(collect);
+    order.push(node);
+  };
+  collect(root);
+
+  const { grid, steps, push } = recorder(["value", "rob", "skip"], order.map((node) => node.name));
+  order.forEach((node, i) => (grid[0][i] = node.value));
+  push("Houses are listed children first, so every child is solved before its parent.", 2);
+
+  order.forEach((node, i) => {
+    const kids = node.children.map((child) => order.indexOf(child));
+    const rob = node.value + kids.reduce((sum, k) => sum + (grid[2][k] as number), 0);
+    grid[1][i] = rob;
+    push(
+      kids.length
+        ? `Rob ${node.name}: take its ${node.value} plus the "skip" totals of its children, giving ${rob}.`
+        : `${node.name} has no children. Robbing it gives ${rob}.`,
+      4,
+      { current: [1, i], deps: kids.map((k): Cell => [2, k]) }
+    );
+    const skip = kids.reduce((sum, k) => sum + Math.max(grid[1][k] as number, grid[2][k] as number), 0);
+    grid[2][i] = skip;
+    push(`Skip ${node.name}: each child contributes its better total, giving ${skip}.`, 5, {
+      current: [2, i],
+      deps: kids.flatMap((k): Cell[] => [[1, k], [2, k]]),
+    });
+  });
+
+  const last = order.length - 1;
+  const row = (grid[1][last] as number) >= (grid[2][last] as number) ? 1 : 2;
+  push(`The most that can be taken from the whole tree is ${grid[row][last]}.`, 9, { resultCell: [row, last] });
+  return steps;
+}
+
 export const ADVANCED_DP_CODE = {
+  bitmask: `function cheapestAssignment(cost) {
+  const n = cost.length;
+  const dp = new Array(1 << n).fill(Infinity);
+  dp[0] = 0;
+  for (let mask = 0; mask < 1 << n; mask++) {
+    const worker = mask.toString(2).split("1").length - 1;
+    for (let job = 0; job < n; job++) {
+      if (mask & (1 << job)) continue;
+      const next = mask | (1 << job);
+      dp[next] = Math.min(dp[next], dp[mask] + cost[worker][job]);
+    }
+  }
+  return dp[(1 << n) - 1];
+}`,
+  tree: `function rob(root) {
+  function visit(node) {
+    const kids = node.children.map(visit);
+    const take = node.value + kids.reduce((s, k) => s + k.skip, 0);
+    const skip = kids.reduce((s, k) => s + Math.max(k.take, k.skip), 0);
+    return { take, skip };
+  }
+  const { take, skip } = visit(root);
+  return Math.max(take, skip);
+}`,
   grid: `function minPathSum(cost) {
   const dp = cost.map((row) => [...row]);
   for (let r = 0; r < dp.length; r++) {
