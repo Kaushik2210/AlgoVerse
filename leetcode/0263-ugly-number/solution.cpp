@@ -1,3 +1,5 @@
+#include <initializer_list>
+
 class Solution {
 public:
     bool isUgly(int n) {
