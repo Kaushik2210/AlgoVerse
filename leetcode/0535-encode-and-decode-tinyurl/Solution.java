@@ -4,7 +4,7 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 
-public class Codec {
+class Codec {
     private final Map<String, String> longToShort = new HashMap<>();
     private final Map<String, String> shortToLong = new HashMap<>();
     private final Set<String> usedCodes = new HashSet<>();
