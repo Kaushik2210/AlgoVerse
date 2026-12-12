@@ -187,11 +187,11 @@ src/
     comparison and swap counters per algorithm. All six verified to
     produce a correctly sorted array independent of the
     step-sequence/visualization code.
-- Thirty-six pattern pages: **Two Pointers**, **Sliding Window**, **Tree BFS**,
+- Thirty-eight pattern pages: **Two Pointers**, **Sliding Window**, **Tree BFS**,
   **Fast & Slow Pointers**, **Monotonic Stack**, **Merge Intervals**, **Top K
   Elements**, **Modified Binary Search**, **Subsets (Backtracking)**, **Bit
   Manipulation**, **Two Heaps**, **Cyclic Sort**, **K-way Merge**, **Prefix Sum**, **Greedy**, **Grid Traversal**, **Binary Search on the
-  Answer**, **Topological Ordering**, **Connected Components**, **Prefix Search**, **In-place List Reversal**, **Tree Depth-First Search**, **Breadth-First Shortest Path**, **Linear DP**, **Knapsack**, **Two-Sequence DP**, **Weighted Shortest Path**, **Minimum Spanning Tree**, **Stack Matching**, **Hash Map Lookup**, **Range Queries**, **Combined Structures**, **Grid DP**, **Longest Increasing Subsequence**, **Interval DP**, **State Machine DP** —
+  Answer**, **Topological Ordering**, **Connected Components**, **Prefix Search**, **In-place List Reversal**, **Tree Depth-First Search**, **Breadth-First Shortest Path**, **Linear DP**, **Knapsack**, **Two-Sequence DP**, **Weighted Shortest Path**, **Minimum Spanning Tree**, **Stack Matching**, **Hash Map Lookup**, **Range Queries**, **Combined Structures**, **Grid DP**, **Longest Increasing Subsequence**, **Interval DP**, **State Machine DP**, **Bitmask DP**, **Tree DP** —
   recognition signals, a visual blueprint, an annotated code template, and
   curated LeetCode problems.
 - **635+ LeetCode solutions** — full approach write-ups plus Python, Java & C++
@@ -208,7 +208,8 @@ src/
   levels, unlockable badges with shareable certificate pages, daily streaks,
   a GitHub-style activity heatmap, and a global leaderboard.
 - **Code Playground** (`/playground`) — a Monaco editor with starter solutions
-  that run in a Web Worker with a three-second time limit.
+  in JavaScript and Python that run in a Web Worker with a time limit. Python
+  uses Pyodide, loaded from a CDN on first use.
 - **Complexity Proofs** (`/complexity`) — six short proofs, typeset with KaTeX.
 - **Boss Battles** (`/challenge`) — timed quizzes against three bosses on
   complexity, data structure choice and pattern recognition. Six hits wins,
@@ -226,15 +227,15 @@ complete — every core structure and graph algorithm from the initial scope
 is built, verified, and shipped. What's left is genuinely deferred, not
 quietly dropped:
 
-- **The rest of the pattern library** — 36 patterns are built (Two Pointers,
+- **The rest of the pattern library** — 38 patterns are built (Two Pointers,
   Sliding Window, Tree BFS, Fast & Slow Pointers, Monotonic Stack, Merge
   Intervals, Top K Elements, Modified Binary Search, Subsets/Backtracking,
   Bit Manipulation, Two Heaps, Cyclic Sort, K-way Merge, Prefix Sum, Greedy,
   Grid Traversal, Binary Search on the Answer, Topological Ordering,
-  Connected Components, Prefix Search, In-place List Reversal, Tree Depth-First Search, Breadth-First Shortest Path, Linear DP, Knapsack, Two-Sequence DP, Weighted Shortest Path, Minimum Spanning Tree, Stack Matching, Hash Map Lookup, Range Queries, Combined Structures, Grid DP, Longest Increasing Subsequence, Interval DP, State Machine DP). Several
-  more from the standard LeetCode pattern list, such as bitmask and tree DP, are not
+  Connected Components, Prefix Search, In-place List Reversal, Tree Depth-First Search, Breadth-First Shortest Path, Linear DP, Knapsack, Two-Sequence DP, Weighted Shortest Path, Minimum Spanning Tree, Stack Matching, Hash Map Lookup, Range Queries, Combined Structures, Grid DP, Longest Increasing Subsequence, Interval DP, State Machine DP, Bitmask DP, Tree DP). Several
+  more from the standard LeetCode pattern list, such as digit DP and sweep-line, are not
   started.
-- **Playground languages** — the code playground runs JavaScript only. Python,
+- **Playground languages** — the code playground runs JavaScript and Python.
   Java and C++ remain read-only code tabs.
 
 ## License
