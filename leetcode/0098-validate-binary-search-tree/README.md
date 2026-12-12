@@ -27,7 +27,7 @@ Comparing a node only with its parent can miss a violation higher up the tree. I
 
 Python uses a depth-first stack of `(node, low, high)` entries. The root starts with bounds of negative and positive infinity. Each node must satisfy `low < node.val < high`. For its left child, tighten the upper bound to the current value. For its right child, tighten the lower bound to the current value. Return false at the first violation, or true when the stack is empty.
 
-Java and C++ pass the same bounds through recursive calls.
+Java and C++ walk the tree in-order with an explicit stack. Every visited value must be strictly greater than the previous value. Keep the previous node itself so the smallest and largest 32-bit integers can both appear in a valid tree.
 
 **Time complexity:** O(n) worst case.
 

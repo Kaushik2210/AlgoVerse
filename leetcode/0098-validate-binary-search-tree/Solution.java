@@ -1,3 +1,6 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 /**
  * Definition for a binary tree node.
  * public class TreeNode {
@@ -15,16 +18,18 @@
  */
 class Solution {
     public boolean isValidBST(TreeNode root) {
-        return valid(root, Long.MIN_VALUE, Long.MAX_VALUE);
-    }
-
-    private boolean valid(TreeNode node, long low, long high) {
-        if (node == null) {
-            return true;
+        Deque<TreeNode> stack = new ArrayDeque<>();
+        TreeNode current = root, previous = null;
+        while (current != null || !stack.isEmpty()) {
+            while (current != null) {
+                stack.push(current);
+                current = current.left;
+            }
+            current = stack.pop();
+            if (previous != null && previous.val >= current.val) return false;
+            previous = current;
+            current = current.right;
         }
-        if (!(node.val > low && node.val < high)) {
-            return false;
-        }
-        return valid(node.left, low, node.val) && valid(node.right, node.val, high);
+        return true;
     }
 }

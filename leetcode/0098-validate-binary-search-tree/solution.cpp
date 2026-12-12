@@ -1,4 +1,4 @@
-#include <climits>
+#include <vector>
 using namespace std;
 
 // Definition for a binary tree node.
@@ -14,17 +14,20 @@ struct TreeNode {
 class Solution {
 public:
     bool isValidBST(TreeNode* root) {
-        return valid(root, LONG_MIN, LONG_MAX);
-    }
-
-private:
-    bool valid(TreeNode* node, long low, long high) {
-        if (node == nullptr) {
-            return true;
+        vector<TreeNode*> stack;
+        TreeNode* current = root;
+        TreeNode* previous = nullptr;
+        while (current || !stack.empty()) {
+            while (current) {
+                stack.push_back(current);
+                current = current->left;
+            }
+            current = stack.back();
+            stack.pop_back();
+            if (previous && previous->val >= current->val) return false;
+            previous = current;
+            current = current->right;
         }
-        if (!(node->val > low && node->val < high)) {
-            return false;
-        }
-        return valid(node->left, low, node->val) && valid(node->right, node->val, high);
+        return true;
     }
 };
