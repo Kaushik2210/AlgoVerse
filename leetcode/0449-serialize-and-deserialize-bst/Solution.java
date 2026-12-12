@@ -17,7 +17,7 @@ import java.util.StringJoiner;
  *     }
  * }
  */
-public class Codec {
+class Codec {
     public String serialize(TreeNode root) {
         StringJoiner joiner = new StringJoiner(",");
         preorder(root, joiner);
