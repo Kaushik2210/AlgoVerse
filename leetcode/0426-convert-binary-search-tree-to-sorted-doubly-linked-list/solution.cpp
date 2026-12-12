@@ -5,12 +5,12 @@ public:
     Node* left;
     Node* right;
 
-    Node() {}
+    Node() : val(0), left(nullptr), right(nullptr) {}
 
     Node(int _val) {
         val = _val;
-        left = NULL;
-        right = NULL;
+        left = nullptr;
+        right = nullptr;
     }
 
     Node(int _val, Node* _left, Node* _right) {
