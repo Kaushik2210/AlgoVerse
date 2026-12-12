@@ -491,6 +491,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Track the best result for each state you could be in, and update them step by step",
   },
   {
+    slug: "bitmask-dp",
+    title: "Bitmask Dynamic Programming",
+    href: "/patterns/bitmask-dp",
+    category: "pattern",
+    description: "Use the bits of a number to record which items are already used, and build up from smaller sets",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",
