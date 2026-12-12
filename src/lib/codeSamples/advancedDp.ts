@@ -2,6 +2,89 @@ import type { CodeSamples } from "./types";
 import { ADVANCED_DP_CODE } from "@/lib/algorithms/advancedDp";
 
 export const ADVANCED_DP_CODE_SAMPLES: Record<keyof typeof ADVANCED_DP_CODE, CodeSamples> = {
+  bitmask: {
+    js: ADVANCED_DP_CODE.bitmask,
+    python: `def cheapest_assignment(cost):
+    n = len(cost)
+    dp = [float("inf")] * (1 << n)
+    dp[0] = 0
+    for mask in range(1 << n):
+        worker = bin(mask).count("1")
+        for job in range(n):
+            if mask & (1 << job):
+                continue
+            nxt = mask | (1 << job)
+            dp[nxt] = min(dp[nxt], dp[mask] + cost[worker][job])
+    return dp[-1]`,
+    java: `static int cheapestAssignment(int[][] cost) {
+    int n = cost.length;
+    int[] dp = new int[1 << n];
+    Arrays.fill(dp, Integer.MAX_VALUE);
+    dp[0] = 0;
+    for (int mask = 0; mask < (1 << n) - 1; mask++) {
+        int worker = Integer.bitCount(mask);
+        for (int job = 0; job < n; job++) {
+            if ((mask & (1 << job)) != 0) continue;
+            int next = mask | (1 << job);
+            dp[next] = Math.min(dp[next], dp[mask] + cost[worker][job]);
+        }
+    }
+    return dp[(1 << n) - 1];
+}`,
+    cpp: `int cheapestAssignment(const vector<vector<int>>& cost) {
+    int n = cost.size();
+    vector<int> dp(1 << n, INT_MAX);
+    dp[0] = 0;
+    for (int mask = 0; mask < (1 << n) - 1; mask++) {
+        int worker = __builtin_popcount(mask);
+        for (int job = 0; job < n; job++) {
+            if (mask & (1 << job)) continue;
+            int next = mask | (1 << job);
+            dp[next] = min(dp[next], dp[mask] + cost[worker][job]);
+        }
+    }
+    return dp.back();
+}`,
+  },
+  tree: {
+    js: ADVANCED_DP_CODE.tree,
+    python: `def rob(root):
+    def visit(node):
+        kids = [visit(child) for child in node.children]
+        take = node.value + sum(skip for _, skip in kids)
+        skip = sum(max(pair) for pair in kids)
+        return take, skip
+
+    return max(visit(root))`,
+    java: `static int[] visit(Node node) {
+    int take = node.value, skip = 0;
+    for (Node child : node.children) {
+        int[] kid = visit(child);
+        take += kid[1];
+        skip += Math.max(kid[0], kid[1]);
+    }
+    return new int[] {take, skip};
+}
+
+static int rob(Node root) {
+    int[] best = visit(root);
+    return Math.max(best[0], best[1]);
+}`,
+    cpp: `pair<int, int> visit(Node* node) {
+    int take = node->value, skip = 0;
+    for (Node* child : node->children) {
+        auto [t, s] = visit(child);
+        take += s;
+        skip += max(t, s);
+    }
+    return {take, skip};
+}
+
+int rob(Node* root) {
+    auto [take, skip] = visit(root);
+    return max(take, skip);
+}`,
+  },
   grid: {
     js: ADVANCED_DP_CODE.grid,
     python: `def min_path_sum(cost):
