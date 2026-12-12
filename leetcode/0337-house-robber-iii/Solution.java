@@ -1,3 +1,6 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 /**
  * Definition for a binary tree node.
  * public class TreeNode {
@@ -14,23 +17,31 @@
  * }
  */
 class Solution {
-    public int rob(TreeNode root) {
-        int[] result = helper(root);
-        return Math.max(result[0], result[1]);
+    private record Frame(TreeNode node, boolean childrenDone) {}
+    private record Totals(int robbed, int skipped) {
+        int best() { return Math.max(robbed, skipped); }
     }
 
-    // returns {robbed, notRobbed}
-    private int[] helper(TreeNode node) {
-        if (node == null) {
-            return new int[]{0, 0};
+    public int rob(TreeNode root) {
+        Deque<Frame> frames = new ArrayDeque<>();
+        Deque<Totals> totals = new ArrayDeque<>();
+        Totals empty = new Totals(0, 0);
+        frames.push(new Frame(root, false));
+        while (!frames.isEmpty()) {
+            Frame frame = frames.pop();
+            TreeNode node = frame.node();
+            if (node == null) {
+                totals.push(empty);
+            } else if (!frame.childrenDone()) {
+                frames.push(new Frame(node, true));
+                frames.push(new Frame(node.right, false));
+                frames.push(new Frame(node.left, false));
+            } else {
+                Totals right = totals.pop(), left = totals.pop();
+                totals.push(new Totals(node.val + left.skipped() + right.skipped(),
+                                       left.best() + right.best()));
+            }
         }
-
-        int[] left = helper(node.left);
-        int[] right = helper(node.right);
-
-        int robbed = node.val + left[1] + right[1];
-        int notRobbed = Math.max(left[0], left[1]) + Math.max(right[0], right[1]);
-
-        return new int[]{robbed, notRobbed};
+        return totals.pop().best();
     }
 }

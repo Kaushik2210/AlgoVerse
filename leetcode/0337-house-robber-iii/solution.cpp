@@ -1,3 +1,5 @@
+#include <utility>
+#include <vector>
 #include <algorithm>
 using namespace std;
 
@@ -12,24 +14,33 @@ struct TreeNode {
 };
 
 class Solution {
+    struct Totals {
+        int robbed, skipped;
+        int best() const { return max(robbed, skipped); }
+    };
+
 public:
     int rob(TreeNode* root) {
-        auto [robbed, notRobbed] = helper(root);
-        return max(robbed, notRobbed);
-    }
-
-private:
-    pair<int, int> helper(TreeNode* node) {
-        if (node == nullptr) {
-            return {0, 0};
+        vector<pair<TreeNode*, bool>> frames{{root, false}};
+        vector<Totals> totals;
+        while (!frames.empty()) {
+            auto [node, childrenDone] = frames.back();
+            frames.pop_back();
+            if (!node) {
+                totals.push_back({0, 0});
+            } else if (!childrenDone) {
+                frames.emplace_back(node, true);
+                frames.emplace_back(node->right, false);
+                frames.emplace_back(node->left, false);
+            } else {
+                Totals right = totals.back();
+                totals.pop_back();
+                Totals left = totals.back();
+                totals.pop_back();
+                totals.push_back({node->val + left.skipped + right.skipped,
+                                  left.best() + right.best()});
+            }
         }
-
-        auto [leftRobbed, leftNot] = helper(node->left);
-        auto [rightRobbed, rightNot] = helper(node->right);
-
-        int robbed = node->val + leftNot + rightNot;
-        int notRobbed = max(leftRobbed, leftNot) + max(rightRobbed, rightNot);
-
-        return {robbed, notRobbed};
+        return totals.back().best();
     }
 };
