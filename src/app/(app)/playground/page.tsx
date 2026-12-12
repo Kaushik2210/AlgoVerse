@@ -4,7 +4,7 @@ import Playground from "@/components/playground/Playground";
 
 export const metadata: Metadata = {
   title: "Code Playground — AlgoVerse",
-  description: "Edit and run JavaScript solutions to classic algorithm problems in your browser.",
+  description: "Edit and run JavaScript or Python solutions to classic algorithm problems in your browser.",
 };
 
 export default function PlaygroundPage() {
@@ -18,7 +18,7 @@ export default function PlaygroundPage() {
           <div>
             <h1 className="font-mono-data text-2xl font-bold tracking-tight">Code Playground</h1>
             <p className="mt-0.5 text-sm text-text-muted">
-              Change the code, press Run and see what it prints. It runs in your browser and is never uploaded.
+              Change the code, press Run and see what it prints. Your code runs in your browser and is never uploaded.
             </p>
           </div>
         </div>

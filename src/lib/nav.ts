@@ -47,7 +47,7 @@ export const NAV_ITEMS: NavItem[] = [
     title: "Code Playground",
     href: "/playground",
     category: "page",
-    description: "Edit and run JavaScript solutions in your browser",
+    description: "Edit and run JavaScript or Python solutions in your browser",
   },
   {
     slug: "complexity",

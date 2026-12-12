@@ -6,28 +6,31 @@ import { Play, RotateCcw } from "lucide-react";
 import GlassCard from "@/components/ui/GlassCard";
 import Button from "@/components/ui/Button";
 import { PLAYGROUND_EXAMPLES } from "@/data/playground-examples";
-import { runJavaScript, type RunResult } from "@/lib/runCode";
+import { runJavaScript, runPython, type RunResult } from "@/lib/runCode";
 import { useThemeStore } from "@/lib/store/theme";
 
 export default function Playground() {
   const theme = useThemeStore((s) => s.theme);
   const [exampleId, setExampleId] = useState(PLAYGROUND_EXAMPLES[0].id);
-  /** Edits are kept per example, so switching back and forth loses nothing. */
+  const [language, setLanguage] = useState<"javascript" | "python">("javascript");
+  /** Edits are kept per example and language, so switching back and forth loses nothing. */
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [result, setResult] = useState<RunResult | null>(null);
   const [running, setRunning] = useState(false);
 
   const example = PLAYGROUND_EXAMPLES.find((e) => e.id === exampleId) ?? PLAYGROUND_EXAMPLES[0];
-  const code = drafts[example.id] ?? example.code;
+  const original = language === "python" ? example.python : example.code;
+  const draftKey = `${language}:${example.id}`;
+  const code = drafts[draftKey] ?? original;
 
   const run = async () => {
     setRunning(true);
-    setResult(await runJavaScript(code));
+    setResult(await (language === "python" ? runPython(code) : runJavaScript(code)));
     setRunning(false);
   };
 
   const reset = () => {
-    setDrafts((d) => ({ ...d, [example.id]: example.code }));
+    setDrafts((d) => ({ ...d, [draftKey]: original }));
     setResult(null);
   };
 
@@ -51,6 +54,20 @@ export default function Playground() {
             ))}
           </select>
         </label>
+        <label className="flex items-center gap-2 text-sm font-mono-data">
+          Language
+          <select
+            value={language}
+            onChange={(e) => {
+              setLanguage(e.target.value as "javascript" | "python");
+              setResult(null);
+            }}
+            className="glass min-h-11 rounded-lg px-3 text-sm"
+          >
+            <option value="javascript" className="bg-void text-foreground">JavaScript</option>
+            <option value="python" className="bg-void text-foreground">Python</option>
+          </select>
+        </label>
         <Button className="min-h-11" onClick={run} disabled={running}>
           <Play size={15} aria-hidden /> {running ? "Running" : "Run"}
         </Button>
@@ -62,22 +79,27 @@ export default function Playground() {
       <GlassCard className="!p-2">
         <Editor
           height="420px"
-          language="javascript"
-          path={`${example.id}.js`}
+          language={language}
+          path={`${example.id}.${language === "python" ? "py" : "js"}`}
           value={code}
           theme={theme === "dark" ? "vs-dark" : "light"}
           loading={<p className="text-sm font-mono-data text-text-muted">Loading editor…</p>}
-          onChange={(value) => setDrafts((d) => ({ ...d, [example.id]: value ?? "" }))}
+          onChange={(value) => setDrafts((d) => ({ ...d, [draftKey]: value ?? "" }))}
           options={{
             minimap: { enabled: false },
             fontSize: 14,
             scrollBeyondLastLine: false,
             automaticLayout: true,
             tabSize: 2,
-            ariaLabel: "JavaScript editor. Press Control M to let Tab move focus out of the editor.",
+            ariaLabel: "Code editor. Press Control M to let Tab move focus out of the editor.",
           }}
         />
       </GlassCard>
+      {language === "python" && (
+        <p className="text-xs text-text-muted">
+          Python runs with Pyodide, downloaded from a public CDN the first time you press Run (about 10 MB).
+        </p>
+      )}
       <p className="text-xs text-text-muted">
         Press Ctrl+M (Ctrl+Shift+M on macOS) to let the Tab key leave the editor.
       </p>
