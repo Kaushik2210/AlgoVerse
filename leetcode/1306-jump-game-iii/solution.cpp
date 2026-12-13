@@ -3,20 +3,26 @@ using namespace std;
 
 class Solution {
 public:
-    bool canReach(vector<int>& arr, int start) {
-        vector<bool> visited(arr.size(), false);
-        return dfs(arr, start, visited);
-    }
-
-private:
-    bool dfs(vector<int>& arr, int i, vector<bool>& visited) {
-        if (i < 0 || i >= (int)arr.size() || visited[i]) {
-            return false;
+    bool canReach(const std::vector<int>& arr, int start) {
+        std::vector<bool> seen(arr.size());
+        std::vector<int> stack{start};
+        seen[start] = true;
+        int n = static_cast<int>(arr.size());
+        while (!stack.empty()) {
+            int i = stack.back();
+            stack.pop_back();
+            int jump = arr[i];
+            if (jump == 0) return true;
+            int forward = i + jump, backward = i - jump;
+            if (forward < n && !seen[forward]) {
+                seen[forward] = true;
+                stack.push_back(forward);
+            }
+            if (backward >= 0 && !seen[backward]) {
+                seen[backward] = true;
+                stack.push_back(backward);
+            }
         }
-        if (arr[i] == 0) {
-            return true;
-        }
-        visited[i] = true;
-        return dfs(arr, i + arr[i], visited) || dfs(arr, i - arr[i], visited);
+        return false;
     }
 };
