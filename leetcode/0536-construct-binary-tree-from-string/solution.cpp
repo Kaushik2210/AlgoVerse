@@ -1,5 +1,5 @@
 #include <string>
-#include <cctype>
+#include <vector>
 using namespace std;
 
 /**
@@ -23,47 +23,44 @@ struct TreeNode {
 };
 
 class Solution {
+    struct Frame {
+        TreeNode* node;
+        bool leftUsed;
+    };
+
 public:
-    TreeNode* str2tree(string s) {
-        if (s.empty()) {
-            return nullptr;
+    TreeNode* str2tree(const string& s) {
+        if (s.empty()) return nullptr;
+        vector<Frame> stack;
+        TreeNode* root = nullptr;
+        std::size_t i = 0;
+        while (i < s.size()) {
+            if (s[i] == ')') {
+                stack.pop_back();
+                ++i;
+                continue;
+            }
+            TreeNode* parent = stack.empty() ? nullptr : stack.back().node;
+            bool right = false;
+            if (s[i] == '(') {
+                ++i;
+                right = stack.back().leftUsed;
+                stack.back().leftUsed = true;
+                if (s[i] == ')') {
+                    ++i;
+                    continue;
+                }
+            }
+
+            std::size_t start = i;
+            if (s[i] == '-') ++i;
+            while (i < s.size() && s[i] >= '0' && s[i] <= '9') ++i;
+            TreeNode* node = new TreeNode(stoi(s.substr(start, i - start)));
+            if (!parent) root = node;
+            else if (right) parent->right = node;
+            else parent->left = node;
+            stack.push_back({node, false});
         }
-        str = s;
-        i = 0;
-        return parseNode();
-    }
-
-private:
-    string str;
-    int i;
-
-    int parseInt() {
-        int start = i;
-        if (str[i] == '-') {
-            i++;
-        }
-        while (i < (int)str.size() && isdigit(str[i])) {
-            i++;
-        }
-        return stoi(str.substr(start, i - start));
-    }
-
-    TreeNode* parseNode() {
-        int val = parseInt();
-        TreeNode* node = new TreeNode(val);
-
-        if (i < (int)str.size() && str[i] == '(') {
-            i++; // consume '('
-            node->left = parseNode();
-            i++; // consume ')'
-        }
-
-        if (i < (int)str.size() && str[i] == '(') {
-            i++; // consume '('
-            node->right = parseNode();
-            i++; // consume ')'
-        }
-
-        return node;
+        return root;
     }
 };

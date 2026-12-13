@@ -1,3 +1,6 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 /**
  * Definition for a binary tree node.
  * public class TreeNode {
@@ -14,45 +17,47 @@
  * }
  */
 class Solution {
-    private String s;
-    private int i;
+    private static class Frame {
+        final TreeNode node;
+        boolean leftUsed;
+
+        Frame(TreeNode node) {
+            this.node = node;
+        }
+    }
 
     public TreeNode str2tree(String s) {
-        if (s == null || s.isEmpty()) {
-            return null;
-        }
-        this.s = s;
-        this.i = 0;
-        return parseNode();
-    }
+        if (s == null || s.isEmpty()) return null;
+        Deque<Frame> stack = new ArrayDeque<>();
+        TreeNode root = null;
+        int i = 0;
+        while (i < s.length()) {
+            if (s.charAt(i) == ')') {
+                stack.pop();
+                i++;
+                continue;
+            }
+            Frame parent = stack.peek();
+            boolean right = false;
+            if (s.charAt(i) == '(') {
+                i++;
+                right = parent.leftUsed;
+                parent.leftUsed = true;
+                if (s.charAt(i) == ')') {
+                    i++;
+                    continue;
+                }
+            }
 
-    private int parseInt() {
-        int start = i;
-        if (s.charAt(i) == '-') {
-            i++;
+            int start = i;
+            if (s.charAt(i) == '-') i++;
+            while (i < s.length() && s.charAt(i) >= '0' && s.charAt(i) <= '9') i++;
+            TreeNode node = new TreeNode(Integer.parseInt(s.substring(start, i)));
+            if (parent == null) root = node;
+            else if (right) parent.node.right = node;
+            else parent.node.left = node;
+            stack.push(new Frame(node));
         }
-        while (i < s.length() && Character.isDigit(s.charAt(i))) {
-            i++;
-        }
-        return Integer.parseInt(s.substring(start, i));
-    }
-
-    private TreeNode parseNode() {
-        int val = parseInt();
-        TreeNode node = new TreeNode(val);
-
-        if (i < s.length() && s.charAt(i) == '(') {
-            i++; // consume '('
-            node.left = parseNode();
-            i++; // consume ')'
-        }
-
-        if (i < s.length() && s.charAt(i) == '(') {
-            i++; // consume '('
-            node.right = parseNode();
-            i++; // consume ')'
-        }
-
-        return node;
+        return root;
     }
 }
