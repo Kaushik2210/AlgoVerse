@@ -1,3 +1,6 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 /**
  * Definition for a binary tree node.
  * public class TreeNode {
@@ -14,25 +17,27 @@
  * }
  */
 class Solution {
-    public boolean isBalanced(TreeNode root) {
-        return height(root) != -1;
-    }
+    private record Frame(TreeNode node, boolean done) {}
 
-    private int height(TreeNode node) {
-        if (node == null) {
-            return 0;
+    public boolean isBalanced(TreeNode root) {
+        if (root == null) return true;
+        Deque<Frame> stack = new ArrayDeque<>();
+        Deque<Integer> heights = new ArrayDeque<>();
+        stack.push(new Frame(root, false));
+        while (!stack.isEmpty()) {
+            Frame frame = stack.pop();
+            TreeNode node = frame.node();
+            if (!frame.done()) {
+                stack.push(new Frame(node, true));
+                if (node.right != null) stack.push(new Frame(node.right, false));
+                if (node.left != null) stack.push(new Frame(node.left, false));
+                continue;
+            }
+            int right = node.right == null ? 0 : heights.pop();
+            int left = node.left == null ? 0 : heights.pop();
+            if (Math.abs(left - right) > 1) return false;
+            heights.push(1 + Math.max(left, right));
         }
-        int leftHeight = height(node.left);
-        if (leftHeight == -1) {
-            return -1;
-        }
-        int rightHeight = height(node.right);
-        if (rightHeight == -1) {
-            return -1;
-        }
-        if (Math.abs(leftHeight - rightHeight) > 1) {
-            return -1;
-        }
-        return Math.max(leftHeight, rightHeight) + 1;
+        return true;
     }
 }

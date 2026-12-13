@@ -1,3 +1,5 @@
+#include <utility>
+#include <vector>
 #include <algorithm>
 #include <cmath>
 using namespace std;
@@ -15,25 +17,30 @@ struct TreeNode {
 class Solution {
 public:
     bool isBalanced(TreeNode* root) {
-        return height(root) != -1;
-    }
-
-private:
-    int height(TreeNode* node) {
-        if (node == nullptr) {
-            return 0;
+        if (!root) return true;
+        vector<pair<TreeNode*, bool>> stack{{root, false}};
+        vector<int> heights;
+        while (!stack.empty()) {
+            auto [node, done] = stack.back();
+            stack.pop_back();
+            if (!done) {
+                stack.emplace_back(node, true);
+                if (node->right) stack.emplace_back(node->right, false);
+                if (node->left) stack.emplace_back(node->left, false);
+                continue;
+            }
+            int right = 0, left = 0;
+            if (node->right) {
+                right = heights.back();
+                heights.pop_back();
+            }
+            if (node->left) {
+                left = heights.back();
+                heights.pop_back();
+            }
+            if (abs(left - right) > 1) return false;
+            heights.push_back(1 + max(left, right));
         }
-        int leftHeight = height(node->left);
-        if (leftHeight == -1) {
-            return -1;
-        }
-        int rightHeight = height(node->right);
-        if (rightHeight == -1) {
-            return -1;
-        }
-        if (abs(leftHeight - rightHeight) > 1) {
-            return -1;
-        }
-        return max(leftHeight, rightHeight) + 1;
+        return true;
     }
 };

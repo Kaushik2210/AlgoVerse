@@ -32,11 +32,11 @@ Compute subtree heights and check balance in one bottom-up pass. An empty subtre
 
 Python uses a postorder work stack. On the first visit, schedule the node for a second visit after its children. On the second visit, pop the child heights from a separate stack, using zero for a missing child. Return false immediately on an imbalance. Otherwise, push the current node's height for its parent. Each stored height is consumed by its parent.
 
-Java and C++ use a recursive postorder helper with a `-1` sentinel to propagate an imbalance, as shown in the walkthrough.
+Java and C++ also check child heights on explicit stacks. The walkthrough shows how a recursive formulation can propagate the same imbalance with a sentinel.
 
 **Time complexity:** O(n) worst case, with constant work per node.
 
-**Auxiliary space:** O(h), where h is the tree height. Python's stacks hold pending work and child heights along the active traversal path. Java and C++ use the call stack.
+**Auxiliary space:** O(h), where h is the tree height. The stacks hold pending work and child heights along the active path.
 
 ## Walkthrough
 
