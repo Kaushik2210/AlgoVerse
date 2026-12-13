@@ -7,6 +7,7 @@ class Solution {
     private String s;
 
     public int maxUniqueSplit(String s) {
+        best = 0;
         this.s = s;
         backtrack(0);
         return best;
