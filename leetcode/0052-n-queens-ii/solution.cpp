@@ -1,42 +1,32 @@
-#include <unordered_set>
-using namespace std;
-
 class Solution {
-public:
-    int totalNQueens(int n) {
-        count = 0;
-        backtrack(0, n);
-        return count;
+    int count(unsigned board, unsigned columns, unsigned rising, unsigned falling) {
+        if (columns == board) return 1;
+
+        int total = 0;
+        for (unsigned available = board & ~(columns | rising | falling);
+             available != 0; available &= available - 1) {
+            unsigned bit = available & -available;
+            total += count(board, columns | bit, (rising | bit) << 1, (falling | bit) >> 1);
+        }
+        return total;
     }
 
-private:
-    int count;
-    unordered_set<int> usedCols;
-    unordered_set<int> usedDiag1;
-    unordered_set<int> usedDiag2;
+public:
+    int totalNQueens(int n) {
+        if (n == 0) return 1;
 
-    void backtrack(int row, int n) {
-        if (row == n) {
-            count++;
-            return;
+        unsigned board = (1u << n) - 1;
+        int leftHalf = 0;
+        for (int col = 0; col < n / 2; col++) {
+            unsigned bit = 1u << col;
+            leftHalf += count(board, bit, bit << 1, bit >> 1);
         }
 
-        for (int col = 0; col < n; col++) {
-            int diag1 = row - col;
-            int diag2 = row + col;
-            if (usedCols.count(col) || usedDiag1.count(diag1) || usedDiag2.count(diag2)) {
-                continue;
-            }
-
-            usedCols.insert(col);
-            usedDiag1.insert(diag1);
-            usedDiag2.insert(diag2);
-
-            backtrack(row + 1, n);
-
-            usedCols.erase(col);
-            usedDiag1.erase(diag1);
-            usedDiag2.erase(diag2);
+        int total = 2 * leftHalf;
+        if (n % 2 != 0) {
+            unsigned center = 1u << (n / 2);
+            total += count(board, center, center << 1, center >> 1);
         }
+        return total;
     }
 };

@@ -1,40 +1,31 @@
-import java.util.HashSet;
-import java.util.Set;
-
 class Solution {
-    private int count;
-    private final Set<Integer> usedCols = new HashSet<>();
-    private final Set<Integer> usedDiag1 = new HashSet<>();
-    private final Set<Integer> usedDiag2 = new HashSet<>();
-
     public int totalNQueens(int n) {
-        count = 0;
-        backtrack(0, n);
-        return count;
+        if (n == 0) return 1;
+
+        int board = (1 << n) - 1;
+        int leftHalf = 0;
+        for (int col = 0; col < n / 2; col++) {
+            int bit = 1 << col;
+            leftHalf += count(board, bit, bit << 1, bit >>> 1);
+        }
+
+        int total = 2 * leftHalf;
+        if (n % 2 != 0) {
+            int center = 1 << (n / 2);
+            total += count(board, center, center << 1, center >>> 1);
+        }
+        return total;
     }
 
-    private void backtrack(int row, int n) {
-        if (row == n) {
-            count++;
-            return;
+    private int count(int board, int columns, int rising, int falling) {
+        if (columns == board) return 1;
+
+        int total = 0;
+        for (int available = board & ~(columns | rising | falling);
+             available != 0; available &= available - 1) {
+            int bit = available & -available;
+            total += count(board, columns | bit, (rising | bit) << 1, (falling | bit) >>> 1);
         }
-
-        for (int col = 0; col < n; col++) {
-            int diag1 = row - col;
-            int diag2 = row + col;
-            if (usedCols.contains(col) || usedDiag1.contains(diag1) || usedDiag2.contains(diag2)) {
-                continue;
-            }
-
-            usedCols.add(col);
-            usedDiag1.add(diag1);
-            usedDiag2.add(diag2);
-
-            backtrack(row + 1, n);
-
-            usedCols.remove(col);
-            usedDiag1.remove(diag1);
-            usedDiag2.remove(diag2);
-        }
+        return total;
     }
 }
