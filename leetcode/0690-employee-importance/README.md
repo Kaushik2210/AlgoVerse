@@ -29,11 +29,11 @@ Output: -3
 
 The employee list is really an adjacency list in disguise: each employee's `subordinates` field points to the neighbors reachable from them. The problem is asking for "the sum of all node values reachable from the given start node," which is a plain graph/tree traversal.
 
-Build a map from employee ID to employee record for O(1) average lookup. In Python, initialize a stack with the queried ID. Pop an ID, add that employee's importance, and push their direct reports. Each employee has at most one direct leader and the reporting graph is acyclic, so each reachable employee is visited once. Java and C++ use recursive DFS with the same ID lookup.
+Build a map from employee ID to employee record for O(1) average lookup. Initialize a stack with the queried ID. Pop an ID, add that employee's importance, and push their direct reports. Each employee has at most one direct leader and the reporting graph is acyclic, so each reachable employee is visited once.
 
 **Time complexity:** O(n) for n employee records. Building the map takes O(n), and the traversal visits each reachable employee once.
 
-**Space complexity:** O(n) for the map and up to O(n) for Python's stack of pending reports, which can grow when one employee has many direct reports. Java and C++ use an additional O(h) call stack for reporting depth h.
+**Space complexity:** O(n) for the map and up to O(n) for the explicit stack of pending reports.
 
 ## Walkthrough
 

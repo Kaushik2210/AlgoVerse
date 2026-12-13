@@ -1,3 +1,5 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,14 +19,14 @@ class Solution {
         for (Employee employee : employees) {
             byId.put(employee.id, employee);
         }
-        return dfs(byId, id);
-    }
 
-    private int dfs(Map<Integer, Employee> byId, int id) {
-        Employee employee = byId.get(id);
-        int total = employee.importance;
-        for (int subId : employee.subordinates) {
-            total += dfs(byId, subId);
+        Deque<Integer> pending = new ArrayDeque<>();
+        pending.push(id);
+        int total = 0;
+        while (!pending.isEmpty()) {
+            Employee employee = byId.get(pending.pop());
+            total += employee.importance;
+            for (int report : employee.subordinates) pending.push(report);
         }
         return total;
     }

@@ -14,20 +14,19 @@ public:
 
 class Solution {
 public:
-    int getImportance(vector<Employee*> employees, int id) {
+    int getImportance(const vector<Employee*>& employees, int id) {
         unordered_map<int, Employee*> byId;
-        for (auto* employee : employees) {
-            byId[employee->id] = employee;
+        for (Employee* employee : employees) {
+            byId.emplace(employee->id, employee);
         }
-        return dfs(byId, id);
-    }
 
-private:
-    int dfs(unordered_map<int, Employee*>& byId, int id) {
-        Employee* employee = byId[id];
-        int total = employee->importance;
-        for (int subId : employee->subordinates) {
-            total += dfs(byId, subId);
+        vector<int> pending{id};
+        int total = 0;
+        while (!pending.empty()) {
+            const Employee* employee = byId.at(pending.back());
+            pending.pop_back();
+            total += employee->importance;
+            pending.insert(pending.end(), employee->subordinates.begin(), employee->subordinates.end());
         }
         return total;
     }
