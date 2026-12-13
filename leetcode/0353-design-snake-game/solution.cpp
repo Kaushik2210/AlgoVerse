@@ -7,12 +7,13 @@ using namespace std;
 class SnakeGame {
 public:
     SnakeGame(int width, int height, vector<vector<int>>& food)
-        : width(width), height(height), food(food), foodIndex(0), score(0) {
+        : width(width), height(height), food(food), foodIndex(0) {
         body.push_back({0, 0});
         bodySet.insert(encode(0, 0));
     }
 
     int move(string direction) {
+        if (gameOver) return -1;
         auto [headR, headC] = body.back();
         int newR = headR, newC = headC;
         if (direction == "U") newR--;
@@ -21,6 +22,7 @@ public:
         else if (direction == "R") newC++;
 
         if (newR < 0 || newR >= height || newC < 0 || newC >= width) {
+            gameOver = true;
             return -1;
         }
 
@@ -31,29 +33,27 @@ public:
         long long newKey = encode(newR, newC);
         bool isTail = (tailR == newR && tailC == newC);
         if (bodySet.count(newKey) && !(isTail && !eatsFood)) {
+            gameOver = true;
             return -1;
         }
 
-        body.push_back({newR, newC});
-        bodySet.insert(newKey);
-
         if (eatsFood) {
             foodIndex++;
-            score++;
         } else {
             auto [oldR, oldC] = body.front();
             body.pop_front();
             bodySet.erase(encode(oldR, oldC));
         }
-
-        return score;
+        body.push_back({newR, newC});
+        bodySet.insert(newKey);
+        return foodIndex;
     }
 
 private:
     int width, height;
     vector<vector<int>> food;
     int foodIndex;
-    int score;
+    bool gameOver = false;
     deque<pair<int, int>> body;   // front = tail, back = head
     unordered_set<long long> bodySet;
 

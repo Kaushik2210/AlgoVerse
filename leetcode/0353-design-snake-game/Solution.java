@@ -8,7 +8,7 @@ class SnakeGame {
     private final int height;
     private final int[][] food;
     private int foodIndex;
-    private int score;
+    private boolean gameOver;
     private final Deque<long[]> body;   // head at the back, tail at the front; each cell is {row, col}
     private final Set<Long> bodySet;
 
@@ -17,7 +17,6 @@ class SnakeGame {
         this.height = height;
         this.food = food;
         this.foodIndex = 0;
-        this.score = 0;
         this.body = new ArrayDeque<>();
         this.body.add(new long[]{0, 0});
         this.bodySet = new HashSet<>();
@@ -29,6 +28,7 @@ class SnakeGame {
     }
 
     public int move(String direction) {
+        if (gameOver) return -1;
         long[] head = body.peekLast();
         long newR = head[0], newC = head[1];
         switch (direction) {
@@ -39,6 +39,7 @@ class SnakeGame {
         }
 
         if (newR < 0 || newR >= height || newC < 0 || newC >= width) {
+            gameOver = true;
             return -1;
         }
 
@@ -49,21 +50,19 @@ class SnakeGame {
         long newKey = encode(newR, newC);
         boolean isTail = tail[0] == newR && tail[1] == newC;
         if (bodySet.contains(newKey) && !(isTail && !eatsFood)) {
+            gameOver = true;
             return -1;
         }
 
-        body.addLast(new long[]{newR, newC});
-        bodySet.add(newKey);
-
         if (eatsFood) {
             foodIndex++;
-            score++;
         } else {
-            long[] oldTail = body.pollFirst();
+            long[] oldTail = body.removeFirst();
             bodySet.remove(encode(oldTail[0], oldTail[1]));
         }
-
-        return score;
+        body.addLast(new long[]{newR, newC});
+        bodySet.add(newKey);
+        return foodIndex;
     }
 }
 
