@@ -1,4 +1,4 @@
-#include <cstdlib>
+#include <random>
 
 // Definition for singly-linked list.
 struct ListNode {
@@ -10,6 +10,8 @@ struct ListNode {
 };
 
 class Solution {
+    std::mt19937 generator{std::random_device{}()};
+
 public:
     ListNode* head;
 
@@ -23,7 +25,7 @@ public:
         int count = 1;
         while (node) {
             count++;
-            if (rand() % count == 0) {
+            if (std::uniform_int_distribution<int>(0, count - 1)(generator) == 0) {
                 result = node->val;
             }
             node = node->next;
