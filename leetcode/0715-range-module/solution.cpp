@@ -1,62 +1,44 @@
-#include <vector>
-using namespace std;
+#include <algorithm>
+#include <iterator>
+#include <map>
 
 class RangeModule {
-    vector<pair<int, int>> intervals; // sorted, disjoint, non-adjacent [start, end)
+    std::map<int, int> intervals;
 
 public:
-    RangeModule() {}
-
     void addRange(int left, int right) {
-        vector<pair<int, int>> newIntervals;
-        size_t i = 0, n = intervals.size();
-        while (i < n && intervals[i].second < left) {
-            newIntervals.push_back(intervals[i]);
-            i++;
+        auto next = intervals.lower_bound(left);
+        if (next != intervals.begin()) {
+            auto previous = std::prev(next);
+            if (previous->second >= left) next = previous;
         }
-        while (i < n && intervals[i].first <= right) {
-            left = min(left, intervals[i].first);
-            right = max(right, intervals[i].second);
-            i++;
+        while (next != intervals.end() && next->first <= right) {
+            left = std::min(left, next->first);
+            right = std::max(right, next->second);
+            next = intervals.erase(next);
         }
-        newIntervals.push_back({left, right});
-        while (i < n) {
-            newIntervals.push_back(intervals[i]);
-            i++;
-        }
-        intervals = newIntervals;
+        intervals.emplace_hint(next, left, right);
     }
 
     bool queryRange(int left, int right) {
-        for (auto& [s, e] : intervals) {
-            if (s <= left && right <= e) {
-                return true;
-            }
-            if (s > left) {
-                break;
-            }
-        }
-        return false;
+        auto next = intervals.upper_bound(left);
+        return next != intervals.begin() && std::prev(next)->second >= right;
     }
 
     void removeRange(int left, int right) {
-        vector<pair<int, int>> newIntervals;
-        for (auto& [s, e] : intervals) {
-            if (e <= left || s >= right) {
-                newIntervals.push_back({s, e});
-            } else {
-                if (s < left) newIntervals.push_back({s, left});
-                if (e > right) newIntervals.push_back({right, e});
+        auto next = intervals.lower_bound(left);
+        if (next != intervals.begin()) {
+            auto previous = std::prev(next);
+            if (previous->second > left) next = previous;
+        }
+        while (next != intervals.end() && next->first < right) {
+            auto [start, end] = *next;
+            next = intervals.erase(next);
+            if (start < left) intervals.emplace_hint(next, start, left);
+            if (end > right) {
+                intervals.emplace_hint(next, right, end);
+                break;
             }
         }
-        intervals = newIntervals;
     }
 };
-
-/**
- * Your RangeModule object will be instantiated and called as such:
- * RangeModule* obj = new RangeModule();
- * obj->addRange(left,right);
- * bool param_2 = obj->queryRange(left,right);
- * obj->removeRange(left,right);
- */

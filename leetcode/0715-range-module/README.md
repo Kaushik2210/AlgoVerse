@@ -48,9 +48,11 @@ The merged `[left, right)` from step 2 gets inserted between groups 1 and 3, pro
 
 Given the modest constraint (at most 10^4 calls), rebuilding the interval list with a single O(n) pass per operation is simple and fast enough — no need for a self-balancing tree or a segment-tree-over-coordinates approach that a much higher call volume might justify.
 
-**Time complexity:** O(n) per call for `addRange` and `removeRange`, where n is the current number of tracked intervals (each does a single linear pass). O(n) worst case for `queryRange`, though it exits as soon as it passes `left`.
+**Python time complexity:** O(n) per call for `addRange` and `removeRange`, where n is the current number of tracked intervals (each does a single linear pass). O(n) worst case for `queryRange`, though it exits as soon as it passes `left`.
 
 **Space complexity:** O(n) for the interval list, where n is at most the number of `addRange`/`removeRange` calls made so far.
+
+Java and C++ keep the disjoint intervals in ordered maps by start. A query checks only the last interval that starts at or before the requested left endpoint. An update starts near its left boundary and touches only the intervals that merge, overlap, or split. Query takes O(log n) time, an update takes O((k + 1) log n) time for k affected intervals, and the maps use O(n) space.
 
 ## Walkthrough
 
