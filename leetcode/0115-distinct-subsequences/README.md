@@ -37,7 +37,9 @@ The answer is `dp[len(s)][len(t)]`.
 
 **Time complexity:** O(m * n) where m = len(s), n = len(t).
 
-**Python space complexity:** O(n) DP entries. Traverse the target prefixes from right to left for each source character. This keeps `dp[j - 1]` at its previous-row value until it has been read, so a single source character cannot be used twice. Prefixes longer than the number of source characters processed still have zero matches.
+**Space complexity:** O(n) DP entries. Traverse the target prefixes from right to left for each source character. This keeps `dp[j - 1]` at its previous-row value until it has been read, so a single source character cannot be used twice. Prefixes longer than the number of source characters processed still have zero matches.
+
+Java and C++ cap a prefix count at the largest signed 32-bit value after adding in a wider type. A prefix can have far more matches than the full target. The recurrence only adds nonnegative counts, so capping its entries preserves every final count that fits in the required range.
 
 ## Walkthrough
 

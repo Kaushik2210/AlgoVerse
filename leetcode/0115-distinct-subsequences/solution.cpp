@@ -1,24 +1,22 @@
+#include <algorithm>
+#include <climits>
 #include <string>
 #include <vector>
-using namespace std;
 
 class Solution {
 public:
-    int numDistinct(string s, string t) {
-        int m = s.size(), n = t.size();
-        vector<vector<unsigned long long>> dp(m + 1, vector<unsigned long long>(n + 1, 0));
-
-        for (int i = 0; i <= m; i++) dp[i][0] = 1;
-
-        for (int i = 1; i <= m; i++) {
-            for (int j = 1; j <= n; j++) {
-                dp[i][j] = dp[i - 1][j];
-                if (s[i - 1] == t[j - 1]) {
-                    dp[i][j] += dp[i - 1][j - 1];
+    int numDistinct(const std::string& s, const std::string& t) {
+        if (s.size() < t.size()) return 0;
+        std::vector<int> counts(t.size() + 1, 0);
+        counts[0] = 1;
+        for (std::size_t i = 0; i < s.size(); ++i) {
+            for (std::size_t j = std::min(i + 1, t.size()); j > 0; --j) {
+                if (s[i] == t[j - 1]) {
+                    long long next = static_cast<long long>(counts[j]) + counts[j - 1];
+                    counts[j] = static_cast<int>(std::min(next, static_cast<long long>(INT_MAX)));
                 }
             }
         }
-
-        return (int)dp[m][n];
+        return counts.back();
     }
 };
