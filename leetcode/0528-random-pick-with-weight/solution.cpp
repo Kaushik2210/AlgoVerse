@@ -1,8 +1,10 @@
 #include <vector>
-#include <cstdlib>
+#include <random>
 using namespace std;
 
 class Solution {
+    std::mt19937 generator{std::random_device{}()};
+
 public:
     Solution(vector<int>& w) {
         int sum = 0;
@@ -14,7 +16,7 @@ public:
     }
 
     int pickIndex() {
-        int target = rand() % total + 1;
+        int target = uniform_int_distribution<int>(1, total)(generator);
         int lo = 0, hi = (int)prefix.size() - 1;
         while (lo < hi) {
             int mid = lo + (hi - lo) / 2;
