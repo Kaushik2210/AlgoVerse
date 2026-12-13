@@ -5,9 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 class Solution {
-    private final Map<String, String> parent = new HashMap<>();
-
-    private String find(String x) {
+    private String find(Map<String, String> parent, String x) {
         while (!parent.get(x).equals(x)) {
             parent.put(x, parent.get(parent.get(x)));
             x = parent.get(x);
@@ -15,14 +13,15 @@ class Solution {
         return x;
     }
 
-    private void union(String a, String b) {
-        String ra = find(a), rb = find(b);
+    private void union(Map<String, String> parent, String a, String b) {
+        String ra = find(parent, a), rb = find(parent, b);
         if (!ra.equals(rb)) {
             parent.put(ra, rb);
         }
     }
 
     public List<List<String>> accountsMerge(List<List<String>> accounts) {
+        Map<String, String> parent = new HashMap<>();
         Map<String, String> emailToName = new HashMap<>();
 
         for (List<String> account : accounts) {
@@ -34,13 +33,13 @@ class Solution {
                 emailToName.put(email, name);
             }
             for (int i = 2; i < account.size(); i++) {
-                union(firstEmail, account.get(i));
+                union(parent, firstEmail, account.get(i));
             }
         }
 
         Map<String, List<String>> groups = new HashMap<>();
         for (String email : parent.keySet()) {
-            groups.computeIfAbsent(find(email), k -> new ArrayList<>()).add(email);
+            groups.computeIfAbsent(find(parent, email), k -> new ArrayList<>()).add(email);
         }
 
         List<List<String>> result = new ArrayList<>();
