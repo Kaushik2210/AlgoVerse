@@ -44,7 +44,9 @@ The Python implementation stores each bucket's keys in a dense list and maps eve
 
 The minimum bucket is immediately after the head sentinel. The maximum bucket is immediately before the tail sentinel. When there are no buckets between the sentinels, both getters return an empty string.
 
-**Time complexity:** O(1) average amortized time per update and O(1) time per getter in Python.
+Java keeps each bucket's keys in a linked hash set so a getter can take the first key even after most entries have been removed. C++ keeps buckets in a list and indexes each key by its bucket iterator. Removing an empty bucket releases it immediately; the list also releases any remaining buckets when the object is destroyed.
+
+**Time complexity:** O(1) average amortized time per update and O(1) time per getter.
 
 **Space complexity:** O(n), where n is the number of keys.
 

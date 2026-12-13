@@ -1,12 +1,12 @@
 import java.util.HashMap;
-import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
 class AllOne {
     private class Node {
         int count;
-        Set<String> keys = new HashSet<>();
+        Set<String> keys = new LinkedHashSet<>();
         Node prev, next;
         Node(int count) { this.count = count; }
     }

@@ -1,127 +1,64 @@
+#include <iterator>
+#include <list>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
-using namespace std;
 
 class AllOne {
-    struct Node {
+    struct Bucket {
         int count;
-        unordered_set<string> keys;
-        Node* prev = nullptr;
-        Node* next = nullptr;
-        Node(int c) : count(c) {}
+        std::unordered_set<std::string> keys;
     };
 
-    Node* head;
-    Node* tail;
-    unordered_map<string, int> keyCount;
-    unordered_map<string, Node*> keyNode;
-
-    Node* insertAfter(Node* node, int count) {
-        Node* newNode = new Node(count);
-        newNode->prev = node;
-        newNode->next = node->next;
-        node->next->prev = newNode;
-        node->next = newNode;
-        return newNode;
-    }
-
-    Node* insertBefore(Node* node, int count) {
-        Node* newNode = new Node(count);
-        newNode->next = node;
-        newNode->prev = node->prev;
-        node->prev->next = newNode;
-        node->prev = newNode;
-        return newNode;
-    }
-
-    void remove(Node* node) {
-        node->prev->next = node->next;
-        node->next->prev = node->prev;
-        delete node;
-    }
+    std::list<Bucket> buckets;
+    std::unordered_map<std::string, std::list<Bucket>::iterator> locations;
 
 public:
-    AllOne() {
-        head = new Node(0);
-        tail = new Node(0);
-        head->next = tail;
-        tail->prev = head;
-    }
-
-    void inc(string key) {
-        if (keyCount.find(key) == keyCount.end()) {
-            keyCount[key] = 1;
-            Node* node;
-            if (head->next == tail || head->next->count != 1) {
-                node = insertAfter(head, 1);
-            } else {
-                node = head->next;
-            }
-            node->keys.insert(key);
-            keyNode[key] = node;
+    void inc(const std::string& key) {
+        auto entry = locations.find(key);
+        if (entry == locations.end()) {
+            if (buckets.empty() || buckets.front().count != 1) buckets.push_front({1, {}});
+            buckets.front().keys.insert(key);
+            locations.emplace(key, buckets.begin());
             return;
         }
 
-        Node* curNode = keyNode[key];
-        int newCount = keyCount[key] + 1;
-        keyCount[key] = newCount;
-        curNode->keys.erase(key);
-
-        Node* newNode;
-        if (curNode->next == tail || curNode->next->count != newCount) {
-            newNode = insertAfter(curNode, newCount);
-        } else {
-            newNode = curNode->next;
+        auto current = entry->second;
+        auto next = std::next(current);
+        if (next == buckets.end() || next->count != current->count + 1) {
+            next = buckets.insert(next, {current->count + 1, {}});
         }
-        newNode->keys.insert(key);
-        keyNode[key] = newNode;
-
-        if (curNode->keys.empty()) remove(curNode);
+        next->keys.insert(key);
+        entry->second = next;
+        current->keys.erase(key);
+        if (current->keys.empty()) buckets.erase(current);
     }
 
-    void dec(string key) {
-        if (keyCount.find(key) == keyCount.end()) return;
-
-        Node* curNode = keyNode[key];
-        int curCount = keyCount[key];
-        curNode->keys.erase(key);
-
-        if (curCount == 1) {
-            keyCount.erase(key);
-            keyNode.erase(key);
+    void dec(const std::string& key) {
+        auto entry = locations.find(key);
+        if (entry == locations.end()) return;
+        auto current = entry->second;
+        if (current->count == 1) {
+            locations.erase(entry);
         } else {
-            int newCount = curCount - 1;
-            keyCount[key] = newCount;
-            Node* newNode;
-            if (curNode->prev == head || curNode->prev->count != newCount) {
-                newNode = insertBefore(curNode, newCount);
-            } else {
-                newNode = curNode->prev;
+            auto previous = current;
+            if (current != buckets.begin()) previous = std::prev(current);
+            if (previous == current || previous->count != current->count - 1) {
+                previous = buckets.insert(current, {current->count - 1, {}});
             }
-            newNode->keys.insert(key);
-            keyNode[key] = newNode;
+            previous->keys.insert(key);
+            entry->second = previous;
         }
 
-        if (curNode->keys.empty()) remove(curNode);
+        current->keys.erase(key);
+        if (current->keys.empty()) buckets.erase(current);
     }
 
-    string getMaxKey() {
-        if (tail->prev == head) return "";
-        return *tail->prev->keys.begin();
+    std::string getMaxKey() const {
+        return buckets.empty() ? "" : *buckets.back().keys.begin();
     }
 
-    string getMinKey() {
-        if (head->next == tail) return "";
-        return *head->next->keys.begin();
+    std::string getMinKey() const {
+        return buckets.empty() ? "" : *buckets.front().keys.begin();
     }
 };
-
-/**
- * Your AllOne object will be instantiated and called as such:
- * AllOne* obj = new AllOne();
- * obj->inc(key);
- * obj->dec(key);
- * string param_3 = obj->getMaxKey();
- * string param_4 = obj->getMinKey();
- */
