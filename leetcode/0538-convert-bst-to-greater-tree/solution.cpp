@@ -1,3 +1,4 @@
+#include <vector>
 // Definition for a binary tree node.
 struct TreeNode {
     int val;
@@ -11,20 +12,20 @@ struct TreeNode {
 class Solution {
 public:
     TreeNode* convertBST(TreeNode* root) {
-        reverseInorder(root);
-        return root;
-    }
-
-private:
-    int runningSum = 0;
-
-    void reverseInorder(TreeNode* node) {
-        if (node == nullptr) {
-            return;
+        int runningSum = 0;
+        TreeNode* node = root;
+        std::vector<TreeNode*> stack;
+        while (node || !stack.empty()) {
+            while (node) {
+                stack.push_back(node);
+                node = node->right;
+            }
+            node = stack.back();
+            stack.pop_back();
+            runningSum += node->val;
+            node->val = runningSum;
+            node = node->left;
         }
-        reverseInorder(node->right);
-        runningSum += node->val;
-        node->val = runningSum;
-        reverseInorder(node->left);
+        return root;
     }
 };
