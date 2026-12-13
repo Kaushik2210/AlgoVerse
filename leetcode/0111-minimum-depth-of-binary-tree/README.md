@@ -21,7 +21,7 @@ Output: 5
 
 ## Approach
 
-The Python solution uses breadth-first search. Start with the root at depth 1 and enqueue each existing child at its parent's depth plus one. The queue visits nodes in increasing depth order, so the first node with no children gives the minimum depth. An empty tree returns 0.
+Use breadth-first search. Start with the root at depth 1 and enqueue each existing child at its parent's depth plus one. The queue visits nodes in increasing depth order, so the first node with no children gives the minimum depth. An empty tree returns 0.
 
 **Time complexity:** O(n) in the worst case, where n is the number of nodes.
 

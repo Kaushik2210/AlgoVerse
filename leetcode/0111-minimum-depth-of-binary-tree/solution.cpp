@@ -1,3 +1,5 @@
+#include <queue>
+#include <vector>
 #include <algorithm>
 using namespace std;
 
@@ -14,21 +16,20 @@ struct TreeNode {
 class Solution {
 public:
     int minDepth(TreeNode* root) {
-        if (root == nullptr) {
-            return 0;
+        if (!root) return 0;
+        std::queue<TreeNode*> queue;
+        queue.push(root);
+        int depth = 1;
+        while (!queue.empty()) {
+            for (auto remaining = queue.size(); remaining > 0; --remaining) {
+                TreeNode* node = queue.front();
+                queue.pop();
+                if (!node->left && !node->right) return depth;
+                if (node->left) queue.push(node->left);
+                if (node->right) queue.push(node->right);
+            }
+            ++depth;
         }
-
-        if (root->left == nullptr && root->right == nullptr) {
-            return 1;
-        }
-
-        if (root->left == nullptr) {
-            return 1 + minDepth(root->right);
-        }
-        if (root->right == nullptr) {
-            return 1 + minDepth(root->left);
-        }
-
-        return 1 + min(minDepth(root->left), minDepth(root->right));
+        return 0;
     }
 };

@@ -15,21 +15,19 @@
  */
 class Solution {
     public int minDepth(TreeNode root) {
-        if (root == null) {
-            return 0;
+        if (root == null) return 0;
+        java.util.Deque<TreeNode> queue = new java.util.ArrayDeque<>();
+        queue.add(root);
+        int depth = 1;
+        while (!queue.isEmpty()) {
+            for (int remaining = queue.size(); remaining > 0; remaining--) {
+                TreeNode node = queue.remove();
+                if (node.left == null && node.right == null) return depth;
+                if (node.left != null) queue.add(node.left);
+                if (node.right != null) queue.add(node.right);
+            }
+            depth++;
         }
-
-        if (root.left == null && root.right == null) {
-            return 1;
-        }
-
-        if (root.left == null) {
-            return 1 + minDepth(root.right);
-        }
-        if (root.right == null) {
-            return 1 + minDepth(root.left);
-        }
-
-        return 1 + Math.min(minDepth(root.left), minDepth(root.right));
+        return 0;
     }
 }
