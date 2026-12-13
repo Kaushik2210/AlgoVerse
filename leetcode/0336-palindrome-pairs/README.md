@@ -25,16 +25,16 @@ Output: [[0,1],[1,0]]
 
 ## Approach
 
-The Python solution inserts each word backward into a trie. During insertion, a node records the word if its unused prefix is a palindrome. Each terminal node also records the indices of the words that end there.
+Each solution inserts each word backward into a trie. During insertion, a node records the word if its unused prefix is a palindrome. Each terminal node also records the indices of the words that end there.
 
 To find partners for a word, read it forward through the trie. There are two ways to finish a pair.
 
 - If the trie reaches a terminal node before the query ends, the remaining query suffix must be a palindrome.
 - If the query finishes at a trie node, use the indices recorded there for palindromic remainders. This also covers partners of the same length.
 
-Compute palindromic prefix lengths with the KMP prefix function. The borders of a word, a separator, and the reversed word are exactly its palindromic prefixes. Apply the same calculation to the reversed word to find palindromic suffixes. Each edge lookup checks at most 26 labels because the alphabet is fixed. The Python trie stores edges in compact arrays.
+Compute palindromic prefix lengths with the KMP prefix function. The borders of a word, a separator, and the reversed word are exactly its palindromic prefixes. Apply the same calculation to the reversed word to find palindromic suffixes. Each edge lookup checks at most 26 labels because the alphabet is fixed. The tries store their edges in compact arrays.
 
-**Time complexity:** O(S + P) for the Python solution, where S is the total input length and P is the number of returned pairs. The Java and C++ versions check palindrome slices at each split and take O(sum of squared word lengths + P).
+**Time complexity:** O(S + P), where S is the total input length and P is the number of returned pairs.
 
 **Space complexity:** O(S + P) for the trie, index lists, prefix-function workspace, and output.
 
