@@ -1,33 +1,34 @@
+#include <memory>
 #include <string>
 #include <unordered_map>
 using namespace std;
 
 struct TrieNode {
-    unordered_map<char, TrieNode*> children;
+    unordered_map<char, unique_ptr<TrieNode>> children;
     bool isEnd = false;
 };
 
 class WordDictionary {
 public:
     WordDictionary() {
-        root = new TrieNode();
+        root = make_unique<TrieNode>();
     }
 
     void addWord(string word) {
-        TrieNode* node = root;
+        TrieNode* node = root.get();
         for (char c : word) {
-            if (!node->children.count(c)) node->children[c] = new TrieNode();
-            node = node->children[c];
+            if (!node->children.count(c)) node->children[c] = make_unique<TrieNode>();
+            node = node->children[c].get();
         }
         node->isEnd = true;
     }
 
     bool search(string word) {
-        return dfs(root, word, 0);
+        return dfs(root.get(), word, 0);
     }
 
 private:
-    TrieNode* root;
+    unique_ptr<TrieNode> root;
 
     bool dfs(TrieNode* node, const string& word, int i) {
         if (i == (int)word.size()) return node->isEnd;
@@ -35,13 +36,13 @@ private:
         char c = word[i];
         if (c == '.') {
             for (auto& [ch, child] : node->children) {
-                if (dfs(child, word, i + 1)) return true;
+                if (dfs(child.get(), word, i + 1)) return true;
             }
             return false;
         }
 
         auto it = node->children.find(c);
-        return it != node->children.end() && dfs(it->second, word, i + 1);
+        return it != node->children.end() && dfs(it->second.get(), word, i + 1);
     }
 };
 
