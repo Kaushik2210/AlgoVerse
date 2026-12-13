@@ -1,48 +1,59 @@
+#include <unordered_map>
 #include <vector>
 using namespace std;
 
 class Solution {
+    int count(int cell, int finish, int remaining, const vector<vector<int>>& neighbors,
+              unordered_map<int, int>& memo) {
+        if (cell == finish) return remaining == 0;
+        // Five low bits hold the cell number (up to 19).
+        int key = (remaining << 5) | cell;
+        auto cached = memo.find(key);
+        if (cached != memo.end()) return cached->second;
+
+        int paths = 0;
+        for (int next : neighbors[cell]) {
+            int bit = 1 << next;
+            if (remaining & bit) {
+                paths += count(next, finish, remaining ^ bit, neighbors, memo);
+            }
+        }
+        memo.emplace(key, paths);
+        return paths;
+    }
+
 public:
     int uniquePathsIII(vector<vector<int>>& grid) {
-        rows = (int)grid.size();
-        cols = (int)grid[0].size();
-        int startR = -1, startC = -1, emptyCount = 0;
+        int rows = static_cast<int>(grid.size()), cols = static_cast<int>(grid[0].size());
+        vector<vector<int>> ids(rows, vector<int>(cols, -1));
+        int cells = 0, start = 0, finish = 0;
+        for (int row = 0; row < rows; row++) {
+            for (int col = 0; col < cols; col++) {
+                int value = grid[row][col];
+                if (value == -1) continue;
+                if (value == 1) start = cells;
+                if (value == 2) finish = cells;
+                ids[row][col] = cells++;
+            }
+        }
 
-        for (int r = 0; r < rows; r++) {
-            for (int c = 0; c < cols; c++) {
-                if (grid[r][c] == 1) {
-                    startR = r;
-                    startC = c;
-                } else if (grid[r][c] == 0) {
-                    emptyCount++;
+        constexpr int dr[] = {1, -1, 0, 0}, dc[] = {0, 0, 1, -1};
+        vector<vector<int>> neighbors(cells);
+        for (int row = 0; row < rows; row++) {
+            for (int col = 0; col < cols; col++) {
+                int cell = ids[row][col];
+                if (cell < 0) continue;
+                for (int d = 0; d < 4; d++) {
+                    int nr = row + dr[d], nc = col + dc[d];
+                    if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && ids[nr][nc] >= 0) {
+                        neighbors[cell].push_back(ids[nr][nc]);
+                    }
                 }
             }
         }
 
-        paths = 0;
-        dfs(grid, startR, startC, emptyCount + 1);
-        return paths;
-    }
-
-private:
-    int rows, cols, paths;
-
-    void dfs(vector<vector<int>>& grid, int r, int c, int remaining) {
-        if (r < 0 || r >= rows || c < 0 || c >= cols || grid[r][c] == -1) {
-            return;
-        }
-        if (grid[r][c] == 2) {
-            if (remaining == 0) paths++;
-            return;
-        }
-
-        int original = grid[r][c];
-        grid[r][c] = -1; // mark visited
-        static const int dr[] = {1, -1, 0, 0};
-        static const int dc[] = {0, 0, 1, -1};
-        for (int i = 0; i < 4; i++) {
-            dfs(grid, r + dr[i], c + dc[i], remaining - 1);
-        }
-        grid[r][c] = original; // backtrack
+        int remaining = ((1 << cells) - 1) ^ (1 << start);
+        unordered_map<int, int> memo;
+        return count(start, finish, remaining, neighbors, memo);
     }
 };
