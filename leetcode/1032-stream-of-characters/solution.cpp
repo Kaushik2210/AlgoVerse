@@ -1,3 +1,5 @@
+#include <algorithm>
+#include <memory>
 #include <vector>
 #include <string>
 #include <deque>
@@ -6,26 +8,26 @@ using namespace std;
 
 class StreamChecker {
     struct TrieNode {
-        unordered_map<char, TrieNode*> children;
+        unordered_map<char, unique_ptr<TrieNode>> children;
         bool isWord = false;
     };
 
-    TrieNode* root;
+    unique_ptr<TrieNode> root;
     deque<char> stream;
     int maxLen = 0;
 
 public:
     StreamChecker(vector<string>& words) {
-        root = new TrieNode();
+        root = make_unique<TrieNode>();
         for (const string& w : words) {
             maxLen = max(maxLen, (int)w.size());
-            TrieNode* node = root;
+            TrieNode* node = root.get();
             for (int i = (int)w.size() - 1; i >= 0; i--) {
                 char ch = w[i];
                 if (node->children.find(ch) == node->children.end()) {
-                    node->children[ch] = new TrieNode();
+                    node->children[ch] = make_unique<TrieNode>();
                 }
-                node = node->children[ch];
+                node = node->children[ch].get();
             }
             node->isWord = true;
         }
@@ -35,11 +37,11 @@ public:
         stream.push_back(letter);
         while ((int)stream.size() > maxLen) stream.pop_front();
 
-        TrieNode* node = root;
+        TrieNode* node = root.get();
         for (auto it = stream.rbegin(); it != stream.rend(); ++it) {
             auto found = node->children.find(*it);
             if (found == node->children.end()) return false;
-            node = found->second;
+            node = found->second.get();
             if (node->isWord) return true;
         }
         return false;
