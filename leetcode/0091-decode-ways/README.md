@@ -36,6 +36,8 @@ Python checks the digit characters directly. A pair beginning with `1` is valid 
 
 **Space complexity:** O(1) — only the last two counts are kept at any time.
 
+Java and C++ cap each intermediate count at the signed 32-bit maximum after adding in a wider type. A later zero can eliminate an overflowing prefix from the final calculation. Counts are only combined with nonnegative addition, so an intermediate count that exceeds the cap cannot contribute to a smaller final count.
+
 ## Walkthrough
 
 `s = "226"`

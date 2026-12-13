@@ -1,36 +1,20 @@
+#include <algorithm>
+#include <climits>
 #include <string>
-using namespace std;
 
 class Solution {
 public:
-    int numDecodings(string s) {
-        if (s.empty() || s[0] == '0') {
-            return 0;
+    int numDecodings(const std::string& s) {
+        if (s.empty() || s[0] == '0') return 0;
+        int previous = 1, beforePrevious = 1;
+        for (std::size_t i = 1; i < s.size(); ++i) {
+            long long current = s[i] == '0' ? 0 : previous;
+            int pair = 10 * (s[i - 1] - '0') + s[i] - '0';
+            if (pair >= 10 && pair <= 26) current += beforePrevious;
+            if (current == 0) return 0;
+            beforePrevious = previous;
+            previous = static_cast<int>(std::min(current, static_cast<long long>(INT_MAX)));
         }
-
-        int n = (int)s.size();
-        int prev2 = 1, prev1 = 1;
-
-        for (int i = 1; i < n; i++) {
-            int current = 0;
-
-            if (s[i] != '0') {
-                current += prev1;
-            }
-
-            int twoDigit = (s[i - 1] - '0') * 10 + (s[i] - '0');
-            if (twoDigit >= 10 && twoDigit <= 26) {
-                current += prev2;
-            }
-
-            if (current == 0) {
-                return 0;
-            }
-
-            prev2 = prev1;
-            prev1 = current;
-        }
-
-        return prev1;
+        return previous;
     }
 };
