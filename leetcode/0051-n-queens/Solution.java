@@ -9,9 +9,10 @@ class Solution {
     private Set<Integer> usedCols = new HashSet<>();
     private Set<Integer> usedDiag1 = new HashSet<>();
     private Set<Integer> usedDiag2 = new HashSet<>();
-    private List<List<String>> result = new ArrayList<>();
+    private List<List<String>> result;
 
     public List<List<String>> solveNQueens(int n) {
+        result = new ArrayList<>();
         this.n = n;
         this.colPlacement = new int[n];
         backtrack(0);

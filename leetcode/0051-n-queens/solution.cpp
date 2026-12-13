@@ -6,6 +6,7 @@ using namespace std;
 class Solution {
 public:
     vector<vector<string>> solveNQueens(int n) {
+        result.clear();
         this->n = n;
         colPlacement.assign(n, -1);
         backtrack(0);
