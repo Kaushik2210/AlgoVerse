@@ -1,3 +1,4 @@
+#include <memory>
 #include <map>
 #include <sstream>
 #include <string>
@@ -6,12 +7,12 @@ using namespace std;
 
 class FileSystem {
     struct Node {
-        map<string, Node*> children; // std::map keeps keys sorted, so listing is free
+        map<string, unique_ptr<Node>> children; // std::map keeps keys sorted, so listing is free
         bool isFile = false;
         string content;
     };
 
-    Node* root;
+    unique_ptr<Node> root;
 
     vector<string> split(const string& path) {
         vector<string> parts;
@@ -24,23 +25,23 @@ class FileSystem {
     }
 
     Node* walk(const vector<string>& parts, bool createDirs) {
-        Node* node = root;
+        Node* node = root.get();
         for (const string& p : parts) {
             if (node->children.find(p) == node->children.end()) {
                 if (createDirs) {
-                    node->children[p] = new Node();
+                    node->children[p] = make_unique<Node>();
                 } else {
                     return nullptr;
                 }
             }
-            node = node->children[p];
+            node = node->children[p].get();
         }
         return node;
     }
 
 public:
     FileSystem() {
-        root = new Node();
+        root = make_unique<Node>();
     }
 
     vector<string> ls(string path) {
