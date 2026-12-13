@@ -32,7 +32,7 @@ Output: false
 
 ## Approach
 
-The Python solution uses an explicit stack for depth-first search. Each entry contains a node and the amount still needed when reaching it. Start with the root and `targetSum`. Pop a node, subtract its value, and return true if the remainder is zero at a leaf.
+Use an explicit stack for depth-first search. Each entry contains a node and the amount still needed when reaching it. Start with the root and `targetSum`. Pop a node, subtract its value, and return true if the remainder is zero at a leaf.
 
 Push each existing child with the updated remainder. An empty tree returns false immediately, and exhausting the stack also returns false.
 

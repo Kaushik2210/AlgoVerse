@@ -14,16 +14,20 @@
  * }
  */
 class Solution {
+    private record State(TreeNode node, int value) {}
+
     public boolean hasPathSum(TreeNode root, int targetSum) {
-        if (root == null) {
-            return false;
+        if (root == null) return false;
+        java.util.Deque<State> stack = new java.util.ArrayDeque<>();
+        stack.push(new State(root, targetSum));
+        while (!stack.isEmpty()) {
+            State state = stack.pop();
+            TreeNode node = state.node();
+            int remaining = state.value() - node.val;
+            if (node.left == null && node.right == null && remaining == 0) return true;
+            if (node.right != null) stack.push(new State(node.right, remaining));
+            if (node.left != null) stack.push(new State(node.left, remaining));
         }
-
-        if (root.left == null && root.right == null) {
-            return targetSum == root.val;
-        }
-
-        int remaining = targetSum - root.val;
-        return hasPathSum(root.left, remaining) || hasPathSum(root.right, remaining);
+        return false;
     }
 }
