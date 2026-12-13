@@ -1,3 +1,4 @@
+#include <memory>
 #include <string>
 #include <unordered_map>
 using namespace std;
@@ -5,36 +6,36 @@ using namespace std;
 class Trie {
 private:
     struct TrieNode {
-        unordered_map<char, TrieNode*> children;
+        unordered_map<char, unique_ptr<TrieNode>> children;
         bool isEnd = false;
     };
 
-    TrieNode* root;
+    unique_ptr<TrieNode> root;
 
     TrieNode* find(const string& word) {
-        TrieNode* node = root;
+        TrieNode* node = root.get();
         for (char ch : word) {
             auto it = node->children.find(ch);
             if (it == node->children.end()) {
                 return nullptr;
             }
-            node = it->second;
+            node = it->second.get();
         }
         return node;
     }
 
 public:
     Trie() {
-        root = new TrieNode();
+        root = make_unique<TrieNode>();
     }
 
     void insert(string word) {
-        TrieNode* node = root;
+        TrieNode* node = root.get();
         for (char ch : word) {
             if (node->children.find(ch) == node->children.end()) {
-                node->children[ch] = new TrieNode();
+                node->children[ch] = make_unique<TrieNode>();
             }
-            node = node->children[ch];
+            node = node->children[ch].get();
         }
         node->isEnd = true;
     }
