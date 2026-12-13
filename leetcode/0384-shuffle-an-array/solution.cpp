@@ -1,8 +1,11 @@
+#include <utility>
 #include <vector>
-#include <cstdlib>
+#include <random>
 using namespace std;
 
 class Solution {
+    std::mt19937 generator{std::random_device{}()};
+
 public:
     Solution(vector<int>& nums) : original(nums), array(nums) {}
 
@@ -14,7 +17,7 @@ public:
     vector<int> shuffle() {
         array = original;
         for (int i = (int)array.size() - 1; i > 0; i--) {
-            int j = rand() % (i + 1);
+            int j = uniform_int_distribution<int>(0, i)(generator);
             swap(array[i], array[j]);
         }
         return array;
