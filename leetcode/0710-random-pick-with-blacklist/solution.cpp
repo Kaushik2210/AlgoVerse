@@ -1,10 +1,12 @@
 #include <vector>
 #include <unordered_map>
 #include <unordered_set>
-#include <cstdlib>
+#include <random>
 using namespace std;
 
 class Solution {
+    std::mt19937 generator{std::random_device{}()};
+
 public:
     int bound;
     unordered_map<int, int> remap;
@@ -26,7 +28,7 @@ public:
     }
 
     int pick() {
-        int x = rand() % bound;
+        int x = uniform_int_distribution<int>(0, bound - 1)(generator);
         auto it = remap.find(x);
         return it != remap.end() ? it->second : x;
     }
