@@ -42,7 +42,7 @@ Both searches are independent O(log n) passes over the same array, so the whole 
 
 ```
 lower_bound(8) = 3
-lower_bound(9) = 5, minus 1 = 4     -> [3,4]
+upper_bound(8) = 5, minus 1 = 4     -> [3,4]
 ```
 
 ## Common mistakes
@@ -53,4 +53,4 @@ lower_bound(9) = 5, minus 1 = 4     -> [3,4]
 ## Follow-ups
 
 - *Count occurrences:* `last - first + 1`.
-- *Non-integer keys:* use a separate upper-bound search instead of `target + 1`.
+- *Fixed-width integers:* an upper-bound search avoids computing `target + 1`, which can overflow at the maximum value.
