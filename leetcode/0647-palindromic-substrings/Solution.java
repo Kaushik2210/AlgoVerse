@@ -2,6 +2,7 @@ class Solution {
     private int count = 0;
 
     public int countSubstrings(String s) {
+        count = 0;
         int n = s.length();
         for (int center = 0; center < n; center++) {
             expand(s, center, center);
