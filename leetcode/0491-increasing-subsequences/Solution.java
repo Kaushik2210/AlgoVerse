@@ -4,11 +4,12 @@ import java.util.List;
 import java.util.Set;
 
 class Solution {
-    private final List<List<Integer>> result = new ArrayList<>();
+    private List<List<Integer>> result;
     private final List<Integer> path = new ArrayList<>();
     private int[] nums;
 
     public List<List<Integer>> findSubsequences(int[] nums) {
+        result = new ArrayList<>();
         this.nums = nums;
         backtrack(0);
         return result;
