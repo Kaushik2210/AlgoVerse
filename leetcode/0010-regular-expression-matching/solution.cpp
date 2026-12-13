@@ -1,39 +1,30 @@
 #include <string>
 #include <vector>
-using namespace std;
 
 class Solution {
 public:
-    bool isMatch(string s, string p) {
-        int m = s.size(), n = p.size();
-        vector<vector<bool>> dp(m + 1, vector<bool>(n + 1, false));
-        dp[0][0] = true;
-
-        for (int j = 1; j <= n; j++) {
-            if (p[j - 1] == '*' && j >= 2) {
-                dp[0][j] = dp[0][j - 2];
-            }
+    bool isMatch(const std::string& s, const std::string& p) {
+        std::vector<bool> matches(p.size() + 1);
+        matches[0] = true;
+        for (std::size_t j = 2; j < matches.size(); j++) {
+            matches[j] = p[j - 1] == '*' && matches[j - 2];
         }
-
-        for (int i = 1; i <= m; i++) {
-            for (int j = 1; j <= n; j++) {
-                char pc = p[j - 1];
-                if (pc == '*') {
-                    bool zeroOccurrence = dp[i][j - 2];
-                    bool oneOrMore = false;
-                    char prev = p[j - 2];
-                    if (prev == '.' || prev == s[i - 1]) {
-                        oneOrMore = dp[i - 1][j];
-                    }
-                    dp[i][j] = zeroOccurrence || oneOrMore;
-                } else if (pc == '.' || pc == s[i - 1]) {
-                    dp[i][j] = dp[i - 1][j - 1];
+        for (char letter : s) {
+            bool diagonal = matches[0];
+            matches[0] = false;
+            for (std::size_t j = 1; j < matches.size(); j++) {
+                bool above = matches[j];
+                char token = p[j - 1];
+                if (token == '*') {
+                    if (j < 2) return false;
+                    char atom = p[j - 2];
+                    matches[j] = matches[j - 2] || (above && (atom == '.' || atom == letter));
                 } else {
-                    dp[i][j] = false;
+                    matches[j] = diagonal && (token == '.' || token == letter);
                 }
+                diagonal = above;
             }
         }
-
-        return dp[m][n];
+        return matches.back();
     }
 };

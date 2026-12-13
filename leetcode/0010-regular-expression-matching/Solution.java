@@ -1,34 +1,26 @@
 class Solution {
     public boolean isMatch(String s, String p) {
-        int m = s.length(), n = p.length();
-        boolean[][] dp = new boolean[m + 1][n + 1];
-        dp[0][0] = true;
-
-        for (int j = 1; j <= n; j++) {
-            if (p.charAt(j - 1) == '*' && j >= 2) {
-                dp[0][j] = dp[0][j - 2];
-            }
+        boolean[] matches = new boolean[p.length() + 1];
+        matches[0] = true;
+        for (int j = 2; j < matches.length; j++) {
+            matches[j] = p.charAt(j - 1) == '*' && matches[j - 2];
         }
-
-        for (int i = 1; i <= m; i++) {
-            for (int j = 1; j <= n; j++) {
-                char pc = p.charAt(j - 1);
-                if (pc == '*') {
-                    boolean zeroOccurrence = dp[i][j - 2];
-                    boolean oneOrMore = false;
-                    char prev = p.charAt(j - 2);
-                    if (prev == '.' || prev == s.charAt(i - 1)) {
-                        oneOrMore = dp[i - 1][j];
-                    }
-                    dp[i][j] = zeroOccurrence || oneOrMore;
-                } else if (pc == '.' || pc == s.charAt(i - 1)) {
-                    dp[i][j] = dp[i - 1][j - 1];
+        for (int i = 0; i < s.length(); i++) {
+            boolean diagonal = matches[0];
+            matches[0] = false;
+            for (int j = 1; j < matches.length; j++) {
+                boolean above = matches[j];
+                char token = p.charAt(j - 1);
+                if (token == '*') {
+                    if (j < 2) return false;
+                    char atom = p.charAt(j - 2);
+                    matches[j] = matches[j - 2] || (above && (atom == '.' || atom == s.charAt(i)));
                 } else {
-                    dp[i][j] = false;
+                    matches[j] = diagonal && (token == '.' || token == s.charAt(i));
                 }
+                diagonal = above;
             }
         }
-
-        return dp[m][n];
+        return matches[p.length()];
     }
 }
