@@ -5,19 +5,20 @@ import java.util.Set;
 class Solution {
     public boolean wordBreak(String s, List<String> wordDict) {
         Set<String> words = new HashSet<>(wordDict);
-        int n = s.length();
-        boolean[] dp = new boolean[n + 1];
-        dp[0] = true;
+        Set<Integer> lengths = new HashSet<>();
+        for (String word : words) lengths.add(word.length());
 
-        for (int i = 1; i <= n; i++) {
-            for (int j = 0; j < i; j++) {
-                if (dp[j] && words.contains(s.substring(j, i))) {
-                    dp[i] = true;
+        boolean[] reachable = new boolean[s.length() + 1];
+        reachable[0] = true;
+        for (int end = 1; end < reachable.length; end++) {
+            for (int length : lengths) {
+                int start = end - length;
+                if (start >= 0 && reachable[start] && words.contains(s.substring(start, end))) {
+                    reachable[end] = true;
                     break;
                 }
             }
         }
-
-        return dp[n];
+        return reachable[s.length()];
     }
 }

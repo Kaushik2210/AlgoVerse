@@ -1,25 +1,24 @@
 #include <string>
-#include <vector>
 #include <unordered_set>
-using namespace std;
+#include <vector>
 
 class Solution {
 public:
-    bool wordBreak(string s, vector<string>& wordDict) {
-        unordered_set<string> words(wordDict.begin(), wordDict.end());
-        int n = s.size();
-        vector<bool> dp(n + 1, false);
-        dp[0] = true;
+    bool wordBreak(const std::string& s, const std::vector<std::string>& wordDict) {
+        std::unordered_set<std::string> words(wordDict.begin(), wordDict.end());
+        std::unordered_set<std::size_t> lengths;
+        for (const auto& word : words) lengths.insert(word.size());
 
-        for (int i = 1; i <= n; i++) {
-            for (int j = 0; j < i; j++) {
-                if (dp[j] && words.count(s.substr(j, i - j))) {
-                    dp[i] = true;
+        std::vector<bool> reachable(s.size() + 1);
+        reachable[0] = true;
+        for (std::size_t end = 1; end < reachable.size(); end++) {
+            for (auto length : lengths) {
+                if (length <= end && reachable[end - length] && words.count(s.substr(end - length, length))) {
+                    reachable[end] = true;
                     break;
                 }
             }
         }
-
-        return dp[n];
+        return reachable.back();
     }
 };
