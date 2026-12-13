@@ -11,30 +11,21 @@ struct TreeNode {
 class Solution {
 public:
     TreeNode* deleteNode(TreeNode* root, int key) {
-        if (root == nullptr) {
-            return nullptr;
+        TreeNode** slot = &root;
+        while (*slot && (*slot)->val != key) {
+            TreeNode* node = *slot;
+            slot = key < node->val ? &node->left : &node->right;
         }
-
-        if (key < root->val) {
-            root->left = deleteNode(root->left, key);
-        } else if (key > root->val) {
-            root->right = deleteNode(root->right, key);
+        TreeNode* node = *slot;
+        if (!node) return root;
+        if (!node->left || !node->right) {
+            *slot = node->left ? node->left : node->right;
         } else {
-            if (root->left == nullptr) {
-                return root->right;
-            }
-            if (root->right == nullptr) {
-                return root->left;
-            }
-
-            TreeNode* successor = root->right;
-            while (successor->left != nullptr) {
-                successor = successor->left;
-            }
-            root->val = successor->val;
-            root->right = deleteNode(root->right, successor->val);
+            TreeNode** next = &node->right;
+            while ((*next)->left) next = &(*next)->left;
+            node->val = (*next)->val;
+            *next = (*next)->right;
         }
-
         return root;
     }
 };
