@@ -47,7 +47,7 @@ The answer is `dp[len(s1)][len(s2)]`.
 
 **Time complexity:** O(m * n) where m = len(s1), n = len(s2) — one boolean computed per cell.
 
-**Python auxiliary space:** O(min(m, n) + 1). Use the shorter source as the column dimension. Update left to right so the current slot still describes the previous row, while the slot to its left already describes the current row.
+**Auxiliary space:** O(min(m, n) + 1). Use the shorter source as the column dimension. Update left to right so the current slot still describes the previous row, while the slot to its left already describes the current row.
 
 ## Walkthrough
 

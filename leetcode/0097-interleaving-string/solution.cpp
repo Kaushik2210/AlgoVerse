@@ -1,27 +1,25 @@
 #include <string>
 #include <vector>
-using namespace std;
 
 class Solution {
 public:
-    bool isInterleave(string s1, string s2, string s3) {
-        int m = s1.size(), n = s2.size();
-        if (m + n != (int)s3.size()) {
-            return false;
+    bool isInterleave(const std::string& s1, const std::string& s2, const std::string& s3) {
+        if (s1.size() + s2.size() != s3.size()) return false;
+        if (s1.size() < s2.size()) return isInterleave(s2, s1, s3);
+
+        std::vector<bool> reachable(s2.size() + 1);
+        reachable[0] = true;
+        for (std::size_t j = 1; j < reachable.size(); j++) {
+            reachable[j] = reachable[j - 1] && s2[j - 1] == s3[j - 1];
         }
-
-        vector<vector<bool>> dp(m + 1, vector<bool>(n + 1, false));
-        dp[0][0] = true;
-
-        for (int i = 0; i <= m; i++) {
-            for (int j = 0; j <= n; j++) {
-                if (i == 0 && j == 0) continue;
-                bool fromS1 = i > 0 && s1[i - 1] == s3[i + j - 1] && dp[i - 1][j];
-                bool fromS2 = j > 0 && s2[j - 1] == s3[i + j - 1] && dp[i][j - 1];
-                dp[i][j] = fromS1 || fromS2;
+        for (std::size_t i = 1; i <= s1.size(); i++) {
+            reachable[0] = reachable[0] && s1[i - 1] == s3[i - 1];
+            for (std::size_t j = 1; j < reachable.size(); j++) {
+                char next = s3[i + j - 1];
+                reachable[j] = (reachable[j] && s1[i - 1] == next)
+                            || (reachable[j - 1] && s2[j - 1] == next);
             }
         }
-
-        return dp[m][n];
+        return reachable.back();
     }
 };
