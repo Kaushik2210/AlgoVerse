@@ -27,7 +27,7 @@ Output: (a fully filled valid board)
 
 ## Approach
 
-Record the used digits of each row, column, and 3-by-3 box. Python represents each set of digits with nine bits. To find a blank's allowed digits, take the union of the three used masks, invert it, and keep only the nine digit bits.
+Record the used digits of each row, column, and 3-by-3 box. Represent each set of digits with nine bits. To find a blank's allowed digits, take the union of the three used masks, invert it, and keep only the nine digit bits.
 
 At each search step, choose a blank with the fewest allowed digits. A blank with no candidates fails the branch immediately. Try the selected blank's allowed digits one at a time, updating the board and masks before recursing. If a trial fails, restore the dot and clear its bits. If every blank is filled, keep the solved board and stop.
 
@@ -54,7 +54,7 @@ The upper-left blank allows only 1 because the other eight digits occur in its r
 
 ## Common mistakes
 
-- Use bit `digit - 1` for a digit. The bit length of a single set bit gives the original digit.
+- Use bit `digit - 1` for a digit. The bit at index zero represents digit 1, and the bit at index eight represents digit 9.
 - Undo failed placements in the board and all three masks. Restore the selected blank's list position when backing out of the search step.
 - Update the supplied board in place. The method returns no solved copy.
 
