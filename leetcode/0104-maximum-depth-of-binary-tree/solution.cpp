@@ -1,3 +1,6 @@
+#include <climits>
+#include <utility>
+#include <vector>
 #include <algorithm>
 using namespace std;
 
@@ -14,9 +17,17 @@ struct TreeNode {
 class Solution {
 public:
     int maxDepth(TreeNode* root) {
-        if (root == nullptr) {
-            return 0;
+        if (!root) return 0;
+        std::vector<std::pair<TreeNode*, int>> stack{{root, 1}};
+        int best = 0;
+        while (!stack.empty()) {
+            auto [node, value] = stack.back();
+            stack.pop_back();
+            if (!node->left && !node->right) best = std::max(best, value);
+            int next = value + 1;
+            if (node->right) stack.emplace_back(node->right, next);
+            if (node->left) stack.emplace_back(node->left, next);
         }
-        return 1 + max(maxDepth(root->left), maxDepth(root->right));
+        return best;
     }
 };

@@ -27,7 +27,7 @@ Java and C++ use the recursive recurrence shown in the walkthrough. An empty sub
 
 **Time complexity:** O(n), with one visit per node.
 
-**Auxiliary space:** O(h) for Python's explicit stack and the Java and C++ call stacks, where h is the tree height.
+**Auxiliary space:** O(h) for the explicit stack, where h is the tree height.
 
 ## Walkthrough
 
