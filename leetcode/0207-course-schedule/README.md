@@ -29,11 +29,11 @@ Python uses Kahn's topological sort. For each pair `[course, prereq]`, add an ed
 
 Return true if the queue processes all courses. If the queue empties with courses still pending, those courses depend on a cycle and cannot be completed.
 
-Java and C++ use recursive three-state DFS with edges from each course to its prerequisites. Reaching a course marked **visiting** detects a cycle. Reaching a **finished** course allows the traversal to reuse work from an earlier branch.
+A recursive three-state DFS gives another way to detect cycles. Reaching a course marked **visiting** detects a cycle, and reaching a **finished** course reuses work from an earlier branch.
 
 **Time complexity:** O(V + E) for V courses and E prerequisite pairs.
 
-**Space complexity:** O(V + E) for the graph and O(V) additional space for Python's counts and queue or the Java and C++ state array and call stack.
+**Space complexity:** O(V + E) for the graph and O(V) additional space for prerequisite counts and the queue.
 
 ## Walkthrough
 
@@ -45,7 +45,7 @@ visit 1   state[1] = visiting
 back to 0, still visiting -> cycle -> false
 ```
 
-The trace above shows the Java and C++ DFS. In Python, both courses start with one unmet prerequisite, so the queue starts empty and zero courses are completed.
+The trace above illustrates three-state DFS. In the queue-based solutions, both courses start with one unmet prerequisite, so the queue starts empty and zero courses are completed.
 
 ## Common mistakes
 

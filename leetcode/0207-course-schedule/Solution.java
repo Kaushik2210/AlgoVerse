@@ -1,43 +1,30 @@
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.List;
 
 class Solution {
     public boolean canFinish(int numCourses, int[][] prerequisites) {
-        List<List<Integer>> graph = new ArrayList<>();
+        List<List<Integer>> next = new ArrayList<>();
+        for (int i = 0; i < numCourses; i++) next.add(new ArrayList<>());
+        int[] pending = new int[numCourses];
+        for (int[] edge : prerequisites) {
+            next.get(edge[1]).add(edge[0]);
+            pending[edge[0]]++;
+        }
+
+        Deque<Integer> ready = new ArrayDeque<>();
         for (int i = 0; i < numCourses; i++) {
-            graph.add(new ArrayList<>());
+            if (pending[i] == 0) ready.add(i);
         }
-        for (int[] pre : prerequisites) {
-            graph.get(pre[0]).add(pre[1]);
-        }
-
-        // 0 = unvisited, 1 = visiting, 2 = done
-        int[] state = new int[numCourses];
-
-        for (int course = 0; course < numCourses; course++) {
-            if (state[course] == 0 && hasCycle(course, graph, state)) {
-                return false;
+        int completed = 0;
+        while (!ready.isEmpty()) {
+            int course = ready.remove();
+            completed++;
+            for (int after : next.get(course)) {
+                if (--pending[after] == 0) ready.add(after);
             }
         }
-
-        return true;
-    }
-
-    private boolean hasCycle(int node, List<List<Integer>> graph, int[] state) {
-        if (state[node] == 1) {
-            return true;
-        }
-        if (state[node] == 2) {
-            return false;
-        }
-
-        state[node] = 1;
-        for (int neighbor : graph.get(node)) {
-            if (hasCycle(neighbor, graph, state)) {
-                return true;
-            }
-        }
-        state[node] = 2;
-        return false;
+        return completed == numCourses;
     }
 }
