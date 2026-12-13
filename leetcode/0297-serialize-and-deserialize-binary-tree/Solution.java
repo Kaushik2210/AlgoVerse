@@ -1,5 +1,7 @@
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Deque;
+import java.util.List;
 
 /**
  * Definition for a binary tree node.
@@ -17,42 +19,45 @@ import java.util.Deque;
  * }
  */
 class Codec {
-    public String serialize(TreeNode root) {
-        StringBuilder sb = new StringBuilder();
-        serializeHelper(root, sb);
-        return sb.toString();
-    }
+    private record Slot(TreeNode parent, boolean right) {}
 
-    private void serializeHelper(TreeNode node, StringBuilder sb) {
-        if (node == null) {
-            sb.append("#,");
-            return;
+    public String serialize(TreeNode root) {
+        StringBuilder out = new StringBuilder();
+        List<TreeNode> stack = new ArrayList<>();
+        stack.add(root);
+        while (!stack.isEmpty()) {
+            TreeNode node = stack.remove(stack.size() - 1);
+            if (node == null) {
+                out.append("#,");
+            } else {
+                out.append(node.val).append(',');
+                stack.add(node.right);
+                stack.add(node.left);
+            }
         }
-        sb.append(node.val).append(',');
-        serializeHelper(node.left, sb);
-        serializeHelper(node.right, sb);
+        return out.toString();
     }
 
     public TreeNode deserialize(String data) {
-        Deque<String> tokens = new ArrayDeque<>();
-        for (String token : data.split(",")) {
-            tokens.add(token);
-        }
-        return deserializeHelper(tokens);
-    }
+        String[] tokens = data.split(",");
+        if (tokens[0].equals("#")) return null;
+        TreeNode root = new TreeNode(Integer.parseInt(tokens[0]));
+        Deque<Slot> slots = new ArrayDeque<>();
+        slots.push(new Slot(root, true));
+        slots.push(new Slot(root, false));
 
-    private TreeNode deserializeHelper(Deque<String> tokens) {
-        String val = tokens.poll();
-        if (val.equals("#")) {
-            return null;
+        for (int i = 1; !slots.isEmpty(); i++) {
+            Slot slot = slots.pop();
+            if (tokens[i].equals("#")) continue;
+            TreeNode child = new TreeNode(Integer.parseInt(tokens[i]));
+            if (slot.right()) slot.parent().right = child;
+            else slot.parent().left = child;
+            slots.push(new Slot(child, true));
+            slots.push(new Slot(child, false));
         }
-        TreeNode node = new TreeNode(Integer.parseInt(val));
-        node.left = deserializeHelper(tokens);
-        node.right = deserializeHelper(tokens);
-        return node;
+        return root;
     }
 }
-
 // Your Codec object will be instantiated and called as such:
 // Codec ser = new Codec();
 // Codec deser = new Codec();

@@ -33,7 +33,7 @@ Python encodes the tree in preorder (root, left, right), separating tokens with 
 
 **Space complexity:** O(n) for the serialized tokens, including an O(h) traversal stack, where h is the tree height. Deserialization also builds an O(n) result tree.
 
-Java and C++ use recursive preorder traversals for both operations and emit a trailing comma.
+Java and C++ also use explicit stacks. Their encoders retain the trailing comma used by earlier versions, and their decoders accept the same tree with or without that separator.
 
 ## Walkthrough
 
