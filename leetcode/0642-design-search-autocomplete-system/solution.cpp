@@ -1,3 +1,4 @@
+#include <memory>
 #include <vector>
 #include <string>
 #include <unordered_map>
@@ -7,19 +8,19 @@ using namespace std;
 class AutocompleteSystem {
 public:
     struct TrieNode {
-        unordered_map<char, TrieNode*> children;
+        unordered_map<char, unique_ptr<TrieNode>> children;
         unordered_map<string, int> sentenceCounts;
     };
 
-    TrieNode* root;
+    unique_ptr<TrieNode> root;
     unordered_map<string, int> freq;
     string currentPrefix;
     TrieNode* currentNode;
     bool fellOff;
 
     AutocompleteSystem(vector<string>& sentences, vector<int>& times) {
-        root = new TrieNode();
-        currentNode = root;
+        root = make_unique<TrieNode>();
+        currentNode = root.get();
         fellOff = false;
         for (size_t i = 0; i < sentences.size(); i++) {
             freq[sentences[i]] = times[i];
@@ -28,12 +29,12 @@ public:
     }
 
     void insert(const string& sentence, int count) {
-        TrieNode* node = root;
+        TrieNode* node = root.get();
         for (char ch : sentence) {
             if (!node->children.count(ch)) {
-                node->children[ch] = new TrieNode();
+                node->children[ch] = make_unique<TrieNode>();
             }
-            node = node->children[ch];
+            node = node->children[ch].get();
             node->sentenceCounts[sentence] = count;
         }
     }
@@ -44,7 +45,7 @@ public:
             freq[sentence] = freq.count(sentence) ? freq[sentence] + 1 : 1;
             insert(sentence, freq[sentence]);
             currentPrefix.clear();
-            currentNode = root;
+            currentNode = root.get();
             fellOff = false;
             return {};
         }
@@ -59,7 +60,7 @@ public:
             return {};
         }
 
-        currentNode = currentNode->children[c];
+        currentNode = currentNode->children[c].get();
         vector<pair<string, int>> candidates(currentNode->sentenceCounts.begin(), currentNode->sentenceCounts.end());
         sort(candidates.begin(), candidates.end(), [](const pair<string, int>& a, const pair<string, int>& b) {
             if (a.second != b.second) {
