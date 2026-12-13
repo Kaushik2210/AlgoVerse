@@ -1,3 +1,4 @@
+#include <memory>
 #include <vector>
 #include <string>
 #include <sstream>
@@ -7,20 +8,19 @@ using namespace std;
 class Solution {
 public:
     struct TrieNode {
-        unordered_map<char, TrieNode*> children;
+        unordered_map<char, unique_ptr<TrieNode>> children;
         bool isEnd = false;
     };
 
-    TrieNode* root = new TrieNode();
-
     string replaceWords(vector<string>& dictionary, string sentence) {
+        auto root = make_unique<TrieNode>();
         for (const string& word : dictionary) {
-            TrieNode* node = root;
+            TrieNode* node = root.get();
             for (char ch : word) {
                 if (!node->children.count(ch)) {
-                    node->children[ch] = new TrieNode();
+                    node->children[ch] = make_unique<TrieNode>();
                 }
-                node = node->children[ch];
+                node = node->children[ch].get();
             }
             node->isEnd = true;
         }
@@ -32,20 +32,19 @@ public:
             if (!result.empty()) {
                 result += " ";
             }
-            result += findRoot(word);
+            result += findRoot(root.get(), word);
         }
         return result;
     }
 
 private:
-    string findRoot(const string& word) {
-        TrieNode* node = root;
+    string findRoot(TrieNode* node, const string& word) {
         for (size_t i = 0; i < word.size(); i++) {
             char ch = word[i];
             if (!node->children.count(ch)) {
                 return word;
             }
-            node = node->children[ch];
+            node = node->children[ch].get();
             if (node->isEnd) {
                 return word.substr(0, i + 1);
             }

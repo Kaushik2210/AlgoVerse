@@ -8,9 +8,8 @@ class Solution {
         boolean isEnd = false;
     }
 
-    private TrieNode root = new TrieNode();
-
     public String replaceWords(List<String> dictionary, String sentence) {
+        TrieNode root = new TrieNode();
         for (String word : dictionary) {
             TrieNode node = root;
             for (char ch : word.toCharArray()) {
@@ -24,12 +23,12 @@ class Solution {
             if (result.length() > 0) {
                 result.append(" ");
             }
-            result.append(findRoot(word));
+            result.append(findRoot(root, word));
         }
         return result.toString();
     }
 
-    private String findRoot(String word) {
+    private String findRoot(TrieNode root, String word) {
         TrieNode node = root;
         for (int i = 0; i < word.length(); i++) {
             char ch = word.charAt(i);
