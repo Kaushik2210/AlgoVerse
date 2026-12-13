@@ -32,7 +32,7 @@ Python uses a top-down DFS with a stack of nodes and the lengths of consecutive 
 
 **Space complexity:** O(h) for the explicit DFS stack, where h is the tree height and can be n on a skewed tree.
 
-Java and C++ use recursive postorder DFS. Their calls compute the best run starting at each node rather than carrying the length down from its parent. The walkthrough shows those starting lengths.
+Java and C++ also carry the run length from the parent on an explicit stack. The walkthrough shows equivalent run lengths measured from each node down to its descendants.
 
 ## Walkthrough
 

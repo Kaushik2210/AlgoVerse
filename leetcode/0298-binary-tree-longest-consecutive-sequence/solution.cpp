@@ -1,3 +1,5 @@
+#include <utility>
+#include <vector>
 #include <algorithm>
 using namespace std;
 
@@ -24,32 +26,20 @@ struct TreeNode {
 class Solution {
 public:
     int longestConsecutive(TreeNode* root) {
-        best = 0;
-        dfs(root);
+        if (!root) return 0;
+        std::vector<std::pair<TreeNode*, int>> stack{{root, 1}};
+        int best = 1;
+        while (!stack.empty()) {
+            auto [node, length] = stack.back();
+            stack.pop_back();
+            best = std::max(best, length);
+            for (TreeNode* child : {node->right, node->left}) {
+                if (child) {
+                    int run = child->val == static_cast<long long>(node->val) + 1 ? length + 1 : 1;
+                    stack.emplace_back(child, run);
+                }
+            }
+        }
         return best;
-    }
-
-private:
-    int best;
-
-    int dfs(TreeNode* node) {
-        if (node == nullptr) {
-            return 0;
-        }
-        int length = 1;
-        if (node->left != nullptr) {
-            int leftLen = dfs(node->left);
-            if (node->left->val == node->val + 1) {
-                length = max(length, 1 + leftLen);
-            }
-        }
-        if (node->right != nullptr) {
-            int rightLen = dfs(node->right);
-            if (node->right->val == node->val + 1) {
-                length = max(length, 1 + rightLen);
-            }
-        }
-        best = max(best, length);
-        return length;
     }
 };

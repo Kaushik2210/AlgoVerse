@@ -1,3 +1,6 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 /**
  * Definition for a binary tree node.
  * public class TreeNode {
@@ -14,31 +17,25 @@
  * }
  */
 class Solution {
-    private int best = 0;
+    private record Step(TreeNode node, int length) {}
 
     public int longestConsecutive(TreeNode root) {
-        dfs(root);
+        if (root == null) return 0;
+        Deque<Step> stack = new ArrayDeque<>();
+        stack.push(new Step(root, 1));
+        int best = 1;
+        while (!stack.isEmpty()) {
+            Step step = stack.pop();
+            TreeNode node = step.node();
+            best = Math.max(best, step.length());
+            if (node.right != null) stack.push(nextStep(step, node.right));
+            if (node.left != null) stack.push(nextStep(step, node.left));
+        }
         return best;
     }
 
-    private int dfs(TreeNode node) {
-        if (node == null) {
-            return 0;
-        }
-        int length = 1;
-        if (node.left != null) {
-            int leftLen = dfs(node.left);
-            if (node.left.val == node.val + 1) {
-                length = Math.max(length, 1 + leftLen);
-            }
-        }
-        if (node.right != null) {
-            int rightLen = dfs(node.right);
-            if (node.right.val == node.val + 1) {
-                length = Math.max(length, 1 + rightLen);
-            }
-        }
-        best = Math.max(best, length);
-        return length;
+    private Step nextStep(Step parent, TreeNode child) {
+        int length = child.val == (long) parent.node().val + 1 ? parent.length() + 1 : 1;
+        return new Step(child, length);
     }
 }
