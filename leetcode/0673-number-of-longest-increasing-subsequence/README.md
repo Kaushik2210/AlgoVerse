@@ -39,12 +39,15 @@ For each `i`, look back at every earlier index `j < i` with `nums[j] < nums[i]` 
 
 After filling both arrays, find `maxLen = max(length)`, then sum `count[i]` for every `i` where `length[i] == maxLen` — those are all the ways to build a subsequence of the overall maximum length.
 
-The Python implementation computes the same states by value rank. Compress the distinct values into sorted ranks 1 through U. A Fenwick tree stores the best pair `(length, count)` for each of its rank ranges. When combining pairs, keep the longer length or add the counts if the lengths tie.
+A Fenwick tree computes the same states by value rank. Compress the distinct values into sorted ranks 1 through U. A Fenwick tree stores the best pair `(length, count)` for each of its rank ranges. When combining pairs, keep the longer length or add the counts if the lengths tie.
 
 Scan the input from left to right. For an element of rank `r`, query the prefix through `r - 1` so equal values cannot extend one another. Add one to the resulting length. If there was no predecessor, start a subsequence with count one. Merge the resulting pair into the tree at rank `r`. At the end, query through rank U to count all subsequences with the maximum length.
 
-**Python time complexity:** O(n log(U + 1)), including sorting and Fenwick queries.
-**Python space complexity:** O(U) for the rank map and Fenwick tree.
+Java and C++ cap counts at the signed 32-bit maximum after adding in a wider type. A shorter subsequence can have more endings than the final answer. Counting only uses nonnegative addition, so a capped count cannot contribute to a smaller final result.
+
+**Time complexity:** O(n log n) including rank compression. The Fenwick updates and queries take O(log(U + 1)) per element for U distinct values.
+
+**Space complexity:** O(n) worst case for rank compression and the Fenwick tree.
 
 ## Walkthrough
 
