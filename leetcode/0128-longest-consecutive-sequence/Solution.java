@@ -10,12 +10,12 @@ class Solution {
 
         int longest = 0;
         for (int num : numSet) {
-            if (numSet.contains(num - 1)) {
+            if (num != Integer.MIN_VALUE && numSet.contains(num - 1)) {
                 continue;
             }
             int length = 1;
             int current = num;
-            while (numSet.contains(current + 1)) {
+            while (current != Integer.MAX_VALUE && numSet.contains(current + 1)) {
                 current++;
                 length++;
             }

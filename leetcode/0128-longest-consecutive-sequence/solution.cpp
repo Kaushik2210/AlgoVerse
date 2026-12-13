@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <climits>
 #include <unordered_set>
 #include <vector>
 using namespace std;
@@ -9,12 +10,12 @@ public:
         unordered_set<int> numSet(nums.begin(), nums.end());
         int longest = 0;
         for (int num : numSet) {
-            if (numSet.count(num - 1)) {
+            if (num != INT_MIN && numSet.count(num - 1)) {
                 continue;
             }
             int length = 1;
             int current = num;
-            while (numSet.count(current + 1)) {
+            while (current != INT_MAX && numSet.count(current + 1)) {
                 current++;
                 length++;
             }
