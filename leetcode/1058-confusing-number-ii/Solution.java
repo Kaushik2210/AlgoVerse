@@ -5,6 +5,7 @@ class Solution {
     private int n;
 
     public int confusingNumberII(int n) {
+        count = 0;
         this.n = n;
         backtrack(0L);
         return count;
