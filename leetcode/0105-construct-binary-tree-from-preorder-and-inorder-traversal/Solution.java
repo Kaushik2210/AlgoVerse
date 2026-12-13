@@ -1,5 +1,5 @@
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
 /**
  * Definition for a binary tree node.
@@ -17,33 +17,26 @@ import java.util.Map;
  * }
  */
 class Solution {
-    private int[] preorder;
-    private Map<Integer, Integer> inorderIndex;
-    private int prePos;
-
     public TreeNode buildTree(int[] preorder, int[] inorder) {
-        this.preorder = preorder;
-        this.inorderIndex = new HashMap<>();
-        for (int i = 0; i < inorder.length; i++) {
-            inorderIndex.put(inorder[i], i);
+        if (preorder.length == 0) return null;
+        TreeNode root = new TreeNode(preorder[0]);
+        Deque<TreeNode> stack = new ArrayDeque<>();
+        stack.push(root);
+        int inorderPos = 0;
+        for (int i = 1; i < preorder.length; i++) {
+            TreeNode child = new TreeNode(preorder[i]);
+            TreeNode parent = stack.peek();
+            if (parent.val != inorder[inorderPos]) {
+                parent.left = child;
+            } else {
+                while (!stack.isEmpty() && stack.peek().val == inorder[inorderPos]) {
+                    parent = stack.pop();
+                    inorderPos++;
+                }
+                parent.right = child;
+            }
+            stack.push(child);
         }
-        this.prePos = 0;
-
-        return build(0, inorder.length - 1);
-    }
-
-    private TreeNode build(int left, int right) {
-        if (left > right) {
-            return null;
-        }
-
-        int rootVal = preorder[prePos++];
-        TreeNode root = new TreeNode(rootVal);
-
-        int mid = inorderIndex.get(rootVal);
-        root.left = build(left, mid - 1);
-        root.right = build(mid + 1, right);
-
         return root;
     }
 }

@@ -1,5 +1,4 @@
 #include <vector>
-#include <unordered_map>
 using namespace std;
 
 // Definition for a binary tree node.
@@ -14,33 +13,26 @@ struct TreeNode {
 
 class Solution {
 public:
-    TreeNode* buildTree(vector<int>& preorder, vector<int>& inorder) {
-        this->preorder = &preorder;
-        for (int i = 0; i < (int)inorder.size(); i++) {
-            inorderIndex[inorder[i]] = i;
+    TreeNode* buildTree(const vector<int>& preorder, const vector<int>& inorder) {
+        if (preorder.empty()) return nullptr;
+        TreeNode* root = new TreeNode(preorder[0]);
+        vector<TreeNode*> stack{root};
+        std::size_t inorderPos = 0;
+        for (std::size_t i = 1; i < preorder.size(); ++i) {
+            TreeNode* child = new TreeNode(preorder[i]);
+            TreeNode* parent = stack.back();
+            if (parent->val != inorder[inorderPos]) {
+                parent->left = child;
+            } else {
+                while (!stack.empty() && stack.back()->val == inorder[inorderPos]) {
+                    parent = stack.back();
+                    stack.pop_back();
+                    ++inorderPos;
+                }
+                parent->right = child;
+            }
+            stack.push_back(child);
         }
-        prePos = 0;
-
-        return build(0, (int)inorder.size() - 1);
-    }
-
-private:
-    vector<int>* preorder;
-    unordered_map<int, int> inorderIndex;
-    int prePos;
-
-    TreeNode* build(int left, int right) {
-        if (left > right) {
-            return nullptr;
-        }
-
-        int rootVal = (*preorder)[prePos++];
-        TreeNode* root = new TreeNode(rootVal);
-
-        int mid = inorderIndex[rootVal];
-        root->left = build(left, mid - 1);
-        root->right = build(mid + 1, right);
-
         return root;
     }
 };
