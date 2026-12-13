@@ -14,28 +14,18 @@
  * }
  */
 class Solution {
-    private int count = 0;
-    private int result = -1;
-
     public int kthSmallest(TreeNode root, int k) {
-        inorder(root, k);
-        return result;
-    }
-
-    private void inorder(TreeNode node, int k) {
-        if (node == null || count >= k) {
-            return;
+        java.util.Deque<TreeNode> stack = new java.util.ArrayDeque<>();
+        TreeNode node = root;
+        while (node != null || !stack.isEmpty()) {
+            while (node != null) {
+                stack.push(node);
+                node = node.left;
+            }
+            node = stack.pop();
+            if (--k == 0) return node.val;
+            node = node.right;
         }
-
-        inorder(node.left, k);
-        if (count >= k) {
-            return;
-        }
-        count++;
-        if (count == k) {
-            result = node.val;
-            return;
-        }
-        inorder(node.right, k);
+        throw new IllegalArgumentException("k exceeds the number of nodes");
     }
 }

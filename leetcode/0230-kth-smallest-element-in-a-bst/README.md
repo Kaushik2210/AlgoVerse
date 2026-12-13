@@ -25,11 +25,11 @@ Output: 3
 
 An in-order traversal of a BST visits values in ascending order. Python uses an explicit stack to visit the left subtree, then the node, then the right subtree. Push nodes while descending left. When you pop a node, count it by decrementing `k`. Return its value as soon as `k` reaches zero. Otherwise, continue into its right subtree.
 
-Java and C++ use recursive in-order traversal with a visit counter and stop once they find the kth node.
+Java and C++ also stop the explicit in-order traversal on the kth visit. The visit counter starts fresh each time.
 
 **Time complexity:** O(h + k), where h is the tree height. The traversal pops k nodes, with at most h additional nodes pending on the stack. Worst case is O(n).
 
-**Auxiliary space:** O(h) for Python's explicit stack and the Java and C++ call stacks.
+**Auxiliary space:** O(h) for the explicit stack, where h is the tree height.
 
 ## Walkthrough
 

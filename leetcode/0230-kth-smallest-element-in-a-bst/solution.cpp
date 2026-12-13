@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <vector>
 // Definition for a binary tree node.
 struct TreeNode {
     int val;
@@ -9,30 +11,20 @@ struct TreeNode {
 };
 
 class Solution {
-private:
-    int count = 0;
-    int result = -1;
-
-    void inorder(TreeNode* node, int k) {
-        if (node == nullptr || count >= k) {
-            return;
-        }
-
-        inorder(node->left, k);
-        if (count >= k) {
-            return;
-        }
-        count++;
-        if (count == k) {
-            result = node->val;
-            return;
-        }
-        inorder(node->right, k);
-    }
-
 public:
     int kthSmallest(TreeNode* root, int k) {
-        inorder(root, k);
-        return result;
+        std::vector<TreeNode*> stack;
+        TreeNode* node = root;
+        while (node || !stack.empty()) {
+            while (node) {
+                stack.push_back(node);
+                node = node->left;
+            }
+            node = stack.back();
+            stack.pop_back();
+            if (--k == 0) return node->val;
+            node = node->right;
+        }
+        throw std::invalid_argument("k exceeds the number of nodes");
     }
 };
