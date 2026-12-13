@@ -42,6 +42,17 @@ public:
         size = 0;
     }
 
+    ~MyLinkedList() {
+        while (head) {
+            Node* next = head->next;
+            delete head;
+            head = next;
+        }
+    }
+
+    MyLinkedList(const MyLinkedList&) = delete;
+    MyLinkedList& operator=(const MyLinkedList&) = delete;
+
     int get(int index) {
         if (index < 0 || index >= size) return -1;
         return nodeAt(index)->val;
@@ -61,7 +72,7 @@ public:
             addAtHead(val);
             return;
         }
-        insertBefore(nodeAt(index), val);
+        insertBefore(index == size ? tail : nodeAt(index), val);
     }
 
     void deleteAtIndex(int index) {
@@ -69,6 +80,7 @@ public:
         Node* node = nodeAt(index);
         node->prev->next = node->next;
         node->next->prev = node->prev;
+        delete node;
         size--;
     }
 };

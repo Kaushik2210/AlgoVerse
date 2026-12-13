@@ -49,7 +49,7 @@ class MyLinkedList {
             addAtHead(val);
             return;
         }
-        insertBefore(nodeAt(index), val);
+        insertBefore(index == size ? tail : nodeAt(index), val);
     }
 
     public void deleteAtIndex(int index) {
