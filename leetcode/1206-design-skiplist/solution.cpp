@@ -40,6 +40,17 @@ public:
         level = 0;
     }
 
+    ~Skiplist() {
+        while (head) {
+            Node* next = head->forward[0];
+            delete head;
+            head = next;
+        }
+    }
+
+    Skiplist(const Skiplist&) = delete;
+    Skiplist& operator=(const Skiplist&) = delete;
+
     bool search(int target) {
         vector<Node*> update = findPredecessors(target);
         Node* candidate = update[0]->forward[0];
