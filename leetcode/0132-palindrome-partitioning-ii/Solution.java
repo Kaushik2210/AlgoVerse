@@ -1,32 +1,24 @@
 class Solution {
     public int minCut(String s) {
-        int n = s.length();
-        boolean[][] isPalindrome = new boolean[n][n];
+        if (s.isEmpty()) return 0;
 
-        for (int length = 1; length <= n; length++) {
-            for (int i = 0; i + length - 1 < n; i++) {
-                int j = i + length - 1;
-                if (s.charAt(i) == s.charAt(j) && (length <= 2 || isPalindrome[i + 1][j - 1])) {
-                    isPalindrome[i][j] = true;
-                }
-            }
+        int[] cuts = new int[s.length() + 1];
+        for (int length = 0; length <= s.length(); length++) {
+            cuts[length] = length - 1;
         }
 
-        int[] dp = new int[n];
-        for (int i = 0; i < n; i++) {
-            if (isPalindrome[0][i]) {
-                dp[i] = 0;
-                continue;
-            }
-
-            dp[i] = i;
-            for (int j = 0; j < i; j++) {
-                if (isPalindrome[j + 1][i]) {
-                    dp[i] = Math.min(dp[i], dp[j] + 1);
-                }
-            }
+        for (int center = 0; center < s.length(); center++) {
+            expand(s, center, center, cuts);
+            expand(s, center, center + 1, cuts);
         }
+        return cuts[s.length()];
+    }
 
-        return dp[n - 1];
+    private void expand(String s, int left, int right, int[] cuts) {
+        while (left >= 0 && right < s.length() && s.charAt(left) == s.charAt(right)) {
+            cuts[right + 1] = Math.min(cuts[right + 1], cuts[left] + 1);
+            left--;
+            right++;
+        }
     }
 }

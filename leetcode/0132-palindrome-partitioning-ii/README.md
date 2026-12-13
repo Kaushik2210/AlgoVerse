@@ -32,13 +32,13 @@ Output: 1
 
 This looks similar to Palindrome Partitioning I, which enumerates *every* valid partition with backtracking — but that problem only needs to list partitions, while this one needs the *minimum cut count*, and generating every possible partition just to find the shortest one would be exponential and wasteful. Minimum-cost-to-partition is a classic dynamic programming shape, not a backtracking one.
 
-In Python, keep one array: cuts[length] is the minimum number of cuts for the prefix of that length. Initialize each nonempty prefix to length - 1, the cost of cutting between every character. Set cuts[0] to -1 so a palindrome beginning at index zero needs zero cuts.
+Keep one array: cuts[length] is the minimum number of cuts for the prefix of that length. Initialize each nonempty prefix to length - 1, the cost of cutting between every character. Set cuts[0] to -1 so a palindrome beginning at index zero needs zero cuts.
 
 Expand around each character and each gap from left to right. A palindrome spanning indices left through right can follow the best partition of the prefix of length left. Update cuts[right + 1] with cuts[left] + 1. Every palindrome in that shorter prefix ends before left, so its center has already been processed.
 
 **Time complexity:** O(n^2) in the worst case, when expanding around each center finds many palindromes.
 
-**Space complexity:** O(n) auxiliary space for the prefix costs. The table-based implementations store O(n^2) palindrome flags.
+**Space complexity:** O(n) auxiliary space for the prefix costs.
 
 ## Walkthrough
 

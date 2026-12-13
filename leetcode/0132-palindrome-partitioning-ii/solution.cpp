@@ -1,38 +1,31 @@
+#include <algorithm>
 #include <string>
 #include <vector>
-#include <algorithm>
 using namespace std;
 
 class Solution {
+    void expand(const string& s, int left, int right, vector<int>& cuts) {
+        while (left >= 0 && right < static_cast<int>(s.size()) && s[left] == s[right]) {
+            cuts[right + 1] = min(cuts[right + 1], cuts[left] + 1);
+            left--;
+            right++;
+        }
+    }
+
 public:
-    int minCut(string s) {
-        int n = (int)s.size();
-        vector<vector<bool>> isPalindrome(n, vector<bool>(n, false));
+    int minCut(const string& s) {
+        if (s.empty()) return 0;
 
-        for (int length = 1; length <= n; length++) {
-            for (int i = 0; i + length - 1 < n; i++) {
-                int j = i + length - 1;
-                if (s[i] == s[j] && (length <= 2 || isPalindrome[i + 1][j - 1])) {
-                    isPalindrome[i][j] = true;
-                }
-            }
+        int n = static_cast<int>(s.size());
+        vector<int> cuts(n + 1);
+        for (int length = 0; length <= n; length++) {
+            cuts[length] = length - 1;
         }
 
-        vector<int> dp(n);
-        for (int i = 0; i < n; i++) {
-            if (isPalindrome[0][i]) {
-                dp[i] = 0;
-                continue;
-            }
-
-            dp[i] = i;
-            for (int j = 0; j < i; j++) {
-                if (isPalindrome[j + 1][i]) {
-                    dp[i] = min(dp[i], dp[j] + 1);
-                }
-            }
+        for (int center = 0; center < n; center++) {
+            expand(s, center, center, cuts);
+            expand(s, center, center + 1, cuts);
         }
-
-        return dp[n - 1];
+        return cuts[n];
     }
 };
