@@ -2,6 +2,7 @@ class Solution {
     private int count = 0;
 
     public int reversePairs(int[] nums) {
+        count = 0;
         mergeSort(nums, 0, nums.length - 1);
         return count;
     }

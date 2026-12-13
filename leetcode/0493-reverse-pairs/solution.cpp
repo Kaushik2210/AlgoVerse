@@ -40,6 +40,7 @@ class Solution {
 
 public:
     int reversePairs(vector<int>& nums) {
+        count = 0;
         mergeSort(nums, 0, (int)nums.size() - 1);
         return (int)count;
     }
