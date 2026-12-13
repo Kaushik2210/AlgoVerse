@@ -1,8 +1,10 @@
 #include <vector>
-#include <cstdlib>
+#include <random>
 using namespace std;
 
 class Solution {
+    std::mt19937 generator{std::random_device{}()};
+
 public:
     Solution(vector<int>& nums) : nums(nums) {}
 
@@ -12,7 +14,7 @@ public:
         for (int i = 0; i < (int)nums.size(); i++) {
             if (nums[i] == target) {
                 count++;
-                if (rand() % count == 0) {
+                if (uniform_int_distribution<int>(0, count - 1)(generator) == 0) {
                     result = i;
                 }
             }
