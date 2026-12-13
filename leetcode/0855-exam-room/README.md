@@ -34,9 +34,11 @@ seat() -> 5 (the midpoint of the gap between seats 2 and 9)
 
 Represent each nonempty gap between occupied seats by its two boundaries. Add virtual boundaries -1 and n so the end gaps also have a representation. An interior gap offers its left midpoint. An end gap offers the seat at that end of the room.
 
-Rank heap entries by greatest nearest-neighbor distance, then smallest seat number. Seating splits the chosen gap. Leaving merges the two sides of that seat. Neighbor maps find the merge endpoints directly. Stale heap entries are ignored, and the heap is rebuilt when its size exceeds twice the number of live gaps.
+Python ranks heap entries by greatest nearest-neighbor distance, then smallest seat number. Seating splits the chosen gap. Leaving merges the two sides of that seat. Neighbor maps find the merge endpoints directly. Stale heap entries are ignored, and the heap is rebuilt when its size exceeds twice the number of live gaps.
 
-**Time complexity:** O(log(S + 2)) amortized per operation for S peak occupied seats.
+Java and C++ keep only the live gaps in an ordered set. The occupied-seat set supplies the two neighbors on a departure, so splitting and merging need only a constant number of set operations.
+
+**Time complexity:** O(log(S + 2)) per operation in Java and C++, and amortized in Python, for S peak occupied seats.
 **Space complexity:** O(S + 1) for occupied-seat links and gap entries.
 
 ## Walkthrough
