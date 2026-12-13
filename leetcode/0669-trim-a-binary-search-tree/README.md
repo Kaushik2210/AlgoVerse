@@ -29,11 +29,11 @@ Python first finds a root within `[low, high]`. At a node below `low`, move righ
 
 Once the root is in range, walk down its left boundary. When a left child falls below `low`, replace it with its right child and check that replacement at the same parent. When the left child is in range, its right subtree is in range by BST ordering, so continue down the left. On the right boundary, replace each right child above `high` with its left child, and continue right once the child is in range. These pointer updates preserve the structure of the surviving nodes.
 
-Java and C++ recursively trim subtrees and reattach the roots returned by those calls.
+Java and C++ also rewire the two boundary paths in place.
 
 **Python time complexity:** O(h) for a tree of height h. The root search and the two boundary walks each follow a descending path, so the worst case for a skewed tree is O(n).
 
-**Python space complexity:** O(1) auxiliary space. Java and C++ use O(h) call stack space and take O(n) time in the worst case.
+**Space complexity:** O(1) auxiliary space in all three implementations.
 
 ## Walkthrough
 

@@ -15,17 +15,16 @@
  */
 class Solution {
     public TreeNode trimBST(TreeNode root, int low, int high) {
-        if (root == null) {
-            return null;
+        while (root != null && (root.val < low || root.val > high)) {
+            root = root.val < low ? root.right : root.left;
         }
-        if (root.val < low) {
-            return trimBST(root.right, low, high);
+        if (root == null) return null;
+        for (TreeNode node = root; node != null; node = node.left) {
+            while (node.left != null && node.left.val < low) node.left = node.left.right;
         }
-        if (root.val > high) {
-            return trimBST(root.left, low, high);
+        for (TreeNode node = root; node != null; node = node.right) {
+            while (node.right != null && node.right.val > high) node.right = node.right.left;
         }
-        root.left = trimBST(root.left, low, high);
-        root.right = trimBST(root.right, low, high);
         return root;
     }
 }
