@@ -39,11 +39,11 @@ This is the classic Levenshtein distance problem. Define `dp[i][j]` as the minim
 
 The answer is `dp[len(word1)][len(word2)]`.
 
-Since each row only depends on the row above and the current row so far, this can be rolled down to O(min(m, n)) space with a 1D array, but the straightforward 2D table is clear and well within the 500x500 constraint.
+Each update needs only the current row and three values from the recurrence, so one array is enough.
 
 **Time complexity:** O(m * n) where m, n are the lengths of `word1` and `word2` — one entry computed per cell.
 
-**Python auxiliary space:** O(min(m, n) + 1). Edit distance is symmetric, so use the shorter word for the columns. The old current entry is the cell above, the updated left entry is the current row's neighbor, and a saved scalar holds the previous row's diagonal.
+**Auxiliary space:** O(min(m, n) + 1). Edit distance is symmetric, so use the shorter word for the columns. The old current entry is the cell above, the updated left entry is the current row's neighbor, and a saved scalar holds the previous row's diagonal.
 
 ## Walkthrough
 

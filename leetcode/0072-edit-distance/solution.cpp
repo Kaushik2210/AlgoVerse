@@ -1,27 +1,28 @@
+#include <algorithm>
+#include <numeric>
 #include <string>
 #include <vector>
-#include <algorithm>
-using namespace std;
 
 class Solution {
 public:
-    int minDistance(string word1, string word2) {
-        int m = word1.size(), n = word2.size();
-        vector<vector<int>> dp(m + 1, vector<int>(n + 1, 0));
+    int minDistance(const std::string& word1, const std::string& word2) {
+        if (word1.size() < word2.size()) return minDistance(word2, word1);
 
-        for (int i = 0; i <= m; i++) dp[i][0] = i;
-        for (int j = 0; j <= n; j++) dp[0][j] = j;
-
-        for (int i = 1; i <= m; i++) {
-            for (int j = 1; j <= n; j++) {
+        std::vector<int> distance(word2.size() + 1);
+        std::iota(distance.begin(), distance.end(), 0);
+        for (std::size_t i = 1; i <= word1.size(); i++) {
+            int diagonal = distance[0];
+            distance[0] = static_cast<int>(i);
+            for (std::size_t j = 1; j < distance.size(); j++) {
+                int above = distance[j];
                 if (word1[i - 1] == word2[j - 1]) {
-                    dp[i][j] = dp[i - 1][j - 1];
+                    distance[j] = diagonal;
                 } else {
-                    dp[i][j] = 1 + min({dp[i - 1][j - 1], dp[i - 1][j], dp[i][j - 1]});
+                    distance[j] = 1 + std::min({diagonal, above, distance[j - 1]});
                 }
+                diagonal = above;
             }
         }
-
-        return dp[m][n];
+        return distance.back();
     }
 };

@@ -1,21 +1,22 @@
 class Solution {
     public int minDistance(String word1, String word2) {
-        int m = word1.length(), n = word2.length();
-        int[][] dp = new int[m + 1][n + 1];
+        if (word1.length() < word2.length()) return minDistance(word2, word1);
 
-        for (int i = 0; i <= m; i++) dp[i][0] = i;
-        for (int j = 0; j <= n; j++) dp[0][j] = j;
-
-        for (int i = 1; i <= m; i++) {
-            for (int j = 1; j <= n; j++) {
+        int[] distance = new int[word2.length() + 1];
+        for (int j = 0; j < distance.length; j++) distance[j] = j;
+        for (int i = 1; i <= word1.length(); i++) {
+            int diagonal = distance[0];
+            distance[0] = i;
+            for (int j = 1; j < distance.length; j++) {
+                int above = distance[j];
                 if (word1.charAt(i - 1) == word2.charAt(j - 1)) {
-                    dp[i][j] = dp[i - 1][j - 1];
+                    distance[j] = diagonal;
                 } else {
-                    dp[i][j] = 1 + Math.min(dp[i - 1][j - 1], Math.min(dp[i - 1][j], dp[i][j - 1]));
+                    distance[j] = 1 + Math.min(diagonal, Math.min(above, distance[j - 1]));
                 }
+                diagonal = above;
             }
         }
-
-        return dp[m][n];
+        return distance[word2.length()];
     }
 }
