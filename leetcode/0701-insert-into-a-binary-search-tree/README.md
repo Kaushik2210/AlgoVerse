@@ -33,7 +33,7 @@ The Python solution searches for the insertion point with a loop. From each node
 
 **Time complexity:** O(h), where h is the tree height.
 
-**Space complexity:** O(1) auxiliary space in Python. A recursive version uses O(h) stack space.
+**Space complexity:** O(1) auxiliary space in all three implementations.
 
 ## Walkthrough
 

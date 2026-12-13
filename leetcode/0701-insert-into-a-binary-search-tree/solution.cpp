@@ -11,16 +11,12 @@ struct TreeNode {
 class Solution {
 public:
     TreeNode* insertIntoBST(TreeNode* root, int val) {
-        if (root == nullptr) {
-            return new TreeNode(val);
+        TreeNode** slot = &root;
+        while (*slot) {
+            TreeNode* node = *slot;
+            slot = val < node->val ? &node->left : &node->right;
         }
-
-        if (val < root->val) {
-            root->left = insertIntoBST(root->left, val);
-        } else {
-            root->right = insertIntoBST(root->right, val);
-        }
-
+        *slot = new TreeNode(val);
         return root;
     }
 };
