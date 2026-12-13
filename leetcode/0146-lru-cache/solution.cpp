@@ -1,70 +1,40 @@
+#include <list>
 #include <unordered_map>
-using namespace std;
 
 class LRUCache {
-private:
-    struct Node {
+    struct Entry {
         int key, value;
-        Node* prev;
-        Node* next;
-        Node(int k = 0, int v = 0) : key(k), value(v), prev(nullptr), next(nullptr) {}
     };
-
     int capacity;
-    unordered_map<int, Node*> cache;
-    Node* head;
-    Node* tail;
-
-    void remove(Node* node) {
-        node->prev->next = node->next;
-        node->next->prev = node->prev;
-    }
-
-    void insertFront(Node* node) {
-        node->next = head->next;
-        node->prev = head;
-        head->next->prev = node;
-        head->next = node;
-    }
+    std::list<Entry> entries;
+    std::unordered_map<int, std::list<Entry>::iterator> byKey;
 
 public:
-    LRUCache(int capacity) : capacity(capacity) {
-        head = new Node();
-        tail = new Node();
-        head->next = tail;
-        tail->prev = head;
-    }
+    explicit LRUCache(int capacity) : capacity(capacity) {}
+    LRUCache(const LRUCache&) = delete;
+    LRUCache& operator=(const LRUCache&) = delete;
 
     int get(int key) {
-        auto it = cache.find(key);
-        if (it == cache.end()) return -1;
-
-        Node* node = it->second;
-        remove(node);
-        insertFront(node);
-        return node->value;
+        auto it = byKey.find(key);
+        if (it == byKey.end()) return -1;
+        entries.splice(entries.begin(), entries, it->second);
+        return it->second->value;
     }
 
     void put(int key, int value) {
-        auto it = cache.find(key);
-        if (it != cache.end()) {
-            Node* node = it->second;
-            node->value = value;
-            remove(node);
-            insertFront(node);
+        if (capacity <= 0) return;
+        auto it = byKey.find(key);
+        if (it != byKey.end()) {
+            it->second->value = value;
+            entries.splice(entries.begin(), entries, it->second);
             return;
         }
-
-        if ((int)cache.size() >= capacity) {
-            Node* lru = tail->prev;
-            remove(lru);
-            cache.erase(lru->key);
-            delete lru;
+        if (entries.size() == static_cast<std::size_t>(capacity)) {
+            byKey.erase(entries.back().key);
+            entries.pop_back();
         }
-
-        Node* node = new Node(key, value);
-        cache[key] = node;
-        insertFront(node);
+        entries.push_front({key, value});
+        byKey.emplace(key, entries.begin());
     }
 };
 
