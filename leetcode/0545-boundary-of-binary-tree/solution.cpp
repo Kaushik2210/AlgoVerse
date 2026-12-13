@@ -53,15 +53,14 @@ private:
         return node->left == nullptr && node->right == nullptr;
     }
 
-    void collectLeaves(TreeNode* node, vector<int>& result) {
-        if (node == nullptr) {
-            return;
+    void collectLeaves(TreeNode* root, vector<int>& result) {
+        vector<TreeNode*> pending{root};
+        while (!pending.empty()) {
+            TreeNode* node = pending.back();
+            pending.pop_back();
+            if (isLeaf(node)) result.push_back(node->val);
+            if (node->right) pending.push_back(node->right);
+            if (node->left) pending.push_back(node->left);
         }
-        if (isLeaf(node)) {
-            result.push_back(node->val);
-            return;
-        }
-        collectLeaves(node->left, result);
-        collectLeaves(node->right, result);
     }
 };

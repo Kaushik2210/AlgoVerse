@@ -1,3 +1,5 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -56,15 +58,14 @@ class Solution {
         return node.left == null && node.right == null;
     }
 
-    private void collectLeaves(TreeNode node, List<Integer> result) {
-        if (node == null) {
-            return;
+    private void collectLeaves(TreeNode root, List<Integer> result) {
+        Deque<TreeNode> pending = new ArrayDeque<>();
+        pending.push(root);
+        while (!pending.isEmpty()) {
+            TreeNode node = pending.pop();
+            if (isLeaf(node)) result.add(node.val);
+            if (node.right != null) pending.push(node.right);
+            if (node.left != null) pending.push(node.left);
         }
-        if (isLeaf(node)) {
-            result.add(node.val);
-            return;
-        }
-        collectLeaves(node.left, result);
-        collectLeaves(node.right, result);
     }
 }
