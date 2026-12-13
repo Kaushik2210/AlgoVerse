@@ -13,25 +13,24 @@ struct ListNode {
 class Solution {
 public:
     ListNode* removeZeroSumSublists(ListNode* head) {
-        ListNode* dummy = new ListNode(0);
-        dummy->next = head;
+        ListNode dummy(0, head);
 
         unordered_map<int, ListNode*> lastSeen;
         int prefixSum = 0;
-        lastSeen[0] = dummy;
+        lastSeen[0] = &dummy;
         for (ListNode* node = head; node; node = node->next) {
             prefixSum += node->val;
             lastSeen[prefixSum] = node;
         }
 
         prefixSum = 0;
-        ListNode* node = dummy;
+        ListNode* node = &dummy;
         while (node) {
             prefixSum += node->val;
             node->next = lastSeen[prefixSum]->next;
             node = node->next;
         }
 
-        return dummy->next;
+        return dummy.next;
     }
 };
