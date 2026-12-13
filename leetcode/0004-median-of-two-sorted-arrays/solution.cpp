@@ -19,10 +19,10 @@ public:
             int i = lo + (hi - lo) / 2;
             int j = half - i;
 
-            long left1 = (i > 0) ? nums1[i - 1] : LONG_MIN;
-            long right1 = (i < m) ? nums1[i] : LONG_MAX;
-            long left2 = (j > 0) ? nums2[j - 1] : LONG_MIN;
-            long right2 = (j < n) ? nums2[j] : LONG_MAX;
+            long long left1 = (i > 0) ? nums1[i - 1] : LLONG_MIN;
+            long long right1 = (i < m) ? nums1[i] : LLONG_MAX;
+            long long left2 = (j > 0) ? nums2[j - 1] : LLONG_MIN;
+            long long right2 = (j < n) ? nums2[j] : LLONG_MAX;
 
             if (left1 > right2) {
                 hi = i - 1;

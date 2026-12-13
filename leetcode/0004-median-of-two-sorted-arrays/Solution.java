@@ -27,7 +27,7 @@ class Solution {
                 if ((m + n) % 2 == 1) {
                     return Math.max(left1, left2);
                 }
-                return (Math.max(left1, left2) + Math.min(right1, right2)) / 2.0;
+                return ((long) Math.max(left1, left2) + Math.min(right1, right2)) / 2.0;
             }
         }
 
