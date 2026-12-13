@@ -9,11 +9,12 @@ public:
             xorAll ^= n;
         }
 
-        int diffBit = xorAll & (-xorAll);
+        unsigned int bits = static_cast<unsigned int>(xorAll);
+        unsigned int diffBit = bits & (0u - bits);
 
         int a = 0;
         for (int n : nums) {
-            if (n & diffBit) {
+            if (static_cast<unsigned int>(n) & diffBit) {
                 a ^= n;
             }
         }

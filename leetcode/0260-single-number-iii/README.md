@@ -40,6 +40,7 @@ For `nums = [4, 6, 2, 7, 4, 2]`, the first XOR pass cancels both copies of `4` a
 
 ## Common mistakes
 
+- Use unsigned arithmetic to isolate the bit in C++. If the two unique values differ only at the sign bit, their signed XOR is the most negative integer, whose negation cannot be stored in a signed int.
 - Isolate a bit from the XOR of all the values so the two singletons differ at that position.
 - Test `n & diff_bit` when choosing values for the second XOR pass.
 - Recover the other singleton with `xor_all ^ a`. Either order is accepted.
