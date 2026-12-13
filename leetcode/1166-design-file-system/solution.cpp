@@ -1,3 +1,4 @@
+#include <memory>
 #include <string>
 #include <vector>
 #include <unordered_map>
@@ -7,15 +8,15 @@ using namespace std;
 class FileSystem {
 public:
     struct TrieNode {
-        unordered_map<string, TrieNode*> children;
+        unordered_map<string, unique_ptr<TrieNode>> children;
         int value = -1;
         bool exists = false;
     };
 
-    TrieNode* root;
+    unique_ptr<TrieNode> root;
 
     FileSystem() {
-        root = new TrieNode();
+        root = make_unique<TrieNode>();
         root->exists = true;
     }
 
@@ -37,13 +38,13 @@ public:
             return false;
         }
 
-        TrieNode* node = root;
+        TrieNode* node = root.get();
         for (size_t i = 0; i + 1 < parts.size(); i++) {
             auto it = node->children.find(parts[i]);
             if (it == node->children.end() || !it->second->exists) {
                 return false;
             }
-            node = it->second;
+            node = it->second.get();
         }
 
         const string& last = parts.back();
@@ -53,9 +54,9 @@ public:
         }
 
         if (it == node->children.end()) {
-            node->children[last] = new TrieNode();
+            node->children[last] = make_unique<TrieNode>();
         }
-        TrieNode* child = node->children[last];
+        TrieNode* child = node->children[last].get();
         child->exists = true;
         child->value = value;
         return true;
@@ -63,13 +64,13 @@ public:
 
     int get(string path) {
         vector<string> parts = split(path);
-        TrieNode* node = root;
+        TrieNode* node = root.get();
         for (const string& part : parts) {
             auto it = node->children.find(part);
             if (it == node->children.end() || !it->second->exists) {
                 return -1;
             }
-            node = it->second;
+            node = it->second.get();
         }
         return node->value;
     }
