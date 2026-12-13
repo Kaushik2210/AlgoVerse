@@ -32,12 +32,12 @@ cal.book(25, 55); // 3, doesn't raise the max
 
 ## Approach
 
-Every booking adds one to the active count over a half-open range. Python stores a sparse segment tree over the time domain `[0,10^9)`. A node records the increments covering its entire range and the largest count anywhere in that range. If a booking covers a node completely, increment both values there without descending.
+Every booking adds one to the active count over a half-open range. Each implementation stores a sparse segment tree over the time domain `[0,10^9)`. A node records the increments covering its entire range and the largest count anywhere in that range. If a booking covers a node completely, increment both values there without descending.
 
 On a partial update, recurse only into children that intersect the booking. The node's maximum becomes its own full-cover increments plus the greater child maximum. Untouched children contribute zero. The root's maximum answers the query.
 
-**Python time complexity:** O(log U) per booking for time domain width U.
-**Python space complexity:** O(B log U) over B bookings, with O(log U) stack space per call.
+**Time complexity:** O(log U) per booking for time domain width U.
+**Space complexity:** O(B log U) over B bookings, with O(log U) stack space per call.
 
 ## Walkthrough
 

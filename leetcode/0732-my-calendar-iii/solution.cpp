@@ -1,27 +1,37 @@
-#include <map>
-using namespace std;
+#include <algorithm>
+#include <memory>
 
 class MyCalendarThree {
-public:
-    map<int, int> deltas;
+    static constexpr int LIMIT = 1'000'000'000;
 
-    MyCalendarThree() {}
+    struct Node {
+        int cover = 0, maximum = 0;
+        std::unique_ptr<Node> left, right;
+    };
+    Node root;
 
-    int book(int start, int end) {
-        deltas[start]++;
-        deltas[end]--;
-
-        int active = 0, best = 0;
-        for (auto& [pos, delta] : deltas) {
-            active += delta;
-            best = max(best, active);
+    void update(Node& node, int low, int high, int start, int end, int delta) {
+        if (start <= low && high <= end) {
+            node.cover += delta;
+            node.maximum += delta;
+            return;
         }
-        return best;
+        int mid = low + (high - low) / 2;
+        if (start < mid) {
+            if (!node.left) node.left = std::make_unique<Node>();
+            update(*node.left, low, mid, start, end, delta);
+        }
+        if (end > mid) {
+            if (!node.right) node.right = std::make_unique<Node>();
+            update(*node.right, mid, high, start, end, delta);
+        }
+        node.maximum = node.cover + std::max(node.left ? node.left->maximum : 0,
+                                             node.right ? node.right->maximum : 0);
+    }
+
+public:
+    int book(int start, int end) {
+        update(root, 0, LIMIT, start, end, 1);
+        return root.maximum;
     }
 };
-
-/**
- * Your MyCalendarThree object will be instantiated and called as such:
- * MyCalendarThree* obj = new MyCalendarThree();
- * int param_1 = obj->book(start,end);
- */
