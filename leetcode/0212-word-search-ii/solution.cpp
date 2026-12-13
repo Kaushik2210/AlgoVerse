@@ -1,33 +1,36 @@
+#include <algorithm>
+#include <memory>
 #include <vector>
 #include <string>
 #include <unordered_map>
 using namespace std;
 
 struct TrieNode {
-    unordered_map<char, TrieNode*> children;
+    unordered_map<char, unique_ptr<TrieNode>> children;
     string word = "";
 };
 
 class Solution {
 public:
     vector<string> findWords(vector<vector<char>>& board, vector<string>& words) {
-        TrieNode* root = new TrieNode();
+        unique_ptr<TrieNode> root = make_unique<TrieNode>();
         for (auto& word : words) {
-            TrieNode* node = root;
+            TrieNode* node = root.get();
             for (char c : word) {
-                if (!node->children.count(c)) node->children[c] = new TrieNode();
-                node = node->children[c];
+                if (!node->children.count(c)) node->children[c] = make_unique<TrieNode>();
+                node = node->children[c].get();
             }
             node->word = word;
         }
 
+        result.clear();
         rows = board.size();
         cols = board[0].size();
         this->board = &board;
 
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
-                dfs(r, c, root);
+                dfs(r, c, root.get());
             }
         }
 
@@ -44,7 +47,7 @@ private:
         auto it = node->children.find(ch);
         if (it == node->children.end()) return;
 
-        TrieNode* child = it->second;
+        TrieNode* child = it->second.get();
         if (!child->word.empty()) {
             result.push_back(child->word);
             child->word = "";
