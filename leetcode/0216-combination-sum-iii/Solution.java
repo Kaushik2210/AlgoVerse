@@ -2,10 +2,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 class Solution {
-    private final List<List<Integer>> result = new ArrayList<>();
+    private List<List<Integer>> result;
     private final List<Integer> path = new ArrayList<>();
 
     public List<List<Integer>> combinationSum3(int k, int n) {
+        result = new ArrayList<>();
         backtrack(1, k, n);
         return result;
     }

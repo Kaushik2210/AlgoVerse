@@ -4,6 +4,7 @@ using namespace std;
 class Solution {
 public:
     vector<vector<int>> combinationSum3(int k, int n) {
+        result.clear();
         backtrack(1, k, n);
         return result;
     }
