@@ -1,10 +1,12 @@
 #include <vector>
 #include <unordered_map>
 #include <unordered_set>
-#include <cstdlib>
+#include <random>
 using namespace std;
 
 class RandomizedCollection {
+    std::mt19937 generator{std::random_device{}()};
+
 public:
     RandomizedCollection() {}
 
@@ -37,7 +39,7 @@ public:
     }
 
     int getRandom() {
-        return values[rand() % values.size()];
+        return values[uniform_int_distribution<size_t>(0, values.size() - 1)(generator)];
     }
 
 private:
