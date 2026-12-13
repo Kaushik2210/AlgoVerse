@@ -1,5 +1,7 @@
 #include <algorithm>
 #include <utility>
+#include <vector>
+
 using namespace std;
 
 /**
@@ -23,38 +25,41 @@ struct TreeNode {
 };
 
 class Solution {
+    struct Run { int up, down; };
+
 public:
     int longestConsecutive(TreeNode* root) {
-        best = 0;
-        dfs(root);
+        if (!root) return 0;
+        int best = 1;
+        vector<pair<TreeNode*, bool>> frames{{root, false}};
+        vector<Run> values;
+        while (!frames.empty()) {
+            auto [node, done] = frames.back();
+            frames.pop_back();
+            if (!done) {
+                frames.emplace_back(node, true);
+                if (node->right) frames.emplace_back(node->right, false);
+                if (node->left) frames.emplace_back(node->left, false);
+                continue;
+            }
+            Run right {0, 0};
+            Run left {0, 0};
+            if (node->right) {
+                right = values.back();
+                values.pop_back();
+            }
+            if (node->left) {
+                left = values.back();
+                values.pop_back();
+            }
+            int up = 1, down = 1;
+            if (node->left && node->left->val == node->val + 1) up = 1 + left.up;
+            if (node->left && node->left->val == node->val - 1) down = 1 + left.down;
+            if (node->right && node->right->val == node->val + 1) up = max(up, 1 + right.up);
+            if (node->right && node->right->val == node->val - 1) down = max(down, 1 + right.down);
+            best = max(best, up + down - 1);
+            values.push_back({up, down});
+        }
         return best;
-    }
-
-private:
-    int best;
-
-    pair<int, int> dfs(TreeNode* node) {
-        if (node == nullptr) {
-            return {0, 0};
-        }
-        int incr = 1, decr = 1;
-        if (node->left != nullptr) {
-            auto left = dfs(node->left);
-            if (node->left->val == node->val + 1) {
-                incr = max(incr, 1 + left.first);
-            } else if (node->left->val == node->val - 1) {
-                decr = max(decr, 1 + left.second);
-            }
-        }
-        if (node->right != nullptr) {
-            auto right = dfs(node->right);
-            if (node->right->val == node->val + 1) {
-                incr = max(incr, 1 + right.first);
-            } else if (node->right->val == node->val - 1) {
-                decr = max(decr, 1 + right.second);
-            }
-        }
-        best = max(best, incr + decr - 1);
-        return {incr, decr};
     }
 };

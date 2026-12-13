@@ -1,3 +1,6 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 /**
  * Definition for a binary tree node.
  * public class TreeNode {
@@ -14,36 +17,34 @@
  * }
  */
 class Solution {
-    private int best = 0;
+    private record Frame(TreeNode node, boolean done) {}
+    private record Run(int up, int down) {}
 
     public int longestConsecutive(TreeNode root) {
-        dfs(root);
+        if (root == null) return 0;
+        int best = 1;
+        Deque<Frame> frames = new ArrayDeque<>();
+        Deque<Run> values = new ArrayDeque<>();
+        frames.push(new Frame(root, false));
+        while (!frames.isEmpty()) {
+            Frame frame = frames.pop();
+            TreeNode node = frame.node();
+            if (!frame.done()) {
+                frames.push(new Frame(node, true));
+                if (node.right != null) frames.push(new Frame(node.right, false));
+                if (node.left != null) frames.push(new Frame(node.left, false));
+                continue;
+            }
+            Run right = node.right == null ? new Run(0, 0) : values.pop();
+            Run left = node.left == null ? new Run(0, 0) : values.pop();
+            int up = 1, down = 1;
+            if (node.left != null && node.left.val == node.val + 1) up = 1 + left.up();
+            if (node.left != null && node.left.val == node.val - 1) down = 1 + left.down();
+            if (node.right != null && node.right.val == node.val + 1) up = Math.max(up, 1 + right.up());
+            if (node.right != null && node.right.val == node.val - 1) down = Math.max(down, 1 + right.down());
+            best = Math.max(best, up + down - 1);
+            values.push(new Run(up, down));
+        }
         return best;
-    }
-
-    // returns {longest increasing run down from this node, longest decreasing run down}
-    private int[] dfs(TreeNode node) {
-        if (node == null) {
-            return new int[]{0, 0};
-        }
-        int incr = 1, decr = 1;
-        if (node.left != null) {
-            int[] left = dfs(node.left);
-            if (node.left.val == node.val + 1) {
-                incr = Math.max(incr, 1 + left[0]);
-            } else if (node.left.val == node.val - 1) {
-                decr = Math.max(decr, 1 + left[1]);
-            }
-        }
-        if (node.right != null) {
-            int[] right = dfs(node.right);
-            if (node.right.val == node.val + 1) {
-                incr = Math.max(incr, 1 + right[0]);
-            } else if (node.right.val == node.val - 1) {
-                decr = Math.max(decr, 1 + right[1]);
-            }
-        }
-        best = Math.max(best, incr + decr - 1);
-        return new int[]{incr, decr};
     }
 }
