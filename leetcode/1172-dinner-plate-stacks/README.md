@@ -52,6 +52,8 @@ Trimmed indices can remain in the heap until they reach the top. When the heap g
 **Time complexity:** O(log(n + 1)) amortized per operation for n peak stack positions. Each created slot can be trimmed once, and each stale entry pays for its eventual removal.
 **Space complexity:** O(n + p) at a snapshot, for n retained stack positions and p stored plates.
 
+The Java and C++ versions store the same available indices in an ordered set. Each index appears at most once, and trimming removes its entry immediately. The set operations and the same amortized trimming bound give O(log(n + 1)) time per operation.
+
 ## Walkthrough
 
 Use capacity 2. Push 1 through 5 to create `[1,2] [3,4] [5]`. Calling `popAtStack(0)` returns 2, and `push(6)` fills that same slot. Then `pop()` returns 5 and removes the now-empty last stack. The next `pop()` returns 4 from stack 1.

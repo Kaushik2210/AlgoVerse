@@ -1,69 +1,49 @@
+#include <set>
 #include <vector>
-#include <queue>
 using namespace std;
 
 class DinnerPlates {
-private:
     int capacity;
     vector<vector<int>> stacks;
-    // Min-heap of stack indices that MIGHT have room to push into.
-    // Entries can go stale (index removed / stack filled up since being
-    // added) -- they're just skipped lazily whenever they surface.
-    priority_queue<int, vector<int>, greater<int>> available;
+    set<int> available;
 
 public:
     DinnerPlates(int capacity) : capacity(capacity) {}
 
     void push(int val) {
-        while (!available.empty() &&
-               (available.top() >= (int)stacks.size() ||
-                (int)stacks[available.top()].size() >= capacity)) {
-            available.pop();
-        }
-
         int index;
         if (available.empty()) {
-            index = stacks.size();
-            stacks.push_back({});
+            index = static_cast<int>(stacks.size());
+            stacks.emplace_back();
         } else {
-            index = available.top();
+            index = *available.begin();
         }
 
-        stacks[index].push_back(val);
-
-        if ((int)stacks[index].size() < capacity) {
-            available.push(index);
+        auto& stack = stacks[index];
+        stack.push_back(val);
+        if (static_cast<int>(stack.size()) == capacity) {
+            available.erase(index);
+        } else {
+            available.insert(index);
         }
     }
 
     int pop() {
-        while (!stacks.empty() && stacks.back().empty()) {
-            stacks.pop_back();
-        }
-
-        if (stacks.empty()) {
-            return -1;
-        }
-
-        return popAtStack(stacks.size() - 1);
+        return popAtStack(static_cast<int>(stacks.size()) - 1);
     }
 
     int popAtStack(int index) {
-        if (index >= (int)stacks.size() || stacks[index].empty()) {
+        if (index < 0 || index >= static_cast<int>(stacks.size()) || stacks[index].empty()) {
             return -1;
         }
 
-        int val = stacks[index].back();
+        int value = stacks[index].back();
         stacks[index].pop_back();
-        available.push(index);
-        return val;
+        available.insert(index);
+        while (!stacks.empty() && stacks.back().empty()) {
+            available.erase(static_cast<int>(stacks.size()) - 1);
+            stacks.pop_back();
+        }
+        return value;
     }
 };
-
-/**
- * Your DinnerPlates object will be instantiated and called as such:
- * DinnerPlates* obj = new DinnerPlates(capacity);
- * obj->push(val);
- * int param_2 = obj->pop();
- * int param_3 = obj->popAtStack(index);
- */
