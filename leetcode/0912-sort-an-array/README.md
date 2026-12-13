@@ -26,13 +26,13 @@ Simple quadratic sorts (insertion sort, selection sort, bubble sort) are O(n^2) 
 
 **Merge sort** splits the array in half recursively until each piece is a single element (trivially sorted), then merges pairs of already-sorted halves back together: walk two pointers, one into each half, always taking the smaller of the two current elements and advancing that pointer, until one half is exhausted, then append the rest of the other half. Because merging two sorted runs of total length k takes O(k), and there are O(log n) levels of splitting, the whole thing is O(n log n) — and it's stable and has a *worst-case* guarantee of O(n log n), since the split point is always the midpoint regardless of the data.
 
-**Quicksort** in Python picks a random pivot and partitions the active range into three groups in one pass. Values less than the pivot go to the left, values equal to it stay in the middle, and greater values go to the right. The middle group is complete after partitioning. Recurse on the smaller outer partition and use a loop for the larger outer partition, which bounds the call stack even when the split is uneven.
+**Quicksort** picks a random pivot and partitions the active range into three groups in one pass. Values less than the pivot go to the left, values equal to it stay in the middle, and greater values go to the right. The middle group is complete after partitioning. Recurse on the smaller outer partition and use a loop for the larger outer partition, which bounds the call stack even when the split is uneven.
 
-The main `Solution.sortArray` uses merge sort. Python starts with one-element runs and merges adjacent runs into a reusable buffer, swapping the source and destination after each pass. The optional `QuickSortSolution` in Java and C++ uses a randomized two-way partition with two recursive calls. Its partition puts equal values together on one side, so all-equal inputs still take quadratic time and linear call stack space in those variants.
+The main `Solution.sortArray` uses merge sort. Python starts with one-element runs and merges adjacent runs into a reusable buffer, swapping the source and destination after each pass. The optional Java and C++ quicksorts use the same three-way split and recurse only into the smaller side.
 
-**Python time complexity:** O(n log n) worst case for merge sort. Optional quicksort takes O(n log n) expected time, O(n²) worst-case time with consistently unbalanced pivots, and O(n) time on all-equal input.
+**Time complexity:** O(n log n) worst case for merge sort. Optional quicksort takes O(n log n) expected time, O(n²) worst-case time with consistently unbalanced pivots, and O(n) time on all-equal input.
 
-**Python space complexity:** O(n) peak auxiliary space for merge sort. Quicksort partitions an O(n) copy of the input in place and uses O(log n) call stack space in the worst case.
+**Space complexity:** O(n) peak auxiliary space for merge sort. Quicksort partitions an O(n) copy of the input in place and uses O(log n) call stack space in the worst case.
 
 ## Walkthrough
 

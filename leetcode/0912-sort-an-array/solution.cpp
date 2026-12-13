@@ -1,5 +1,6 @@
 #include <vector>
-#include <cstdlib>
+#include <random>
+#include <utility>
 using namespace std;
 
 // Merge sort: guaranteed O(n log n) worst case.
@@ -44,26 +45,24 @@ public:
     }
 
 private:
+    mt19937 random{random_device{}()};
+
     void quicksort(vector<int>& a, int lo, int hi) {
-        if (lo >= hi) return;
-        int p = partition(a, lo, hi);
-        quicksort(a, lo, p - 1);
-        quicksort(a, p + 1, hi);
-    }
-
-    int partition(vector<int>& a, int lo, int hi) {
-        int pivotIdx = lo + rand() % (hi - lo + 1);
-        swap(a[pivotIdx], a[hi]);
-        int pivot = a[hi];
-
-        int i = lo;
-        for (int j = lo; j < hi; j++) {
-            if (a[j] < pivot) {
-                swap(a[i], a[j]);
-                i++;
+        while (lo < hi) {
+            int pivot = a[uniform_int_distribution<int>(lo, hi)(random)];
+            int less = lo, i = lo, greater = hi;
+            while (i <= greater) {
+                if (a[i] < pivot) swap(a[less++], a[i++]);
+                else if (a[i] > pivot) swap(a[i], a[greater--]);
+                else ++i;
+            }
+            if (less - lo < hi - greater) {
+                quicksort(a, lo, less - 1);
+                lo = greater + 1;
+            } else {
+                quicksort(a, greater + 1, hi);
+                hi = less - 1;
             }
         }
-        swap(a[i], a[hi]);
-        return i;
     }
 };

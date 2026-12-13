@@ -40,26 +40,22 @@ class QuickSortSolution {
     }
 
     private void quicksort(int[] a, int lo, int hi) {
-        if (lo >= hi) return;
-        int p = partition(a, lo, hi);
-        quicksort(a, lo, p - 1);
-        quicksort(a, p + 1, hi);
-    }
-
-    private int partition(int[] a, int lo, int hi) {
-        int pivotIdx = lo + rand.nextInt(hi - lo + 1);
-        swap(a, pivotIdx, hi);
-        int pivot = a[hi];
-
-        int i = lo;
-        for (int j = lo; j < hi; j++) {
-            if (a[j] < pivot) {
-                swap(a, i, j);
-                i++;
+        while (lo < hi) {
+            int pivot = a[lo + rand.nextInt(hi - lo + 1)];
+            int less = lo, i = lo, greater = hi;
+            while (i <= greater) {
+                if (a[i] < pivot) swap(a, less++, i++);
+                else if (a[i] > pivot) swap(a, i, greater--);
+                else i++;
+            }
+            if (less - lo < hi - greater) {
+                quicksort(a, lo, less - 1);
+                lo = greater + 1;
+            } else {
+                quicksort(a, greater + 1, hi);
+                hi = less - 1;
             }
         }
-        swap(a, i, hi);
-        return i;
     }
 
     private void swap(int[] a, int i, int j) {
