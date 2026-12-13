@@ -38,7 +38,7 @@ The fix is to process coins one denomination at a time, in an outer loop, and up
 
 Initialize `dp[0] = 1` (there's exactly one way to make 0 — use nothing) and `dp[a] = 0` for a > 0. For each coin, for each amount from the coin's value up to `amount` (ascending order, since a coin can be reused — this is the standard unbounded-knapsack direction, as opposed to the descending order used for 0/1 knapsack), add `dp[a - coin]` into `dp[a]`, since any way to make `a - coin` extends into a way to make `a` by adding one more of this coin.
 
-The answer at the end is `dp[amount]`.
+The answer at the end is `dp[amount]` and fits in a signed 32-bit integer. Java and C++ cap intermediate counts at that limit after adding in a wider type. For example, even denominations can yield many combinations for a smaller even amount while the final odd amount remains unreachable.
 
 **Time complexity:** O(len(coins) * amount) — a nested loop over coins and amounts.
 

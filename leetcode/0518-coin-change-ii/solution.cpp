@@ -1,3 +1,5 @@
+#include <algorithm>
+#include <climits>
 #include <vector>
 using namespace std;
 
@@ -9,7 +11,7 @@ public:
 
         for (int coin : coins) {
             for (int a = coin; a <= amount; a++) {
-                dp[a] += dp[a - coin];
+                dp[a] = static_cast<int>(min<long long>(INT_MAX, static_cast<long long>(dp[a]) + dp[a - coin]));
             }
         }
 

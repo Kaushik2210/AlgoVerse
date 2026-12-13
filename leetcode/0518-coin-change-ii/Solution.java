@@ -5,7 +5,7 @@ class Solution {
 
         for (int coin : coins) {
             for (int a = coin; a <= amount; a++) {
-                dp[a] += dp[a - coin];
+                dp[a] = (int) Math.min(Integer.MAX_VALUE, (long) dp[a] + dp[a - coin]);
             }
         }
 
