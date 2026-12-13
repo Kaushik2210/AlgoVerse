@@ -1,4 +1,5 @@
-#include <map>
+#include <utility>
+#include <unordered_map>
 #include <string>
 #include <vector>
 #include <sstream>
@@ -6,8 +7,10 @@ using namespace std;
 
 class Excel {
     vector<vector<int>> mat;
-    // formulas[{row, col}] = list of (row, col) cells whose values get summed together
-    map<pair<int, int>, vector<pair<int, int>>> formulas;
+    // Row and column encode as row * 32 + column; width is at most 26.
+    unordered_map<int, unordered_map<int, int>> formulas;
+
+    static int key(int row, int col) { return row * 32 + col; }
 
     pair<int, int> parseCell(const string& s) {
         int col = s[0] - 'A';
@@ -15,16 +18,20 @@ class Excel {
         return {row, col};
     }
 
-    int getValue(int row, int col) {
-        auto it = formulas.find({row, col});
-        if (it != formulas.end()) {
-            int total = 0;
-            for (auto& [r, c] : it->second) {
-                total += getValue(r, c);
+    int getValue(int cell, unordered_map<int, int>& memo) {
+        auto saved = memo.find(cell);
+        if (saved != memo.end()) return saved->second;
+        auto formula = formulas.find(cell);
+        int total = 0;
+        if (formula == formulas.end()) {
+            total = mat[cell / 32][cell % 32];
+        } else {
+            for (const auto& [reference, count] : formula->second) {
+                total += count * getValue(reference, memo);
             }
-            return total;
         }
-        return mat[row][col];
+        memo.emplace(cell, total);
+        return total;
     }
 
 public:
@@ -35,18 +42,19 @@ public:
 
     void set(int row, char column, int val) {
         int col = column - 'A';
-        formulas.erase({row, col});
+        formulas.erase(key(row, col));
         mat[row][col] = val;
     }
 
     int get(int row, char column) {
         int col = column - 'A';
-        return getValue(row, col);
+        unordered_map<int, int> memo;
+        return getValue(key(row, col), memo);
     }
 
     int sum(int row, char column, vector<string> numbers) {
         int col = column - 'A';
-        vector<pair<int, int>> cells;
+        unordered_map<int, int> cells;
         for (const string& token : numbers) {
             size_t colonPos = token.find(':');
             if (colonPos != string::npos) {
@@ -54,15 +62,17 @@ public:
                 auto bottomRight = parseCell(token.substr(colonPos + 1));
                 for (int r = topLeft.first; r <= bottomRight.first; r++) {
                     for (int c = topLeft.second; c <= bottomRight.second; c++) {
-                        cells.push_back({r, c});
+                        ++cells[key(r, c)];
                     }
                 }
             } else {
-                cells.push_back(parseCell(token));
+                auto [r, c] = parseCell(token);
+                ++cells[key(r, c)];
             }
         }
-        formulas[{row, col}] = cells;
-        return getValue(row, col);
+        formulas[key(row, col)] = std::move(cells);
+        unordered_map<int, int> memo;
+        return getValue(key(row, col), memo);
     }
 };
 

@@ -45,12 +45,12 @@ excel.get(3, "C");                            // C3 recomputes: A1(2) + sum(A1:B
 
 ## Approach
 
-Python stores a count for each distinct cell referenced by a formula. A single-cell token contributes one occurrence, and a range contributes one occurrence for each cell in its rectangle. Overlapping ranges and repeated references increase the count for that cell.
+Each implementation stores a count for each distinct cell referenced by a formula. A single-cell token contributes one occurrence, and a range contributes one occurrence for each cell in its rectangle. Overlapping ranges and repeated references increase the count for that cell.
 
 A `get` call evaluates reachable formulas with a fresh memo. It reads each referenced cell's current value once per evaluation, multiplying by its occurrence count before adding it to the formula total. `set` removes a formula and writes a raw value. `sum` stores the new counted references and returns their value.
 
-**Python time complexity:** O(1) for `set`, O(V + E) for `get`, and O(R + V + E) for `sum`. V counts reachable cells, E counts distinct dependency edges, and R is the number of reference occurrences expanded for the new formula.
-**Python space complexity:** O(height * width + F) for the sheet and F stored distinct dependency edges. One evaluation uses O(V + D) for its memo and maximum dependency depth D.
+**Time complexity:** O(1) for `set`, O(V + E) for `get`, and O(R + V + E) for `sum`. V counts reachable cells, E counts distinct dependency edges, and R is the number of reference occurrences expanded for the new formula.
+**Space complexity:** O(height * width + F) for the sheet and F stored distinct dependency edges. One evaluation uses O(V + D) for its memo and maximum dependency depth D.
 
 ## Walkthrough
 

@@ -1,12 +1,10 @@
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 class Excel {
     private final int[][] mat;
-    // formulas[row][col] = list of {row, col} cells whose values get summed together
-    private final Map<Integer, List<int[]>> formulas = new HashMap<>();
+    // Each formula stores the multiplicity of each referenced cell.
+    private final Map<Integer, Map<Integer, Integer>> formulas = new HashMap<>();
 
     public Excel(int height, char width) {
         int w = width - 'A' + 1;
@@ -25,24 +23,28 @@ class Excel {
 
     public int get(int row, char column) {
         int col = column - 'A';
-        return getValue(row, col);
+        return getValue(key(row, col), new HashMap<>());
     }
 
-    private int getValue(int row, int col) {
-        List<int[]> cells = formulas.get(key(row, col));
-        if (cells != null) {
-            int total = 0;
-            for (int[] cell : cells) {
-                total += getValue(cell[0], cell[1]);
+    private int getValue(int cell, Map<Integer, Integer> memo) {
+        Integer saved = memo.get(cell);
+        if (saved != null) return saved;
+        Map<Integer, Integer> references = formulas.get(cell);
+        int total = 0;
+        if (references == null) {
+            total = mat[cell / 32][cell % 32];
+        } else {
+            for (var ref : references.entrySet()) {
+                total += ref.getValue() * getValue(ref.getKey(), memo);
             }
-            return total;
         }
-        return mat[row][col];
+        memo.put(cell, total);
+        return total;
     }
 
     public int sum(int row, char column, String[] numbers) {
         int col = column - 'A';
-        List<int[]> cells = new ArrayList<>();
+        Map<Integer, Integer> cells = new HashMap<>();
         for (String token : numbers) {
             if (token.contains(":")) {
                 String[] parts = token.split(":");
@@ -50,15 +52,16 @@ class Excel {
                 int[] bottomRight = parseCell(parts[1]);
                 for (int r = topLeft[0]; r <= bottomRight[0]; r++) {
                     for (int c = topLeft[1]; c <= bottomRight[1]; c++) {
-                        cells.add(new int[]{r, c});
+                        cells.merge(key(r, c), 1, Integer::sum);
                     }
                 }
             } else {
-                cells.add(parseCell(token));
+                int[] parsed = parseCell(token);
+                cells.merge(key(parsed[0], parsed[1]), 1, Integer::sum);
             }
         }
         formulas.put(key(row, col), cells);
-        return getValue(row, col);
+        return getValue(key(row, col), new HashMap<>());
     }
 
     private int[] parseCell(String s) {
