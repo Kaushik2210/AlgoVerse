@@ -1,43 +1,24 @@
-import java.util.Deque;
-import java.util.ArrayDeque;
-
 class Solution {
     public int calculate(String s) {
-        Deque<Integer> stack = new ArrayDeque<>();
-        int num = 0;
-        char op = '+';
-        int n = s.length();
-
-        for (int i = 0; i < n; i++) {
-            char ch = s.charAt(i);
-            if (Character.isDigit(ch)) {
-                num = num * 10 + (ch - '0');
+        long total = 0, term = 0, number = 0;
+        char operator = '+';
+        for (int i = 0; i <= s.length(); i++) {
+            char current = i == s.length() ? '+' : s.charAt(i);
+            if (current == ' ') continue;
+            if (current >= '0' && current <= '9') {
+                number = number * 10 + (current - '0');
+                continue;
             }
 
-            if ((!Character.isDigit(ch) && ch != ' ') || i == n - 1) {
-                switch (op) {
-                    case '+':
-                        stack.push(num);
-                        break;
-                    case '-':
-                        stack.push(-num);
-                        break;
-                    case '*':
-                        stack.push(stack.pop() * num);
-                        break;
-                    case '/':
-                        stack.push(stack.pop() / num); // Java truncates toward zero
-                        break;
-                }
-                op = ch;
-                num = 0;
+            switch (operator) {
+                case '+': total += term; term = number; break;
+                case '-': total += term; term = -number; break;
+                case '*': term *= number; break;
+                case '/': term /= number; break;
             }
+            operator = current;
+            number = 0;
         }
-
-        int result = 0;
-        for (int val : stack) {
-            result += val;
-        }
-        return result;
+        return (int) (total + term);
     }
 }

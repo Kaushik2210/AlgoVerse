@@ -1,44 +1,27 @@
 #include <string>
-#include <stack>
-#include <cctype>
-using namespace std;
 
 class Solution {
 public:
-    int calculate(string s) {
-        stack<int> st;
-        int num = 0;
+    int calculate(const std::string& s) {
+        long long total = 0, term = 0, number = 0;
         char op = '+';
-        int n = s.size();
-
-        for (int i = 0; i < n; i++) {
-            char ch = s[i];
-            if (isdigit(ch)) {
-                num = num * 10 + (ch - '0');
+        for (std::size_t i = 0; i <= s.size(); i++) {
+            char current = i == s.size() ? '+' : s[i];
+            if (current == ' ') continue;
+            if (current >= '0' && current <= '9') {
+                number = number * 10 + (current - '0');
+                continue;
             }
 
-            if ((!isdigit(ch) && ch != ' ') || i == n - 1) {
-                if (op == '+') {
-                    st.push(num);
-                } else if (op == '-') {
-                    st.push(-num);
-                } else if (op == '*') {
-                    int top = st.top(); st.pop();
-                    st.push(top * num);
-                } else if (op == '/') {
-                    int top = st.top(); st.pop();
-                    st.push(top / num); // C++ truncates toward zero
-                }
-                op = ch;
-                num = 0;
+            switch (op) {
+                case '+': total += term; term = number; break;
+                case '-': total += term; term = -number; break;
+                case '*': term *= number; break;
+                case '/': term /= number; break;
             }
+            op = current;
+            number = 0;
         }
-
-        int result = 0;
-        while (!st.empty()) {
-            result += st.top();
-            st.pop();
-        }
-        return result;
+        return static_cast<int>(total + term);
     }
 };

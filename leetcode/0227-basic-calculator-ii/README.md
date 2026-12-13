@@ -31,18 +31,13 @@ Output: 5
 
 ## Approach
 
-Without parentheses, the only thing that complicates a left-to-right scan is operator precedence: `*` and `/` bind tighter than `+` and `-`. The trick is to resolve the high-precedence operators immediately when encountered, so that by the time everything's been scanned, all that's left is a sequence of numbers to add and subtract — which can just be summed.
+Multiplication and division bind more tightly than addition and subtraction. Keep two running values. The total holds the terms that are finished. The signed term holds the latest term, which can still change when a multiplication or division arrives.
 
-Walk the string tracking the current number being built (digits accumulate into it) and the operator that preceded it (starting with an implicit `+`). Whenever the next non-digit, non-space character is hit (or the string ends), the just-finished number needs to be applied to a running stack based on what the *previous* operator was:
-- `+` → push the number as-is.
-- `-` → push the negated number (this converts subtraction into "adding a negative," so the final total is just a sum).
-- `*` or `/` → pop the last value off the stack, combine it with the current number, and push the result back — this resolves the higher-precedence operation immediately rather than deferring it, which is exactly what enforces precedence without needing a full expression-tree parser.
-
-At the end, summing the stack gives the answer. Python compresses that stack into two values. `total` holds all finished terms and `term` holds the latest signed term, which can still change under multiplication or division. Applying `+` or `-` adds the previous term to the total and begins a new term. Applying `*` or `/` updates the term in place. A final operator supplied by the iterator flushes the last operand without copying the string.
+Read one number at a time and apply the operator that preceded it. Addition and subtraction add the previous term to the total and start a new signed term. Multiplication and division update the current term immediately. After the last operand, add the remaining term to the total. Treating the end of the input as an extra operator flushes that operand even when the expression ends in spaces.
 
 **Time complexity:** O(n) for a single pass through the expression.
 
-**Space complexity:** O(1) auxiliary space in Python. The stack-based versions can hold O(n) terms.
+**Space complexity:** O(1) auxiliary space.
 
 ## Walkthrough
 
@@ -61,7 +56,7 @@ Division truncates `-7 / 2` toward zero, producing `-3`. Multiplication gives a 
 
 ## Common mistakes
 
-- Truncate toward zero when dividing a signed term. Divide its magnitude using integer division, then restore the sign.
+- Truncate toward zero when dividing a signed term. In Python, divide its magnitude and restore the sign. Java and C++ integer division already truncates toward zero.
 - Apply the last pending operator at the end of the string, including when the input has trailing spaces.
 
 ## Follow-ups
