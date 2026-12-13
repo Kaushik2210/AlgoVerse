@@ -15,15 +15,16 @@
  */
 class Solution {
     public int rangeSumBST(TreeNode root, int low, int high) {
-        if (root == null) {
-            return 0;
+        if (root == null) return 0;
+        java.util.Deque<TreeNode> stack = new java.util.ArrayDeque<>();
+        stack.push(root);
+        int sum = 0;
+        while (!stack.isEmpty()) {
+            TreeNode node = stack.pop();
+            if (low <= node.val && node.val <= high) sum += node.val;
+            if (node.val > low && node.left != null) stack.push(node.left);
+            if (node.val < high && node.right != null) stack.push(node.right);
         }
-        if (root.val < low) {
-            return rangeSumBST(root.right, low, high);
-        }
-        if (root.val > high) {
-            return rangeSumBST(root.left, low, high);
-        }
-        return root.val + rangeSumBST(root.left, low, high) + rangeSumBST(root.right, low, high);
+        return sum;
     }
 }

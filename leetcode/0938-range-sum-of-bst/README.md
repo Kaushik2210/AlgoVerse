@@ -27,11 +27,11 @@ Output: 23
 
 Start an explicit DFS stack with the root, or return zero for an empty tree. Pop a node and add its value if it lies in the inclusive range. Push its left child only when the node's value exceeds `low`, and push its right child only when the value is less than `high`. Values are unique, so a subtree on the other side of a node exactly at a bound can also be skipped.
 
-Java and C++ use recursive DFS and prune a subtree when the current value falls strictly outside the range.
+Java and C++ use the same iterative traversal and inclusive bounds.
 
 **Time complexity:** O(n) worst case for n nodes. BST ordering can prune entire subtrees.
 
-**Space complexity:** O(h) for Python's explicit stack or the Java and C++ call stack, where h is the tree height.
+**Space complexity:** O(h) for the explicit stack, where h is the tree height.
 
 ## Walkthrough
 

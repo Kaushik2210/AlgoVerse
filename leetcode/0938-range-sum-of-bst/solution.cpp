@@ -1,3 +1,4 @@
+#include <vector>
 // Definition for a binary tree node.
 struct TreeNode {
     int val;
@@ -11,15 +12,16 @@ struct TreeNode {
 class Solution {
 public:
     int rangeSumBST(TreeNode* root, int low, int high) {
-        if (root == nullptr) {
-            return 0;
+        if (!root) return 0;
+        std::vector<TreeNode*> stack{root};
+        int sum = 0;
+        while (!stack.empty()) {
+            TreeNode* node = stack.back();
+            stack.pop_back();
+            if (low <= node->val && node->val <= high) sum += node->val;
+            if (node->val > low && node->left) stack.push_back(node->left);
+            if (node->val < high && node->right) stack.push_back(node->right);
         }
-        if (root->val < low) {
-            return rangeSumBST(root->right, low, high);
-        }
-        if (root->val > high) {
-            return rangeSumBST(root->left, low, high);
-        }
-        return root->val + rangeSumBST(root->left, low, high) + rangeSumBST(root->right, low, high);
+        return sum;
     }
 };
