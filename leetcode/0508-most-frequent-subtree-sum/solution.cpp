@@ -1,6 +1,8 @@
+#include <algorithm>
+#include <utility>
 #include <vector>
 #include <unordered_map>
-#include <algorithm>
+
 using namespace std;
 
 /**
@@ -24,33 +26,41 @@ struct TreeNode {
 };
 
 class Solution {
+
 public:
     vector<int> findFrequentTreeSum(TreeNode* root) {
+        if (!root) return {};
         unordered_map<int, int> counts;
-        dfs(root, counts);
-        if (counts.empty()) {
-            return {};
-        }
-        int maxFreq = 0;
-        for (auto& [sum, freq] : counts) {
-            maxFreq = max(maxFreq, freq);
+        int maxFrequency = 0;
+        vector<pair<TreeNode*, bool>> frames{{root, false}};
+        vector<int> values;
+        while (!frames.empty()) {
+            auto [node, done] = frames.back();
+            frames.pop_back();
+            if (!done) {
+                frames.emplace_back(node, true);
+                if (node->right) frames.emplace_back(node->right, false);
+                if (node->left) frames.emplace_back(node->left, false);
+                continue;
+            }
+            int right = 0;
+            int left = 0;
+            if (node->right) {
+                right = values.back();
+                values.pop_back();
+            }
+            if (node->left) {
+                left = values.back();
+                values.pop_back();
+            }
+            int sum = node->val + left + right;
+            maxFrequency = max(maxFrequency, ++counts[sum]);
+            values.push_back(sum);
         }
         vector<int> result;
-        for (auto& [sum, freq] : counts) {
-            if (freq == maxFreq) {
-                result.push_back(sum);
-            }
+        for (auto [sum, count] : counts) {
+            if (count == maxFrequency) result.push_back(sum);
         }
         return result;
-    }
-
-private:
-    int dfs(TreeNode* node, unordered_map<int, int>& counts) {
-        if (node == nullptr) {
-            return 0;
-        }
-        int total = node->val + dfs(node->left, counts) + dfs(node->right, counts);
-        counts[total]++;
-        return total;
     }
 };

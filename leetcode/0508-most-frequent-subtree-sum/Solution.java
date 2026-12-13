@@ -1,6 +1,6 @@
-import java.util.ArrayList;
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 /**
@@ -19,36 +19,35 @@ import java.util.Map;
  * }
  */
 class Solution {
-    private final Map<Integer, Integer> counts = new HashMap<>();
+    private record Frame(TreeNode node, boolean done) {}
 
     public int[] findFrequentTreeSum(TreeNode root) {
-        dfs(root);
-        if (counts.isEmpty()) {
-            return new int[]{};
-        }
-        int maxFreq = 0;
-        for (int f : counts.values()) {
-            maxFreq = Math.max(maxFreq, f);
-        }
-        List<Integer> result = new ArrayList<>();
-        for (Map.Entry<Integer, Integer> e : counts.entrySet()) {
-            if (e.getValue() == maxFreq) {
-                result.add(e.getKey());
+        if (root == null) return new int[0];
+        Map<Integer, Integer> counts = new HashMap<>();
+        int maxFrequency = 0;
+        Deque<Frame> frames = new ArrayDeque<>();
+        Deque<Integer> values = new ArrayDeque<>();
+        frames.push(new Frame(root, false));
+        while (!frames.isEmpty()) {
+            Frame frame = frames.pop();
+            TreeNode node = frame.node();
+            if (!frame.done()) {
+                frames.push(new Frame(node, true));
+                if (node.right != null) frames.push(new Frame(node.right, false));
+                if (node.left != null) frames.push(new Frame(node.left, false));
+                continue;
             }
+            int right = node.right == null ? 0 : values.pop();
+            int left = node.left == null ? 0 : values.pop();
+            int sum = node.val + left + right;
+            maxFrequency = Math.max(maxFrequency, counts.merge(sum, 1, Integer::sum));
+            values.push(sum);
         }
-        int[] arr = new int[result.size()];
-        for (int i = 0; i < arr.length; i++) {
-            arr[i] = result.get(i);
+        int[] result = new int[counts.size()];
+        int size = 0;
+        for (var entry : counts.entrySet()) {
+            if (entry.getValue() == maxFrequency) result[size++] = entry.getKey();
         }
-        return arr;
-    }
-
-    private int dfs(TreeNode node) {
-        if (node == null) {
-            return 0;
-        }
-        int total = node.val + dfs(node.left) + dfs(node.right);
-        counts.merge(total, 1, Integer::sum);
-        return total;
+        return java.util.Arrays.copyOf(result, size);
     }
 }
