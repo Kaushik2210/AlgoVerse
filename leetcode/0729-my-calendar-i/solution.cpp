@@ -1,25 +1,15 @@
-#include <vector>
-using namespace std;
+#include <iterator>
+#include <map>
 
 class MyCalendar {
+    std::map<int, int> events;
+
 public:
-    vector<pair<int, int>> events;
-
-    MyCalendar() {}
-
     bool book(int start, int end) {
-        for (auto& [s, e] : events) {
-            if (start < e && s < end) {
-                return false;
-            }
-        }
-        events.push_back({start, end});
+        auto next = events.lower_bound(start);
+        if (next != events.end() && next->first < end) return false;
+        if (next != events.begin() && std::prev(next)->second > start) return false;
+        events.emplace_hint(next, start, end);
         return true;
     }
 };
-
-/**
- * Your MyCalendar object will be instantiated and called as such:
- * MyCalendar* obj = new MyCalendar();
- * bool param_1 = obj->book(start,end);
- */

@@ -31,8 +31,10 @@ cal.book(20, 30); // true, [20,30) starts exactly where [10,20) ends, no overlap
 
 Store successful bookings sorted by start time. Since bookings never overlap, the only candidates that can conflict with a request are the existing interval just before its start and the first interval starting at or after that start. Binary search for that position, check both neighbors, then insert if both checks pass.
 
-**Time complexity:** O(log n) to check a booking, plus O(n) in the worst case on acceptance to shift list entries.
+**Python time complexity:** O(log n) to check a booking, plus O(n) in the worst case on acceptance to shift list entries.
 **Space complexity:** O(n) for n saved bookings.
+
+Java and C++ keep the accepted intervals in an ordered map keyed by start time. Looking up both neighbors and inserting an accepted booking take O(log n) time. The maps use O(n) space for n accepted bookings.
 
 ## Walkthrough
 
