@@ -1,3 +1,4 @@
+#include <memory>
 #include <vector>
 #include <algorithm>
 using namespace std;
@@ -5,10 +6,10 @@ using namespace std;
 class Solution {
 public:
     struct TrieNode {
-        TrieNode* children[2] = {nullptr, nullptr};
+        unique_ptr<TrieNode> children[2];
     };
 
-    int maxXor(vector<int>& nums, TrieNode* root, int num, int maxBit) {
+    int maxXor(TrieNode* root, int num, int maxBit) {
         TrieNode* node = root;
         int result = 0;
         for (int i = maxBit - 1; i >= 0; i--) {
@@ -16,9 +17,9 @@ public:
             int want = 1 - bit;
             if (node->children[want]) {
                 result |= (1 << i);
-                node = node->children[want];
+                node = node->children[want].get();
             } else {
-                node = node->children[bit];
+                node = node->children[bit].get();
             }
         }
         return result;
@@ -28,23 +29,23 @@ public:
         int maxVal = 0;
         for (int num : nums) maxVal = max(maxVal, num);
         int maxBit = 0;
-        while ((1 << maxBit) <= maxVal) maxBit++;
+        for (int remaining = maxVal; remaining > 0; remaining >>= 1) maxBit++;
 
-        TrieNode* root = new TrieNode();
+        unique_ptr<TrieNode> root = make_unique<TrieNode>();
         for (int num : nums) {
-            TrieNode* node = root;
+            TrieNode* node = root.get();
             for (int i = maxBit - 1; i >= 0; i--) {
                 int bit = (num >> i) & 1;
                 if (!node->children[bit]) {
-                    node->children[bit] = new TrieNode();
+                    node->children[bit] = make_unique<TrieNode>();
                 }
-                node = node->children[bit];
+                node = node->children[bit].get();
             }
         }
 
         int best = 0;
         for (int num : nums) {
-            best = max(best, maxXor(nums, root, num, maxBit));
+            best = max(best, maxXor(root.get(), num, maxBit));
         }
         return best;
     }
