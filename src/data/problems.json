@@ -1418,5 +1418,43 @@
       "url": "https://leetcode.com/problems/sum-of-distances-in-tree/",
       "note": "A second pass pushes results back down."
     }
+  ],
+  "sweep-line": [
+    {
+      "title": "Meeting Rooms II",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/meeting-rooms-ii/",
+      "note": "The demo above."
+    },
+    {
+      "title": "Meeting Rooms",
+      "difficulty": "Easy",
+      "url": "https://leetcode.com/problems/meeting-rooms/",
+      "note": "Does any pair overlap?"
+    },
+    {
+      "title": "My Calendar III",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/my-calendar-iii/",
+      "note": "The largest overlap after each booking."
+    },
+    {
+      "title": "Car Pooling",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/car-pooling/",
+      "note": "Passengers board at starts and leave at ends."
+    },
+    {
+      "title": "Corporate Flight Bookings",
+      "difficulty": "Medium",
+      "url": "https://leetcode.com/problems/corporate-flight-bookings/",
+      "note": "A difference array is a sweep in disguise."
+    },
+    {
+      "title": "The Skyline Problem",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/the-skyline-problem/",
+      "note": "Track the highest active building."
+    }
   ]
 }

@@ -505,6 +505,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Let every node report a few numbers to its parent, computed from its children first",
   },
   {
+    slug: "sweep-line",
+    title: "Sweep Line",
+    href: "/patterns/sweep-line",
+    category: "pattern",
+    description: "Turn ranges into start and end events, sort them, and walk through time keeping a running count",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",
