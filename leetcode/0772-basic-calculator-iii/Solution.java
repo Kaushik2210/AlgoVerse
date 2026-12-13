@@ -2,86 +2,43 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 
 class Solution {
-    private int i = 0;
-    private String s;
+    private record Frame(long total, long term, char op) {}
 
     public int calculate(String s) {
-        this.s = s;
-        this.i = 0;
-        return evaluate();
-    }
-
-    private int evaluate() {
-        Deque<Integer> stack = new ArrayDeque<>();
-        int num = 0;
+        Deque<Frame> stack = new ArrayDeque<>();
+        long total = 0, term = 0, value = 0;
         char op = '+';
-
-        while (i < s.length()) {
-            char ch = s.charAt(i);
-            if (ch == ' ') {
-                i++;
-                continue;
-            }
-            if (Character.isDigit(ch)) {
-                num = num * 10 + (ch - '0');
-                i++;
+        for (int i = 0; i <= s.length(); i++) {
+            char ch = i == s.length() ? '+' : s.charAt(i);
+            if (ch == ' ') continue;
+            if (ch >= '0' && ch <= '9') {
+                value = value * 10 + ch - '0';
                 continue;
             }
             if (ch == '(') {
-                i++;
-                num = evaluate();
-                apply(stack, op, num);
-                op = 0;
-                num = 0;
-                if (i < s.length() && s.charAt(i) == ')') {
-                    i++;
-                }
-                if (i < s.length() && "+-*/".indexOf(s.charAt(i)) >= 0) {
-                    op = s.charAt(i);
-                    i++;
-                }
+                stack.push(new Frame(total, term, op));
+                total = term = value = 0;
+                op = '+';
                 continue;
+            }
+
+            switch (op) {
+                case '+': total += term; term = value; break;
+                case '-': total += term; term = -value; break;
+                case '*': term *= value; break;
+                case '/': term /= value; break;
             }
             if (ch == ')') {
-                apply(stack, op, num);
-                return sumStack(stack);
-            }
-            if ("+-*/".indexOf(ch) >= 0) {
-                apply(stack, op, num);
+                value = total + term;
+                Frame outer = stack.pop();
+                total = outer.total();
+                term = outer.term();
+                op = outer.op();
+            } else {
                 op = ch;
-                num = 0;
-                i++;
-                continue;
+                value = 0;
             }
         }
-
-        apply(stack, op, num);
-        return sumStack(stack);
-    }
-
-    private void apply(Deque<Integer> stack, char op, int num) {
-        if (op == 0) return;
-        switch (op) {
-            case '+':
-                stack.push(num);
-                break;
-            case '-':
-                stack.push(-num);
-                break;
-            case '*':
-                stack.push(stack.pop() * num);
-                break;
-            case '/':
-                stack.push(stack.pop() / num);
-                break;
-        }
-    }
-
-    private int sumStack(Deque<Integer> stack) {
-        int total = 0;
-        for (int v : stack) {
-            total += v;
-        }
-        return total;
+        return (int) (total + term);
     }
 }

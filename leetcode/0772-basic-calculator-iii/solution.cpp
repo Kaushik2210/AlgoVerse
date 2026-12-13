@@ -1,88 +1,49 @@
 #include <string>
 #include <vector>
-using namespace std;
 
 class Solution {
+    struct Frame {
+        long long total, term;
+        char op;
+    };
+
 public:
-    int calculate(string s) {
-        i = 0;
-        this->s = s;
-        return evaluate();
-    }
-
-private:
-    string s;
-    size_t i = 0;
-
-    int evaluate() {
-        vector<int> stack;
-        int num = 0;
+    int calculate(const std::string& s) {
+        std::vector<Frame> stack;
+        long long total = 0, term = 0, value = 0;
         char op = '+';
-
-        while (i < s.size()) {
-            char ch = s[i];
-            if (ch == ' ') {
-                i++;
-                continue;
-            }
-            if (isdigit((unsigned char)ch)) {
-                num = num * 10 + (ch - '0');
-                i++;
+        for (std::size_t i = 0; i <= s.size(); ++i) {
+            char ch = i == s.size() ? '+' : s[i];
+            if (ch == ' ') continue;
+            if (ch >= '0' && ch <= '9') {
+                value = value * 10 + ch - '0';
                 continue;
             }
             if (ch == '(') {
-                i++;
-                num = evaluate();
-                apply(stack, op, num);
-                op = 0;
-                num = 0;
-                if (i < s.size() && s[i] == ')') {
-                    i++;
-                }
-                if (i < s.size() && (s[i] == '+' || s[i] == '-' || s[i] == '*' || s[i] == '/')) {
-                    op = s[i];
-                    i++;
-                }
+                stack.push_back({total, term, op});
+                total = term = value = 0;
+                op = '+';
                 continue;
+            }
+
+            switch (op) {
+                case '+': total += term; term = value; break;
+                case '-': total += term; term = -value; break;
+                case '*': term *= value; break;
+                case '/': term /= value; break;
             }
             if (ch == ')') {
-                apply(stack, op, num);
-                i++;
-                return sumStack(stack);
-            }
-            if (ch == '+' || ch == '-' || ch == '*' || ch == '/') {
-                apply(stack, op, num);
+                value = total + term;
+                Frame outer = stack.back();
+                stack.pop_back();
+                total = outer.total;
+                term = outer.term;
+                op = outer.op;
+            } else {
                 op = ch;
-                num = 0;
-                i++;
-                continue;
+                value = 0;
             }
         }
-
-        apply(stack, op, num);
-        return sumStack(stack);
-    }
-
-    void apply(vector<int>& stack, char op, int num) {
-        if (op == 0) return;
-        if (op == '+') {
-            stack.push_back(num);
-        } else if (op == '-') {
-            stack.push_back(-num);
-        } else if (op == '*') {
-            int prev = stack.back();
-            stack.pop_back();
-            stack.push_back(prev * num);
-        } else if (op == '/') {
-            int prev = stack.back();
-            stack.pop_back();
-            stack.push_back(prev / num);
-        }
-    }
-
-    int sumStack(const vector<int>& stack) {
-        int total = 0;
-        for (int v : stack) total += v;
-        return total;
+        return static_cast<int>(total + term);
     }
 };
