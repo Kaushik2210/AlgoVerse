@@ -29,9 +29,9 @@ Python uses an iterative DFS to record each discovered node's parent. Track node
 
 **Python time complexity:** O(n) in the worst case.
 
-**Python space complexity:** O(n) for the parent map, ancestor set, and traversal stack.
+**Space complexity:** O(n) for the parent map, ancestor set, and traversal stack.
 
-Java and C++ use a recursive search. Each subtree returns a target or the LCA it found, and a node reached from both sides is the LCA. The recursive implementations use O(n) time and O(h) call-stack space, where h is the tree height.
+The parent map keys nodes by identity, so the paths use the original tree nodes.
 
 ## Walkthrough
 
