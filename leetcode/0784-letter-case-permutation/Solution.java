@@ -2,10 +2,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 class Solution {
-    private final List<String> result = new ArrayList<>();
+    private List<String> result;
     private char[] chars;
 
     public List<String> letterCasePermutation(String s) {
+        result = new ArrayList<>();
         chars = s.toCharArray();
         backtrack(0);
         return result;

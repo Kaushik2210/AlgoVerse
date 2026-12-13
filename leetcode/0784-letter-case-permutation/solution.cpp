@@ -6,6 +6,7 @@ using namespace std;
 class Solution {
 public:
     vector<string> letterCasePermutation(string s) {
+        result.clear();
         chars = s;
         backtrack(0);
         return result;
