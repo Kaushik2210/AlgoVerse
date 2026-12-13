@@ -36,8 +36,10 @@ A request creates a triple booking if it intersects any already double-booked in
 
 If both checks pass, intersect the request with existing bookings. Scan bookings in start order so the new intersections also arrive sorted. Merge them into the double-booked list and insert the accepted booking.
 
-**Time complexity:** O(log n) to reject a request, O(n) worst case to accept it, with n existing bookings.
+**Python time complexity:** O(log n) to reject a request, O(n) worst case to accept it, with n existing bookings.
 **Space complexity:** O(n). With no triple bookings, each stored double intersection has a distinct start boundary segment among the bookings' endpoints.
+
+Java and C++ tentatively add one to the requested range in a sparse segment tree. If the root maximum exceeds two, they roll back the same range before returning false. Each booking, including a rollback, takes O(log U) time, where U = 10⁹. The tree uses O(B log U) space for B booking attempts.
 
 ## Walkthrough
 
