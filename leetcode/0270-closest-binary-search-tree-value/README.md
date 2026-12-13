@@ -4,7 +4,7 @@
 
 *Note: this is a LeetCode Premium (subscriber-only) problem, not freely accessible on LeetCode. It's included here anyway because BST-navigation questions like this come up often in interviews.*
 
-Given the root of a binary search tree and a target value `target`, return the value in the BST that's closest to `target`. It's guaranteed there's a unique answer.
+Given the root of a binary search tree and a target value `target`, return the value in the BST that's closest to `target`. If values tie for closest, return the smaller one.
 
 **Example 1:**
 ```
@@ -27,7 +27,7 @@ Output: 1
 
 Checking every node's distance to `target` would work in O(n), but the BST ordering property means there's no need to look at most of the tree — at each node, the BST structure directly tells you which subtree could possibly contain something closer.
 
-Walk down from the root, keeping track of the closest value seen so far (starting with the root itself). At each node, compare its value to the current best — if it's closer to `target`, it becomes the new best. Then decide which way to go: if `target` is less than the current node's value, the only nodes that could be smaller than the current node — and therefore possibly closer if `target` is small — are in the left subtree, so go left. Otherwise go right. This mirrors a standard BST search, just tracking the best answer seen along the way instead of stopping at an exact match (which likely doesn't exist, since `target` can be any real number).
+Walk down from the root, keeping track of the closest value seen so far (starting with the root itself). At each node, compare its value to the current best — update the best if the current value is closer, or if it is smaller at the same distance. Then decide which way to go: if `target` is less than the current node's value, the only nodes that could be smaller than the current node — and therefore possibly closer if `target` is small — are in the left subtree, so go left. Otherwise go right. This mirrors a standard BST search, just tracking the best answer seen along the way instead of stopping at an exact match (which likely doesn't exist, since `target` can be any real number).
 
 **Time complexity:** O(h) where h is the height of the tree — O(log n) for a balanced BST, O(n) worst case for a completely skewed one.
 
@@ -39,7 +39,7 @@ Use `root = [10, 4, 15, 2, 8, null, null, null, null, 7]` in level order and `ta
 
 ## Common mistakes
 
-- Compare absolute distances before updating the saved value.
+- Compare absolute distances, then choose the smaller value if both distances are equal. For a root of 4 with left child 2 and target 3, return 2.
 - Use the comparison with the current node to choose the next child.
 - Return the saved closest value when the search reaches an empty child.
 

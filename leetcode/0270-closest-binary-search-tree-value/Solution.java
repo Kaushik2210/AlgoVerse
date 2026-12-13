@@ -19,7 +19,9 @@ class Solution {
         TreeNode node = root;
 
         while (node != null) {
-            if (Math.abs(node.val - target) < Math.abs(closest - target)) {
+            double distance = Math.abs(node.val - target);
+            double bestDistance = Math.abs(closest - target);
+            if (distance < bestDistance || (distance == bestDistance && node.val < closest)) {
                 closest = node.val;
             }
             node = target < node.val ? node.left : node.right;

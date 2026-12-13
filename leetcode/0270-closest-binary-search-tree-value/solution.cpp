@@ -19,7 +19,9 @@ public:
         TreeNode* node = root;
 
         while (node) {
-            if (abs(node->val - target) < abs(closest - target)) {
+            double distance = abs(node->val - target);
+            double bestDistance = abs(closest - target);
+            if (distance < bestDistance || (distance == bestDistance && node->val < closest)) {
                 closest = node->val;
             }
             node = target < node->val ? node->left : node->right;

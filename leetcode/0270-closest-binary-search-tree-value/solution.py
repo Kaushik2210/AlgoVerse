@@ -15,7 +15,9 @@ class Solution:
         node = root
 
         while node:
-            if abs(node.val - target) < abs(closest - target):
+            candidate = (abs(node.val - target), node.val)
+            best = (abs(closest - target), closest)
+            if candidate < best:
                 closest = node.val
             node = node.left if target < node.val else node.right
 
