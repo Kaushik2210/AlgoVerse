@@ -1,3 +1,4 @@
+#include <utility>
 #include <vector>
 using namespace std;
 
@@ -15,25 +16,23 @@ class Solution {
 public:
     vector<vector<int>> pathSum(TreeNode* root, int targetSum) {
         vector<vector<int>> result;
+        if (!root) return result;
         vector<int> path;
-        dfs(root, targetSum, path, result);
-        return result;
-    }
-
-private:
-    void dfs(TreeNode* node, int remaining, vector<int>& path, vector<vector<int>>& result) {
-        if (!node) return;
-
-        path.push_back(node->val);
-        remaining -= node->val;
-
-        if (!node->left && !node->right && remaining == 0) {
-            result.push_back(path);
-        } else {
-            dfs(node->left, remaining, path, result);
-            dfs(node->right, remaining, path, result);
+        vector<pair<TreeNode*, int>> stack{{root, targetSum}};
+        while (!stack.empty()) {
+            auto [node, target] = stack.back();
+            stack.pop_back();
+            if (!node) {
+                path.pop_back();
+                continue;
+            }
+            path.push_back(node->val);
+            int remaining = target - node->val;
+            if (remaining == 0 && !node->left && !node->right) result.push_back(path);
+            stack.emplace_back(nullptr, 0);
+            if (node->right) stack.emplace_back(node->right, remaining);
+            if (node->left) stack.emplace_back(node->left, remaining);
         }
-
-        path.pop_back();
+        return result;
     }
 };
