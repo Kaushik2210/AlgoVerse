@@ -1,7 +1,6 @@
+#include <sstream>
 #include <string>
 #include <vector>
-#include <sstream>
-#include <climits>
 using namespace std;
 
 // Definition for a binary tree node.
@@ -17,60 +16,40 @@ struct TreeNode {
 class Codec {
 public:
     string serialize(TreeNode* root) {
-        string result;
-        preorder(root, result);
-        if (!result.empty()) {
-            result.pop_back(); // drop trailing comma
+        if (!root) return "";
+        string text;
+        vector<TreeNode*> stack{root};
+        while (!stack.empty()) {
+            TreeNode* node = stack.back();
+            stack.pop_back();
+            if (!text.empty()) text += ',';
+            text += to_string(node->val);
+            if (node->right) stack.push_back(node->right);
+            if (node->left) stack.push_back(node->left);
         }
-        return result;
+        return text;
     }
 
-    TreeNode* deserialize(string data) {
-        if (data.empty()) {
-            return nullptr;
-        }
-
-        values.clear();
-        stringstream ss(data);
+    TreeNode* deserialize(const string& data) {
+        istringstream tokens(data);
         string token;
-        while (getline(ss, token, ',')) {
-            values.push_back(stoi(token));
+        if (!getline(tokens, token, ',')) return nullptr;
+        TreeNode* root = new TreeNode(stoi(token));
+        vector<TreeNode*> ancestors{root};
+        while (getline(tokens, token, ',')) {
+            TreeNode* node = new TreeNode(stoi(token));
+            TreeNode* parent = ancestors.back();
+            if (node->val < parent->val) {
+                parent->left = node;
+            } else {
+                do {
+                    parent = ancestors.back();
+                    ancestors.pop_back();
+                } while (!ancestors.empty() && node->val > ancestors.back()->val);
+                parent->right = node;
+            }
+            ancestors.push_back(node);
         }
-        index = 0;
-
-        return build(LLONG_MIN, LLONG_MAX);
-    }
-
-private:
-    vector<int> values;
-    size_t index = 0;
-
-    void preorder(TreeNode* node, string& result) {
-        if (node == nullptr) {
-            return;
-        }
-        result += to_string(node->val) + ",";
-        preorder(node->left, result);
-        preorder(node->right, result);
-    }
-
-    TreeNode* build(long long lower, long long upper) {
-        if (index == values.size() || !(lower < values[index] && values[index] < upper)) {
-            return nullptr;
-        }
-
-        int val = values[index];
-        index++;
-        TreeNode* node = new TreeNode(val);
-        node->left = build(lower, val);
-        node->right = build(val, upper);
-        return node;
+        return root;
     }
 };
-
-/**
- * Your Codec object will be instantiated and called as such:
- * Codec* ser = new Codec();
- * Codec* deser = new Codec();
- * TreeNode* tree = deser->deserialize(ser->serialize(root));
- */

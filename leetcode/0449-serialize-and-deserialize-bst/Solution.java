@@ -1,5 +1,5 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.StringJoiner;
 
 /**
@@ -19,54 +19,38 @@ import java.util.StringJoiner;
  */
 class Codec {
     public String serialize(TreeNode root) {
-        StringJoiner joiner = new StringJoiner(",");
-        preorder(root, joiner);
-        return joiner.toString();
-    }
-
-    private void preorder(TreeNode node, StringJoiner joiner) {
-        if (node == null) {
-            return;
+        if (root == null) return "";
+        Deque<TreeNode> stack = new ArrayDeque<>();
+        StringJoiner text = new StringJoiner(",");
+        stack.push(root);
+        while (!stack.isEmpty()) {
+            TreeNode node = stack.pop();
+            text.add(Integer.toString(node.val));
+            if (node.right != null) stack.push(node.right);
+            if (node.left != null) stack.push(node.left);
         }
-        joiner.add(String.valueOf(node.val));
-        preorder(node.left, joiner);
-        preorder(node.right, joiner);
+        return text.toString();
     }
-
-    private int index;
-    private List<Integer> values;
 
     public TreeNode deserialize(String data) {
-        if (data.isEmpty()) {
-            return null;
+        if (data.isEmpty()) return null;
+        String[] tokens = data.split(",");
+        TreeNode root = new TreeNode(Integer.parseInt(tokens[0]));
+        Deque<TreeNode> ancestors = new ArrayDeque<>();
+        ancestors.push(root);
+        for (int i = 1; i < tokens.length; i++) {
+            TreeNode node = new TreeNode(Integer.parseInt(tokens[i]));
+            TreeNode parent = ancestors.peek();
+            if (node.val < parent.val) {
+                parent.left = node;
+            } else {
+                do {
+                    parent = ancestors.pop();
+                } while (!ancestors.isEmpty() && node.val > ancestors.peek().val);
+                parent.right = node;
+            }
+            ancestors.push(node);
         }
-
-        values = new ArrayList<>();
-        for (String v : data.split(",")) {
-            values.add(Integer.parseInt(v));
-        }
-        index = 0;
-
-        return build(Long.MIN_VALUE, Long.MAX_VALUE);
-    }
-
-    private TreeNode build(long lower, long upper) {
-        if (index == values.size() || !(lower < values.get(index) && values.get(index) < upper)) {
-            return null;
-        }
-
-        int val = values.get(index);
-        index++;
-        TreeNode node = new TreeNode(val);
-        node.left = build(lower, val);
-        node.right = build(val, upper);
-        return node;
+        return root;
     }
 }
-
-/**
- * Your Codec object will be instantiated and called as such:
- * Codec ser = new Codec();
- * Codec deser = new Codec();
- * TreeNode tree = deser.deserialize(ser.serialize(root));
- */
