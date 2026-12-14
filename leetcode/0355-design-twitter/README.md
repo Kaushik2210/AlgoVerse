@@ -6,7 +6,7 @@ Design a simplified version of Twitter where users can post tweets, follow/unfol
 
 - `Twitter()` — initializes the object.
 - `void postTweet(int userId, int tweetId)` — posts a new tweet with id `tweetId` by `userId`. Each call to this function will have a unique `tweetId`.
-- `List<Integer> getNewsFeed(int userId)` — retrieves the 10 most recent tweet ids in the user's news feed, from users the user follows and the user themself. Each item must be posted by a different user (i.e., ordered from most recent to least recent).
+- `List<Integer> getNewsFeed(int userId)` — retrieves the 10 most recent tweet ids in the user's news feed, from users the user follows and the user themself. Return the tweets from most recent to least recent. Several tweets may come from the same author.
 - `void follow(int followerId, int followeeId)` — the user with id `followerId` starts following the user with id `followeeId`.
 - `void unfollow(int followerId, int followeeId)` — the user with id `followerId` stops following the user with id `followeeId`.
 
@@ -42,7 +42,7 @@ Two things need tracking: who follows whom, and each user's own tweets in postin
 
 The interesting part is `getNewsFeed`: gather the candidate tweet lists (the user's own, plus everyone they follow), and merge them to find the 10 most recent overall. Rather than concatenating every tweet from every followee and sorting the whole thing (wasteful when someone follows hundreds of people who've tweeted thousands of times), treat each user's tweet list as already sorted (newest last, since posts only append) and merge like in "merge k sorted lists" — a max-heap of "the most recent unconsumed tweet from each candidate user" pointer. Pop the globally most recent tweet, push that user's next-most-recent tweet back onto the heap, repeat until 10 tweets are collected or the heap is empty.
 
-Python keeps only each author's ten newest posts. Any feed that could show an older post from that author also has at least ten newer posts from the same author, so the older post can never enter a ten-item feed. Collect the newest post from each visible author and heapify the collection in one pass. Reading an empty user does not create a log or follow record.
+Keep only each author's ten newest posts. Any feed that could show an older post from that author also has at least ten newer posts from the same author, so the older post can never enter a ten-item feed. Collect the newest post from each visible author and heapify the collection in one pass. Reading an empty user does not create a log or follow record.
 
 **Time complexity:** O(1) average for posting, following, and unfollowing. Feed retrieval takes O(F + 10 log(F + 1)), where F is the number of candidate authors including the reader.
 **Space complexity:** O(E + 10U) for E follow links and U posting users, plus O(F) temporary space for the feed heap.

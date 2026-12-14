@@ -1,68 +1,74 @@
-#include <vector>
+#include <deque>
+#include <functional>
+#include <queue>
 #include <unordered_map>
 #include <unordered_set>
-#include <queue>
-using namespace std;
+#include <utility>
+#include <vector>
 
 class Twitter {
-private:
-    int timer;
-    unordered_map<int, vector<pair<int, int>>> tweets;   // userId -> [(timestamp, tweetId), ...]
-    unordered_map<int, unordered_set<int>> following;     // userId -> followeeIds
+    static constexpr int feedLimit = 10;
 
-public:
-    Twitter() : timer(0) {}
+    struct Tweet {
+        int time;
+        int id;
+    };
 
-    void postTweet(int userId, int tweetId) {
-        tweets[userId].push_back({timer++, tweetId});
+    using Log = std::deque<Tweet>;
+    struct Cursor {
+        const Log* log;
+        int index;
+        bool operator<(const Cursor& other) const {
+            return (*log)[index].time < (*other.log)[other.index].time;
+        }
+    };
+
+    int timer = 0;
+    std::unordered_map<int, Log> tweets;
+    std::unordered_map<int, std::unordered_set<int>> following;
+
+    void addNewest(int author, std::vector<Cursor>& firstTweets) const {
+        auto found = tweets.find(author);
+        if (found == tweets.end() || found->second.empty()) return;
+        firstTweets.push_back({&found->second, static_cast<int>(found->second.size()) - 1});
     }
 
-    vector<int> getNewsFeed(int userId) {
-        unordered_set<int> candidates = following[userId];
-        candidates.insert(userId);
+public:
+    void postTweet(int userId, int tweetId) {
+        auto& log = tweets[userId];
+        log.push_back({timer++, tweetId});
+        if (log.size() > feedLimit) log.pop_front();
+    }
 
-        // heap entry: (timestamp, tweetId, userId, indexInList)
-        priority_queue<tuple<int, int, int, int>> heap;
-        for (int uid : candidates) {
-            auto it = tweets.find(uid);
-            if (it != tweets.end() && !it->second.empty()) {
-                int idx = (int)it->second.size() - 1;
-                auto [ts, tid] = it->second[idx];
-                heap.push({ts, tid, uid, idx});
-            }
+    std::vector<int> getNewsFeed(int userId) const {
+        std::vector<Cursor> firstTweets;
+        addNewest(userId, firstTweets);
+        auto authors = following.find(userId);
+        if (authors != following.end()) {
+            for (int author : authors->second) addNewest(author, firstTweets);
         }
 
-        vector<int> result;
-        while (!heap.empty() && (int)result.size() < 10) {
-            auto [ts, tid, uid, idx] = heap.top();
-            heap.pop();
-            result.push_back(tid);
-            if (idx > 0) {
-                idx--;
-                auto [nts, ntid] = tweets[uid][idx];
-                heap.push({nts, ntid, uid, idx});
-            }
+        std::priority_queue<Cursor> ready(std::less<Cursor>{}, std::move(firstTweets));
+        std::vector<int> result;
+        result.reserve(feedLimit);
+        while (!ready.empty() && result.size() < feedLimit) {
+            auto current = ready.top();
+            ready.pop();
+            result.push_back((*current.log)[current.index].id);
+            if (--current.index >= 0) ready.push(current);
         }
-
         return result;
     }
 
     void follow(int followerId, int followeeId) {
-        if (followerId != followeeId) {
-            following[followerId].insert(followeeId);
-        }
+        if (followerId != followeeId) following[followerId].insert(followeeId);
     }
 
     void unfollow(int followerId, int followeeId) {
-        following[followerId].erase(followeeId);
+        auto authors = following.find(followerId);
+        if (authors != following.end()) {
+            authors->second.erase(followeeId);
+            if (authors->second.empty()) following.erase(authors);
+        }
     }
 };
-
-/**
- * Your Twitter object will be instantiated and called as such:
- * Twitter* obj = new Twitter();
- * obj->postTweet(userId,tweetId);
- * vector<int> param_2 = obj->getNewsFeed(userId);
- * obj->follow(followerId,followeeId);
- * obj->unfollow(followerId,followeeId);
- */

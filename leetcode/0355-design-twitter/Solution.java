@@ -1,70 +1,71 @@
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.PriorityQueue;
+import java.util.Set;
 
 class Twitter {
-    private int timer;
-    private final Map<Integer, List<int[]>> tweets;      // userId -> [[timestamp, tweetId], ...]
-    private final Map<Integer, Set<Integer>> following;   // userId -> followeeIds
+    private static final int FEED_LIMIT = 10;
 
-    public Twitter() {
-        timer = 0;
-        tweets = new HashMap<>();
-        following = new HashMap<>();
+    private record Tweet(int time, int id) {}
+
+    private record Cursor(Tweet tweet, Iterator<Tweet> remaining) implements Comparable<Cursor> {
+        public int compareTo(Cursor other) {
+            return Integer.compare(other.tweet.time(), tweet.time());
+        }
     }
 
+    private int timer;
+    private final Map<Integer, Deque<Tweet>> tweets = new HashMap<>();
+    private final Map<Integer, Set<Integer>> following = new HashMap<>();
+
     public void postTweet(int userId, int tweetId) {
-        tweets.computeIfAbsent(userId, k -> new ArrayList<>()).add(new int[]{timer++, tweetId});
+        Deque<Tweet> log = tweets.computeIfAbsent(userId, id -> new ArrayDeque<>());
+        log.addLast(new Tweet(timer++, tweetId));
+        if (log.size() > FEED_LIMIT) log.removeFirst();
     }
 
     public List<Integer> getNewsFeed(int userId) {
-        Set<Integer> candidates = new HashSet<>(following.getOrDefault(userId, Collections.emptySet()));
-        candidates.add(userId);
-
-        // heap entries: {timestamp, tweetId, userId, indexInList}
-        PriorityQueue<int[]> heap = new PriorityQueue<>((a, b) -> b[0] - a[0]);
-        for (int uid : candidates) {
-            List<int[]> list = tweets.get(uid);
-            if (list != null && !list.isEmpty()) {
-                int idx = list.size() - 1;
-                int[] entry = list.get(idx);
-                heap.offer(new int[]{entry[0], entry[1], uid, idx});
-            }
+        List<Cursor> firstTweets = new ArrayList<>();
+        addNewest(userId, firstTweets);
+        for (int author : following.getOrDefault(userId, Set.of())) {
+            addNewest(author, firstTweets);
         }
 
-        List<Integer> result = new ArrayList<>();
-        while (!heap.isEmpty() && result.size() < 10) {
-            int[] top = heap.poll();
-            result.add(top[1]);
-            int idx = top[3];
-            if (idx > 0) {
-                idx--;
-                List<int[]> list = tweets.get(top[2]);
-                int[] next = list.get(idx);
-                heap.offer(new int[]{next[0], next[1], top[2], idx});
-            }
+        PriorityQueue<Cursor> ready = new PriorityQueue<>(firstTweets);
+        List<Integer> result = new ArrayList<>(FEED_LIMIT);
+        while (!ready.isEmpty() && result.size() < FEED_LIMIT) {
+            Cursor current = ready.remove();
+            result.add(current.tweet().id());
+            Iterator<Tweet> remaining = current.remaining();
+            if (remaining.hasNext()) ready.add(new Cursor(remaining.next(), remaining));
         }
-
         return result;
+    }
+
+    private void addNewest(int author, List<Cursor> firstTweets) {
+        Deque<Tweet> log = tweets.get(author);
+        if (log == null || log.isEmpty()) return;
+        Iterator<Tweet> remaining = log.descendingIterator();
+        firstTweets.add(new Cursor(remaining.next(), remaining));
     }
 
     public void follow(int followerId, int followeeId) {
         if (followerId != followeeId) {
-            following.computeIfAbsent(followerId, k -> new HashSet<>()).add(followeeId);
+            following.computeIfAbsent(followerId, id -> new HashSet<>()).add(followeeId);
         }
     }
 
     public void unfollow(int followerId, int followeeId) {
-        Set<Integer> set = following.get(followerId);
-        if (set != null) {
-            set.remove(followeeId);
+        Set<Integer> authors = following.get(followerId);
+        if (authors != null) {
+            authors.remove(followeeId);
+            if (authors.isEmpty()) following.remove(followerId);
         }
     }
 }
-
-/**
- * Your Twitter object will be instantiated and called as such:
- * Twitter obj = new Twitter();
- * obj.postTweet(userId,tweetId);
- * List<Integer> param_2 = obj.getNewsFeed(userId);
- * obj.follow(followerId,followeeId);
- * obj.unfollow(followerId,followeeId);
- */
