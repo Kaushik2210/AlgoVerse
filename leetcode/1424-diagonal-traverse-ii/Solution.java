@@ -1,28 +1,28 @@
-import java.util.ArrayList;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.Iterator;
 import java.util.List;
 
 class Solution {
     public int[] findDiagonalOrder(List<List<Integer>> nums) {
-        List<List<Integer>> diagonals = new ArrayList<>();
         int total = 0;
-
-        for (int i = 0; i < nums.size(); i++) {
-            List<Integer> row = nums.get(i);
-            for (int j = 0; j < row.size(); j++) {
-                int d = i + j;
-                while (diagonals.size() <= d) {
-                    diagonals.add(new ArrayList<>());
-                }
-                diagonals.get(d).add(row.get(j));
-                total++;
-            }
-        }
+        for (List<Integer> row : nums) total += row.size();
 
         int[] result = new int[total];
-        int idx = 0;
-        for (List<Integer> bucket : diagonals) {
-            for (int k = bucket.size() - 1; k >= 0; k--) {
-                result[idx++] = bucket.get(k);
+        int position = 0;
+        Iterator<List<Integer>> rows = nums.iterator();
+        Deque<Iterator<Integer>> pending = new ArrayDeque<>();
+        while (rows.hasNext() || !pending.isEmpty()) {
+            if (rows.hasNext()) {
+                Iterator<Integer> nextRow = rows.next().iterator();
+                if (nextRow.hasNext()) pending.addFirst(nextRow);
+            }
+
+            int diagonalSize = pending.size();
+            for (int i = 0; i < diagonalSize; i++) {
+                Iterator<Integer> row = pending.removeFirst();
+                result[position++] = row.next();
+                if (row.hasNext()) pending.addLast(row);
             }
         }
         return result;

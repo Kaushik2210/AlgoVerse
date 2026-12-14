@@ -1,26 +1,29 @@
+#include <deque>
+#include <utility>
 #include <vector>
-using namespace std;
 
 class Solution {
 public:
-    vector<int> findDiagonalOrder(vector<vector<int>>& nums) {
-        vector<vector<int>> diagonals;
-        int total = 0;
-
-        for (int i = 0; i < (int)nums.size(); i++) {
-            for (int j = 0; j < (int)nums[i].size(); j++) {
-                int d = i + j;
-                if ((int)diagonals.size() <= d) diagonals.resize(d + 1);
-                diagonals[d].push_back(nums[i][j]);
-                total++;
-            }
-        }
-
-        vector<int> result;
+    std::vector<int> findDiagonalOrder(std::vector<std::vector<int>>& nums) {
+        std::size_t total = 0;
+        for (const auto& row : nums) total += row.size();
+        std::vector<int> result;
         result.reserve(total);
-        for (auto& bucket : diagonals) {
-            for (int k = (int)bucket.size() - 1; k >= 0; k--) {
-                result.push_back(bucket[k]);
+
+        std::deque<std::pair<std::size_t, std::size_t>> pending;
+        std::size_t nextRow = 0;
+        while (nextRow < nums.size() || !pending.empty()) {
+            if (nextRow < nums.size()) {
+                if (!nums[nextRow].empty()) pending.emplace_front(nextRow, 0);
+                nextRow++;
+            }
+
+            std::size_t diagonalSize = pending.size();
+            for (std::size_t i = 0; i < diagonalSize; i++) {
+                auto [row, col] = pending.front();
+                pending.pop_front();
+                result.push_back(nums[row][col]);
+                if (col + 1 < nums[row].size()) pending.emplace_back(row, col + 1);
             }
         }
         return result;

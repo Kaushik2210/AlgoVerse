@@ -4,17 +4,19 @@ from typing import List
 
 class Solution:
     def findDiagonalOrder(self, nums: List[List[int]]) -> List[int]:
-        if not nums:
-            return []
+        result: list[int] = []
+        pending: deque[tuple[list[int], int]] = deque()
+        next_row = 0
+        while next_row < len(nums) or pending:
+            if next_row < len(nums):
+                row = nums[next_row]
+                if row:
+                    pending.appendleft((row, 0))
+                next_row += 1
 
-        pending = deque([(0, 0)])
-        result = []
-        while pending:
-            row, col = pending.popleft()
-            result.append(nums[row][col])
-            if col == 0 and row + 1 < len(nums):
-                pending.append((row + 1, 0))
-            if col + 1 < len(nums[row]):
-                pending.append((row, col + 1))
-
+            for _ in range(len(pending)):
+                row, col = pending.popleft()
+                result.append(row[col])
+                if col + 1 < len(row):
+                    pending.append((row, col + 1))
         return result
