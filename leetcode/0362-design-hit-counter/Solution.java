@@ -1,28 +1,31 @@
-import java.util.Deque;
 import java.util.ArrayDeque;
+import java.util.Deque;
 
 class HitCounter {
-    private final Deque<Integer> hits;
-
-    public HitCounter() {
-        hits = new ArrayDeque<>();
-    }
+    private static final int WINDOW = 300;
+    private final Deque<int[]> hits = new ArrayDeque<>();
+    private int total;
 
     public void hit(int timestamp) {
-        hits.addLast(timestamp);
+        expire(timestamp);
+        int[] recent = hits.peekLast();
+        if (recent != null && recent[0] == timestamp) {
+            recent[1]++;
+        } else {
+            hits.addLast(new int[]{timestamp, 1});
+        }
+        total++;
     }
 
     public int getHits(int timestamp) {
-        while (!hits.isEmpty() && hits.peekFirst() <= timestamp - 300) {
-            hits.pollFirst();
+        expire(timestamp);
+        return total;
+    }
+
+    private void expire(int timestamp) {
+        long cutoff = (long) timestamp - WINDOW;
+        while (!hits.isEmpty() && hits.peekFirst()[0] <= cutoff) {
+            total -= hits.removeFirst()[1];
         }
-        return hits.size();
     }
 }
-
-/**
- * Your HitCounter object will be instantiated and called as such:
- * HitCounter obj = new HitCounter();
- * obj.hit(timestamp);
- * int param_2 = obj.getHits(timestamp);
- */

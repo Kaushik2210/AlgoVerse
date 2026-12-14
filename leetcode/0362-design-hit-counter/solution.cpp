@@ -1,28 +1,36 @@
 #include <deque>
-using namespace std;
 
 class HitCounter {
-private:
-    deque<int> hits;  // timestamps, in non-decreasing order
+    static constexpr int window = 300;
+    struct Entry {
+        int timestamp;
+        int count;
+    };
+
+    std::deque<Entry> hits;
+    int total = 0;
+
+    void expire(int timestamp) {
+        long long cutoff = static_cast<long long>(timestamp) - window;
+        while (!hits.empty() && hits.front().timestamp <= cutoff) {
+            total -= hits.front().count;
+            hits.pop_front();
+        }
+    }
 
 public:
-    HitCounter() {}
-
     void hit(int timestamp) {
-        hits.push_back(timestamp);
+        expire(timestamp);
+        if (!hits.empty() && hits.back().timestamp == timestamp) {
+            hits.back().count++;
+        } else {
+            hits.push_back({timestamp, 1});
+        }
+        total++;
     }
 
     int getHits(int timestamp) {
-        while (!hits.empty() && hits.front() <= timestamp - 300) {
-            hits.pop_front();
-        }
-        return (int)hits.size();
+        expire(timestamp);
+        return total;
     }
 };
-
-/**
- * Your HitCounter object will be instantiated and called as such:
- * HitCounter* obj = new HitCounter();
- * obj->hit(timestamp);
- * int param_2 = obj->getHits(timestamp);
- */
