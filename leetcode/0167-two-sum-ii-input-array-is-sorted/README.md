@@ -44,6 +44,8 @@ For `numbers = [-4, 1, 3, 6, 10]` and `target = 7`, the endpoint values `-4` and
 
 ## Common mistakes
 
+- Widen endpoint values before adding in Java and C++ so that the sum comparison stays correct even at the integer limits.
+
 - Move the left pointer for a sum below the target and the right pointer for a sum above it.
 - Keep the loop condition `left < right` so each pair uses two distinct positions.
 - Convert both positions to one-based indices when returning the pair.
