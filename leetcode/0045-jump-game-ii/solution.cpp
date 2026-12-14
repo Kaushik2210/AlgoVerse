@@ -1,23 +1,20 @@
-#include <vector>
 #include <algorithm>
-using namespace std;
+#include <vector>
 
 class Solution {
 public:
-    int jump(vector<int>& nums) {
-        int jumps = 0;
-        int currentEnd = 0;
-        int farthest = 0;
-
-        for (int i = 0; i < (int)nums.size() - 1; i++) {
-            farthest = max(farthest, i + nums[i]);
-
-            if (i == currentEnd) {
+    int jump(std::vector<int>& nums) {
+        int last = static_cast<int>(nums.size()) - 1;
+        int jumps = 0, end = 0, farthest = 0;
+        for (int i = 0; i < last; i++) {
+            farthest = std::max(farthest, i + std::min(nums[i], last - i));
+            if (i == end) {
+                if (end == farthest) return -1;
                 jumps++;
-                currentEnd = farthest;
+                end = farthest;
+                if (end == last) return jumps;
             }
         }
-
         return jumps;
     }
 };

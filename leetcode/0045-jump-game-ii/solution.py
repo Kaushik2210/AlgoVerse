@@ -12,6 +12,8 @@ class Solution:
             farthest = max(farthest, i + nums[i])
 
             if i == current_end:
+                if farthest == current_end:
+                    return -1
                 jumps += 1
                 current_end = farthest
                 if current_end >= last:
