@@ -3,14 +3,15 @@ import java.util.Map;
 
 class Solution {
     public boolean checkSubarraySum(int[] nums, int k) {
-        Map<Integer, Integer> firstIndex = new HashMap<>();
-        firstIndex.put(0, -1);
+        Map<Long, Integer> firstIndex = new HashMap<>();
+        firstIndex.put(0L, -1);
 
         long prefixSum = 0;
+        long divisor = Math.abs((long) k);
 
         for (int i = 0; i < nums.length; i++) {
             prefixSum += nums[i];
-            int remainder = (int) (prefixSum % k);
+            long remainder = divisor == 0 ? prefixSum : Math.floorMod(prefixSum, divisor);
 
             if (firstIndex.containsKey(remainder)) {
                 if (i - firstIndex.get(remainder) >= 2) {

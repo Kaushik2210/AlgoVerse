@@ -62,5 +62,7 @@ At index 0, the single 6 is divisible by 6 but too short. At index 2, the repeat
 
 ## Follow-ups
 
+- *Zero-divisor variant:* look for a zero-sum interval by comparing full prefix sums. For example, `[5,0,0]` has a zero-sum interval of length two, while `[5,0]` does not. The map can hold O(n) prefix sums in this variant.
+
 - *Prefix remainders:* two prefixes with the same remainder mod `k` enclose a subarray divisible by `k`, if they are at least two apart.
 - *Keep the earliest index* of each remainder, and seed remainder 0 at index -1.
