@@ -1,24 +1,21 @@
+#include <algorithm>
 #include <string>
 #include <vector>
-#include <algorithm>
-using namespace std;
 
 class Solution {
 public:
-    int longestCommonSubsequence(string text1, string text2) {
-        int m = text1.size(), n = text2.size();
-        vector<vector<int>> dp(m + 1, vector<int>(n + 1, 0));
+    int longestCommonSubsequence(const std::string& a, const std::string& b) {
+        if (a.size() < b.size()) return longestCommonSubsequence(b, a);
 
-        for (int i = 1; i <= m; i++) {
-            for (int j = 1; j <= n; j++) {
-                if (text1[i - 1] == text2[j - 1]) {
-                    dp[i][j] = dp[i - 1][j - 1] + 1;
-                } else {
-                    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);
-                }
+        std::vector<int> row(b.size() + 1);
+        for (auto value : a) {
+            int diagonal = 0;
+            for (std::size_t j = 1; j < row.size(); j++) {
+                int above = row[j];
+                row[j] = value == b[j - 1] ? diagonal + 1 : std::max(above, row[j - 1]);
+                diagonal = above;
             }
         }
-
-        return dp[m][n];
+        return row.back();
     }
 };
