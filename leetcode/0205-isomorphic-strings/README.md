@@ -43,6 +43,8 @@ If every pair passes both checks, the strings are isomorphic.
 
 **Space complexity:** O(1) — at most one entry per distinct character, and the alphabet is bounded.
 
+Java and C++ compare the last index where each paired character occurred. Both must be unseen or have the same last index. This enforces the same one-to-one mapping. First check that the strings have equal lengths.
+
 ## Walkthrough
 
 Compare `"paper"` with `"title"`. Read the characters in pairs and keep both directions of the mapping.
