@@ -1,25 +1,22 @@
-#include <vector>
 #include <algorithm>
-#include <climits>
-using namespace std;
+#include <vector>
 
 class Solution {
 public:
-    int minFallingPathSum(vector<vector<int>>& matrix) {
-        int n = matrix.size();
-        vector<int> prev = matrix[0];
-
-        for (int i = 1; i < n; i++) {
-            vector<int> curr(n);
-            for (int j = 0; j < n; j++) {
-                int best = prev[j];
-                if (j > 0) best = min(best, prev[j - 1]);
-                if (j < n - 1) best = min(best, prev[j + 1]);
-                curr[j] = matrix[i][j] + best;
+    int minFallingPathSum(std::vector<std::vector<int>>& matrix) {
+        int n = static_cast<int>(matrix.size());
+        std::vector<int> cost(n);
+        for (const auto& row : matrix) {
+            int upperLeft = 0;
+            for (int col = 0; col < n; col++) {
+                int above = cost[col];
+                int best = above;
+                if (col > 0) best = std::min(best, upperLeft);
+                if (col + 1 < n) best = std::min(best, cost[col + 1]);
+                cost[col] = row[col] + best;
+                upperLeft = above;
             }
-            prev = curr;
         }
-
-        return *min_element(prev.begin(), prev.end());
+        return *std::min_element(cost.begin(), cost.end());
     }
 };
