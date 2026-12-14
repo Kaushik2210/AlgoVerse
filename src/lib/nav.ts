@@ -512,6 +512,13 @@ export const NAV_ITEMS: NavItem[] = [
     description: "Turn ranges into start and end events, sort them, and walk through time keeping a running count",
   },
   {
+    slug: "digit-dp",
+    title: "Digit Dynamic Programming",
+    href: "/patterns/digit-dp",
+    category: "pattern",
+    description: "Count numbers up to a limit by choosing digits from the left, one place at a time",
+  },
+  {
     slug: "leetcode",
     title: "LeetCode",
     href: "/leetcode",

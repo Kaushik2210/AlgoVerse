@@ -1456,5 +1456,43 @@
       "url": "https://leetcode.com/problems/the-skyline-problem/",
       "note": "Track the highest active building."
     }
+  ],
+  "digit-dp": [
+    {
+      "title": "Numbers With Repeated Digits",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/numbers-with-repeated-digits/",
+      "note": "Count the numbers with all digits different, then subtract."
+    },
+    {
+      "title": "Digit Count in Range",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/digit-count-in-range/",
+      "note": "Count one digit's appearances place by place."
+    },
+    {
+      "title": "Count Special Integers",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/count-special-integers/",
+      "note": "Numbers with no repeated digit."
+    },
+    {
+      "title": "Numbers At Most N Given Digit Set",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/numbers-at-most-n-given-digit-set/",
+      "note": "Only digits from a given set may be used."
+    },
+    {
+      "title": "Non-negative Integers without Consecutive Ones",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/non-negative-integers-without-consecutive-ones/",
+      "note": "Count binary numbers with no two ones in a row."
+    },
+    {
+      "title": "Count Integers With Even Digit Sum",
+      "difficulty": "Easy",
+      "url": "https://leetcode.com/problems/count-integers-with-even-digit-sum/",
+      "note": "A small version to practise on."
+    }
   ]
 }
