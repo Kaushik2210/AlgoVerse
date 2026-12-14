@@ -27,15 +27,15 @@ Output: ["the","is","sunny","day"]
 
 Count each word, then rank distinct words by `(-count, word)`. The smallest key has the highest count and, on a tie, the earliest alphabetical spelling.
 
-Python uses `heapq.nsmallest` to select the first `k` keys. When `k` is smaller than the number of distinct words, this keeps only the best candidates and returns them in order. Java and C++ sort all distinct words.
+Python uses `heapq.nsmallest` to select the first `k` keys. When `k` is smaller than the number of distinct words, this keeps only the best candidates and returns them in order. Java and C++ keep a heap with the worst retained word at the top, then reverse the order in which the heap returns the selected words.
 
-**Python time complexity:** O(T + u · L · log(k + 1)) expected, where `T` is the total input length, `u` is the number of distinct words, and `L` is the maximum word length. Comparing two equally frequent words can take up to O(L).
+**Time complexity:** O(T + u · L · log(k + 1)) expected, where `T` is the total input length, `u` is the number of distinct words, and `L` is the maximum word length. Comparing two equally frequent words can take up to O(L).
 
-**Python auxiliary space:** O(u + k) for the frequency map and the selection.
+**Auxiliary space:** O(u + k) for the frequency map and the selection.
 
 ## Walkthrough
 
-Take `words = ["oak", "ash", "pine", "oak", "fir", "ash", "pine", "ash"]` with `k = 2`. The first two candidates in Python are `oak` and `ash`. The key `(-2, "pine")` ranks after `(-2, "oak")`, and `fir` has only one occurrence. The two selected keys in order give `["ash", "oak"]`.
+Take `words = ["oak", "ash", "pine", "oak", "fir", "ash", "pine", "ash"]` with `k = 2`. The top candidates are `ash` and `oak` after all counts are known. The key `(-2, "pine")` ranks after `(-2, "oak")`, and `fir` has only one occurrence. The two selected keys in order give `["ash", "oak"]`.
 
 ## Common mistakes
 

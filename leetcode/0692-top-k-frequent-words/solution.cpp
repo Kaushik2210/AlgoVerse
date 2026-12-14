@@ -1,24 +1,38 @@
-#include <vector>
+#include <algorithm>
+#include <queue>
 #include <string>
 #include <unordered_map>
-#include <algorithm>
-using namespace std;
+#include <utility>
+#include <vector>
 
 class Solution {
+    using Entry = std::pair<std::string, int>;
+
+    struct Better {
+        bool operator()(const Entry& a, const Entry& b) const {
+            if (a.second != b.second) return a.second > b.second;
+            return a.first < b.first;
+        }
+    };
+
 public:
-    vector<string> topKFrequent(vector<string>& words, int k) {
-        unordered_map<string, int> counts;
-        for (auto& w : words) counts[w]++;
+    std::vector<std::string> topKFrequent(std::vector<std::string>& words, int k) {
+        std::unordered_map<std::string, int> counts;
+        for (const auto& word : words) ++counts[word];
 
-        vector<string> unique;
-        for (auto& [word, count] : counts) unique.push_back(word);
+        std::priority_queue<Entry, std::vector<Entry>, Better> candidates;
+        for (const auto& [word, count] : counts) {
+            candidates.emplace(word, count);
+            if (static_cast<int>(candidates.size()) > k) candidates.pop();
+        }
 
-        sort(unique.begin(), unique.end(), [&](const string& a, const string& b) {
-            if (counts[a] != counts[b]) return counts[a] > counts[b];
-            return a < b;
-        });
-
-        unique.resize(k);
-        return unique;
+        std::vector<std::string> result;
+        result.reserve(candidates.size());
+        while (!candidates.empty()) {
+            result.push_back(candidates.top().first);
+            candidates.pop();
+        }
+        std::reverse(result.begin(), result.end());
+        return result;
     }
 };
