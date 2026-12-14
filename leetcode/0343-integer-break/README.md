@@ -23,7 +23,7 @@ Explanation: 10 = 3 + 3 + 4, 3 * 3 * 4 = 36
 
 ## Approach
 
-A dynamic programming solution tries each possible first part and chooses whether to split the remainder. The Python solution uses the following integer argument to avoid those repeated choices.
+A dynamic programming solution tries each possible first part and chooses whether to split the remainder. The faster approach uses the following integer argument to avoid those repeated choices.
 
 - Split any part `x >= 5` into `3` and `x - 3`, since `3 * (x - 3) > x`.
 - When `n >= 4`, a part of one can be absorbed into another part if at least three parts remain before merging. If the split is only `1 + (n - 1)`, replacing it with `2 + (n - 2)` improves the product.
