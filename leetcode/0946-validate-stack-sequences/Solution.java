@@ -14,6 +14,6 @@ class Solution {
             }
         }
 
-        return stack.isEmpty();
+        return stack.isEmpty() && popIndex == popped.length;
     }
 }

@@ -16,6 +16,6 @@ public:
             }
         }
 
-        return st.empty();
+        return st.empty() && popIndex == static_cast<int>(popped.size());
     }
 };
