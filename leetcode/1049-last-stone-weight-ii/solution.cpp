@@ -1,26 +1,20 @@
+#include <bitset>
+#include <numeric>
 #include <vector>
-using namespace std;
 
 class Solution {
 public:
-    int lastStoneWeightII(vector<int>& stones) {
-        int total = 0;
-        for (int s : stones) total += s;
+    int lastStoneWeightII(std::vector<int>& stones) {
+        int total = std::accumulate(stones.begin(), stones.end(), 0);
+        constexpr int maxHalf = 30 * 100 / 2;
         int target = total / 2;
+        std::bitset<maxHalf + 1> reachable(1);
 
-        vector<bool> reachable(target + 1, false);
-        reachable[0] = true;
-        for (int s : stones) {
-            for (int t = target; t >= s; t--) {
-                if (reachable[t - s]) {
-                    reachable[t] = true;
-                }
-            }
+        for (int weight : stones) {
+            reachable |= reachable << weight;
+            if (reachable.test(target)) return total % 2;
         }
-
-        int best = target;
-        while (!reachable[best]) best--;
-
-        return total - 2 * best;
+        while (!reachable.test(target)) target--;
+        return total - 2 * target;
     }
 };
