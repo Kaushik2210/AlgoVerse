@@ -2,6 +2,42 @@ import type { CodeSamples } from "./types";
 import { ADVANCED_DP_CODE } from "@/lib/algorithms/advancedDp";
 
 export const ADVANCED_DP_CODE_SAMPLES: Record<keyof typeof ADVANCED_DP_CODE, CodeSamples> = {
+  digit: {
+    js: ADVANCED_DP_CODE.digit,
+    python: `def count_without_four(n):
+    digits = [int(c) for c in str(n)]
+    total = 0
+    for i, d in enumerate(digits):
+        smaller = sum(1 for x in range(d) if x != 4)
+        total += smaller * 9 ** (len(digits) - 1 - i)
+        if d == 4:
+            return total  # n itself is not allowed
+    return total + 1  # n itself is allowed`,
+    java: `static int countWithoutFour(int n) {
+    String s = String.valueOf(n);
+    int total = 0;
+    for (int i = 0; i < s.length(); i++) {
+        int d = s.charAt(i) - '0';
+        int smaller = 0;
+        for (int x = 0; x < d; x++) if (x != 4) smaller++;
+        total += smaller * (int) Math.pow(9, s.length() - 1 - i);
+        if (d == 4) return total;
+    }
+    return total + 1;
+}`,
+    cpp: `int countWithoutFour(int n) {
+    string s = to_string(n);
+    int total = 0;
+    for (int i = 0; i < s.size(); i++) {
+        int d = s[i] - '0';
+        int smaller = 0;
+        for (int x = 0; x < d; x++) if (x != 4) smaller++;
+        total += smaller * (int)pow(9, s.size() - 1 - i);
+        if (d == 4) return total;
+    }
+    return total + 1;
+}`,
+  },
   bitmask: {
     js: ADVANCED_DP_CODE.bitmask,
     python: `def cheapest_assignment(cost):
