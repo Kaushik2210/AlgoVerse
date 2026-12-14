@@ -22,21 +22,18 @@ Output: 1
 
 ## Approach
 
-The tricky part of this problem is that a tromino can leave a jagged edge — one column filled and the next only half filled — so a naive "how many ways to tile the first k full columns" recurrence misses states where the boundary isn't flat.
+Let `f(n)` count complete boards of width n, and let `g(n)` count boards missing the top-right corner. The missing-bottom version has the same count by reflection.
 
-Define `f(n)` as the number of ways to fully tile a flat 2xn board. Think about how column `n` (the last one) can be finished off, working backward from a fully tiled board of width `n`:
+- A complete board ends with a vertical domino, two horizontal dominoes, or a tromino that closes a notch. This gives `f(n) = f(n - 1) + f(n - 2) + 2*g(n - 1)`.
+- A notched board can extend an opposite notch with a horizontal domino, or put an L-shaped tromino after a complete board two columns shorter. This gives `g(n) = g(n - 1) + f(n - 2)`.
 
-- Column `n` is closed off by a vertical domino on its own, on top of a fully-tiled 2x(n-1) board: contributes `f(n-1)`.
-- Column `n` is closed off together with column `n-1` by two horizontal dominoes stacked, on top of a fully tiled 2x(n-2) board: contributes `f(n-2)`.
-- Column `n` is closed off by a tromino that also pokes into column `n-1`, leaving a jagged notch that needs a matching tromino (in one of two mirrored orientations) to square it off against a fully tiled 2x(n-3) board: this pair of trominoes contributes `2 * f(n-3)`.
-
-Putting it together (and it's a known identity that these are the only cases once you also account for the "half board" states folding into full-board states two steps back):
+Subtract the formula for `f(n - 1)` from the formula for `f(n)`, then use `g(n - 1) - g(n - 2) = f(n - 3)`. The result for n ≥ 3 is:
 
 ```
-f(n) = 2*f(n-1) + f(n-3)
+f(n) = 2*f(n - 1) + f(n - 3)
 ```
 
-with base cases `f(0) = 1` (empty board, one way — do nothing), `f(1) = 1`, `f(2) = 2` (two horizontal dominoes, or two vertical dominoes).
+The starting counts are `f(0) = 1`, `f(1) = 1`, and `f(2) = 2`.
 
 Keep the last three counts in a rolling window. The next count uses the latest and the oldest of those three. After computing it, advance all three together so the next step sees the correct history. Take the modulus on each update.
 
