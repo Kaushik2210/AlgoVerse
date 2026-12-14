@@ -1,44 +1,44 @@
-import java.util.List;
 import java.util.ArrayList;
-import java.util.Map;
-import java.util.HashMap;
-import java.util.Set;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 class Solution {
-    private Set<String> words;
-    private Map<Integer, List<String>> memo;
-    private String s;
-
     public List<String> wordBreak(String s, List<String> wordDict) {
-        this.s = s;
-        this.words = new HashSet<>(wordDict);
-        this.memo = new HashMap<>();
-        return breakFrom(0);
-    }
+        Set<String> words = new HashSet<>(wordDict);
+        int[] lengths = words.stream().mapToInt(String::length).filter(n -> n > 0).distinct().sorted().toArray();
+        int n = s.length();
+        List<List<Integer>> stops = new ArrayList<>(n + 1);
+        for (int i = 0; i <= n; i++) stops.add(new ArrayList<>());
 
-    private List<String> breakFrom(int i) {
-        if (memo.containsKey(i)) {
-            return memo.get(i);
-        }
-
-        List<String> sentences = new ArrayList<>();
-        if (i == s.length()) {
-            sentences.add("");
-            memo.put(i, sentences);
-            return sentences;
-        }
-
-        for (int j = i + 1; j <= s.length(); j++) {
-            String word = s.substring(i, j);
-            if (words.contains(word)) {
-                for (String rest : breakFrom(j)) {
-                    sentences.add(rest.isEmpty() ? word : word + " " + rest);
+        for (int start = n - 1; start >= 0; start--) {
+            for (int length : lengths) {
+                int end = start + length;
+                if (end > n) break;
+                if ((end == n || !stops.get(end).isEmpty()) && words.contains(s.substring(start, end))) {
+                    stops.get(start).add(end);
                 }
             }
         }
 
-        memo.put(i, sentences);
-        return sentences;
+        List<String> result = new ArrayList<>();
+        collect(0, s, stops, new StringBuilder(), result);
+        return result;
+    }
+
+    private void collect(int start, String text, List<List<Integer>> stops,
+                         StringBuilder sentence, List<String> result) {
+        if (start == text.length()) {
+            result.add(sentence.toString());
+            return;
+        }
+
+        int prefixLength = sentence.length();
+        for (int end : stops.get(start)) {
+            if (prefixLength > 0) sentence.append(' ');
+            sentence.append(text, start, end);
+            collect(end, text, stops, sentence, result);
+            sentence.setLength(prefixLength);
+        }
     }
 }

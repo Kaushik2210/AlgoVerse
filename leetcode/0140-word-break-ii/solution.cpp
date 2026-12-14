@@ -1,46 +1,48 @@
-#include <vector>
+#include <set>
 #include <string>
-#include <unordered_map>
 #include <unordered_set>
+#include <vector>
 using namespace std;
 
 class Solution {
-public:
-    vector<string> wordBreak(string s, vector<string>& wordDict) {
-        words = unordered_set<string>(wordDict.begin(), wordDict.end());
-        this->s = s;
-        return breakFrom(0);
+    void collect(int start, const string& text, const vector<vector<int>>& stops,
+                 string& sentence, vector<string>& result) {
+        if (start == text.size()) {
+            result.push_back(sentence);
+            return;
+        }
+
+        size_t prefixLength = sentence.size();
+        for (int end : stops[start]) {
+            if (prefixLength > 0) sentence += ' ';
+            sentence.append(text, start, end - start);
+            collect(end, text, stops, sentence, result);
+            sentence.resize(prefixLength);
+        }
     }
 
-private:
-    string s;
-    unordered_set<string> words;
-    unordered_map<int, vector<string>> memo;
-
-    vector<string> breakFrom(int i) {
-        auto cached = memo.find(i);
-        if (cached != memo.end()) {
-            return cached->second;
+public:
+    vector<string> wordBreak(const string& s, vector<string>& wordDict) {
+        unordered_set<string> words(wordDict.begin(), wordDict.end());
+        set<int> lengths;
+        for (const auto& word : words) {
+            if (!word.empty()) lengths.insert(static_cast<int>(word.size()));
         }
-
-        vector<string> sentences;
-        int n = s.size();
-        if (i == n) {
-            sentences.push_back("");
-            memo[i] = sentences;
-            return sentences;
-        }
-
-        for (int j = i + 1; j <= n; j++) {
-            string word = s.substr(i, j - i);
-            if (words.count(word)) {
-                for (const string& rest : breakFrom(j)) {
-                    sentences.push_back(rest.empty() ? word : word + " " + rest);
+        int n = static_cast<int>(s.size());
+        vector<vector<int>> stops(n + 1);
+        for (int start = n - 1; start >= 0; start--) {
+            for (int length : lengths) {
+                int end = start + length;
+                if (end > n) break;
+                if ((end == n || !stops[end].empty()) && words.count(s.substr(start, length))) {
+                    stops[start].push_back(end);
                 }
             }
         }
 
-        memo[i] = sentences;
-        return sentences;
+        vector<string> result;
+        string sentence;
+        collect(0, s, stops, sentence, result);
+        return result;
     }
 };

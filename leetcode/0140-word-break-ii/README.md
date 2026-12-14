@@ -34,8 +34,8 @@ Build a graph of legal word boundaries, working from the end of the string towar
 
 Enumerate paths through those saved edges. Keep the words on the current path and join them into a sentence only when the path consumes the entire string. The graph stores possible continuations once without storing all completed suffix sentences.
 
-**Python time complexity:** O(W + n * L^2 + C) expected, where W is the total dictionary length, L is the longest usable word length, and C is the total length of returned sentences. The graph build tries at most L lengths per index and each slice takes O(L).
-**Python space complexity:** O(d + n + E * L) excluding returned sentences, where d is the dictionary size and E is the number of saved edges.
+**Time complexity:** O(W + n * L^2 + C) expected, where W is the total dictionary length, L is the longest usable word length, and C is the total length of returned sentences. The graph build tries at most L lengths per index and each slice takes O(L).
+**Space complexity:** O(d + n + E * L) excluding returned sentences, where d is the dictionary size and E is the number of saved edges. Java and C++ store only end indices on edges and append the corresponding text to a single mutable sentence buffer. The C++ dictionary owns its word copies.
 
 ## Walkthrough
 
