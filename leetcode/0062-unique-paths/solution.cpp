@@ -1,17 +1,14 @@
-#include <vector>
-using namespace std;
+#include <algorithm>
 
 class Solution {
 public:
     int uniquePaths(int m, int n) {
-        vector<int> row(n, 1);
-
-        for (int i = 1; i < m; i++) {
-            for (int j = 1; j < n; j++) {
-                row[j] += row[j - 1];
-            }
+        int choose = std::min(m, n) - 1;
+        int other = std::max(m, n) - 1;
+        long long paths = 1;
+        for (int i = 1; i <= choose; i++) {
+            paths = paths * (other + i) / i;
         }
-
-        return row[n - 1];
+        return static_cast<int>(paths);
     }
 };

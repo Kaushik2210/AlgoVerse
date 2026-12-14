@@ -28,12 +28,12 @@ The number of paths to reach cell `(i, j)` is `paths(i-1, j) + paths(i, j-1)` â€
 
 Since each row only depends on the row above it, you don't need to keep the whole 2D table around â€” just one 1D array representing the "current row," updated in place left to right: `row[j] += row[j - 1]` folds in the contribution from the left, while `row[j]`'s old value (before the update) is exactly what it inherited from the row above.
 
-The Python solution counts arrangements directly. Every path has `m - 1` down moves and `n - 1` right moves, all in a sequence of `m + n - 2` moves. Choosing the slots for one move type determines the whole path. By symmetry, choose the smaller move count.
+Count the arrangements directly. Every path has `m - 1` down moves and `n - 1` right moves, all in a sequence of `m + n - 2` moves. Choosing the slots for one move type determines the whole path. By symmetry, choose the smaller move count.
 
-Build the binomial coefficient one factor at a time. After step `i`, the running result is `C(moves - choose + i, i)`, so dividing by `i` after multiplying by the next factor is exact.
+Build the binomial coefficient one factor at a time. After step `i`, the running result is `C(moves - choose + i, i)`, so dividing by `i` after multiplying by the next factor is exact. Java and C++ widen the product before the exact division.
 
-**Python time complexity:** O(min(m, n)) integer arithmetic steps.
-**Python space complexity:** O(1) auxiliary integer variables.
+**Time complexity:** O(min(m, n)) integer arithmetic steps.
+**Space complexity:** O(1) auxiliary integer variables.
 
 ## Walkthrough
 

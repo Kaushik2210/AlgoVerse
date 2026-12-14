@@ -1,14 +1,11 @@
 class Solution {
     public int uniquePaths(int m, int n) {
-        int[] row = new int[n];
-        java.util.Arrays.fill(row, 1);
-
-        for (int i = 1; i < m; i++) {
-            for (int j = 1; j < n; j++) {
-                row[j] += row[j - 1];
-            }
+        int choose = Math.min(m, n) - 1;
+        int other = Math.max(m, n) - 1;
+        long paths = 1;
+        for (int i = 1; i <= choose; i++) {
+            paths = paths * (other + i) / i;
         }
-
-        return row[n - 1];
+        return (int) paths;
     }
 }
