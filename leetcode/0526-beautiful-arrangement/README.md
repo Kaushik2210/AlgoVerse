@@ -24,7 +24,7 @@ Output: 1
 
 A placement is legal when its value divides the one-based position or the position divides its value. Precompute the legal values for each position as a bitmask, with bit `value - 1` representing that value.
 
-When counting completions, remember the mask of values already used. The number of set bits determines the next position. The order of the earlier values cannot change which values are still available, so prefixes with the same mask can reuse one completion count. The full mask has one completion: leave the finished arrangement as it is.
+When counting completions, remember the mask of values already used. The number of set bits determines the next position. Java and C++ pass the position along in the recursion while using only the mask as the memo key. The order of the earlier values cannot change which values are still available, so prefixes with the same mask can reuse one completion count. The full mask has one completion: leave the finished arrangement as it is.
 
 **Time complexity:** O(n^2 + n * 2^n). There are at most 2^n masks with up to n transitions apiece.
 **Space complexity:** O(2^n) for memoized counts and O(n) for the recursion and allowed masks.

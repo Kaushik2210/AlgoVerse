@@ -1,32 +1,29 @@
 #include <vector>
-using namespace std;
 
 class Solution {
-private:
-    vector<bool> used;
-    int count = 0;
-    int n;
+    int count(int used, int position, const std::vector<int>& allowed, std::vector<int>& memo) {
+        if (memo[used] >= 0) return memo[used];
 
-    void backtrack(int pos) {
-        if (pos > n) {
-            count++;
-            return;
+        int total = 0;
+        for (int choices = allowed[position] & ~used; choices != 0; choices &= choices - 1) {
+            int next = choices & -choices;
+            total += count(used | next, position + 1, allowed, memo);
         }
-        for (int num = 1; num <= n; num++) {
-            if (!used[num] && (num % pos == 0 || pos % num == 0)) {
-                used[num] = true;
-                backtrack(pos + 1);
-                used[num] = false;
-            }
-        }
+        return memo[used] = total;
     }
 
 public:
     int countArrangement(int n) {
-        this->n = n;
-        used.assign(n + 1, false);
-        count = 0;
-        backtrack(1);
-        return count;
+        std::vector<int> allowed(n + 1);
+        for (int position = 1; position <= n; position++) {
+            for (int value = 1; value <= n; value++) {
+                if (position % value == 0 || value % position == 0) {
+                    allowed[position] |= 1 << (value - 1);
+                }
+            }
+        }
+        std::vector<int> memo(1 << n, -1);
+        memo.back() = 1;
+        return count(0, 1, allowed, memo);
     }
 };
