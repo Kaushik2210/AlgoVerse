@@ -27,7 +27,7 @@ This is the same shape of problem as Unique Paths, just with costs instead of co
 
 Define `cost(i, j)` as the cheapest way to reach cell `(i, j)` from the top-left. To arrive at `(i, j)`, you either came from directly above or directly to the left, so `cost(i, j) = grid[i][j] + min(cost(i-1, j), cost(i, j-1))` — pay for the current cell, plus whichever of the two possible previous cells was cheaper to reach. The first row can only be reached by moving right the whole way, and the first column only by moving down the whole way, so those are filled in directly as running sums before the general recurrence kicks in.
 
-Python keeps one rolling buffer along the shorter dimension. When the grid is wider than it is tall, iterate its columns as rows with `zip(*grid)`. This exchanges right and down moves and preserves the total of each path. The transposed lines are read one at a time.
+Keep one rolling buffer along the shorter dimension. When the grid is wider than it is tall, process its columns as rows. Python uses `zip(*grid)`, while Java and C++ exchange the indices when reading a cell. This exchanges right and down moves and preserves the total of each path. The transposed lines are read one at a time.
 
 Pad the left end of the buffer with infinity and put zero in the first real slot before processing the start. Every update uses the old value at its own index and the newly written value one index earlier. The infinity padding blocks imaginary paths from outside the grid.
 

@@ -1,20 +1,21 @@
+import java.util.Arrays;
+
 class Solution {
     public int minPathSum(int[][] grid) {
         int rows = grid.length, cols = grid[0].length;
-        int[] row = new int[cols];
+        boolean transpose = cols > rows;
+        int lines = Math.max(rows, cols);
+        int width = Math.min(rows, cols);
+        int[] cost = new int[width + 1];
+        Arrays.fill(cost, Integer.MAX_VALUE);
+        cost[1] = 0;
 
-        row[0] = grid[0][0];
-        for (int j = 1; j < cols; j++) {
-            row[j] = row[j - 1] + grid[0][j];
-        }
-
-        for (int i = 1; i < rows; i++) {
-            row[0] += grid[i][0];
-            for (int j = 1; j < cols; j++) {
-                row[j] = grid[i][j] + Math.min(row[j], row[j - 1]);
+        for (int i = 0; i < lines; i++) {
+            for (int j = 0; j < width; j++) {
+                int value = transpose ? grid[j][i] : grid[i][j];
+                cost[j + 1] = Math.min(cost[j], cost[j + 1]) + value;
             }
         }
-
-        return row[cols - 1];
+        return cost[width];
     }
 }
