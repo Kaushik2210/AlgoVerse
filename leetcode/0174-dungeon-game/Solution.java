@@ -1,24 +1,20 @@
+import java.util.Arrays;
+
 class Solution {
     public int calculateMinimumHP(int[][] dungeon) {
-        int m = dungeon.length, n = dungeon[0].length;
-        int[][] dp = new int[m][n];
+        int rows = dungeon.length, cols = dungeon[0].length;
+        boolean transpose = cols > rows;
+        int lines = Math.max(rows, cols), width = Math.min(rows, cols);
+        int[] need = new int[width + 1];
+        Arrays.fill(need, Integer.MAX_VALUE);
+        need[width - 1] = 1;
 
-        for (int i = m - 1; i >= 0; i--) {
-            for (int j = n - 1; j >= 0; j--) {
-                int need;
-                if (i == m - 1 && j == n - 1) {
-                    need = 1 - dungeon[i][j];
-                } else if (i == m - 1) {
-                    need = dp[i][j + 1] - dungeon[i][j];
-                } else if (j == n - 1) {
-                    need = dp[i + 1][j] - dungeon[i][j];
-                } else {
-                    need = Math.min(dp[i + 1][j], dp[i][j + 1]) - dungeon[i][j];
-                }
-                dp[i][j] = Math.max(1, need);
+        for (int i = lines - 1; i >= 0; i--) {
+            for (int j = width - 1; j >= 0; j--) {
+                int cell = transpose ? dungeon[j][i] : dungeon[i][j];
+                need[j] = Math.max(1, Math.min(need[j], need[j + 1]) - cell);
             }
         }
-
-        return dp[0][0];
+        return need[0];
     }
 }

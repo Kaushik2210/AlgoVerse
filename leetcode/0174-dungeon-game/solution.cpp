@@ -1,29 +1,22 @@
-#include <vector>
 #include <algorithm>
-using namespace std;
+#include <climits>
+#include <vector>
 
 class Solution {
 public:
-    int calculateMinimumHP(vector<vector<int>>& dungeon) {
-        int m = dungeon.size(), n = dungeon[0].size();
-        vector<vector<int>> dp(m, vector<int>(n, 0));
+    int calculateMinimumHP(std::vector<std::vector<int>>& dungeon) {
+        int rows = static_cast<int>(dungeon.size()), cols = static_cast<int>(dungeon[0].size());
+        bool transpose = cols > rows;
+        int lines = std::max(rows, cols), width = std::min(rows, cols);
+        std::vector<int> need(width + 1, INT_MAX);
+        need[width - 1] = 1;
 
-        for (int i = m - 1; i >= 0; i--) {
-            for (int j = n - 1; j >= 0; j--) {
-                int need;
-                if (i == m - 1 && j == n - 1) {
-                    need = 1 - dungeon[i][j];
-                } else if (i == m - 1) {
-                    need = dp[i][j + 1] - dungeon[i][j];
-                } else if (j == n - 1) {
-                    need = dp[i + 1][j] - dungeon[i][j];
-                } else {
-                    need = min(dp[i + 1][j], dp[i][j + 1]) - dungeon[i][j];
-                }
-                dp[i][j] = max(1, need);
+        for (int i = lines - 1; i >= 0; i--) {
+            for (int j = width - 1; j >= 0; j--) {
+                int cell = transpose ? dungeon[j][i] : dungeon[i][j];
+                need[j] = std::max(1, std::min(need[j], need[j + 1]) - cell);
             }
         }
-
-        return dp[0][0];
+        return need.front();
     }
 };
