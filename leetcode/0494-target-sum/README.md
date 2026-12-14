@@ -27,12 +27,12 @@ Output: 1
 
 The brute-force way tries all 2^n sign assignments — fine for small n but exponential. The trick is to notice this is secretly subset-sum in disguise: split the numbers into two groups, the ones assigned `+` (call their sum `P`) and the ones assigned `-` (call their sum `N`). Then `P - N = target`, and also `P + N = sum(nums)` (every number lands in exactly one group). Adding those two equations: `2P = target + sum(nums)`, so `P = (target + sum(nums)) / 2`.
 
-Counting positive-sign subsets or negative-sign subsets gives the same answer: choosing one uniquely fixes the other. Python tracks the group with the smaller required sum, goal = (total - abs(target)) // 2. Reject targets outside [-total, total] or with the wrong parity before allocating the table.
+Counting positive-sign subsets or negative-sign subsets gives the same answer: choosing one uniquely fixes the other. Track the group with the smaller required sum, goal = (total - abs(target)) // 2. Reject targets outside [-total, total] or with the wrong parity before allocating the table.
 
 Set dp[0] to 1 for the empty subset. For each number, update dp[sum] by adding dp[sum - num], scanning down from goal so each index in the input is used at most once. Return dp[goal].
 
-**Python time complexity:** O(n * (goal + 1)), with goal at most half the total.
-**Python space complexity:** O(goal + 1).
+**Time complexity:** O(n * (goal + 1)), with goal at most half the total.
+**Space complexity:** O(goal + 1).
 
 ## Walkthrough
 

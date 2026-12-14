@@ -1,24 +1,22 @@
-#include <vector>
-#include <numeric>
 #include <cstdlib>
-using namespace std;
+#include <numeric>
+#include <vector>
 
 class Solution {
 public:
-    int findTargetSumWays(vector<int>& nums, int target) {
-        int total = accumulate(nums.begin(), nums.end(), 0);
-        if (abs(target) > total || (total + target) % 2 != 0) return 0;
+    int findTargetSumWays(std::vector<int>& nums, int target) {
+        int total = std::accumulate(nums.begin(), nums.end(), 0);
+        long long smaller = total - std::abs(static_cast<long long>(target));
+        if (smaller < 0 || smaller % 2 != 0) return 0;
 
-        int p = (total + target) / 2;
-        vector<int> dp(p + 1, 0);
-        dp[0] = 1;
-
+        int goal = static_cast<int>(smaller / 2);
+        std::vector<int> ways(goal + 1);
+        ways[0] = 1;
         for (int num : nums) {
-            for (int s = p; s >= num; s--) {
-                dp[s] += dp[s - num];
+            for (int sum = goal; sum >= num; sum--) {
+                ways[sum] += ways[sum - num];
             }
         }
-
-        return dp[p];
+        return ways[goal];
     }
 };
