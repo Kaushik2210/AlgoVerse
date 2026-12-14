@@ -30,11 +30,11 @@ The clean way to think about it: the longest palindromic subsequence of `s` is e
 
 Base case: a single character is a palindrome of length 1, so `dp[i][i] = 1`. Fill the table by increasing substring length (or equivalently iterate `i` from the end of the string backward and `j` from `i` forward), since `dp[i][j]` depends on strictly smaller subproblems. The final answer is `dp[0][n-1]`.
 
-Python keeps one row of the interval table. As `right` moves forward, `dp[right]` still holds the previous row's value, `dp[right - 1]` already holds the current row's value, and `inner` holds the previous row's diagonal entry. Save the old `dp[right]` before writing to it so it can become `inner` at the next column. Java and C++ keep the full table.
+Keep one row of the interval table. As `right` moves forward, `dp[right]` still holds the previous row's value, `dp[right - 1]` already holds the current row's value, and `inner` holds the previous row's diagonal entry. Save the old `dp[right]` before writing to it so it can become `inner` at the next column.
 
 **Time complexity:** O(n²) because all implementations evaluate O(n²) intervals in constant time each.
 
-**Space complexity:** O(n) for the Python row and O(n²) for the Java and C++ tables.
+**Space complexity:** O(n) for one row.
 
 ## Walkthrough
 
@@ -50,7 +50,7 @@ agba        match outer a's around the inner  3
 
 The two outer `a` characters add 2 to the inner optimum. Both `"aga"` and `"aba"` attain length 3 as subsequences.
 
-In Python, the row changes from `[0, 1, 1, 1]` for intervals starting at `g` to `[1, 1, 1, 3]` for intervals starting at the first `a`. Just before writing the final 3, `inner` is the saved length for `"gb"`.
+The row changes from `[0, 1, 1, 1]` for intervals starting at `g` to `[1, 1, 1, 3]` for intervals starting at the first `a`. Just before writing the final 3, `inner` is the saved length for `"gb"`.
 
 ## Common mistakes
 
