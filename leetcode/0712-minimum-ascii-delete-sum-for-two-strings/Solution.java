@@ -1,28 +1,23 @@
 class Solution {
     public int minimumDeleteSum(String s1, String s2) {
-        int m = s1.length(), n = s2.length();
-        int[][] dp = new int[m + 1][n + 1];
-
-        for (int i = 1; i <= m; i++) {
-            dp[i][0] = dp[i - 1][0] + s1.charAt(i - 1);
-        }
-        for (int j = 1; j <= n; j++) {
-            dp[0][j] = dp[0][j - 1] + s2.charAt(j - 1);
+        if (s1.length() < s2.length()) return minimumDeleteSum(s2, s1);
+        int[] cost = new int[s2.length() + 1];
+        for (int j = 1; j < cost.length; j++) {
+            cost[j] = cost[j - 1] + s2.charAt(j - 1);
         }
 
-        for (int i = 1; i <= m; i++) {
-            for (int j = 1; j <= n; j++) {
-                if (s1.charAt(i - 1) == s2.charAt(j - 1)) {
-                    dp[i][j] = dp[i - 1][j - 1];
-                } else {
-                    dp[i][j] = Math.min(
-                        dp[i - 1][j] + s1.charAt(i - 1),
-                        dp[i][j - 1] + s2.charAt(j - 1)
-                    );
-                }
+        for (int i = 0; i < s1.length(); i++) {
+            char first = s1.charAt(i);
+            int diagonal = cost[0];
+            cost[0] += first;
+            for (int j = 1; j < cost.length; j++) {
+                char second = s2.charAt(j - 1);
+                int above = cost[j];
+                cost[j] = first == second
+                        ? diagonal : Math.min(above + first, cost[j - 1] + second);
+                diagonal = above;
             }
         }
-
-        return dp[m][n];
+        return cost[s2.length()];
     }
 }

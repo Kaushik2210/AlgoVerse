@@ -1,34 +1,27 @@
+#include <algorithm>
 #include <string>
 #include <vector>
-#include <algorithm>
-using namespace std;
 
 class Solution {
 public:
-    int minimumDeleteSum(string s1, string s2) {
-        int m = s1.size(), n = s2.size();
-        vector<vector<int>> dp(m + 1, vector<int>(n + 1, 0));
-
-        for (int i = 1; i <= m; i++) {
-            dp[i][0] = dp[i - 1][0] + (int)s1[i - 1];
-        }
-        for (int j = 1; j <= n; j++) {
-            dp[0][j] = dp[0][j - 1] + (int)s2[j - 1];
+    int minimumDeleteSum(const std::string& s1, const std::string& s2) {
+        if (s1.size() < s2.size()) return minimumDeleteSum(s2, s1);
+        std::vector<int> cost(s2.size() + 1);
+        for (std::size_t j = 1; j < cost.size(); j++) {
+            cost[j] = cost[j - 1] + s2[j - 1];
         }
 
-        for (int i = 1; i <= m; i++) {
-            for (int j = 1; j <= n; j++) {
-                if (s1[i - 1] == s2[j - 1]) {
-                    dp[i][j] = dp[i - 1][j - 1];
-                } else {
-                    dp[i][j] = min(
-                        dp[i - 1][j] + (int)s1[i - 1],
-                        dp[i][j - 1] + (int)s2[j - 1]
-                    );
-                }
+        for (char first : s1) {
+            int diagonal = cost[0];
+            cost[0] += first;
+            for (std::size_t j = 1; j < cost.size(); j++) {
+                char second = s2[j - 1];
+                int above = cost[j];
+                cost[j] = first == second
+                    ? diagonal : std::min(above + first, cost[j - 1] + second);
+                diagonal = above;
             }
         }
-
-        return dp[m][n];
+        return cost.back();
     }
 };
