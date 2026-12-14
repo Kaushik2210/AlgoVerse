@@ -34,9 +34,9 @@ A BIT stores partial sums where each index `i` (1-indexed internally) is respons
 
 `update(index, val)` computes the delta between the new and old value, stores the new value, and applies the delta via `_add`. `sumRange(left, right)` is just `_prefix_sum(right) - _prefix_sum(left - 1)`, handled with a guard when `left == 0`.
 
-Python builds the tree from left to right. At each one-based index `i`, add the raw value to the partial sum already accumulated there. Then forward that completed sum once to `i + (i & -i)` if that parent exists. Every child index precedes its parent, so each sum is complete when forwarded.
+Build the tree from left to right. At each one-based index `i`, add the raw value to the partial sum already accumulated there. Then forward that completed sum once to `i + (i & -i)` if that parent exists. Every child index precedes its parent, so each sum is complete when forwarded.
 
-**Time complexity:** O(log n) per `update` or `sumRange` call. The Python build is O(n). Java and C++ build by applying individual point updates in O(n log n).
+**Time complexity:** O(log n) per `update` or `sumRange` call. Build the tree in O(n) by forwarding each completed node once.
 
 **Space complexity:** O(n) for the tree and the stored values used to compute update deltas.
 
@@ -44,7 +44,7 @@ Python builds the tree from left to right. At each one-based index `i`, add the 
 
 Start with `[3,1,4,2,5,6]`. The query `sumRange(1, 4)` initially returns 12. After `update(2, 7)`, the change is `7 - 4 = 3`.
 
-During the Python build, index 1 forwards 3 to index 2. Index 2 adds its own 1 and forwards 4 to index 4. Index 3 also forwards 4 to index 4, which then adds its own 2 to reach 10.
+During the build, index 1 forwards 3 to index 2. Index 2 adds its own 1 and forwards 4 to index 4. Index 3 also forwards 4 to index 4, which then adds its own 2 to reach 10.
 
 ```text
 one-based tree index    covered input indices    old sum    new sum

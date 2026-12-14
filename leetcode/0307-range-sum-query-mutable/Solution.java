@@ -7,8 +7,10 @@ class NumArray {
         this.n = nums.length;
         this.nums = nums.clone();
         this.tree = new int[n + 1];
-        for (int i = 0; i < n; i++) {
-            add(i, nums[i]);
+        for (int i = 1; i <= n; i++) {
+            tree[i] += nums[i - 1];
+            int parent = i + (i & -i);
+            if (parent <= n) tree[parent] += tree[i];
         }
     }
 
