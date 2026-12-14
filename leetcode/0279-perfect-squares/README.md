@@ -23,13 +23,13 @@ Explanation: 13 = 4 + 9
 
 ## Approach
 
-A bottom-up solution treats the squares as coin denominations and minimizes the number used for each sum. The Python solution uses number theory to decide the answer with a shorter search.
+A bottom-up solution treats the squares as coin denominations and minimizes the number used for each sum. The solutions use number theory to decide the answer with a smaller search.
 
 1. Use the integer square root to check for a one-square answer.
 2. Lagrange's four-square theorem guarantees that four squares suffice. Legendre's three-square theorem says a positive integer needs four exactly when it has the form `4^a * (8b + 7)`. Divide out factors of four, then check the remainder modulo eight.
 3. Try each possible first square. If the difference from `n` is also a square, return two. Otherwise three squares are sufficient, and the earlier checks have ruled out one and two.
 
-**Time complexity:** O(sqrt(n)) integer square-root checks.
+**Time complexity:** O(sqrt(n)) checks. Python tests whether each remainder is a square. Java and C++ use two pointers on the square roots, increasing the smaller root when the sum is too small and decreasing the larger root when it is too large.
 **Space complexity:** O(1) auxiliary variables.
 
 ## Walkthrough
