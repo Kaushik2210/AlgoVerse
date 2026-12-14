@@ -1,23 +1,21 @@
+#include <algorithm>
 #include <string>
 #include <vector>
-#include <algorithm>
-using namespace std;
 
 class Solution {
 public:
-    int minDistance(string word1, string word2) {
-        int m = word1.size(), n = word2.size();
-        vector<vector<int>> dp(m + 1, vector<int>(n + 1, 0));
-        for (int i = 1; i <= m; i++) {
-            for (int j = 1; j <= n; j++) {
-                if (word1[i - 1] == word2[j - 1]) {
-                    dp[i][j] = dp[i - 1][j - 1] + 1;
-                } else {
-                    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);
-                }
+    int minDistance(const std::string& a, const std::string& b) {
+        if (a.size() < b.size()) return minDistance(b, a);
+
+        std::vector<int> row(b.size() + 1);
+        for (auto value : a) {
+            int diagonal = 0;
+            for (std::size_t j = 1; j < row.size(); j++) {
+                int above = row[j];
+                row[j] = value == b[j - 1] ? diagonal + 1 : std::max(above, row[j - 1]);
+                diagonal = above;
             }
         }
-        int lcs = dp[m][n];
-        return (m - lcs) + (n - lcs);
+        return static_cast<int>(a.size() + b.size()) - 2 * row.back();
     }
 };
