@@ -1,23 +1,19 @@
-#include <vector>
 #include <algorithm>
-using namespace std;
+#include <vector>
 
 class Solution {
 public:
-    int countSquares(vector<vector<int>>& matrix) {
-        int m = matrix.size(), n = matrix[0].size();
-        vector<vector<int>> dp(m, vector<int>(n, 0));
+    int countSquares(std::vector<std::vector<int>>& matrix) {
+        std::vector<int> sides(matrix[0].size() + 1);
         int total = 0;
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
-                if (matrix[i][j] == 0) {
-                    dp[i][j] = 0;
-                } else if (i == 0 || j == 0) {
-                    dp[i][j] = 1;
-                } else {
-                    dp[i][j] = 1 + min({dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]});
-                }
-                total += dp[i][j];
+        for (const auto& row : matrix) {
+            int diagonal = 0;
+            for (std::size_t col = 1; col < sides.size(); col++) {
+                int above = sides[col];
+                sides[col] = row[col - 1] == 0
+                    ? 0 : 1 + std::min({diagonal, above, sides[col - 1]});
+                total += sides[col];
+                diagonal = above;
             }
         }
         return total;
