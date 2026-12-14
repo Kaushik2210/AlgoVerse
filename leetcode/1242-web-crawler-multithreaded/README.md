@@ -40,18 +40,18 @@ it also has a different hostname than the rest.
 
 ## Approach
 
-Python crawls the reachable graph with a thread pool and one coordinator:
+Python and Java crawl the reachable graph with a thread pool and one coordinator:
 
 1. Extract the hostname from `startUrl` and put the URL in the queue and the visited set.
 2. Submit queued URLs to the pool while fewer than eight fetches are outstanding. Each worker calls the judge's `HtmlParser.getUrls` for one URL.
 3. Wait for at least one fetch to finish. For each returned link, compare the full parsed hostname and check the visited set. The coordinator marks each eligible URL visited before enqueuing it, so several pages can discover the same URL without scheduling duplicate fetches.
 4. Continue until the queue and the set of outstanding fetches are both empty. Return the visited URLs in any order.
 
-**Python time complexity:** O(V + E) traversal work, counting each URL and examined link as a unit. V is the number of same-host URLs reached, and E is the number of links returned by their parser calls. Fetch latency can overlap across up to eight workers.
+**Time complexity:** O(V + E) traversal work, counting each URL and examined link as a unit. V is the number of same-host URLs reached, and E is the number of links returned by their parser calls. Fetch latency can overlap across up to eight workers.
 
-**Python space complexity:** O(V) for the visited set and queue, plus O(W) for futures and O(B) for buffered parser results. W is the worker limit (eight), and B counts links in results held while the coordinator processes them.
+**Space complexity:** O(V) for the visited set and queue, plus O(W) for futures and O(B) for buffered parser results. W is the worker limit (eight), and B counts links in results held while the coordinator processes them.
 
-**Java and C++ variants:** Both use sequential BFS with a queue and visited set. They demonstrate the same reachability and hostname checks.
+**C++ variant:** The C++ coordinator submits work in batches of at most eight parser calls. Each batch finishes before the next starts. All variants check the full hostname and mark a URL visited before scheduling it.
 
 ## Walkthrough
 
