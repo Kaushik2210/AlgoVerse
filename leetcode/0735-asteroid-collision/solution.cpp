@@ -1,30 +1,20 @@
 #include <vector>
-using namespace std;
 
 class Solution {
 public:
-    vector<int> asteroidCollision(vector<int>& asteroids) {
-        vector<int> stack;  // used as a stack via back()/push_back()/pop_back()
-
-        for (int a : asteroids) {
-            bool alive = true;
-
-            while (alive && a < 0 && !stack.empty() && stack.back() > 0) {
-                if (stack.back() < -a) {
-                    stack.pop_back();
-                } else if (stack.back() == -a) {
-                    stack.pop_back();
-                    alive = false;
-                } else {
-                    alive = false;
-                }
+    std::vector<int> asteroidCollision(std::vector<int>& asteroids) {
+        std::vector<int> stack;
+        stack.reserve(asteroids.size());
+        for (int asteroid : asteroids) {
+            bool survives = true;
+            while (survives && asteroid < 0 && !stack.empty() && stack.back() > 0) {
+                long long incoming = -static_cast<long long>(asteroid);
+                int top = stack.back();
+                if (top <= incoming) stack.pop_back();
+                if (top >= incoming) survives = false;
             }
-
-            if (alive) {
-                stack.push_back(a);
-            }
+            if (survives) stack.push_back(asteroid);
         }
-
         return stack;
     }
 };

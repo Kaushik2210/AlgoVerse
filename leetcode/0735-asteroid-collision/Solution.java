@@ -1,39 +1,19 @@
-import java.util.Deque;
-import java.util.ArrayDeque;
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Collections;
+import java.util.Arrays;
 
 class Solution {
     public int[] asteroidCollision(int[] asteroids) {
-        Deque<Integer> stack = new ArrayDeque<>();
-
-        for (int a : asteroids) {
-            boolean alive = true;
-
-            while (alive && a < 0 && !stack.isEmpty() && stack.peek() > 0) {
-                if (stack.peek() < -a) {
-                    stack.pop();
-                } else if (stack.peek() == -a) {
-                    stack.pop();
-                    alive = false;
-                } else {
-                    alive = false;
-                }
+        int[] stack = new int[asteroids.length];
+        int size = 0;
+        for (int asteroid : asteroids) {
+            boolean survives = true;
+            while (survives && asteroid < 0 && size > 0 && stack[size - 1] > 0) {
+                long incoming = -(long) asteroid;
+                int top = stack[size - 1];
+                if (top <= incoming) size--;
+                if (top >= incoming) survives = false;
             }
-
-            if (alive) {
-                stack.push(a);
-            }
+            if (survives) stack[size++] = asteroid;
         }
-
-        List<Integer> reversed = new ArrayList<>(stack);
-        Collections.reverse(reversed);
-
-        int[] result = new int[reversed.size()];
-        for (int i = 0; i < result.length; i++) {
-            result[i] = reversed.get(i);
-        }
-        return result;
+        return Arrays.copyOf(stack, size);
     }
 }

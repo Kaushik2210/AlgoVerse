@@ -63,6 +63,8 @@ The incoming -5 must keep checking after each smaller positive asteroid disappea
 
 ## Common mistakes
 
+- Widen a negative asteroid before taking its magnitude, because negating the smallest signed integer in its original type overflows.
+
 - Keep checking after a surviving left-moving asteroid destroys the stack top. It may collide with several right-moving asteroids.
 - Trigger a collision only with a positive stack top and a negative incoming asteroid. A negative asteroid already on the left moves away from a later positive one.
 
