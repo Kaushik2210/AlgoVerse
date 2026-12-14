@@ -1,24 +1,23 @@
+#include <algorithm>
 #include <string>
 #include <vector>
-#include <algorithm>
-using namespace std;
 
 class Solution {
 public:
-    int minInsertions(string s) {
-        int n = s.size();
-        vector<vector<int>> dp(n, vector<int>(n, 0));
+    int minInsertions(const std::string& s) {
+        if (s.empty()) return 0;
 
-        for (int i = n - 2; i >= 0; i--) {
-            for (int j = i + 1; j < n; j++) {
-                if (s[i] == s[j]) {
-                    dp[i][j] = dp[i + 1][j - 1];
-                } else {
-                    dp[i][j] = 1 + min(dp[i + 1][j], dp[i][j - 1]);
-                }
+        int n = static_cast<int>(s.size());
+        std::vector<int> row(n);
+        for (int left = n - 1; left >= 0; left--) {
+            int prevInner = 0;
+            for (int right = left + 1; right < n; right++) {
+                int below = row[right];
+                row[right] = s[left] == s[right]
+                    ? prevInner : 1 + std::min(below, row[right - 1]);
+                prevInner = below;
             }
         }
-
-        return dp[0][n - 1];
+        return row.back();
     }
 };
