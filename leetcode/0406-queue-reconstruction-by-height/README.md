@@ -23,7 +23,7 @@ Output: [[4,0],[5,0],[2,2],[3,2],[1,4],[6,0]]
 
 ## Approach
 
-The basic greedy solution places taller people first and inserts each person into a growing list. Python fills a fixed-length queue from shortest to tallest. For equal heights, place larger `k` first.
+The basic greedy solution places taller people first and inserts each person into a growing list. The Fenwick-tree solution fills a fixed-length queue from shortest to tallest. For equal heights, place larger `k` first.
 
 Every unfilled seat before a person will eventually hold someone at least as tall. People of the same height already placed have larger `k` and sit after the current insertion. So place the current person in the `(k + 1)`th unfilled seat.
 
