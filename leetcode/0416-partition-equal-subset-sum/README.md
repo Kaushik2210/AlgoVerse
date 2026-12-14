@@ -27,11 +27,11 @@ The phrase "split into two subsets with equal sum" is really just 0/1 subset-sum
 
 This is classic 0/1 knapsack: each number can be either included in the target-sum subset or not (used at most once, unlike coin-change-style problems with unlimited reuse). Keep a boolean DP array `dp[s]` = "can some subset of the numbers processed so far sum to exactly `s`". Start with `dp[0] = true` (the empty subset sums to 0) and everything else false. For each number, walk the possible sums *from high to low* down to that number's value, setting `dp[s] = dp[s] or dp[s - num]` — going high-to-low (as opposed to coin-change's low-to-high) is what keeps each number from being used more than once within a single number's update pass, since it guarantees `dp[s - num]` hasn't already been updated by this same number earlier in the same pass.
 
-The boolean table above describes the recurrence. Python packs that table into an integer: bit s is set if sum s is reachable. Start with bit zero set. Shifting the previous bitset left by num gives the sums that include num; OR combines those with the sums that omit it. Mask away sums above the target and stop as soon as the target bit is set.
+The boolean table above describes the recurrence. Pack the table into bits: bit s is set if sum s is reachable. Start with bit zero set. Shifting the previous bitset left by num gives the sums that include num; OR combines those with the sums that omit it. Java and Python mask away sums above the target. C++ uses a fixed bitset sized to the maximum possible target from the constraints. All three stop when the target bit is set.
 
 **Time complexity:** O(n * target) bit operations in the worst case. The packed implementation shifts and combines an entire bitset per item.
 
-**Space complexity:** O(target) bits for the Python bitset. The boolean-array implementation uses O(target) table entries.
+**Space complexity:** O(target) bits in Java and Python. C++ reserves 10,001 bits for the maximum target.
 
 ## Walkthrough
 
@@ -46,7 +46,7 @@ none         0
 2,3,4,5      0,2,3,4,5,6,7
 ```
 
-The sum 7 first appears by adding 4 to the existing sum 3. The Python implementation can stop at that row. The two groups can be `[3,4]` and `[2,5]`.
+The sum 7 first appears by adding 4 to the existing sum 3. The search can stop at that row. The two groups can be `[3,4]` and `[2,5]`.
 
 ## Common mistakes
 

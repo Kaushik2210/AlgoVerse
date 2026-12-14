@@ -1,25 +1,18 @@
+import java.math.BigInteger;
+
 class Solution {
     public boolean canPartition(int[] nums) {
         int total = 0;
-        for (int num : nums) {
-            total += num;
-        }
-        if (total % 2 != 0) {
-            return false;
-        }
+        for (int value : nums) total += value;
+        if (total % 2 != 0) return false;
 
         int target = total / 2;
-        boolean[] dp = new boolean[target + 1];
-        dp[0] = true;
-
-        for (int num : nums) {
-            for (int s = target; s >= num; s--) {
-                if (dp[s - num]) {
-                    dp[s] = true;
-                }
-            }
+        BigInteger keep = BigInteger.ONE.shiftLeft(target + 1).subtract(BigInteger.ONE);
+        BigInteger reachable = BigInteger.ONE;
+        for (int value : nums) {
+            reachable = reachable.or(reachable.shiftLeft(value)).and(keep);
+            if (reachable.testBit(target)) return true;
         }
-
-        return dp[target];
+        return reachable.testBit(target);
     }
 }

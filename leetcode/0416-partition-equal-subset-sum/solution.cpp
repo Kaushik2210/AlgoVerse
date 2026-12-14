@@ -1,25 +1,20 @@
-#include <vector>
+#include <bitset>
 #include <numeric>
-using namespace std;
+#include <vector>
 
 class Solution {
 public:
-    bool canPartition(vector<int>& nums) {
-        int total = accumulate(nums.begin(), nums.end(), 0);
+    bool canPartition(std::vector<int>& nums) {
+        int total = std::accumulate(nums.begin(), nums.end(), 0);
         if (total % 2 != 0) return false;
 
+        constexpr int maxHalf = 200 * 100 / 2;
         int target = total / 2;
-        vector<bool> dp(target + 1, false);
-        dp[0] = true;
-
-        for (int num : nums) {
-            for (int s = target; s >= num; s--) {
-                if (dp[s - num]) {
-                    dp[s] = true;
-                }
-            }
+        std::bitset<maxHalf + 1> reachable(1);
+        for (int value : nums) {
+            reachable |= reachable << value;
+            if (reachable.test(target)) return true;
         }
-
-        return dp[target];
+        return reachable.test(target);
     }
 };
