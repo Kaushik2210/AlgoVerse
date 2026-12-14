@@ -32,10 +32,10 @@ Start everyone at 1 candy. Sweep left to right: whenever `ratings[i] > ratings[i
 
 Neither pass alone is enough, because a child might need to beat both neighbors at once (a local peak). So the final candy count for each child has to satisfy both rules simultaneously — take `max(left[i], right[i])` for every child, and sum it up. Taking the max works because each array already independently guarantees its own direction's constraint, and using the larger of the two never violates the other constraint (it only ever increases a count that was already valid, never decreases the other one).
 
-Python keeps the total as it reads adjacent ratings. On a rise of length `rise`, the new child needs `rise + 1` candies. Save the length of that climb at the peak. On a fall of length `fall`, add one candy for the new child and one for every earlier child on the fall below the peak. That adds `fall`. Add one more for the peak when the fall has grown longer than the saved climb. An equal rating starts a new run and adds one candy.
+Keep the total as it reads adjacent ratings. On a rise of length `rise`, the new child needs `rise + 1` candies. Save the length of that climb at the peak. On a fall of length `fall`, add one candy for the new child and one for every earlier child on the fall below the peak. That adds `fall`. Add one more for the peak when the fall has grown longer than the saved climb. An equal rating starts a new run and adds one candy.
 
-**Time complexity:** O(n) for the Python pass.
-**Space complexity:** O(1) auxiliary space in Python. The two-pass approach stores O(n) counts.
+**Time complexity:** O(n) for one pass.
+**Space complexity:** O(1) auxiliary space for the slope counts. The two-pass alternative stores O(n) counts.
 
 ## Walkthrough
 

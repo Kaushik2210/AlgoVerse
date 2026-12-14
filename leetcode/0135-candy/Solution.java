@@ -1,26 +1,24 @@
 class Solution {
     public int candy(int[] ratings) {
-        int n = ratings.length;
-        int[] left = new int[n];
-        int[] right = new int[n];
-        java.util.Arrays.fill(left, 1);
-        java.util.Arrays.fill(right, 1);
+        if (ratings.length == 0) return 0;
 
-        for (int i = 1; i < n; i++) {
+        int total = 1;
+        int rise = 0, fall = 0, peak = 0;
+        for (int i = 1; i < ratings.length; i++) {
             if (ratings[i] > ratings[i - 1]) {
-                left[i] = left[i - 1] + 1;
+                rise++;
+                peak = rise;
+                fall = 0;
+                total += rise + 1;
+            } else if (ratings[i] == ratings[i - 1]) {
+                rise = fall = peak = 0;
+                total++;
+            } else {
+                rise = 0;
+                fall++;
+                total += fall;
+                if (fall > peak) total++;
             }
-        }
-
-        for (int i = n - 2; i >= 0; i--) {
-            if (ratings[i] > ratings[i + 1]) {
-                right[i] = right[i + 1] + 1;
-            }
-        }
-
-        int total = 0;
-        for (int i = 0; i < n; i++) {
-            total += Math.max(left[i], right[i]);
         }
         return total;
     }

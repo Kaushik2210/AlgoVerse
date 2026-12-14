@@ -1,28 +1,27 @@
 #include <vector>
-#include <algorithm>
-using namespace std;
 
 class Solution {
 public:
-    int candy(vector<int>& ratings) {
-        int n = ratings.size();
-        vector<int> left(n, 1), right(n, 1);
+    int candy(std::vector<int>& ratings) {
+        if (ratings.empty()) return 0;
 
-        for (int i = 1; i < n; i++) {
+        int total = 1;
+        int rise = 0, fall = 0, peak = 0;
+        for (std::size_t i = 1; i < ratings.size(); i++) {
             if (ratings[i] > ratings[i - 1]) {
-                left[i] = left[i - 1] + 1;
+                rise++;
+                peak = rise;
+                fall = 0;
+                total += rise + 1;
+            } else if (ratings[i] == ratings[i - 1]) {
+                rise = fall = peak = 0;
+                total++;
+            } else {
+                rise = 0;
+                fall++;
+                total += fall;
+                if (fall > peak) total++;
             }
-        }
-
-        for (int i = n - 2; i >= 0; i--) {
-            if (ratings[i] > ratings[i + 1]) {
-                right[i] = right[i + 1] + 1;
-            }
-        }
-
-        int total = 0;
-        for (int i = 0; i < n; i++) {
-            total += max(left[i], right[i]);
         }
         return total;
     }
