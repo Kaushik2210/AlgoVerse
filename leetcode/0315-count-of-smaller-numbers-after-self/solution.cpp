@@ -1,48 +1,27 @@
+#include <algorithm>
 #include <vector>
-using namespace std;
 
 class Solution {
-    vector<int> nums, indices, counts;
+public:
+    std::vector<int> countSmaller(std::vector<int>& nums) {
+        std::vector<int> values(nums);
+        std::sort(values.begin(), values.end());
+        values.erase(std::unique(values.begin(), values.end()), values.end());
+        int size = static_cast<int>(values.size());
+        std::vector<int> tree(size + 1);
+        std::vector<int> result(nums.size());
 
-    void mergeSort(int lo, int hi) {
-        if (hi - lo <= 1) return;
-        int mid = (lo + hi) / 2;
-        mergeSort(lo, mid);
-        mergeSort(mid, hi);
-
-        vector<int> merged(hi - lo);
-        int i = lo, j = mid, k = 0, rightTaken = 0;
-        while (i < mid && j < hi) {
-            if (nums[indices[i]] <= nums[indices[j]]) {
-                counts[indices[i]] += rightTaken;
-                merged[k++] = indices[i++];
-            } else {
-                merged[k++] = indices[j++];
-                rightTaken++;
+        for (int pos = static_cast<int>(nums.size()) - 1; pos >= 0; pos--) {
+            int rank = static_cast<int>(std::lower_bound(values.begin(), values.end(), nums[pos]) - values.begin()) + 1;
+            int count = 0;
+            for (int i = rank - 1; i > 0; i -= i & -i) {
+                count += tree[i];
+            }
+            result[pos] = count;
+            for (int i = rank; i <= size; i += i & -i) {
+                tree[i]++;
             }
         }
-        while (i < mid) {
-            counts[indices[i]] += rightTaken;
-            merged[k++] = indices[i++];
-        }
-        while (j < hi) {
-            merged[k++] = indices[j++];
-        }
-
-        for (int t = 0; t < (int)merged.size(); t++) {
-            indices[lo + t] = merged[t];
-        }
-    }
-
-public:
-    vector<int> countSmaller(vector<int>& nums) {
-        int n = (int)nums.size();
-        this->nums = nums;
-        indices.resize(n);
-        counts.assign(n, 0);
-        for (int i = 0; i < n; i++) indices[i] = i;
-
-        mergeSort(0, n);
-        return counts;
+        return result;
     }
 };

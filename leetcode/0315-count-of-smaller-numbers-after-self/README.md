@@ -28,7 +28,7 @@ Scan from right to left. A Fenwick tree stores the frequency of each value seen 
 For each position, query the prefix ending one rank before the current value. That returns the number of strictly smaller values to its right. Then add the current value to the tree for earlier positions.
 
 **Time complexity:** O(n log(U + 1)) for n values and U distinct ranks.
-**Space complexity:** O(U) for the tree and ranks, excluding the result.
+**Space complexity:** O(U) for the tree and distinct ranks, excluding the result. C++ also sorts a copy of the input and uses O(n) space for that copy.
 
 ## Walkthrough
 
