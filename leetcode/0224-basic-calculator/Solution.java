@@ -1,43 +1,41 @@
-import java.util.Deque;
 import java.util.ArrayDeque;
+import java.util.Deque;
 
 class Solution {
+    private record Frame(long total, int sign) {}
+
     public int calculate(String s) {
-        Deque<Integer> stack = new ArrayDeque<>();
-        int result = 0;
+        Deque<Frame> stack = new ArrayDeque<>();
+        long total = 0;
         int sign = 1;
         int i = 0;
-        int n = s.length();
-
-        while (i < n) {
-            char ch = s.charAt(i);
-
-            if (Character.isDigit(ch)) {
-                int num = 0;
-                while (i < n && Character.isDigit(s.charAt(i))) {
-                    num = num * 10 + (s.charAt(i) - '0');
+        while (i < s.length()) {
+            char current = s.charAt(i);
+            if (current >= '0' && current <= '9') {
+                long number = 0;
+                do {
+                    number = number * 10 + (s.charAt(i) - '0');
                     i++;
-                }
-                result += sign * num;
-                continue;
-            } else if (ch == '+') {
-                sign = 1;
-            } else if (ch == '-') {
-                sign = -1;
-            } else if (ch == '(') {
-                stack.push(result);
-                stack.push(sign);
-                result = 0;
-                sign = 1;
-            } else if (ch == ')') {
-                int prevSign = stack.pop();
-                int prevResult = stack.pop();
-                result = prevResult + prevSign * result;
-            }
+                } while (i < s.length() && s.charAt(i) >= '0' && s.charAt(i) <= '9');
 
+                total += sign * number;
+                continue;
+            }
+            switch (current) {
+                case '+': sign = 1; break;
+                case '-': sign = -1; break;
+                case '(':
+                    stack.push(new Frame(total, sign));
+                    total = 0;
+                    sign = 1;
+                    break;
+                case ')':
+                    Frame frame = stack.pop();
+                    total = frame.total() + frame.sign() * total;
+                    break;
+            }
             i++;
         }
-
-        return result;
+        return (int) total;
     }
 }

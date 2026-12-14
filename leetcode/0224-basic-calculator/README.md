@@ -62,7 +62,8 @@ The stack push/pop around `(`/`)` is what correctly propagates a leading minus s
 
 ## Common mistakes
 
-- Read all digits of a number before applying the sign.
+- Read all digits of a number before applying the sign. Java and C++ accumulate the magnitude in 64 bits so `-2147483648` can be parsed before the minus is applied.
+- Apply a parenthesis frame in the wider type too. For `-1-(-2147483647-1)`, the inner total is the smallest signed 32-bit number, while the combined answer is `2147483647`.
 - A leading minus works because the result starts at 0.
 
 ## Follow-ups
