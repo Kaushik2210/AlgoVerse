@@ -1,47 +1,37 @@
-#include <vector>
 #include <string>
 #include <unordered_set>
-#include <queue>
-using namespace std;
+#include <vector>
 
 class Solution {
 public:
-    int ladderLength(string beginWord, string endWord, vector<string>& wordList) {
-        unordered_set<string> wordSet(wordList.begin(), wordList.end());
-        if (wordSet.find(endWord) == wordSet.end()) {
-            return 0;
-        }
+    int ladderLength(const std::string& beginWord, const std::string& endWord, std::vector<std::string>& wordList) {
+        std::unordered_set<std::string> unseen(wordList.begin(), wordList.end());
+        if (unseen.count(endWord) == 0) return 0;
+        if (beginWord == endWord) return 1;
 
-        queue<string> q;
-        q.push(beginWord);
-        wordSet.erase(beginWord);
-        int dist = 1;
+        std::unordered_set<std::string> from{beginWord}, to{endWord};
+        unseen.erase(beginWord);
+        unseen.erase(endWord);
+        int length = 1;
 
-        while (!q.empty()) {
-            int size = q.size();
-            for (int i = 0; i < size; i++) {
-                string word = q.front();
-                q.pop();
-                if (word == endWord) {
-                    return dist;
-                }
-
-                for (int pos = 0; pos < (int)word.size(); pos++) {
-                    char original = word[pos];
-                    for (char c = 'a'; c <= 'z'; c++) {
-                        if (c == original) continue;
-                        word[pos] = c;
-                        if (wordSet.count(word)) {
-                            wordSet.erase(word);
-                            q.push(word);
-                        }
+        while (!from.empty() && !to.empty()) {
+            if (from.size() > to.size()) from.swap(to);
+            std::unordered_set<std::string> next;
+            for (auto candidate : from) {
+                for (char& letter : candidate) {
+                    char original = letter;
+                    for (char replacement = 'a'; replacement <= 'z'; replacement++) {
+                        if (replacement == original) continue;
+                        letter = replacement;
+                        if (to.count(candidate)) return length + 1;
+                        if (unseen.erase(candidate)) next.insert(candidate);
                     }
-                    word[pos] = original;
+                    letter = original;
                 }
             }
-            dist++;
+            from.swap(next);
+            length++;
         }
-
         return 0;
     }
 };

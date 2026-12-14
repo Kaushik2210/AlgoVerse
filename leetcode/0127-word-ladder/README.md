@@ -30,7 +30,7 @@ Each word is a node, and there's an edge between two words if they differ by exa
 
 Generate neighbors by changing one character at a time and looking up the resulting word in a set. This avoids scanning the entire dictionary for each word.
 
-The Python solution uses bidirectional BFS. Confirm that `endWord` is in the dictionary, then start one frontier at each endpoint. Expand one complete level from the smaller frontier. For each candidate, first check whether it belongs to the opposite frontier. If so, the two searches have met. Otherwise, enqueue it only if it is still unseen, and remove it from the unseen set immediately.
+Use bidirectional BFS. Confirm that `endWord` is in the dictionary, then start one frontier at each endpoint. Expand one complete level from the smaller frontier. For each candidate, first check whether it belongs to the opposite frontier. If so, the two searches have met. Otherwise, enqueue it only if it is still unseen, and remove it from the unseen set immediately.
 
 After expanding `d` complete levels across both ends, a crossing edge gives a sequence of `d + 2` words. Each frontier is one distance layer from its own endpoint. The first crossing is shortest because any shorter connection would already have been encountered on an earlier layer. If either frontier becomes empty, return zero.
 
