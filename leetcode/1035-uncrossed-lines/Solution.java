@@ -1,16 +1,16 @@
 class Solution {
-    public int maxUncrossedLines(int[] nums1, int[] nums2) {
-        int m = nums1.length, n = nums2.length;
-        int[][] dp = new int[m + 1][n + 1];
-        for (int i = 1; i <= m; i++) {
-            for (int j = 1; j <= n; j++) {
-                if (nums1[i - 1] == nums2[j - 1]) {
-                    dp[i][j] = dp[i - 1][j - 1] + 1;
-                } else {
-                    dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
-                }
+    public int maxUncrossedLines(int[] a, int[] b) {
+        if (a.length < b.length) return maxUncrossedLines(b, a);
+
+        int[] row = new int[b.length + 1];
+        for (int i = 0; i < a.length; i++) {
+            int diagonal = 0;
+            for (int j = 1; j < row.length; j++) {
+                int above = row[j];
+                row[j] = a[i] == b[j - 1] ? diagonal + 1 : Math.max(above, row[j - 1]);
+                diagonal = above;
             }
         }
-        return dp[m][n];
+        return row[b.length];
     }
 }

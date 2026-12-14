@@ -29,7 +29,7 @@ The DP is identical to the LCS recurrence: `dp[i][j]` is the LCS length of `nums
 
 **Time complexity:** O(m*n), where m and n are the two array lengths.
 
-**Python auxiliary space:** O(min(m, n) + 1). Store one row over the shorter array and save the old diagonal before each update. This makes each matched pair extend a result that excludes both new endpoints.
+**Auxiliary space:** O(min(m, n) + 1). Store one row over the shorter array and save the old diagonal before each update. This makes each matched pair extend a result that excludes both new endpoints.
 
 ## Walkthrough
 
