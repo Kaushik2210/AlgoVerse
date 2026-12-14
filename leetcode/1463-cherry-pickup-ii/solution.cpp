@@ -1,49 +1,29 @@
-#include <vector>
 #include <algorithm>
-#include <climits>
+#include <vector>
 using namespace std;
 
 class Solution {
 public:
     int cherryPickup(vector<vector<int>>& grid) {
-        rows = grid.size();
-        cols = grid[0].size();
-        this->grid = grid;
-        memo.assign(rows, vector<vector<int>>(cols, vector<int>(cols, INT_MIN)));
-        return dp(0, 0, cols - 1);
-    }
+        int cols = static_cast<int>(grid[0].size());
+        vector<vector<int>> below(cols, vector<int>(cols));
+        vector<vector<int>> current(cols, vector<int>(cols));
 
-private:
-    int rows, cols;
-    vector<vector<int>> grid;
-    vector<vector<vector<int>>> memo;
-
-    int dp(int row, int c1, int c2) {
-        if (c1 < 0 || c1 >= cols || c2 < 0 || c2 >= cols) {
-            return INT_MIN / 2;
-        }
-
-        int cherries = grid[row][c1];
-        if (c1 != c2) {
-            cherries += grid[row][c2];
-        }
-
-        if (row == rows - 1) {
-            return cherries;
-        }
-
-        if (memo[row][c1][c2] != INT_MIN) {
-            return memo[row][c1][c2];
-        }
-
-        int best = INT_MIN / 2;
-        for (int d1 = -1; d1 <= 1; d1++) {
-            for (int d2 = -1; d2 <= 1; d2++) {
-                best = max(best, dp(row + 1, c1 + d1, c2 + d2));
+        for (auto row = grid.rbegin(); row != grid.rend(); ++row) {
+            for (int a = 0; a < cols; a++) {
+                for (int b = a; b < cols; b++) {
+                    int best = 0;
+                    for (int nextA = max(0, a - 1); nextA <= min(cols - 1, a + 1); nextA++) {
+                        for (int nextB = max(0, b - 1); nextB <= min(cols - 1, b + 1); nextB++) {
+                            best = max(best, below[nextA][nextB]);
+                        }
+                    }
+                    int cherries = (*row)[a] + (a == b ? 0 : (*row)[b]);
+                    current[a][b] = current[b][a] = cherries + best;
+                }
             }
+            current.swap(below);
         }
-
-        memo[row][c1][c2] = cherries + best;
-        return cherries + best;
+        return below[0][cols - 1];
     }
 };
