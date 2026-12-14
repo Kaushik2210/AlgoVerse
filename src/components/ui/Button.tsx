@@ -14,9 +14,9 @@ interface ButtonProps extends HTMLMotionProps<"button"> {
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-cyan/90 text-void font-semibold hover:bg-cyan shadow-[0_0_16px_rgba(0,240,255,0.35)]",
+    "btn-gradient text-void font-bold",
   secondary:
-    "glass text-foreground hover:border-cyan/50",
+    "glass text-foreground hover:border-cyan/60 hover:shadow-[0_0_22px_-4px_rgba(0,240,255,0.5)]",
   ghost:
     "bg-transparent text-foreground hover:bg-glass-border-token/40",
   danger:

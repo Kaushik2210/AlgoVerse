@@ -57,6 +57,12 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-background text-foreground relative overflow-x-hidden">
         <ThemeProvider>
+          <div aria-hidden="true" className="aurora">
+            <span />
+            <span />
+            <span />
+            <span />
+          </div>
           <ParticleField />
           <div
             aria-hidden="true"
@@ -69,6 +75,7 @@ export default function RootLayout({
           <BadgeUnlockOverlay />
           <TopBar />
           <div className="flex-1 flex flex-col">{children}</div>
+          <div aria-hidden="true" className="grain" />
         </ThemeProvider>
       </body>
     </html>

@@ -6,6 +6,8 @@ import { cn } from "@/lib/utils";
 interface GlassCardProps extends HTMLMotionProps<"div"> {
   glow?: "cyan" | "violet" | "amber" | "none";
   tilt?: boolean;
+  /** cursor-following spotlight and neon edge; on by default for tilt cards */
+  spot?: boolean;
 }
 
 /**
@@ -16,6 +18,8 @@ export default function GlassCard({
   className,
   glow = "none",
   tilt = false,
+  spot = tilt,
+  onMouseMove,
   children,
   ...props
 }: GlassCardProps) {
@@ -23,6 +27,7 @@ export default function GlassCard({
     <motion.div
       className={cn(
         "glass rounded-2xl p-5",
+        spot && "spotlight",
         glow === "cyan" && "glow-cyan",
         glow === "violet" && "glow-violet",
         glow === "amber" && "glow-amber",
@@ -33,6 +38,14 @@ export default function GlassCard({
           ? { rotateX: -2, rotateY: 2, scale: 1.015, y: -2, transition: { duration: 0.25 } }
           : undefined
       }
+      onMouseMove={(e) => {
+        if (spot) {
+          const r = e.currentTarget.getBoundingClientRect();
+          e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+        }
+        onMouseMove?.(e);
+      }}
       whileTap={tilt ? { scale: 0.99, transition: { duration: 0.1 } } : undefined}
       style={tilt ? { transformStyle: "preserve-3d", perspective: 800 } : undefined}
       {...props}

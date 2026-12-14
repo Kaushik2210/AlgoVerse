@@ -31,7 +31,7 @@ export default function TopBar() {
         <Link href="/" className="flex items-center gap-2 group">
           <Orbit size={20} className="text-cyan group-hover:animate-spin-slow" />
           <span className="font-mono-data text-sm font-bold tracking-wider">
-            ALGO<span className="text-cyan">VERSE</span>
+            ALGO<span className="gradient-text">VERSE</span>
           </span>
         </Link>
 
