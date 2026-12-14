@@ -295,7 +295,66 @@ export function treeRobSteps(root: HouseNode): StepSequence<DPVizState> {
   return steps;
 }
 
+// ---------------------------------------------------------------------------
+// Digit DP: count the numbers from 0 to n that contain no digit 4. Walk the
+// digits of n from the left while the number built so far still equals n's
+// prefix, and count every way of putting a smaller digit in the next place.
+// ---------------------------------------------------------------------------
+
+export const DIGIT_LIMIT = 357;
+
+export function digitDpSteps(n: number): StepSequence<DPVizState> {
+  const digits = String(n).split("").map(Number);
+  const len = digits.length;
+  const { grid, steps, push } = recorder(["digit", "smaller", "free fill", "counted"], digits.map((_, i) => `${i}`));
+  digits.forEach((d, i) => (grid[0][i] = d));
+  push(`Count numbers from 0 to ${n} with no digit 4. Fix the digits of ${n} from the left, and at each place count the smaller digits we could use instead.`, 2);
+
+  let total = 0;
+  let stopped = false;
+  for (let i = 0; i < len && !stopped; i++) {
+    let smaller = 0;
+    for (let x = 0; x < digits[i]; x++) if (x !== 4) smaller++;
+    grid[1][i] = smaller;
+    push(`Place ${i}: digits below ${digits[i]} that are not 4 give ${smaller} choice(s).`, 6, { current: [1, i], deps: [[0, i]] });
+    const free = 9 ** (len - 1 - i);
+    grid[2][i] = free;
+    push(`Each choice frees the ${len - 1 - i} place(s) to its right, which can use any of 9 digits: ${free} ways.`, 7, { current: [2, i] });
+    grid[3][i] = smaller * free;
+    total += smaller * free;
+    push(`${smaller} x ${free} = ${smaller * free} numbers counted here. Running total: ${total}.`, 7, {
+      current: [3, i],
+      deps: [[1, i], [2, i]],
+    });
+    if (digits[i] === 4) {
+      stopped = true;
+      push(`${n}'s own digit here is 4, so nothing that matches ${n} this far can be counted. Stop.`, 8);
+    }
+  }
+
+  if (!stopped) total += 1;
+  push(
+    stopped
+      ? `${total} numbers from 0 to ${n} contain no digit 4.`
+      : `Add 1 for ${n} itself, which has no 4. ${total} numbers from 0 to ${n} contain no digit 4.`,
+    10,
+    { resultCell: [3, Math.min(len, digits.findIndex((d) => d === 4) === -1 ? len : digits.findIndex((d) => d === 4) + 1) - 1] }
+  );
+  return steps;
+}
+
 export const ADVANCED_DP_CODE = {
+  digit: `function countWithoutFour(n) {
+  const digits = String(n).split("").map(Number);
+  let total = 0;
+  for (let i = 0; i < digits.length; i++) {
+    let smaller = 0;
+    for (let x = 0; x < digits[i]; x++) if (x !== 4) smaller++;
+    total += smaller * 9 ** (digits.length - 1 - i);
+    if (digits[i] === 4) return total; // n itself is not allowed
+  }
+  return total + 1; // n itself is allowed
+}`,
   bitmask: `function cheapestAssignment(cost) {
   const n = cost.length;
   const dp = new Array(1 << n).fill(Infinity);
