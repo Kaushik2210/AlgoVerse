@@ -26,7 +26,7 @@ Checking each number below `n` for primality on its own (trial division up to it
 
 The Sieve of Eratosthenes flips the direction of the work: instead of asking "is this number prime?" one at a time, start by assuming everything is prime, then walk each prime you find and cross off every multiple of it as composite. Starting each sweep at `i * i` (rather than `2 * i`) is a small but real optimization — any smaller multiple of `i` was already crossed off by a smaller prime factor. Once `i * i >= n` there's nothing left to sieve, since any composite below `n` must have a factor at or below its square root.
 
-Python stores only odd candidates in a byte array. Index `i` represents `2*i + 1`, so index zero represents 1 and starts cleared. Count the prime 2 separately. For an odd prime `p`, start at the index of `p*p` and advance by `p` array slots, skipping the even multiples. Assign the whole stepped slice at once.
+The optimized sieve stores only odd candidates. Index `i` represents `2*i + 1`, so index zero represents 1 and starts cleared. Count the prime 2 separately. For an odd prime `p`, start at the index of `p*p` and advance by `p` array slots, skipping the even multiples. Python marks the stepped slice at once. Java and C++ mark it with a loop.
 
 **Time complexity:** O(n log log n) for the sieve.
 **Space complexity:** O(n) bytes for the odd-candidate flags and temporary marking slice.

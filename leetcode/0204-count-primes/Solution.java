@@ -1,24 +1,19 @@
 class Solution {
     public int countPrimes(int n) {
-        if (n < 3) {
-            return 0;
-        }
+        if (n <= 2) return 0;
 
-        boolean[] isPrime = new boolean[n];
-        java.util.Arrays.fill(isPrime, true);
-        isPrime[0] = isPrime[1] = false;
-
-        for (int i = 2; (long) i * i < n; i++) {
-            if (isPrime[i]) {
-                for (int multiple = i * i; multiple < n; multiple += i) {
-                    isPrime[multiple] = false;
-                }
+        // Slot i represents the odd number 2*i + 1.
+        boolean[] composite = new boolean[n / 2];
+        for (int prime = 3; (long) prime * prime < n; prime += 2) {
+            if (composite[prime / 2]) continue;
+            for (int i = prime * prime / 2; i < composite.length; i += prime) {
+                composite[i] = true;
             }
         }
 
-        int count = 0;
-        for (boolean prime : isPrime) {
-            if (prime) count++;
+        int count = 1; // Prime 2 is separate; slot 0 represents 1.
+        for (int i = 1; i < composite.length; i++) {
+            if (!composite[i]) count++;
         }
         return count;
     }

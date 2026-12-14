@@ -1,27 +1,23 @@
 #include <vector>
-using namespace std;
 
 class Solution {
 public:
     int countPrimes(int n) {
-        if (n < 3) {
-            return 0;
-        }
+        if (n <= 2) return 0;
 
-        vector<bool> isPrime(n, true);
-        isPrime[0] = isPrime[1] = false;
-
-        for (long long i = 2; i * i < n; i++) {
-            if (isPrime[i]) {
-                for (long long multiple = i * i; multiple < n; multiple += i) {
-                    isPrime[multiple] = false;
-                }
+        // Slot i represents the odd number 2*i + 1.
+        int slots = n / 2;
+        std::vector<bool> composite(slots);
+        for (int prime = 3; static_cast<long long>(prime) * prime < n; prime += 2) {
+            if (composite[prime / 2]) continue;
+            for (int i = prime * prime / 2; i < slots; i += prime) {
+                composite[i] = true;
             }
         }
 
-        int count = 0;
-        for (int i = 0; i < n; i++) {
-            if (isPrime[i]) count++;
+        int count = 1; // Prime 2 is separate; slot 0 represents 1.
+        for (int i = 1; i < slots; i++) {
+            if (!composite[i]) count++;
         }
         return count;
     }
