@@ -39,7 +39,7 @@ Output:
 
 ## Approach
 
-A multi-source BFS from all zeros is one solution. Python uses two sweeps of the output matrix to propagate distances without allocating a queue. Start with distance zero at each zero cell and a value greater than the largest possible Manhattan distance elsewhere.
+A multi-source BFS from all zeros is one solution. This solution uses two sweeps of the output matrix to propagate distances without allocating a queue. Start with distance zero at each zero cell and a value greater than the largest possible Manhattan distance elsewhere.
 
 The forward sweep considers the top and left neighbors. The backward sweep considers the bottom and right neighbors. On a grid with no obstacles, a shortest path can use the required down or right moves first, followed by the required up or left moves. The forward sweep handles the first moves and the backward sweep handles the rest.
 

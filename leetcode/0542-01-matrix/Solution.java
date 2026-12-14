@@ -1,36 +1,26 @@
-import java.util.ArrayDeque;
-import java.util.Deque;
-
 class Solution {
     public int[][] updateMatrix(int[][] mat) {
         int rows = mat.length, cols = mat[0].length;
-        int[][] dist = new int[rows][cols];
-        for (int[] row : dist) {
-            java.util.Arrays.fill(row, -1);
-        }
-
-        Deque<int[]> queue = new ArrayDeque<>();
-        for (int r = 0; r < rows; r++) {
-            for (int c = 0; c < cols; c++) {
-                if (mat[r][c] == 0) {
-                    dist[r][c] = 0;
-                    queue.offer(new int[]{r, c});
-                }
+        int[][] distance = new int[rows][cols];
+        int far = rows + cols;
+        for (int row = 0; row < rows; row++) {
+            for (int col = 0; col < cols; col++) {
+                if (mat[row][col] == 0) continue;
+                int best = far;
+                if (row > 0) best = Math.min(best, distance[row - 1][col] + 1);
+                if (col > 0) best = Math.min(best, distance[row][col - 1] + 1);
+                distance[row][col] = best;
             }
         }
 
-        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
-        while (!queue.isEmpty()) {
-            int[] cur = queue.poll();
-            for (int[] d : dirs) {
-                int nr = cur[0] + d[0], nc = cur[1] + d[1];
-                if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && dist[nr][nc] == -1) {
-                    dist[nr][nc] = dist[cur[0]][cur[1]] + 1;
-                    queue.offer(new int[]{nr, nc});
-                }
+        for (int row = rows - 1; row >= 0; row--) {
+            for (int col = cols - 1; col >= 0; col--) {
+                int best = distance[row][col];
+                if (row + 1 < rows) best = Math.min(best, distance[row + 1][col] + 1);
+                if (col + 1 < cols) best = Math.min(best, distance[row][col + 1] + 1);
+                distance[row][col] = best;
             }
         }
-
-        return dist;
+        return distance;
     }
 }
