@@ -45,9 +45,11 @@ There's one more requirement: every value from `1` to `n` must actually appear s
 
 At the end, the built order has to equal `nums` exactly — matching lengths (all n nodes got processed, meaning no cycle) and matching values in order.
 
+Java and C++ use the same ordering argument directly. Convert each value to its index in nums and check that every input sequence moves forward. Every adjacent pair in nums must appear together in an input sequence. If one is missing, swapping those two neighbors preserves every given sequence and provides a second reconstruction. Record each forced pair once, and also check that every value occurs, including when nums has one element.
+
 **Time complexity:** O(n + S) expected, where `S` is the total number of entries in the sequences, including sequences of length one. Python uses `pairwise` to consume each sequence's adjacent pairs without copying it.
 
-**Space complexity:** O(V + E) for the graph, in-degree array, and queue.
+**Space complexity:** O(V + E) for the Python graph and queue. Java and C++ use O(n) arrays for positions, seen values, and forced pairs.
 
 ## Walkthrough
 

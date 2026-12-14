@@ -1,48 +1,36 @@
+#include <algorithm>
 #include <vector>
-#include <unordered_set>
-#include <unordered_map>
-#include <queue>
-using namespace std;
 
 class Solution {
 public:
-    bool sequenceReconstruction(vector<int>& nums, vector<vector<int>>& sequences) {
-        int n = nums.size();
-        vector<unordered_set<int>> graph(n + 1);
-        vector<int> inDegree(n + 1, 0);
-        unordered_set<int> seen;
+    bool sequenceReconstruction(std::vector<int>& nums, std::vector<std::vector<int>>& sequences) {
+        int n = static_cast<int>(nums.size());
+        std::vector<int> position(n + 1, -1);
+        for (int i = 0; i < n; i++) {
+            int value = nums[i];
+            if (value < 1 || value > n || position[value] >= 0) return false;
+            position[value] = i;
+        }
 
-        for (auto& seq : sequences) {
-            for (int v : seq) seen.insert(v);
-            for (int i = 0; i + 1 < (int)seq.size(); i++) {
-                int a = seq[i], b = seq[i + 1];
-                if (graph[a].insert(b).second) {
-                    inDegree[b]++;
+        std::vector<bool> seen(n), adjacent(n);
+        int touched = 0, forced = 0;
+        for (const auto& sequence : sequences) {
+            int previous = -2;
+            for (int value : sequence) {
+                if (value < 1 || value > n) return false;
+                int current = position[value];
+                if (current <= previous) return false;
+                if (!seen[current]) {
+                    seen[current] = true;
+                    touched++;
                 }
+                if (previous >= 0 && current == previous + 1 && !adjacent[current]) {
+                    adjacent[current] = true;
+                    forced++;
+                }
+                previous = current;
             }
         }
-
-        if ((int)seen.size() != n) return false;
-        for (int v = 1; v <= n; v++) {
-            if (!seen.count(v)) return false;
-        }
-
-        queue<int> q;
-        for (int v = 1; v <= n; v++) {
-            if (inDegree[v] == 0) q.push(v);
-        }
-
-        vector<int> order;
-        while (!q.empty()) {
-            if (q.size() != 1) return false;
-            int v = q.front();
-            q.pop();
-            order.push_back(v);
-            for (int nxt : graph[v]) {
-                if (--inDegree[nxt] == 0) q.push(nxt);
-            }
-        }
-
-        return order == nums;
+        return touched == n && forced == std::max(0, n - 1);
     }
 };

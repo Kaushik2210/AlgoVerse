@@ -12,6 +12,8 @@ class Solution:
 
         for seq in sequences:
             for v in seq:
+                if not 1 <= v <= n:
+                    return False
                 seen.add(v)
             for a, b in pairwise(seq):
                 if b not in graph[a]:
