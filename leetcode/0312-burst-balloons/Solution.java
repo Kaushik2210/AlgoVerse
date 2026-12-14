@@ -1,27 +1,25 @@
 class Solution {
     public int maxCoins(int[] nums) {
-        int n = nums.length + 2;
-        int[] balloons = new int[n];
-        balloons[0] = 1;
-        balloons[n - 1] = 1;
-        for (int i = 0; i < nums.length; i++) {
-            balloons[i + 1] = nums[i];
-        }
+        int positives = 0;
+        for (int value : nums) if (value > 0) positives++;
 
-        int[][] dp = new int[n][n];
+        int size = positives + 2;
+        int[] balloons = new int[size];
+        balloons[0] = balloons[size - 1] = 1;
+        int index = 1;
+        for (int value : nums) if (value > 0) balloons[index++] = value;
 
-        for (int length = 2; length < n; length++) {
-            for (int i = 0; i + length < n; i++) {
-                int j = i + length;
-                int best = 0;
-                for (int k = i + 1; k < j; k++) {
-                    int coins = dp[i][k] + dp[k][j] + balloons[i] * balloons[k] * balloons[j];
-                    best = Math.max(best, coins);
+        int[][] best = new int[size][size];
+        for (int width = 2; width < size; width++) {
+            for (int left = 0; left + width < size; left++) {
+                int right = left + width;
+                for (int last = left + 1; last < right; last++) {
+                    int coins = best[left][last] + best[last][right]
+                            + balloons[left] * balloons[last] * balloons[right];
+                    best[left][right] = Math.max(best[left][right], coins);
                 }
-                dp[i][j] = best;
             }
         }
-
-        return dp[0][n - 1];
+        return best[0][size - 1];
     }
 }

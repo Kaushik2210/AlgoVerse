@@ -1,32 +1,25 @@
-#include <vector>
 #include <algorithm>
-using namespace std;
+#include <vector>
 
 class Solution {
 public:
-    int maxCoins(vector<int>& nums) {
-        int n = nums.size() + 2;
-        vector<int> balloons(n);
-        balloons[0] = 1;
-        balloons[n - 1] = 1;
-        for (int i = 0; i < (int)nums.size(); i++) {
-            balloons[i + 1] = nums[i];
-        }
+    int maxCoins(std::vector<int>& nums) {
+        std::vector<int> balloons{1};
+        for (int value : nums) if (value > 0) balloons.push_back(value);
+        balloons.push_back(1);
+        int size = static_cast<int>(balloons.size());
 
-        vector<vector<int>> dp(n, vector<int>(n, 0));
-
-        for (int length = 2; length < n; length++) {
-            for (int i = 0; i + length < n; i++) {
-                int j = i + length;
-                int best = 0;
-                for (int k = i + 1; k < j; k++) {
-                    int coins = dp[i][k] + dp[k][j] + balloons[i] * balloons[k] * balloons[j];
-                    best = max(best, coins);
+        std::vector<std::vector<int>> best(size, std::vector<int>(size));
+        for (int width = 2; width < size; width++) {
+            for (int left = 0; left + width < size; left++) {
+                int right = left + width;
+                for (int last = left + 1; last < right; last++) {
+                    int coins = best[left][last] + best[last][right]
+                              + balloons[left] * balloons[last] * balloons[right];
+                    best[left][right] = std::max(best[left][right], coins);
                 }
-                dp[i][j] = best;
             }
         }
-
-        return dp[0][n - 1];
+        return best[0][size - 1];
     }
 };
