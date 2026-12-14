@@ -1,35 +1,26 @@
-#include <vector>
-#include <algorithm>
 #include <climits>
-using namespace std;
+#include <vector>
 
 class Solution {
 public:
-    int minFallingPathSum(vector<vector<int>>& grid) {
-        int n = grid.size();
-        vector<int> prev = grid[0];
-
-        for (int i = 1; i < n; i++) {
-            long long min1 = LLONG_MAX, min2 = LLONG_MAX;
-            int min1Col = -1;
-            for (int j = 0; j < n; j++) {
-                if (prev[j] < min1) {
-                    min2 = min1;
-                    min1 = prev[j];
-                    min1Col = j;
-                } else if (prev[j] < min2) {
-                    min2 = prev[j];
+    int minFallingPathSum(std::vector<std::vector<int>>& grid) {
+        int first = 0, second = 0, firstCol = -1;
+        for (const auto& row : grid) {
+            int nextFirst = INT_MAX, nextSecond = INT_MAX, nextCol = -1;
+            for (int col = 0; col < static_cast<int>(row.size()); col++) {
+                int cost = row[col] + (col == firstCol ? second : first);
+                if (cost < nextFirst) {
+                    nextSecond = nextFirst;
+                    nextFirst = cost;
+                    nextCol = col;
+                } else if (cost < nextSecond) {
+                    nextSecond = cost;
                 }
             }
-
-            vector<int> curr(n);
-            for (int j = 0; j < n; j++) {
-                long long best = (j == min1Col) ? min2 : min1;
-                curr[j] = (int)(grid[i][j] + best);
-            }
-            prev = curr;
+            first = nextFirst;
+            second = nextSecond;
+            firstCol = nextCol;
         }
-
-        return *min_element(prev.begin(), prev.end());
+        return first;
     }
 };

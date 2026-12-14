@@ -30,9 +30,9 @@ The fix: for any given column `j`, the best previous-row value that's *not* in c
 
 Then for every cell in the current row: if its column matches where the previous row's minimum sat, it has to use the second-minimum instead; otherwise it's free to use the true minimum. That's an O(1) lookup per cell instead of an O(n) rescan, bringing the whole thing down to O(n^2).
 
-**Time complexity:** O(n²). In Python, calculate a row's costs and track its two minima in the same scan. Keep the previous row's minima unchanged until the scan finishes.
+**Time complexity:** O(n²). Calculate a row's costs and track its two minima in the same scan. Keep the previous row's minima unchanged until the scan finishes.
 
-**Python auxiliary space:** O(1). Keep the minimum, its column, and the second minimum from the previous row, plus the same three values for the row being processed.
+**Auxiliary space:** O(1). Keep the minimum, its column, and the second minimum from the previous row, plus the same three values for the row being processed.
 
 ## Walkthrough
 
