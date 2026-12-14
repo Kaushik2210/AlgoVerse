@@ -24,15 +24,17 @@ Output: false
 
 The obvious way to check three points are collinear is to compare slopes, but slope involves division, and division by zero (a vertical line) needs special-casing everywhere. Cross products sidestep that entirely.
 
-Fix the direction vector `(dx, dy)` from the first point to the second. A third point `(x, y)` lies on that same line exactly when the vector from the first point to it, `(x - x0, y - y0)`, is parallel to `(dx, dy)` — and two 2D vectors are parallel exactly when their cross product is zero: `dx * (y - y0) - dy * (x - x0) == 0`. So walk every remaining point and check that cross product against the fixed direction from the first two points; the moment one doesn't line up, the answer is false.
+Fix the direction vector `(dx, dy)` from the first point to the first distinct point. Ignore any copies of the anchor because they lie on every line through it. A third point `(x, y)` lies on that same line exactly when the vector from the first point to it, `(x - x0, y - y0)`, is parallel to `(dx, dy)` — and two 2D vectors are parallel exactly when their cross product is zero: `dx * (y - y0) - dy * (x - x0) == 0`. So walk every remaining point and check that cross product against the fixed direction from the first two points; the moment one doesn't line up, the answer is false.
 
 This only uses integer multiplication and subtraction, so there's no floating-point precision to worry about, and vertical/horizontal lines fall out naturally without special cases.
 
 Verified against both example arrays, plus a vertical line `[[0,0],[0,1],[0,5]]` -> true and a single bent point `[[0,0],[1,1],[1,0]]` -> false.
 
-**Time complexity:** O(n) — one pass over the points after fixing the first two.
+Java and C++ widen each coordinate before subtraction. They divide each direction by the greatest common divisor of its components and orient it consistently, so opposite vectors on the same line compare equal. This avoids forming products of two full-width coordinate differences.
 
-**Python space complexity:** O(1) auxiliary space. The index loop reads the remaining points directly and can return on the first non-collinear point.
+**Time complexity:** O(n) arithmetic steps in Python. Java and C++ use O(n log Δ) steps for greatest common divisors, where Δ bounds the magnitude of a coordinate difference.
+
+**Space complexity:** O(1) auxiliary space. The index loop reads the remaining points directly and can return on the first non-collinear point.
 
 ## Walkthrough
 

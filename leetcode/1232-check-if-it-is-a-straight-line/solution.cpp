@@ -1,19 +1,28 @@
+#include <numeric>
 #include <vector>
-using namespace std;
 
 class Solution {
 public:
-    bool checkStraightLine(vector<vector<int>>& coordinates) {
-        int x0 = coordinates[0][0], y0 = coordinates[0][1];
-        int dx = coordinates[1][0] - x0, dy = coordinates[1][1] - y0;
+    bool checkStraightLine(std::vector<std::vector<int>>& coordinates) {
+        int x = coordinates[0][0], y = coordinates[0][1];
+        long long slopeX = 0, slopeY = 0;
+        for (const auto& point : coordinates) {
+            long long dx = static_cast<long long>(point[0]) - x;
+            long long dy = static_cast<long long>(point[1]) - y;
+            if (dx == 0 && dy == 0) continue;
 
-        for (int i = 2; i < (int) coordinates.size(); i++) {
-            int x = coordinates[i][0], y = coordinates[i][1];
-            if ((long long) dx * (y - y0) - (long long) dy * (x - x0) != 0) {
+            long long divisor = std::gcd(dx, dy);
+            if (dx < 0 || (dx == 0 && dy < 0)) divisor = -divisor;
+            dx /= divisor;
+            dy /= divisor;
+
+            if (slopeX == 0 && slopeY == 0) {
+                slopeX = dx;
+                slopeY = dy;
+            } else if (dx != slopeX || dy != slopeY) {
                 return false;
             }
         }
-
         return true;
     }
 };

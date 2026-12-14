@@ -4,12 +4,13 @@ from typing import List
 class Solution:
     def checkStraightLine(self, coordinates: List[List[int]]) -> bool:
         x0, y0 = coordinates[0]
-        x1, y1 = coordinates[1]
-        dx, dy = x1 - x0, y1 - y0
-
-        for i in range(2, len(coordinates)):
-            x, y = coordinates[i]
-            if dx * (y - y0) - dy * (x - x0) != 0:
+        direction = None
+        for x, y in coordinates:
+            dx, dy = x - x0, y - y0
+            if dx == dy == 0:
+                continue
+            if direction is None:
+                direction = dx, dy
+            elif direction[0] * dy != direction[1] * dx:
                 return False
-
         return True
