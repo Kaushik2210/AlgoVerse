@@ -29,9 +29,11 @@ Sort `citations` in descending order. Now walk through the sorted list by index 
 
 Equivalently: after sorting descending, find the last index where `citations[i] >= i + 1`; the answer is `i + 1`. If no such index exists (even the most-cited paper has fewer citations than 1), the answer is 0.
 
-**Time complexity:** O(n log n) — dominated by the sort.
+Java and C++ count papers by citation total, placing all totals at or above n in bucket n because h cannot exceed the number of papers. Scan the buckets from n downward, counting how many papers meet the threshold. For `[2,8,0,3,4]`, the cumulative counts at thresholds 5, 4, and 3 are 1, 2, and 3, so the first qualifying threshold is 3.
 
-**Space complexity:** O(n) for the sorted copy created by Python's `sorted`.
+**Time complexity:** O(n) for the bucket scan in Java and C++. The Python sort takes O(n log n).
+
+**Space complexity:** O(n) for the frequency buckets or the sorted copy.
 
 ## Walkthrough
 

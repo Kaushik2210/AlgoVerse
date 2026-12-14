@@ -1,19 +1,20 @@
-#include <vector>
 #include <algorithm>
-using namespace std;
+#include <vector>
 
 class Solution {
 public:
-    int hIndex(vector<int>& citations) {
-        sort(citations.begin(), citations.end(), greater<int>());
-        int h = 0;
-        for (int i = 0; i < (int)citations.size(); i++) {
-            if (citations[i] >= i + 1) {
-                h = i + 1;
-            } else {
-                break;
-            }
+    int hIndex(std::vector<int>& citations) {
+        int n = static_cast<int>(citations.size());
+        std::vector<int> counts(n + 1);
+        for (int value : citations) {
+            counts[std::min(n, value)]++;
         }
-        return h;
+
+        int atLeast = 0;
+        for (int h = n; h >= 1; h--) {
+            atLeast += counts[h];
+            if (atLeast >= h) return h;
+        }
+        return 0;
     }
 };
