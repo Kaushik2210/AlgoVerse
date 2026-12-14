@@ -1,24 +1,19 @@
-#include <vector>
 #include <algorithm>
-using namespace std;
+#include <vector>
 
 class Solution {
 public:
-    bool predictTheWinner(vector<int>& nums) {
-        int n = nums.size();
-        vector<vector<int>> dp(n, vector<int>(n, 0));
-
-        for (int i = 0; i < n; i++) {
-            dp[i][i] = nums[i];
-        }
-
-        for (int length = 2; length <= n; length++) {
-            for (int i = 0; i + length - 1 < n; i++) {
-                int j = i + length - 1;
-                dp[i][j] = max(nums[i] - dp[i + 1][j], nums[j] - dp[i][j - 1]);
+    bool predictTheWinner(std::vector<int>& nums) {
+        if (nums.empty()) return true;
+        std::vector<int> difference(nums);
+        int n = static_cast<int>(nums.size());
+        for (int left = n - 2; left >= 0; left--) {
+            for (int right = left + 1; right < n; right++) {
+                int takeLeft = nums[left] - difference[right];
+                int takeRight = nums[right] - difference[right - 1];
+                difference[right] = std::max(takeLeft, takeRight);
             }
         }
-
-        return dp[0][n - 1] >= 0;
+        return difference.back() >= 0;
     }
 };

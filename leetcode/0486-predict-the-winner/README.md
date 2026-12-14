@@ -32,7 +32,7 @@ The answer is `dp[0][n-1] >= 0` — note the `>=` rather than strictly `>`, sinc
 
 **Time complexity:** O(n^2) — the dp table has O(n^2) cells, each filled in O(1).
 
-**Python auxiliary space:** O(n). For a fixed left endpoint, visit right endpoints in increasing order. The old right slot represents removing the left choice. The updated preceding slot represents removing the right choice.
+**Auxiliary space:** O(n). For a fixed left endpoint, visit right endpoints in increasing order. The old right slot represents removing the left choice. The updated preceding slot represents removing the right choice.
 
 ## Walkthrough
 

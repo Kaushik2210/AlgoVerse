@@ -1,22 +1,14 @@
 class Solution {
     public boolean predictTheWinner(int[] nums) {
-        int n = nums.length;
-        int[][] dp = new int[n][n];
-
-        for (int i = 0; i < n; i++) {
-            dp[i][i] = nums[i];
-        }
-
-        for (int length = 2; length <= n; length++) {
-            for (int i = 0; i + length - 1 < n; i++) {
-                int j = i + length - 1;
-                dp[i][j] = Math.max(
-                        nums[i] - dp[i + 1][j],
-                        nums[j] - dp[i][j - 1]
-                );
+        if (nums.length == 0) return true;
+        int[] difference = nums.clone();
+        for (int left = nums.length - 2; left >= 0; left--) {
+            for (int right = left + 1; right < nums.length; right++) {
+                int takeLeft = nums[left] - difference[right];
+                int takeRight = nums[right] - difference[right - 1];
+                difference[right] = Math.max(takeLeft, takeRight);
             }
         }
-
-        return dp[0][n - 1] >= 0;
+        return difference[nums.length - 1] >= 0;
     }
 }
