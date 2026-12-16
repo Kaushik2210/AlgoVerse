@@ -4,39 +4,31 @@ import java.util.List;
 class Solution {
     public List<String> restoreIpAddresses(String s) {
         List<String> result = new ArrayList<>();
-        backtrack(s, 0, new ArrayList<>(), result);
+        search(s, 0, 4, new StringBuilder(), result);
         return result;
     }
 
-    private void backtrack(String s, int start, List<String> segments, List<String> result) {
-        int n = s.length();
-
-        if (segments.size() == 4) {
-            if (start == n) {
-                result.add(String.join(".", segments));
-            }
+    private void search(String s, int start, int slots, StringBuilder ip, List<String> result) {
+        int remaining = s.length() - start;
+        if (remaining < slots || remaining > 3 * slots) return;
+        if (slots == 0) {
+            result.add(ip.toString());
             return;
         }
 
-        if (n - start > (4 - segments.size()) * 3) {
-            return;
+        int shortest = Math.max(1, remaining - 3 * (slots - 1));
+        int longest = Math.min(3, remaining - (slots - 1));
+        if (s.charAt(start) == '0') longest = 1;
+        int prefix = ip.length();
+        int segment = 0;
+        for (int width = 1; width <= longest; width++) {
+            segment = 10 * segment + (s.charAt(start + width - 1) - '0');
+            if (segment > 255) break;
+            if (width < shortest) continue;
+            if (prefix > 0) ip.append('.');
+            ip.append(s, start, start + width);
+            search(s, start + width, slots - 1, ip, result);
+            ip.setLength(prefix);
         }
-
-        for (int length = 1; length <= 3 && start + length <= n; length++) {
-            String segment = s.substring(start, start + length);
-            if (isValid(segment)) {
-                segments.add(segment);
-                backtrack(s, start + length, segments, result);
-                segments.remove(segments.size() - 1);
-            }
-        }
-    }
-
-    private boolean isValid(String segment) {
-        if (segment.length() > 1 && segment.charAt(0) == '0') {
-            return false;
-        }
-        int value = Integer.parseInt(segment);
-        return value >= 0 && value <= 255;
     }
 }

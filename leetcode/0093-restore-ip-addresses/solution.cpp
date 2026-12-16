@@ -1,47 +1,38 @@
+#include <algorithm>
 #include <string>
 #include <vector>
-using namespace std;
 
 class Solution {
+    void search(const std::string& s, int start, int slots, std::string& ip,
+                std::vector<std::string>& result) {
+        int remaining = static_cast<int>(s.size()) - start;
+        if (remaining < slots || remaining > 3 * slots) return;
+        if (slots == 0) {
+            result.push_back(ip);
+            return;
+        }
+
+        int shortest = std::max(1, remaining - 3 * (slots - 1));
+        int longest = std::min(3, remaining - (slots - 1));
+        if (s[start] == '0') longest = 1;
+        std::size_t prefix = ip.size();
+        int segment = 0;
+        for (int width = 1; width <= longest; width++) {
+            segment = 10 * segment + (s[start + width - 1] - '0');
+            if (segment > 255) break;
+            if (width < shortest) continue;
+            if (prefix > 0) ip += '.';
+            ip.append(s, start, width);
+            search(s, start + width, slots - 1, ip, result);
+            ip.resize(prefix);
+        }
+    }
+
 public:
-    vector<string> restoreIpAddresses(string s) {
-        vector<string> result;
-        vector<string> segments;
-        backtrack(s, 0, segments, result);
+    std::vector<std::string> restoreIpAddresses(const std::string& s) {
+        std::vector<std::string> result;
+        std::string ip;
+        search(s, 0, 4, ip, result);
         return result;
-    }
-
-private:
-    void backtrack(const string& s, int start, vector<string>& segments, vector<string>& result) {
-        int n = s.size();
-
-        if (segments.size() == 4) {
-            if (start == n) {
-                string ip = segments[0] + "." + segments[1] + "." + segments[2] + "." + segments[3];
-                result.push_back(ip);
-            }
-            return;
-        }
-
-        if (n - start > (int)(4 - segments.size()) * 3) {
-            return;
-        }
-
-        for (int length = 1; length <= 3 && start + length <= n; length++) {
-            string segment = s.substr(start, length);
-            if (isValid(segment)) {
-                segments.push_back(segment);
-                backtrack(s, start + length, segments, result);
-                segments.pop_back();
-            }
-        }
-    }
-
-    bool isValid(const string& segment) {
-        if (segment.size() > 1 && segment[0] == '0') {
-            return false;
-        }
-        int value = stoi(segment);
-        return value >= 0 && value <= 255;
     }
 };
