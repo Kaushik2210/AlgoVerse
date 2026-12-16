@@ -1,12 +1,11 @@
 #include <vector>
 #include <unordered_map>
+#include <utility>
 using namespace std;
 
 class Solution {
 private:
-    unordered_map<int, vector<int>> memo;
-
-    vector<int> build(int n) {
+    const vector<int>& build(int n, unordered_map<int, vector<int>>& memo) {
         auto it = memo.find(n);
         if (it != memo.end()) {
             return it->second;
@@ -18,21 +17,21 @@ private:
         // gluing an all-odd sequence to an all-even one can never create
         // a new violation, since an odd number and an even number can
         // never average to an integer strictly between them.
-        vector<int> oddsSrc = build((n + 1) / 2);
-        vector<int> evensSrc = build(n / 2);
+        const auto& oddsSrc = build((n + 1) / 2, memo);
+        const auto& evensSrc = build(n / 2, memo);
 
         vector<int> result;
         result.reserve(n);
         for (int x : oddsSrc) result.push_back(2 * x - 1);
         for (int x : evensSrc) result.push_back(2 * x);
 
-        memo[n] = result;
-        return result;
+        return memo.emplace(n, std::move(result)).first->second;
     }
 
 public:
     vector<int> beautifulArray(int n) {
+        unordered_map<int, vector<int>> memo;
         memo[1] = {1};
-        return build(n);
+        return build(n, memo);
     }
 };
