@@ -34,7 +34,7 @@ A much better approach: sort the array first, then fix one number at a time and 
 
 Walk through the sorted array with an index `i` for the first number. For each `i`, use two pointers — `left` starting right after `i`, `right` at the end of the array — and slide them toward each other: if the three-way sum is too small, move `left` up; if too big, move `right` down; if it's exactly zero, record the triplet and then advance both pointers past any duplicate values so the same triplet isn't recorded twice. Also skip over duplicate values for `i` itself between iterations, for the same reason. Sorting is also what makes the "too small / too big" comparisons meaningful in the first place — the two-pointer trick only works because the subarray is ordered.
 
-Python searches a sorted copy to preserve the caller's input. Before starting a scan, check the smallest and largest triples that can use this first element. If the smallest is positive, every later starting index also gives only positive sums, so stop. If the largest is negative, skip just this starting index.
+Python searches a sorted copy to preserve the caller's input. All three implementations use the same bounds. Before starting a scan, check the smallest and largest triples that can use this first element. If the smallest is positive, every later starting index also gives only positive sums, so stop. If the largest is negative, skip just this starting index.
 
 **Time complexity:** O(n^2) worst case after O(n log n) sorting.
 **Space complexity:** O(n) for the sorted copy, excluding output.
