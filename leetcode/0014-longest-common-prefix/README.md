@@ -29,11 +29,11 @@ Start by assuming the first string is the answer, then narrow it down against ev
 
 An equivalent way to picture it: line the strings up vertically and scan down column by column across all of them simultaneously; stop at the first column where not every string has the same character, or where a string runs out of characters.
 
-Python keeps an index into the first string. For each later word, compare characters only up to the current prefix limit and the length of that word. Set the limit to the number of characters that matched. Slice the first string once, after all comparisons.
+The solution keeps an index into the first string. For each later word, compare characters only up to the current prefix limit and the length of that word. Set the limit to the number of characters that matched. Slice the first string once, after all comparisons.
 
-**Python time complexity:** O(S + m) for `m` words with `S` total characters. Each comparison loop reads at most the length of the current word.
+**Time complexity:** O(S + m) for `m` words with `S` total characters. Each comparison loop reads at most the length of the current word.
 
-**Python auxiliary space:** O(1) excluding the returned prefix.
+**Auxiliary space:** O(1) excluding the returned prefix.
 
 ## Walkthrough
 
