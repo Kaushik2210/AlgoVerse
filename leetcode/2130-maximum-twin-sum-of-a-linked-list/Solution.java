@@ -16,24 +16,30 @@ class Solution {
             fast = fast.next.next;
         }
 
-        ListNode prev = null;
-        ListNode curr = slow;
-        while (curr != null) {
-            ListNode next = curr.next;
-            curr.next = prev;
-            prev = curr;
-            curr = next;
-        }
+        ListNode reversedHead = reverse(slow);
 
         int maxSum = 0;
         ListNode first = head;
-        ListNode second = prev;
+        ListNode second = reversedHead;
         while (second != null) {
             maxSum = Math.max(maxSum, first.val + second.val);
             first = first.next;
             second = second.next;
         }
 
+        reverse(reversedHead);
         return maxSum;
+    }
+
+    private ListNode reverse(ListNode head) {
+        ListNode prev = null;
+        ListNode curr = head;
+        while (curr != null) {
+            ListNode next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+        return prev;
     }
 }

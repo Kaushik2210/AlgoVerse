@@ -28,7 +28,7 @@ The easy version is to copy every value into an array first, then just add `arr[
 
 To do it in O(1) extra space, restructure the list itself. First, find the middle node with the classic slow/fast pointer technique (fast moves two steps for every one of slow's, so when fast reaches the end, slow is at the midpoint). Then reverse the second half of the list in place, starting from that midpoint — this is exactly the same in-place reversal as problem 206, just applied to a sublist. Twins are now the same distance from the heads of their respective halves. Walk both halves forward together, adding corresponding values and tracking the max as you go.
 
-Python saves the head of the reversed half and reverses it again after computing the maximum. The first half still points to the original midpoint, so reversing back restores every original link. The Java and C++ variants leave the second half reversed.
+The solution saves the head of the reversed half and reverses it again after computing the maximum. The first half still points to the original midpoint, so reversing back restores every original link.
 
 **Time complexity:** O(n) — finding the middle, reversing and restoring the second half, and pairing values each take linear time.
 
@@ -47,7 +47,7 @@ twin sums      7, 4     -> 7
 ## Common mistakes
 
 - The method relies on an even length, which the problem guarantees.
-- In Python, keep the reversed head separate from the pairing pointer so you can restore the links after the scan.
+- Keep the reversed head separate from the pairing pointer so you can restore the links after the scan.
 
 ## Follow-ups
 
