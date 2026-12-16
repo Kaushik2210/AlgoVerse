@@ -32,7 +32,7 @@ For each of the k moves, build a fresh table. For every square that currently ho
 
 After k rounds, the answer is the sum of every value left in the table — that's exactly the total probability the knight never fell off, since dp entries only track paths that stayed on the board every step.
 
-**Time complexity:** O((k + 1) · n²) worst case, including initialization. Python returns zero as soon as a move leaves no probability on the board. On a 2-by-2 board every first move leaves the board, so there is no later layer to process.
+**Time complexity:** O((k + 1) · n²) worst case, including initialization. The solution returns zero as soon as a move leaves no probability on the board. On a 2-by-2 board every first move leaves the board, so there is no later layer to process.
 
 **Space complexity:** O(n^2) for the current and next probability tables.
 
