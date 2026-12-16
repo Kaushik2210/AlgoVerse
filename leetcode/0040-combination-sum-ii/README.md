@@ -39,11 +39,11 @@ Sort the array first — this groups equal values together and also lets the sea
 
 The duplicate-avoidance trick: within a single level of the recursion (i.e. while choosing what to add next at a given position in the path), skip over any candidate that's equal to the one immediately before it, as long as it isn't the very first choice being considered at that level (`i > start`). This lets duplicate values still be used across different depths of the recursion (necessary, e.g. two `1`s can both appear in one combination) but stops the same value from being chosen twice as the "next pick" at the same decision point, which is exactly what would produce duplicate combinations.
 
-Python sorts a copy and precomputes suffix sums. Each item may be used once, so a branch can stop if even taking every remaining item would fall short of the target.
+All three implementations precompute suffix sums after sorting. Python sorts a copy. Each item may be used once, so a branch can stop if even taking every remaining item would fall short of the target.
 
 **Time complexity:** O(n · 2^n) worst case including loop scans and result copies.
 
-**Space complexity:** O(n) auxiliary space. The Python sorted copy and suffix sums, recursion stack, and path all fit in this bound.
+**Space complexity:** O(n) auxiliary space. The suffix sums, recursion stack, and path all fit in this bound, as does Python's sorted copy.
 
 ## Walkthrough
 

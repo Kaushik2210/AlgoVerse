@@ -8,17 +8,23 @@ public:
         sort(candidates.begin(), candidates.end());
         vector<vector<int>> result;
         vector<int> path;
-        backtrack(candidates, target, 0, path, result);
+        vector<int> suffixSum(candidates.size() + 1);
+        for (int i = static_cast<int>(candidates.size()) - 1; i >= 0; --i) {
+            suffixSum[i] = candidates[i] + suffixSum[i + 1];
+        }
+        backtrack(candidates, suffixSum, target, 0, path, result);
         return result;
     }
 
 private:
-    void backtrack(vector<int>& candidates, int remaining, int start,
+    void backtrack(const vector<int>& candidates, const vector<int>& suffixSum, int remaining, int start,
                     vector<int>& path, vector<vector<int>>& result) {
         if (remaining == 0) {
             result.push_back(path);
             return;
         }
+
+        if (suffixSum[start] < remaining) return;
 
         for (int i = start; i < (int)candidates.size(); i++) {
             if (candidates[i] > remaining) {
@@ -29,7 +35,7 @@ private:
             }
 
             path.push_back(candidates[i]);
-            backtrack(candidates, remaining - candidates[i], i + 1, path, result);
+            backtrack(candidates, suffixSum, remaining - candidates[i], i + 1, path, result);
             path.pop_back();
         }
     }
