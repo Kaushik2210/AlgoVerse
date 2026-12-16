@@ -5,8 +5,10 @@ class Solution {
         current[startRow][startColumn] = 1;
         int exits = 0;
         int[] directions = {-1, 0, 1, 0, -1};
+        int[][] next = new int[m][n];
         for (int move = 0; move < maxMove; move++) {
-            int[][] next = new int[m][n];
+            for (int[] values : next) java.util.Arrays.fill(values, 0);
+            boolean alive = false;
             for (int row = 0; row < m; row++) {
                 for (int col = 0; col < n; col++) {
                     int ways = current[row][col];
@@ -17,11 +19,15 @@ class Solution {
                             exits = (exits + ways) % mod;
                         } else {
                             next[r][c] = (next[r][c] + ways) % mod;
+                            alive = true;
                         }
                     }
                 }
             }
+            if (!alive) break;
+            int[][] previous = current;
             current = next;
+            next = previous;
         }
         return exits;
     }
