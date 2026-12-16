@@ -5,25 +5,24 @@ using namespace std;
 class Solution {
 public:
     int maximalSquare(vector<vector<char>>& matrix) {
-        if (matrix.empty() || matrix[0].empty()) return 0;
+        if (matrix.empty()) return 0;
 
-        int m = matrix.size(), n = matrix[0].size();
-        vector<vector<int>> dp(m, vector<int>(n, 0));
+        int cols = matrix[0].size();
+        vector<int> dp(cols + 1);
         int best = 0;
-
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
-                if (matrix[i][j] == '1') {
-                    if (i == 0 || j == 0) {
-                        dp[i][j] = 1;
-                    } else {
-                        dp[i][j] = min({dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]}) + 1;
-                    }
-                    best = max(best, dp[i][j]);
+        for (const auto& row : matrix) {
+            int diagonal = 0;
+            for (int col = 1; col <= cols; col++) {
+                int above = dp[col];
+                if (row[col - 1] == '1') {
+                    dp[col] = 1 + min({above, dp[col - 1], diagonal});
+                    best = max(best, dp[col]);
+                } else {
+                    dp[col] = 0;
                 }
+                diagonal = above;
             }
         }
-
         return best * best;
     }
 };
