@@ -31,7 +31,7 @@ Output: 0
 
 This is a straightforward flood-fill counting problem. Scan every cell; whenever an unvisited land cell (`1`) is found, that's the start of a new island — flood-fill outward from it (DFS or BFS in the 4 directions), counting how many land cells belong to that connected component, and mark each visited cell so it's never counted or explored again. Track the maximum area seen across all islands found during the scan.
 
-Python keeps one visited byte per cell and marks land as soon as it enters the DFS stack. The original grid remains available for a second computation.
+Keep one visited flag per cell and mark land as soon as it enters the DFS stack. The original grid remains available for a second computation.
 
 **Time complexity:** O(m*n), since each cell is scanned once and visited at most once.
 **Space complexity:** O(m*n) worst case for the visited flags and traversal stack.
