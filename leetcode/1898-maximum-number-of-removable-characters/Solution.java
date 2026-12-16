@@ -1,14 +1,16 @@
-import java.util.HashSet;
-import java.util.Set;
+import java.util.Arrays;
 
 class Solution {
     public int maximumRemovals(String s, String p, int[] removable) {
-        int n = s.length();
+        int[] removalStep = new int[s.length()];
+        Arrays.fill(removalStep, removable.length + 1);
+        for (int i = 0; i < removable.length; i++) removalStep[removable[i]] = i + 1;
+
         int lo = 0, hi = removable.length;
 
         while (lo < hi) {
             int mid = lo + (hi - lo + 1) / 2;
-            if (isSubsequence(s, p, removable, mid)) {
+            if (isSubsequence(s, p, removalStep, mid)) {
                 lo = mid;
             } else {
                 hi = mid - 1;
@@ -17,13 +19,10 @@ class Solution {
         return lo;
     }
 
-    private boolean isSubsequence(String s, String p, int[] removable, int k) {
-        Set<Integer> removed = new HashSet<>();
-        for (int i = 0; i < k; i++) removed.add(removable[i]);
-
+    private boolean isSubsequence(String s, String p, int[] removalStep, int k) {
         int j = 0;
         for (int i = 0; i < s.length() && j < p.length(); i++) {
-            if (removed.contains(i)) continue;
+            if (removalStep[i] <= k) continue;
             if (s.charAt(i) == p.charAt(j)) j++;
         }
         return j == p.length();
