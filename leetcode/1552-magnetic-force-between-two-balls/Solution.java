@@ -3,7 +3,7 @@ import java.util.Arrays;
 class Solution {
     public int maxDistance(int[] position, int m) {
         Arrays.sort(position);
-        int lo = 1, hi = position[position.length - 1] - position[0];
+        int lo = 1, hi = (position[position.length - 1] - position[0]) / (m - 1);
 
         while (lo < hi) {
             int mid = lo + (hi - lo + 1) / 2;
@@ -21,10 +21,10 @@ class Solution {
         int last = position[0];
         for (int i = 1; i < position.length; i++) {
             if (position[i] - last >= d) {
-                count++;
+                if (++count == m) return true;
                 last = position[i];
             }
         }
-        return count >= m;
+        return false;
     }
 }
