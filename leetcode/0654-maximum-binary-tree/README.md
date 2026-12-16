@@ -24,15 +24,15 @@ Output: [3,null,2,null,1]
 
 ## Approach
 
-Python scans the array from left to right and keeps a stack of nodes with decreasing values. The stack represents the rightmost path in the tree built so far.
+The solution scans the array from left to right and keeps a stack of nodes with decreasing values. The stack represents the rightmost path in the tree built so far.
 
 For each new node, pop all smaller nodes from the stack. The last popped node roots the entire displaced subtree, so attach it as the new node's left child. If a larger node remains at the top, attach the new node as its right child. Push the new node. After the scan, the bottom of the stack holds the root.
 
-**Python time complexity:** O(n), because each node is pushed once and popped at most once.
+**Time complexity:** O(n), because each node is pushed once and popped at most once.
 
-**Python space complexity:** O(n) in the worst case for the stack, plus O(n) for the result tree.
+**Space complexity:** O(n) in the worst case for the stack, plus O(n) for the result tree.
 
-Java and C++ recursively scan each index range for its maximum and then build the two subtrees. A sorted array gives those variants O(n²) time and O(n) call-stack space.
+Recursively scanning each range for its maximum would take quadratic time on a sorted array. The stack avoids those repeated scans.
 
 ## Walkthrough
 

@@ -14,23 +14,16 @@ struct TreeNode {
 class Solution {
 public:
     TreeNode* constructMaximumBinaryTree(vector<int>& nums) {
-        return build(nums, 0, (int)nums.size() - 1);
-    }
-
-private:
-    TreeNode* build(vector<int>& nums, int lo, int hi) {
-        if (lo > hi) return nullptr;
-
-        int maxIdx = lo;
-        for (int i = lo + 1; i <= hi; i++) {
-            if (nums[i] > nums[maxIdx]) {
-                maxIdx = i;
+        vector<TreeNode*> stack;
+        for (int value : nums) {
+            TreeNode* node = new TreeNode(value);
+            while (!stack.empty() && stack.back()->val < value) {
+                node->left = stack.back();
+                stack.pop_back();
             }
+            if (!stack.empty()) stack.back()->right = node;
+            stack.push_back(node);
         }
-
-        TreeNode* node = new TreeNode(nums[maxIdx]);
-        node->left = build(nums, lo, maxIdx - 1);
-        node->right = build(nums, maxIdx + 1, hi);
-        return node;
+        return stack.empty() ? nullptr : stack.front();
     }
 };

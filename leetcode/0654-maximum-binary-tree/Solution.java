@@ -1,3 +1,6 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 /**
  * Definition for a binary tree node.
  * public class TreeNode {
@@ -15,22 +18,15 @@
  */
 class Solution {
     public TreeNode constructMaximumBinaryTree(int[] nums) {
-        return build(nums, 0, nums.length - 1);
-    }
-
-    private TreeNode build(int[] nums, int lo, int hi) {
-        if (lo > hi) return null;
-
-        int maxIdx = lo;
-        for (int i = lo + 1; i <= hi; i++) {
-            if (nums[i] > nums[maxIdx]) {
-                maxIdx = i;
+        Deque<TreeNode> stack = new ArrayDeque<>();
+        for (int value : nums) {
+            TreeNode node = new TreeNode(value);
+            while (!stack.isEmpty() && stack.peekLast().val < value) {
+                node.left = stack.removeLast();
             }
+            if (!stack.isEmpty()) stack.peekLast().right = node;
+            stack.addLast(node);
         }
-
-        TreeNode node = new TreeNode(nums[maxIdx]);
-        node.left = build(nums, lo, maxIdx - 1);
-        node.right = build(nums, maxIdx + 1, hi);
-        return node;
+        return stack.peekFirst();
     }
 }
