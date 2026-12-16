@@ -1,4 +1,6 @@
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -10,44 +12,35 @@ class Solution {
             return result;
         }
 
-        int wordLen = words[0].length();
-        int numWords = words.length;
-        int windowLen = wordLen * numWords;
+        int width = words[0].length();
+        if (width == 0 || words.length > s.length() / width) return result;
+        int windowLength = width * words.length;
 
-        if (windowLen > s.length()) {
-            return result;
+        Map<String, Integer> ids = new HashMap<>();
+        int[] needed = new int[words.length];
+        for (String word : words) {
+            int id = ids.computeIfAbsent(word, key -> ids.size());
+            needed[id]++;
         }
 
-        Map<String, Integer> wordCount = new HashMap<>();
-        for (String w : words) {
-            wordCount.merge(w, 1, Integer::sum);
-        }
-
-        for (int start = 0; start <= s.length() - windowLen; start++) {
-            Map<String, Integer> seen = new HashMap<>();
-            boolean ok = true;
-
-            for (int i = 0; i < numWords; i++) {
-                int chunkStart = start + i * wordLen;
-                String chunk = s.substring(chunkStart, chunkStart + wordLen);
-
-                if (!wordCount.containsKey(chunk)) {
-                    ok = false;
-                    break;
+        int[] seen = new int[ids.size()];
+        Deque<Integer> window = new ArrayDeque<>();
+        for (int offset = 0; offset < width; offset++) {
+            for (int right = offset; right <= s.length() - width; right += width) {
+                int end = right + width;
+                Integer id = ids.get(s.substring(right, end));
+                if (id == null) {
+                    while (!window.isEmpty()) seen[window.removeFirst()]--;
+                    continue;
                 }
 
-                int count = seen.merge(chunk, 1, Integer::sum);
-                if (count > wordCount.get(chunk)) {
-                    ok = false;
-                    break;
-                }
+                window.addLast(id);
+                seen[id]++;
+                while (seen[id] > needed[id]) seen[window.removeFirst()]--;
+                if (window.size() == words.length) result.add(end - windowLength);
             }
-
-            if (ok) {
-                result.add(start);
-            }
+            while (!window.isEmpty()) seen[window.removeFirst()]--;
         }
-
         return result;
     }
 }

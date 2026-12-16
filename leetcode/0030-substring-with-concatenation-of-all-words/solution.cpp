@@ -1,54 +1,54 @@
+#include <deque>
 #include <string>
+#include <string_view>
 #include <unordered_map>
 #include <vector>
 using namespace std;
 
 class Solution {
 public:
-    vector<int> findSubstring(string s, vector<string>& words) {
+    vector<int> findSubstring(const string& s, vector<string>& words) {
         vector<int> result;
-        if (s.empty() || words.empty()) {
-            return result;
+        if (s.empty() || words.empty()) return result;
+
+        const size_t width = words.front().size();
+        if (width == 0 || words.size() > s.size() / width) return result;
+        const size_t windowLength = width * words.size();
+
+        unordered_map<string_view, size_t> ids;
+        vector<int> needed(words.size());
+        for (const string& word : words) {
+            auto entry = ids.try_emplace(string_view(word), ids.size());
+            ++needed[entry.first->second];
         }
 
-        int wordLen = words[0].size();
-        int numWords = words.size();
-        int windowLen = wordLen * numWords;
+        const string_view text(s);
+        vector<int> seen(ids.size());
+        deque<size_t> window;
+        auto removeFirst = [&] {
+            --seen[window.front()];
+            window.pop_front();
+        };
 
-        if (windowLen > (int)s.size()) {
-            return result;
-        }
-
-        unordered_map<string, int> wordCount;
-        for (const string& w : words) {
-            wordCount[w]++;
-        }
-
-        for (int start = 0; start <= (int)s.size() - windowLen; start++) {
-            unordered_map<string, int> seen;
-            bool ok = true;
-
-            for (int i = 0; i < numWords; i++) {
-                int chunkStart = start + i * wordLen;
-                string chunk = s.substr(chunkStart, wordLen);
-
-                auto it = wordCount.find(chunk);
-                if (it == wordCount.end()) {
-                    ok = false;
-                    break;
+        for (size_t offset = 0; offset < width; ++offset) {
+            for (size_t right = offset; right <= text.size() - width; right += width) {
+                size_t end = right + width;
+                auto found = ids.find(text.substr(right, width));
+                if (found == ids.end()) {
+                    while (!window.empty()) removeFirst();
+                    continue;
                 }
 
-                if (++seen[chunk] > it->second) {
-                    ok = false;
-                    break;
+                size_t id = found->second;
+                window.push_back(id);
+                ++seen[id];
+                while (seen[id] > needed[id]) removeFirst();
+                if (window.size() == words.size()) {
+                    result.push_back(static_cast<int>(end - windowLength));
                 }
             }
-
-            if (ok) {
-                result.push_back(start);
-            }
+            while (!window.empty()) removeFirst();
         }
-
         return result;
     }
 };

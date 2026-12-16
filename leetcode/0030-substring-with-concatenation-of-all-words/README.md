@@ -33,15 +33,15 @@ Output: [0]
 
 ## Approach
 
-Build a frequency map for the required words. A match spans exactly `word_len * len(words)` characters. The words inside any match start at indices with the same remainder modulo `word_len`, so Python runs one sliding window per remainder.
+Build a frequency map for the required words. A match spans exactly `word_len * len(words)` characters. The words inside any match start at indices with the same remainder modulo `word_len`, so run one sliding window per remainder.
 
 Read one word-sized chunk at a time. An unknown chunk breaks the current window, so clear the counts and restart just after it. For a known chunk, increment its count. If the count exceeds its quota, remove chunks from the left until all counts fit again. Once the window reaches the target length, every required count must be filled, so record the left index. Keep scanning so overlapping matches can count too.
 
-Each chunk enters its window once and leaves at most once. Java and C++ rebuild the chunk counts at each candidate start.
+Each chunk enters its window once and leaves at most once. Java and C++ keep word IDs in the window, so removing a chunk does not require slicing or hashing it again. C++ uses string views to look up chunks without copying their characters.
 
-**Python time complexity:** O((n + m) * w) expected for string slicing and hashing, where `n` is the text length, `m` is the number of words, and `w` is their common length. Across all offsets there are at most `n` chunk positions.
+**Time complexity:** O((n + m) * w) expected for string slicing and hashing, where `n` is the text length, `m` is the number of words, and `w` is their common length. Across all offsets there are at most `n` chunk positions.
 
-**Python space complexity:** O(d * w) auxiliary space, where `d` is the number of distinct required words, excluding the returned indices.
+**Auxiliary space:** O(d * w) for Python. Java and C++ use O(m + d) entries for the word IDs, counts, and queue. Java allocates temporary substring keys during lookups. These bounds exclude the returned indices.
 
 ## Walkthrough
 
