@@ -34,7 +34,7 @@ The edge `u-v` and the BFS tree path between its endpoints form a simple cycle. 
 
 Running BFS from every vertex covers every component and yields an exact candidate for a shortest cycle. With a root on such a cycle of length `L`, at least one of the cycle's edges is outside the BFS tree. For any such edge, the two BFS distances are bounded by the distances along the cycle from the root, whose sum is at most `L - 1`. Its candidate is therefore at most `L`. Every candidate is at least the length of the cycle it represents, so the minimum is exactly `L`.
 
-Python first removes vertices with at most one remaining neighbor. Repeat when removing a vertex exposes a new leaf. No removed vertex can be on a cycle, since every cycle vertex has at least two neighbors on that cycle. Run BFS only from the vertices left after this pass.
+First remove vertices with at most one remaining neighbor. Repeat when removing a vertex exposes a new leaf. No removed vertex can be on a cycle, since every cycle vertex has at least two neighbors on that cycle. Run BFS only from the vertices left after this pass.
 
 Stop an individual BFS when twice the current depth reaches the best candidate. The other endpoint of any edge is at most one level closer to the root, so deeper layers cannot improve the result. Return immediately for a triangle, the smallest possible cycle in a simple graph. Return `-1` when no cycle is found.
 

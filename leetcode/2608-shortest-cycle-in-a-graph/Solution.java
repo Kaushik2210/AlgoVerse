@@ -9,32 +9,49 @@ class Solution {
             graph.get(e[1]).add(e[0]);
         }
 
-        int best = Integer.MAX_VALUE;
-
-        for (int start = 0; start < n; start++) {
-            int[] dist = new int[n];
-            int[] parent = new int[n];
-            Arrays.fill(dist, -1);
-            Arrays.fill(parent, -1);
-            dist[start] = 0;
-
-            Deque<Integer> queue = new ArrayDeque<>();
-            queue.add(start);
-
-            while (!queue.isEmpty()) {
-                int u = queue.poll();
-                for (int v : graph.get(u)) {
-                    if (dist[v] == -1) {
-                        dist[v] = dist[u] + 1;
-                        parent[v] = u;
-                        queue.add(v);
-                    } else if (v != parent[u]) {
-                        best = Math.min(best, dist[u] + dist[v] + 1);
-                    }
+        int[] degree = new int[n];
+        Deque<Integer> queue = new ArrayDeque<>();
+        for (int node = 0; node < n; node++) {
+            degree[node] = graph.get(node).size();
+            if (degree[node] <= 1) queue.add(node);
+        }
+        while (!queue.isEmpty()) {
+            int leaf = queue.remove();
+            degree[leaf] = 0;
+            for (int neighbor : graph.get(leaf)) {
+                if (degree[neighbor] > 1 && --degree[neighbor] == 1) {
+                    queue.add(neighbor);
                 }
             }
         }
 
-        return best == Integer.MAX_VALUE ? -1 : best;
+        int best = n + 1;
+        int[] dist = new int[n], parent = new int[n];
+        for (int start = 0; start < n; start++) {
+            if (degree[start] < 2) continue;
+            Arrays.fill(dist, -1);
+            dist[start] = 0;
+            parent[start] = -1;
+            queue.clear();
+            queue.add(start);
+
+            while (!queue.isEmpty()) {
+                int node = queue.remove();
+                int depth = dist[node];
+                if (2 * depth >= best) break;
+                for (int neighbor : graph.get(node)) {
+                    if (degree[neighbor] < 2) continue;
+                    if (dist[neighbor] == -1) {
+                        dist[neighbor] = depth + 1;
+                        parent[neighbor] = node;
+                        queue.add(neighbor);
+                    } else if (neighbor != parent[node]) {
+                        best = Math.min(best, depth + dist[neighbor] + 1);
+                        if (best == 3) return 3;
+                    }
+                }
+            }
+        }
+        return best == n + 1 ? -1 : best;
     }
 }

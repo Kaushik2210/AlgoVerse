@@ -1,6 +1,5 @@
 #include <vector>
 #include <queue>
-#include <climits>
 #include <algorithm>
 using namespace std;
 
@@ -13,28 +12,51 @@ public:
             graph[e[1]].push_back(e[0]);
         }
 
-        int best = INT_MAX;
-
-        for (int start = 0; start < n; start++) {
-            vector<int> dist(n, -1), parent(n, -1);
-            dist[start] = 0;
-            queue<int> q;
-            q.push(start);
-
-            while (!q.empty()) {
-                int u = q.front(); q.pop();
-                for (int v : graph[u]) {
-                    if (dist[v] == -1) {
-                        dist[v] = dist[u] + 1;
-                        parent[v] = u;
-                        q.push(v);
-                    } else if (v != parent[u]) {
-                        best = min(best, dist[u] + dist[v] + 1);
-                    }
+        vector<int> degree(n);
+        queue<int> leaves;
+        for (int node = 0; node < n; ++node) {
+            degree[node] = static_cast<int>(graph[node].size());
+            if (degree[node] <= 1) leaves.push(node);
+        }
+        while (!leaves.empty()) {
+            int leaf = leaves.front();
+            leaves.pop();
+            degree[leaf] = 0;
+            for (int neighbor : graph[leaf]) {
+                if (degree[neighbor] > 1 && --degree[neighbor] == 1) {
+                    leaves.push(neighbor);
                 }
             }
         }
 
-        return best == INT_MAX ? -1 : best;
+        int best = n + 1;
+        vector<int> dist(n), parent(n);
+        for (int start = 0; start < n; ++start) {
+            if (degree[start] < 2) continue;
+            fill(dist.begin(), dist.end(), -1);
+            dist[start] = 0;
+            parent[start] = -1;
+            queue<int> pending;
+            pending.push(start);
+
+            while (!pending.empty()) {
+                int node = pending.front();
+                pending.pop();
+                int depth = dist[node];
+                if (2 * depth >= best) break;
+                for (int neighbor : graph[node]) {
+                    if (degree[neighbor] < 2) continue;
+                    if (dist[neighbor] == -1) {
+                        dist[neighbor] = depth + 1;
+                        parent[neighbor] = node;
+                        pending.push(neighbor);
+                    } else if (neighbor != parent[node]) {
+                        best = min(best, depth + dist[neighbor] + 1);
+                        if (best == 3) return 3;
+                    }
+                }
+            }
+        }
+        return best == n + 1 ? -1 : best;
     }
 };
