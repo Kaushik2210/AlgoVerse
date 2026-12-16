@@ -1,32 +1,37 @@
 #include <string>
 #include <vector>
-#include <algorithm>
 using namespace std;
 
 class Solution {
 public:
-    string shortestPalindrome(string s) {
-        if (s.empty()) return s;
+    string shortestPalindrome(const string& s) {
+        int n = s.size();
+        if (n == 0) return s;
 
-        string reversed(s.rbegin(), s.rend());
-        string combined = s + "#" + reversed;
-        int n = (int)combined.size();
-        vector<int> fail(n, 0);
-
+        vector<int> prefix(n);
         for (int i = 1; i < n; i++) {
-            int length = fail[i - 1];
-            while (length > 0 && combined[i] != combined[length]) {
-                length = fail[length - 1];
+            int matched = prefix[i - 1];
+            while (matched > 0 && s[i] != s[matched]) {
+                matched = prefix[matched - 1];
             }
-            if (combined[i] == combined[length]) {
-                length++;
-            }
-            fail[i] = length;
+            if (s[i] == s[matched]) matched++;
+            prefix[i] = matched;
         }
 
-        int longestPalindromePrefix = fail[n - 1];
-        string suffix = s.substr(longestPalindromePrefix);
-        reverse(suffix.begin(), suffix.end());
-        return suffix + s;
+        int matched = 0;
+        for (int i = n - 1; i >= 0; i--) {
+            while (matched > 0 && s[i] != s[matched]) {
+                matched = prefix[matched - 1];
+            }
+            if (s[i] == s[matched]) matched++;
+        }
+
+        string result;
+        result.reserve(n + (n - matched));
+        for (int i = n - 1; i >= matched; i--) {
+            result.push_back(s[i]);
+        }
+        result += s;
+        return result;
     }
 };

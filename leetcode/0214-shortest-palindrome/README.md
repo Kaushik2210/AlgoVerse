@@ -26,7 +26,7 @@ Since you can only prepend characters (never remove or reorder anything already 
 
 The brute-force way to find that longest palindromic prefix is to check, for each length from `len(s)` down to 0, whether `s[:length]` is a palindrome, and stop at the first one that works — O(n^2).
 
-The Python solution builds the KMP prefix table for `s` alone, then streams its characters in reverse as the search text. After the final character, the match length gives the longest prefix of `s` that is also a suffix of its reverse. That suffix is itself the reverse of a prefix of `s`, so the match identifies the longest palindromic prefix. Reverse and prepend the unmatched suffix.
+The solution builds the KMP prefix table for `s` alone, then streams its characters in reverse as the search text. After the final character, the match length gives the longest prefix of `s` that is also a suffix of its reverse. That suffix is itself the reverse of a prefix of `s`, so the match identifies the longest palindromic prefix. Reverse and prepend the unmatched suffix.
 
 **Time complexity:** O(n) for the prefix table and reverse scan.
 **Space complexity:** O(n) for the prefix table, excluding the result. The reverse scan does not allocate a second string.
