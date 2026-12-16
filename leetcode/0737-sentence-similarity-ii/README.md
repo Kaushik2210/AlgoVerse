@@ -52,6 +52,7 @@ The output is `true`.
 
 ## Common mistakes
 
+- Start with a fresh union-find for each call. Similarity relationships only apply to the pairs supplied for that call.
 - Call find before comparing words from the pair list. Immediate parents can differ within the same component.
 - Check for identical words before requiring a pair-list entry. A word can match itself outside the union-find map.
 
