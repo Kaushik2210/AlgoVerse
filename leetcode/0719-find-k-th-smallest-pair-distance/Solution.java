@@ -3,29 +3,23 @@ import java.util.Arrays;
 class Solution {
     public int smallestDistancePair(int[] nums, int k) {
         Arrays.sort(nums);
-        int n = nums.length;
-        int lo = 0, hi = nums[n - 1] - nums[0];
-
-        while (lo < hi) {
-            int mid = lo + (hi - lo) / 2;
-            if (countLessEqual(nums, mid) >= k) {
-                hi = mid;
-            } else {
-                lo = mid + 1;
-            }
+        int low = 0, high = nums[nums.length - 1] - nums[0];
+        while (low < high) {
+            int mid = low + (high - low) / 2;
+            if (hasEnoughPairs(nums, mid, k)) high = mid;
+            else low = mid + 1;
         }
-        return lo;
+        return low;
     }
 
-    private long countLessEqual(int[] nums, int d) {
+    private boolean hasEnoughPairs(int[] nums, int distance, int required) {
         long count = 0;
         int left = 0;
         for (int right = 0; right < nums.length; right++) {
-            while (nums[right] - nums[left] > d) {
-                left++;
-            }
+            while (nums[right] - nums[left] > distance) left++;
             count += right - left;
+            if (count >= required) return true;
         }
-        return count;
+        return false;
     }
 }

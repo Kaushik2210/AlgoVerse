@@ -42,7 +42,7 @@ This count is monotonic in `d` — a larger `d` only ever admits more pairs. Tha
 
 **Space complexity:** O(n) for Python's sorted copy.
 
-Python stops counting at a threshold once it has found at least k pairs. Later pairs can only add to the count. The table below gives full counts to show how the predicate works.
+The implementations stop counting at a threshold once it has found at least k pairs. Later pairs can only add to the count. The table below gives full counts to show how the predicate works.
 
 ## Walkthrough
 

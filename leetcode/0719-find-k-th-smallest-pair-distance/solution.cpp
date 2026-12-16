@@ -1,35 +1,27 @@
-#include <vector>
 #include <algorithm>
-using namespace std;
+#include <vector>
 
 class Solution {
-public:
-    int smallestDistancePair(vector<int>& nums, int k) {
-        sort(nums.begin(), nums.end());
-        int n = nums.size();
-        int lo = 0, hi = nums[n - 1] - nums[0];
-
-        while (lo < hi) {
-            int mid = lo + (hi - lo) / 2;
-            if (countLessEqual(nums, mid) >= k) {
-                hi = mid;
-            } else {
-                lo = mid + 1;
-            }
-        }
-        return lo;
-    }
-
-private:
-    long long countLessEqual(vector<int>& nums, int d) {
+    bool hasEnoughPairs(const std::vector<int>& nums, int distance, int required) {
         long long count = 0;
         int left = 0;
-        for (int right = 0; right < (int)nums.size(); right++) {
-            while (nums[right] - nums[left] > d) {
-                left++;
-            }
+        for (int right = 0; right < static_cast<int>(nums.size()); right++) {
+            while (nums[right] - nums[left] > distance) left++;
             count += right - left;
+            if (count >= required) return true;
         }
-        return count;
+        return false;
+    }
+
+public:
+    int smallestDistancePair(std::vector<int>& nums, int k) {
+        std::sort(nums.begin(), nums.end());
+        int low = 0, high = nums.back() - nums.front();
+        while (low < high) {
+            int mid = low + (high - low) / 2;
+            if (hasEnoughPairs(nums, mid, k)) high = mid;
+            else low = mid + 1;
+        }
+        return low;
     }
 };
