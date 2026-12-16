@@ -29,9 +29,9 @@ Sort the array, then fix `nums[k]` as the largest side and use two pointers `i` 
 
 **Time complexity:** O(n^2) — sorting is O(n log n), but the outer loop over `k` combined with the inner two-pointer scan (which does O(n) work per `k`) gives O(n^2) overall.
 
-**Space complexity:** O(n) for Python's sorted list of positive sides. The original input stays intact.
+**Space complexity:** O(n) for the sorted list of positive sides. The original input stays intact.
 
-Python drops zero-length sides. For each candidate longest side, it first checks the two largest available shorter-indexed sides. When even their sum is too small, skip that entire scan.
+The implementations drop zero-length sides. For each candidate longest side, it first checks the two largest available shorter-indexed sides. When even their sum is too small, skip that entire scan.
 
 ## Walkthrough
 
