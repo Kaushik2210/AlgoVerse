@@ -1,24 +1,36 @@
-#include <vector>
 #include <climits>
+#include <utility>
+#include <vector>
 using namespace std;
 
 class Solution {
 public:
     int findCheapestPrice(int n, vector<vector<int>>& flights, int src, int dst, int k) {
-        vector<int> dist(n, INT_MAX);
-        dist[src] = 0;
-
-        for (int i = 0; i <= k; i++) {
-            vector<int> newDist = dist;
-            for (auto& flight : flights) {
-                int u = flight[0], v = flight[1], price = flight[2];
-                if (dist[u] != INT_MAX && dist[u] + price < newDist[v]) {
-                    newDist[v] = dist[u] + price;
-                }
-            }
-            dist = newDist;
+        vector<vector<pair<int, int>>> outgoing(n);
+        for (const auto& flight : flights) {
+            outgoing[flight[0]].emplace_back(flight[1], flight[2]);
         }
 
-        return dist[dst] == INT_MAX ? -1 : dist[dst];
+        vector<int> best(n, INT_MAX), pending(n, INT_MAX);
+        best[src] = 0;
+        vector<int> active{src}, next;
+        for (int round = 0; round <= k && !active.empty(); ++round) {
+            for (int city : active) {
+                for (const auto& [to, price] : outgoing[city]) {
+                    int candidate = best[city] + price;
+                    if (candidate < best[to] && candidate < pending[to]) {
+                        if (pending[to] == INT_MAX) next.push_back(to);
+                        pending[to] = candidate;
+                    }
+                }
+            }
+            for (int city : next) {
+                best[city] = pending[city];
+                pending[city] = INT_MAX;
+            }
+            active.clear();
+            active.swap(next);
+        }
+        return best[dst] == INT_MAX ? -1 : best[dst];
     }
 };

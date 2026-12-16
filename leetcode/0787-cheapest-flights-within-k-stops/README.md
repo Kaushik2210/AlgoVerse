@@ -29,7 +29,7 @@ Explanation: 0 -> 1 -> 2 costs 200 with exactly 1 stop.
 
 The tempting move is plain Dijkstra, but that's actually wrong here: Dijkstra finalizes the cheapest distance to each node the first time it's popped, with no regard for how many edges (stops) it took to get there. A route that's cheap but uses too many stops could get finalized first and block a slightly pricier route that fits within `k` stops from ever being considered. The stop-count limit means this isn't a pure shortest-path problem anymore — it's shortest path *bounded by hop count*, which calls for a Bellman-Ford-style relaxation instead.
 
-Run at most `k + 1` rounds, since a route with k intermediate stops can use k + 1 flights. In Python, process only the cities whose prices improved in the previous round. Their outgoing flights are the only ones that can offer a newly cheaper route. Start with the source active at cost zero.
+Run at most `k + 1` rounds, since a route with k intermediate stops can use k + 1 flights. Process only the cities whose prices improved in the previous round. Their outgoing flights are the only ones that can offer a newly cheaper route. Start with the source active at cost zero.
 
 Collect every improvement for a round in a separate map. Publish those costs together after processing the active cities so a path can gain only one flight in that round. If the map is empty, no more improvements are possible.
 
