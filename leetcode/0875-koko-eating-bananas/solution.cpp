@@ -5,12 +5,17 @@ using namespace std;
 class Solution {
 public:
     int minEatingSpeed(vector<int>& piles, int h) {
-        int lo = 1, hi = 0;
-        for (int p : piles) hi = max(hi, p);
+        long long total = 0;
+        int hi = 0;
+        for (int p : piles) {
+            total += p;
+            hi = max(hi, p);
+        }
+        int lo = static_cast<int>((total + h - 1) / h);
 
         while (lo < hi) {
             int mid = lo + (hi - lo) / 2;
-            if (hoursNeeded(piles, mid) <= h) {
+            if (feasible(piles, h, mid)) {
                 hi = mid;
             } else {
                 lo = mid + 1;
@@ -20,11 +25,12 @@ public:
     }
 
 private:
-    long long hoursNeeded(vector<int>& piles, int k) {
+    bool feasible(const vector<int>& piles, int h, int k) {
         long long hours = 0;
         for (int p : piles) {
-            hours += (p + k - 1) / k;
+            hours += 1 + (p - 1) / k;
+            if (hours > h) return false;
         }
-        return hours;
+        return true;
     }
 };

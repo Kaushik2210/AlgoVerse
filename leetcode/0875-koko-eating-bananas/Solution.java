@@ -1,11 +1,16 @@
 class Solution {
     public int minEatingSpeed(int[] piles, int h) {
-        int lo = 1, hi = 0;
-        for (int p : piles) hi = Math.max(hi, p);
+        long total = 0;
+        int hi = 0;
+        for (int p : piles) {
+            total += p;
+            hi = Math.max(hi, p);
+        }
+        int lo = (int) ((total + h - 1) / h);
 
         while (lo < hi) {
             int mid = lo + (hi - lo) / 2;
-            if (hoursNeeded(piles, mid) <= h) {
+            if (feasible(piles, h, mid)) {
                 hi = mid;
             } else {
                 lo = mid + 1;
@@ -14,11 +19,12 @@ class Solution {
         return lo;
     }
 
-    private long hoursNeeded(int[] piles, int k) {
+    private boolean feasible(int[] piles, int h, int k) {
         long hours = 0;
         for (int p : piles) {
-            hours += (p + k - 1) / k;
+            hours += 1 + (p - 1) / k;
+            if (hours > h) return false;
         }
-        return hours;
+        return true;
     }
 }
