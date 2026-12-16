@@ -5,11 +5,11 @@ using namespace std;
 class Solution {
 public:
     int pivotIndex(vector<int>& nums) {
-        int total = accumulate(nums.begin(), nums.end(), 0);
+        long long total = accumulate(nums.begin(), nums.end(), 0LL);
 
-        int leftSum = 0;
+        long long leftSum = 0;
         for (int i = 0; i < (int)nums.size(); i++) {
-            int rightSum = total - leftSum - nums[i];
+            long long rightSum = total - leftSum - nums[i];
             if (leftSum == rightSum) {
                 return i;
             }
