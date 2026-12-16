@@ -1,15 +1,18 @@
 #include <vector>
 #include <array>
+#include <utility>
 #include <algorithm>
 using namespace std;
 
 class Solution {
 public:
     vector<vector<int>> criticalConnections(int n, vector<vector<int>>& connections) {
-        vector<vector<int>> graph(n);
-        for (auto& c : connections) {
-            graph[c[0]].push_back(c[1]);
-            graph[c[1]].push_back(c[0]);
+        vector<vector<pair<int, int>>> graph(n);
+        int edgeId = 0;
+        for (const auto& edge : connections) {
+            graph[edge[0]].emplace_back(edge[1], edgeId);
+            graph[edge[1]].emplace_back(edge[0], edgeId);
+            ++edgeId;
         }
 
         vector<int> disc(n, -1), low(n, -1);
@@ -21,7 +24,7 @@ public:
         for (int start = 0; start < n; start++) {
             if (disc[start] != -1) continue;
 
-            // stack frame: {node, parentEdgeIndex, nextChildIdx}
+            // stack frame: {node, parentEdgeId, nextChildIdx}
             vector<array<int, 3>> stack;
             disc[start] = low[start] = timer++;
             stack.push_back({start, -1, 0});
@@ -33,14 +36,12 @@ public:
 
                 if (idx < (int)graph[u].size()) {
                     frame[2]++;
-                    int v = graph[u][idx];
-
-                    if (idx == parentEdge) continue;
+                    auto [v, incomingId] = graph[u][idx];
+                    if (incomingId == parentEdge) continue;
 
                     if (disc[v] == -1) {
                         disc[v] = low[v] = timer++;
-                        int backIdx = (int)(find(graph[v].begin(), graph[v].end(), u) - graph[v].begin());
-                        stack.push_back({v, backIdx, 0});
+                        stack.push_back({v, incomingId, 0});
                     } else {
                         low[u] = min(low[u], disc[v]);
                     }

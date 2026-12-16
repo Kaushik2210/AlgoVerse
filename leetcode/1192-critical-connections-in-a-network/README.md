@@ -36,7 +36,7 @@ While exploring `u`'s neighbors, skip its parent. The problem rules out parallel
 
 The key test: after fully exploring a child `v` of `u`, if `low[v] > disc[u]`, it means nothing in `v`'s subtree can reach back to `u` or anything earlier — there's no alternate path around the edge `u-v`, so it's a bridge.
 
-Python uses an explicit DFS stack to handle paths with up to 100,000 nodes. Each frame stores the current node, its parent, and the index of the next neighbor. Skipping the parent takes a direct comparison during the adjacency scan.
+The implementations use an explicit DFS stack to handle paths with up to 100,000 nodes. Each frame stores the current node, the incoming edge or parent, and the next neighbor index. Java and C++ skip the incoming edge by ID, so another edge to the parent still counts as a back edge.
 
 **Time complexity:** O(V + E), where V is the number of servers and E is the number of connections — standard DFS bound, each edge examined a constant number of times.
 

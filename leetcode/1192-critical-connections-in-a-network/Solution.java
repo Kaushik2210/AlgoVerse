@@ -2,11 +2,14 @@ import java.util.*;
 
 class Solution {
     public List<List<Integer>> criticalConnections(int n, List<List<Integer>> connections) {
-        List<List<Integer>> graph = new ArrayList<>();
+        List<List<int[]>> graph = new ArrayList<>(n);
         for (int i = 0; i < n; i++) graph.add(new ArrayList<>());
-        for (List<Integer> c : connections) {
-            graph.get(c.get(0)).add(c.get(1));
-            graph.get(c.get(1)).add(c.get(0));
+        int edgeId = 0;
+        for (List<Integer> edge : connections) {
+            int u = edge.get(0), v = edge.get(1);
+            graph.get(u).add(new int[]{v, edgeId});
+            graph.get(v).add(new int[]{u, edgeId});
+            edgeId++;
         }
 
         int[] disc = new int[n];
@@ -26,9 +29,9 @@ class Solution {
 
     // Iterative Tarjan bridge-finding to stay safe with graphs up to 10^5
     // nodes, where a recursive DFS could blow the call stack.
-    private void dfs(int start, int parent, List<List<Integer>> graph, int[] disc, int[] low,
+    private void dfs(int start, int parent, List<List<int[]>> graph, int[] disc, int[] low,
                       int[] timer, List<List<Integer>> bridges) {
-        Deque<int[]> stack = new ArrayDeque<>(); // {node, parentEdgeIndex, nextChildIdx}
+        Deque<int[]> stack = new ArrayDeque<>(); // {node, parentEdgeId, nextChildIdx}
         disc[start] = low[start] = timer[0]++;
         stack.push(new int[]{start, -1, 0});
 
@@ -38,14 +41,13 @@ class Solution {
 
             if (idx < graph.get(u).size()) {
                 frame[2]++;
-                int v = graph.get(u).get(idx);
-
-                if (idx == parentEdge) continue;
+                int[] edge = graph.get(u).get(idx);
+                int v = edge[0], edgeId = edge[1];
+                if (edgeId == parentEdge) continue;
 
                 if (disc[v] == -1) {
                     disc[v] = low[v] = timer[0]++;
-                    int backIdx = graph.get(v).indexOf(u);
-                    stack.push(new int[]{v, backIdx, 0});
+                    stack.push(new int[]{v, edgeId, 0});
                 } else {
                     low[u] = Math.min(low[u], disc[v]);
                 }
