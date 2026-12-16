@@ -24,11 +24,11 @@ Output: []
 
 An inorder traversal of a BST visits the left subtree, then its root, then its right subtree. The sorted linked list already gives the values in that order.
 
-Python first counts the nodes. To build a subtree with `size` nodes, build its first `size // 2` nodes on the left, then consume the cursor's value for the root and advance once. Build the remaining nodes on the right. Splitting by size keeps both sides balanced, and the original list links stay intact.
+The solution first counts the nodes. To build a subtree with `size` nodes, build its first `size // 2` nodes on the left, then consume the cursor's value for the root and advance once. Build the remaining nodes on the right. Splitting by size keeps both sides balanced, and the original list links stay intact.
 
-**Python time complexity:** O(n) for the length scan and the inorder build.
+**Time complexity:** O(n) for the length scan and the inorder build.
 
-**Python auxiliary space:** O(log n) for the balanced recursion stack, excluding the output tree.
+**Auxiliary space:** O(log n) for the balanced recursion stack, excluding the output tree.
 
 ## Walkthrough
 

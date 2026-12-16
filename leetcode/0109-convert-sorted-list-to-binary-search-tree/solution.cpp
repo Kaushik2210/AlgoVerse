@@ -20,28 +20,21 @@ struct TreeNode {
 class Solution {
 public:
     TreeNode* sortedListToBST(ListNode* head) {
-        if (head == nullptr) {
-            return nullptr;
-        }
-        if (head->next == nullptr) {
-            return new TreeNode(head->val);
-        }
+        int length = 0;
+        for (const ListNode* node = head; node; node = node->next) ++length;
+        const ListNode* cursor = head;
+        return build(cursor, length);
+    }
 
-        ListNode* prev = nullptr;
-        ListNode* slow = head;
-        ListNode* fast = head;
-        while (fast != nullptr && fast->next != nullptr) {
-            prev = slow;
-            slow = slow->next;
-            fast = fast->next->next;
-        }
-
-        prev->next = nullptr;
-
-        TreeNode* root = new TreeNode(slow->val);
-        root->left = sortedListToBST(head);
-        root->right = sortedListToBST(slow->next);
-
+private:
+    TreeNode* build(const ListNode*& cursor, int size) {
+        if (size == 0) return nullptr;
+        int leftSize = size / 2;
+        TreeNode* left = build(cursor, leftSize);
+        TreeNode* root = new TreeNode(cursor->val);
+        cursor = cursor->next;
+        root->left = left;
+        root->right = build(cursor, size - leftSize - 1);
         return root;
     }
 };

@@ -25,28 +25,20 @@
  */
 class Solution {
     public TreeNode sortedListToBST(ListNode head) {
-        if (head == null) {
-            return null;
-        }
-        if (head.next == null) {
-            return new TreeNode(head.val);
-        }
+        int length = 0;
+        for (ListNode node = head; node != null; node = node.next) length++;
+        ListNode[] cursor = {head};
+        return build(cursor, length);
+    }
 
-        ListNode prev = null;
-        ListNode slow = head;
-        ListNode fast = head;
-        while (fast != null && fast.next != null) {
-            prev = slow;
-            slow = slow.next;
-            fast = fast.next.next;
-        }
-
-        prev.next = null;
-
-        TreeNode root = new TreeNode(slow.val);
-        root.left = sortedListToBST(head);
-        root.right = sortedListToBST(slow.next);
-
+    private TreeNode build(ListNode[] cursor, int size) {
+        if (size == 0) return null;
+        int leftSize = size / 2;
+        TreeNode left = build(cursor, leftSize);
+        TreeNode root = new TreeNode(cursor[0].val);
+        cursor[0] = cursor[0].next;
+        root.left = left;
+        root.right = build(cursor, size - leftSize - 1);
         return root;
     }
 }
