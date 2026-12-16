@@ -24,7 +24,7 @@ Output: true
 
 ## Approach
 
-Python uses a property specific to the input guarantees. At the start of each of Alice's turns, an even number of piles remains, so the left and right ends have opposite original index parity. Alice can take the end of her chosen parity. On Bob's turn the ends have the other parity, so he cannot take a pile she reserved. Alice chooses the parity with the larger sum. The odd total guarantees a strict winner, so Python can return true in O(1) time and O(1) auxiliary space without computing either sum.
+The constant-time solution uses a property specific to the input guarantees. At the start of each of Alice's turns, an even number of piles remains, so the left and right ends have opposite original index parity. Alice can take the end of her chosen parity. On Bob's turn the ends have the other parity, so he cannot take a pile she reserved. Alice chooses the parity with the larger sum. The odd total guarantees a strict winner, so the solution can return true in O(1) time and O(1) auxiliary space without computing either sum.
 
 ### General interval DP
 
