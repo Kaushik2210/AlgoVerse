@@ -28,11 +28,11 @@ There's no clever shortcut here — this is a "generate every valid combination"
 
 Build combinations one number at a time, tracking a running sum (or equivalently, how much of the target is still `remaining`). At each step, only consider candidates starting from the current index forward, never looking backward — that's what stops `[2,3]` and `[3,2]` from both being generated as separate paths. Since a number can be reused, when you pick `candidates[i]`, the next recursive call still starts from index `i` (not `i + 1`), so the same number is eligible again.
 
-Python sorts a copy of the candidates. Once a candidate exceeds `remaining`, every later one also exceeds it, so stop before creating an impossible recursive call. When the remaining sum reaches zero, save a copy of the path. Pop each choice before trying the next one.
+The solution sorts a copy of the candidates. Once a candidate exceeds `remaining`, every later one also exceeds it, so stop before creating an impossible recursive call. When the remaining sum reaches zero, save a copy of the path. Pop each choice before trying the next one.
 
-**Python time complexity:** O(m log m + P + L), where `m` is the candidate count, `P` counts recursive calls, and `L` counts values copied into the output. Each viable loop iteration creates one child call, and each call has at most one failed cutoff check.
+**Time complexity:** O(m log m + P + L), where `m` is the candidate count, `P` counts recursive calls, and `L` counts values copied into the output. Each viable loop iteration creates one child call, and each call has at most one failed cutoff check.
 
-**Python auxiliary space:** O(m + target / min(candidates)) for the sorted copy, path, and recursion stack.
+**Auxiliary space:** O(m + target / min(candidates)) for the sorted copy, path, and recursion stack.
 
 ## Walkthrough
 
