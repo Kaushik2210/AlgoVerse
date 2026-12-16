@@ -1,34 +1,36 @@
-#include <string>
 #include <array>
+#include <string>
 using namespace std;
 
 class Solution {
 public:
-    bool checkInclusion(string s1, string s2) {
-        int n1 = s1.size(), n2 = s2.size();
-        if (n1 > n2) {
+    bool checkInclusion(const string& s1, const string& s2) {
+        int width = s1.size();
+        int length = s2.size();
+        if (width > length) {
             return false;
         }
-
-        array<int, 26> need{}, window{};
-
-        for (int i = 0; i < n1; i++) {
-            need[s1[i] - 'a']++;
-            window[s2[i] - 'a']++;
+        if (width == 0) return true;
+        array<int, 26> diff{};
+        int mismatches = 0;
+        for (int i = 0; i < width; i++) {
+            mismatches += adjust(diff, s1[i] - 'a', -1);
         }
-
-        if (need == window) {
-            return true;
-        }
-
-        for (int i = n1; i < n2; i++) {
-            window[s2[i] - 'a']++;
-            window[s2[i - n1] - 'a']--;
-            if (need == window) {
+        for (int right = 0; right < length; right++) {
+            if (right >= width) {
+                mismatches += adjust(diff, s2[right - width] - 'a', -1);
+            }
+            mismatches += adjust(diff, s2[right] - 'a', 1);
+            if (right >= width - 1 && mismatches == 0) {
                 return true;
             }
         }
-
         return false;
+    }
+private:
+    int adjust(array<int, 26>& diff, int letter, int delta) {
+        int before = diff[letter];
+        diff[letter] += delta;
+        return (diff[letter] != 0 ? 1 : 0) - (before != 0 ? 1 : 0);
     }
 };

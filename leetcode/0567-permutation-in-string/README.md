@@ -29,6 +29,8 @@ Build a frequency counter for `s1` (`need`), and a frequency counter for the fir
 
 Since the window size never changes, this is just "add one, remove one" at every step rather than a variable-size expand/shrink — much simpler than a general sliding window. Comparing two 26-letter frequency counters for equality is effectively O(1) work each step (bounded by the alphabet size), so the whole scan stays linear in the length of `s2`.
 
+Java and C++ track how many letters have a nonzero difference between the window and target counts. Only the entering and leaving letters can change that total. A full window matches when the total is zero.
+
 **Time complexity:** O(n) where n = len(s2) — each position enters and leaves the window once, and counter comparisons are O(26).
 
 **Python space complexity:** O(1) for the two frequency counters, each holding at most 26 entries. The prefix iterator initializes the first window without copying it.
