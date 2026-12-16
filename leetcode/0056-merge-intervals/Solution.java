@@ -8,18 +8,19 @@ class Solution {
             return new int[0][];
         }
 
-        Arrays.sort(intervals, (a, b) -> a[0] - b[0]);
+        int[][] sorted = intervals.clone();
+        Arrays.sort(sorted, (a, b) -> Integer.compare(a[0], b[0]));
 
         List<int[]> merged = new ArrayList<>();
-        merged.add(intervals[0]);
+        merged.add(sorted[0].clone());
 
         for (int i = 1; i < intervals.length; i++) {
             int[] last = merged.get(merged.size() - 1);
-            int[] current = intervals[i];
+            int[] current = sorted[i];
             if (current[0] <= last[1]) {
                 last[1] = Math.max(last[1], current[1]);
             } else {
-                merged.add(current);
+                merged.add(current.clone());
             }
         }
 

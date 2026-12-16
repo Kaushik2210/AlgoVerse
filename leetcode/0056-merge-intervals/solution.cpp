@@ -9,18 +9,19 @@ public:
             return {};
         }
 
-        sort(intervals.begin(), intervals.end(),
+        auto sorted = intervals;
+        sort(sorted.begin(), sorted.end(),
              [](const vector<int>& a, const vector<int>& b) { return a[0] < b[0]; });
 
         vector<vector<int>> merged;
-        merged.push_back(intervals[0]);
+        merged.push_back(sorted[0]);
 
-        for (size_t i = 1; i < intervals.size(); i++) {
+        for (size_t i = 1; i < sorted.size(); i++) {
             auto& last = merged.back();
-            if (intervals[i][0] <= last[1]) {
-                last[1] = max(last[1], intervals[i][1]);
+            if (sorted[i][0] <= last[1]) {
+                last[1] = max(last[1], sorted[i][1]);
             } else {
-                merged.push_back(intervals[i]);
+                merged.push_back(sorted[i]);
             }
         }
 

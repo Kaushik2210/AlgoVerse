@@ -31,11 +31,11 @@ Sort by start, then walk through once, keeping a `merged` list. For each interva
 
 Because everything is sorted by start, once you've moved past an interval you'll never need to reconsider merging it with something further down the line — the only interval that could ever still be "open" for merging is the last one you placed.
 
-Python iterates over a sorted copy of the outer list and creates a fresh `[start, end]` list for every output range. This preserves the input order and endpoints, and callers can edit the output without changing the input. Java and C++ sort the input in place. Java also reuses and extends input interval arrays, while C++ copies intervals into the output.
+Sort a copy of the input and create a fresh `[start, end]` pair for every merged range. This preserves the original order and endpoints, and callers can edit the output without changing the input.
 
 **Time complexity:** O(n log n) for sorting and O(n) for the sweep.
 
-**Space complexity:** Python uses O(n) auxiliary space for the sorted copy and sort workspace, plus O(n) for the output.
+**Space complexity:** O(n) auxiliary space for the sorted copy and sort workspace, plus O(n) for the output.
 
 ## Walkthrough
 
