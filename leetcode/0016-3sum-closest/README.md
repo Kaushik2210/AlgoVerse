@@ -23,7 +23,7 @@ Checking every triple is O(n^3); the same sort-then-two-pointer trick from 3Sum 
 
 Sort `nums`. Fix the first number with a loop over index `i`, then two-pointer scan `left = i + 1` and `right = n - 1` across the rest: compute the current triple sum, and if it's closer to `target` than the best found so far, update the best. Then move the pointers the same way 3Sum does — if the sum is less than `target`, moving `left` right can only increase the sum (getting it closer if it was too small); if the sum is greater than `target`, moving `right` left decreases it. If the sum exactly equals `target`, that's the closest possible (distance 0), so it can return immediately.
 
-Python uses a sorted copy so the input stays in order. For a given starting value, find the smallest and largest possible sums. If the smallest is at least the target, compare that sum against the best and stop. Every later starting index has an equal or larger minimum. If the largest is at most the target, it is this starting index's closest sum, so compare it and skip the pointer scan.
+Python uses a sorted copy so the input stays in order. All three implementations use the same bounds. For a given starting value, find the smallest and largest possible sums. If the smallest is at least the target, compare that sum against the best and stop. Every later starting index has an equal or larger minimum. If the largest is at most the target, it is this starting index's closest sum, so compare it and skip the pointer scan.
 
 **Time complexity:** O(n^2) in the worst case after sorting.
 **Space complexity:** O(n) for the sorted copy.
