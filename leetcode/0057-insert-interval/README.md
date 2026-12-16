@@ -36,7 +36,7 @@ The key insight is that because the input is sorted, once an interval fails the 
 
 **Time complexity:** O(n) — one pass through the intervals.
 
-**Space complexity:** O(n) for the result list (excluding the space to store the output itself, this is O(1) extra).
+**Space complexity:** O(n) for result construction. Java and C++ copy untouched intervals into the result, so editing a returned interval does not change the original input.
 
 ## Walkthrough
 

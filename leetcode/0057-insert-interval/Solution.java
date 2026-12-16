@@ -7,7 +7,7 @@ class Solution {
         int i = 0, n = intervals.length;
 
         while (i < n && intervals[i][1] < newInterval[0]) {
-            result.add(intervals[i]);
+            result.add(intervals[i].clone());
             i++;
         }
 
@@ -20,7 +20,7 @@ class Solution {
         result.add(new int[]{start, end});
 
         while (i < n) {
-            result.add(intervals[i]);
+            result.add(intervals[i].clone());
             i++;
         }
 
