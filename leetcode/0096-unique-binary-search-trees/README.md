@@ -27,10 +27,10 @@ Crucially, the actual values used don't matter, only how many of them there are 
 
 Brute-forcing this by actually building trees and counting is exponential and wasteful; the dp table computes it bottom-up in one pass, reusing smaller subproblems instead of recomputing them. This is the Catalan number recurrence in disguise.
 
-The recurrence gives the Catalan numbers. For size `i`, the closed form is `C(2*i, i) / (i + 1)`. Comparing consecutive closed forms and canceling common factors gives `Catalan(i) = Catalan(i - 1) * (4*i - 2) / (i + 1)`. Python uses this ratio to build the next count directly.
+The recurrence gives the Catalan numbers. For size `i`, the closed form is `C(2*i, i) / (i + 1)`. Comparing consecutive closed forms and canceling common factors gives `Catalan(i) = Catalan(i - 1) * (4*i - 2) / (i + 1)`. The solution uses this ratio to build the next count directly.
 
-**Python time complexity:** O(n) integer arithmetic steps.
-**Python space complexity:** O(1) auxiliary integer variables.
+**Time complexity:** O(n) integer arithmetic steps.
+**Space complexity:** O(1) auxiliary integer variables.
 
 ## Walkthrough
 

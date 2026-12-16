@@ -1,16 +1,10 @@
-#include <vector>
-using namespace std;
-
 class Solution {
 public:
     int numTrees(int n) {
-        vector<int> dp(n + 1, 0);
-        dp[0] = 1;
-        for (int nodes = 1; nodes <= n; nodes++) {
-            for (int left = 0; left < nodes; left++) {
-                dp[nodes] += dp[left] * dp[nodes - 1 - left];
-            }
+        long long catalan = 1;
+        for (int i = 1; i <= n; i++) {
+            catalan = catalan * (4LL * i - 2) / (i + 1);
         }
-        return dp[n];
+        return (int) catalan;
     }
 };
