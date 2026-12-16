@@ -10,16 +10,20 @@ class Solution {
 
         int best = 1;
 
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < n && n - i > best; i++) {
             Map<Long, Integer> slopes = new HashMap<>();
             int x1 = points[i][0], y1 = points[i][1];
 
-            for (int j = 0; j < n; j++) {
-                if (j == i) continue;
+            int coincident = 1, busiest = 0;
+            for (int j = i + 1; j < n; j++) {
                 int x2 = points[j][0], y2 = points[j][1];
                 int dx = x2 - x1, dy = y2 - y1;
 
                 long key;
+                if (dx == 0 && dy == 0) {
+                    coincident++;
+                    continue;
+                }
                 if (dx == 0) {
                     key = encode(0, 1);
                 } else {
@@ -34,8 +38,9 @@ class Solution {
                 }
 
                 int count = slopes.merge(key, 1, Integer::sum);
-                best = Math.max(best, count + 1);
+                busiest = Math.max(busiest, count);
             }
+            best = Math.max(best, busiest + coincident);
         }
 
         return best;

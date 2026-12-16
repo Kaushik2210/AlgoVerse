@@ -29,7 +29,7 @@ Checking every possible line by trying every subset of points is way too slow. A
 
 The tricky part is representing "slope" in a way that's hashable and avoids floating-point precision issues. Instead of computing `dy / dx` as a float, reduce the pair `(dx, dy)` to lowest terms using their GCD and use that normalized pair as the map key. Also normalize the sign (e.g. always keep `dx` non-negative, flipping both signs if needed) so that `(dx, dy)` and `(-dx, -dy)` — which represent the same slope — hash to the same key. A vertical line needs special-casing since `dx = 0` (normalize it to a sentinel like `(0, 1)` — deliberately distinct from what a horizontal line's `(dx, dy)` reduces to, `(1, 0)`, so the two cases can never collide in the map). LeetCode supplies distinct coordinates.
 
-Python considers only points after the current anchor. The first input point on any line already sees the rest of that line. Once the suffix has no more points than the current best, later anchors cannot improve it. Coincident coordinates, if present, belong to every line through the anchor, so count them separately.
+Consider only points after the current anchor. The first input point on any line already sees the rest of that line. Once the suffix has no more points than the current best, later anchors cannot improve it. Coincident coordinates, if present, belong to every line through the anchor, so count them separately.
 
 **Time complexity:** O(n^2) direction calculations in the worst case, each with a bounded-coordinate GCD.
 **Space complexity:** O(n) for the direction counts at one anchor.
@@ -46,7 +46,7 @@ Only four points remain after the first anchor, so no later anchor can improve t
 
 - Divide both differences by their GCD and flip both signs when the reduced `dx` is negative so opposite directions share a key.
 - Reserve `(0, 1)` for vertical lines and count it using the same bucket update as other slopes.
-- Add one to the bucket count for the anchor and start a fresh map whenever the anchor changes.
+- Include the anchor and any coincident points in the best bucket total. Start a fresh map whenever the anchor changes.
 
 ## Follow-ups
 
