@@ -1,4 +1,6 @@
 #include <vector>
+#include <functional>
+#include <tuple>
 #include <queue>
 #include <algorithm>
 #include <climits>
@@ -18,13 +20,16 @@ public:
             currentMax = max(currentMax, nums[i][0]);
         }
 
-        int bestStart = -1000000000, bestEnd = 1000000000;
+        int bestStart = 0, bestEnd = 0;
+        long long bestWidth = LLONG_MAX;
 
         while (true) {
             auto [val, i, j] = heap.top();
             heap.pop();
 
-            if (currentMax - val < bestEnd - bestStart) {
+            long long width = static_cast<long long>(currentMax) - val;
+            if (width < bestWidth) {
+                bestWidth = width;
                 bestStart = val;
                 bestEnd = currentMax;
             }

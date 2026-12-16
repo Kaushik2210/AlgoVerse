@@ -54,6 +54,7 @@ At the last row, the list holding 5 is exhausted. The result is `[4,6]`, which h
 
 ## Common mistakes
 
+- When reusing the algorithm with full signed 32-bit values, compare heap keys directly and widen the endpoints before subtracting to compute a width.
 - Evaluate the range before checking whether the popped list can advance. The final selection still contains a value from each list.
 - Preserve the smaller start on equal widths. The heap visits left endpoints in nondecreasing order, so only a strictly narrower range should replace the best.
 

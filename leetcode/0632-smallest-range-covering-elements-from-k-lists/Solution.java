@@ -6,7 +6,7 @@ class Solution {
         int k = nums.size();
         // heap holds [value, listIndex, elementIndex] — always the smallest
         // not-yet-consumed value from each list
-        PriorityQueue<int[]> heap = new PriorityQueue<>((a, b) -> a[0] - b[0]);
+        PriorityQueue<int[]> heap = new PriorityQueue<>((a, b) -> Integer.compare(a[0], b[0]));
 
         int currentMax = Integer.MIN_VALUE;
         for (int i = 0; i < k; i++) {
@@ -15,13 +15,16 @@ class Solution {
             currentMax = Math.max(currentMax, v);
         }
 
-        int bestStart = -1_000_000_000, bestEnd = 1_000_000_000;
+        int bestStart = 0, bestEnd = 0;
+        long bestWidth = Long.MAX_VALUE;
 
         while (true) {
             int[] top = heap.poll();
             int val = top[0], i = top[1], j = top[2];
 
-            if (currentMax - val < bestEnd - bestStart) {
+            long width = (long) currentMax - val;
+            if (width < bestWidth) {
+                bestWidth = width;
                 bestStart = val;
                 bestEnd = currentMax;
             }
