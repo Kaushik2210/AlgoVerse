@@ -1,7 +1,12 @@
 class Solution {
     public int smallestDivisor(int[] nums, int threshold) {
-        int lo = 1, hi = 0;
-        for (int x : nums) hi = Math.max(hi, x);
+        long total = 0;
+        int hi = 0;
+        for (int x : nums) {
+            total += x;
+            hi = Math.max(hi, x);
+        }
+        int lo = (int) ((total + threshold - 1) / threshold);
 
         while (lo < hi) {
             int mid = lo + (hi - lo) / 2;
@@ -17,8 +22,9 @@ class Solution {
     private boolean feasible(int[] nums, int threshold, int d) {
         long sum = 0;
         for (int x : nums) {
-            sum += (x + d - 1) / d;
+            sum += 1 + (x - 1) / d;
+            if (sum > threshold) return false;
         }
-        return sum <= threshold;
+        return true;
     }
 }

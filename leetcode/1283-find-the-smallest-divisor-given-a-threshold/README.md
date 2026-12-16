@@ -25,7 +25,7 @@ Output: 44
 
 ## Approach
 
-The rounded sum never increases as the divisor grows. Binary search for the smallest feasible divisor. Python computes each rounded quotient with `(x + divisor - 1) // divisor`, keeping it exact and stopping the check as soon as the total exceeds the threshold.
+The rounded sum never increases as the divisor grows. Binary search for the smallest feasible divisor. Compute each rounded quotient with integer arithmetic and stop the check as soon as the total exceeds the threshold.
 
 The rounded sum is at least the unrounded sum, so the divisor must be at least the ceiling of `sum(nums) / threshold`. The largest input value is feasible because it gives one per element.
 
