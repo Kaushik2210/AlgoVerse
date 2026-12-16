@@ -1,13 +1,14 @@
 class Solution {
     public int totalHammingDistance(int[] nums) {
-        int n = nums.length;
+        int occupied = 0;
+        for (int value : nums) occupied |= value;
+
         long total = 0;
-        for (int bit = 0; bit < 30; bit++) {
+        for (int bit = 0; occupied != 0; bit++, occupied >>>= 1) {
+            if ((occupied & 1) == 0) continue;
             int ones = 0;
-            for (int num : nums) {
-                ones += (num >> bit) & 1;
-            }
-            total += (long) ones * (n - ones);
+            for (int value : nums) ones += (value >>> bit) & 1;
+            total += (long) ones * (nums.length - ones);
         }
         return (int) total;
     }

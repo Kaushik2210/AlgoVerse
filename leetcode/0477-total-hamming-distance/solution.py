@@ -3,9 +3,14 @@ from typing import List
 
 class Solution:
     def totalHammingDistance(self, nums: List[int]) -> int:
-        n = len(nums)
+        occupied = 0
+        for value in nums:
+            occupied |= value & 0xFFFFFFFF
+
         total = 0
-        for bit in range(max(nums, default=0).bit_length()):
-            ones = sum((num >> bit) & 1 for num in nums)
-            total += ones * (n - ones)
+        while occupied:
+            bit = occupied & -occupied
+            ones = sum(bool(value & bit) for value in nums)
+            total += ones * (len(nums) - ones)
+            occupied ^= bit
         return total

@@ -1,18 +1,19 @@
 #include <vector>
-using namespace std;
 
 class Solution {
 public:
-    int totalHammingDistance(vector<int>& nums) {
-        int n = (int)nums.size();
+    int totalHammingDistance(std::vector<int>& nums) {
+        unsigned occupied = 0;
+        for (int value : nums) occupied |= static_cast<unsigned>(value);
+
         long long total = 0;
-        for (int bit = 0; bit < 30; bit++) {
+        int n = static_cast<int>(nums.size());
+        for (int bit = 0; occupied != 0; bit++, occupied >>= 1) {
+            if ((occupied & 1u) == 0) continue;
             int ones = 0;
-            for (int num : nums) {
-                ones += (num >> bit) & 1;
-            }
-            total += (long long)ones * (n - ones);
+            for (int value : nums) ones += (static_cast<unsigned>(value) >> bit) & 1u;
+            total += 1LL * ones * (n - ones);
         }
-        return (int)total;
+        return static_cast<int>(total);
     }
 };
