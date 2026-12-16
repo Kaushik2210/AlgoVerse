@@ -59,6 +59,7 @@ For the first split, `(3+4)+5` and `3+(4+5)` both yield 12, then multiplying by 
 
 ## Common mistakes
 
+- Intermediate subexpressions can exceed 32 bits even when every final answer fits. For example, five factors of 99 can be grouped before multiplying by zero. Use wide values inside the recursion and narrow only the final results.
 - Keep repeated results. Different parenthesizations can produce the same number.
 - Split only at operators. A substring containing just digits is one number, even when it has multiple digits.
 
