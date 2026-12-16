@@ -3,27 +3,27 @@ class Solution {
         long lo = Long.parseLong(left);
         long hi = Long.parseLong(right);
         int count = 0;
-        int limit = 100000;
+        for (boolean oddLength : new boolean[]{true, false}) {
+            for (int seed = 1; ; seed++) {
+                long root = mirror(seed, oddLength);
+                if (root > hi / root) break;
 
-        for (int seed = 1; seed < limit; seed++) {
-            String s = Integer.toString(seed);
-
-            String oddStr = s + new StringBuilder(s.substring(0, s.length() - 1)).reverse().toString();
-            String evenStr = s + new StringBuilder(s).reverse().toString();
-
-            long oddRoot = Long.parseLong(oddStr);
-            long evenRoot = Long.parseLong(evenStr);
-
-            for (long root : new long[]{oddRoot, evenRoot}) {
                 long square = root * root;
-                if (square > hi) continue;
-                if (square >= lo && isPalindrome(square)) {
-                    count++;
-                }
+                if (square >= lo && isPalindrome(square)) count++;
             }
         }
 
         return count;
+    }
+
+    private long mirror(int seed, boolean oddLength) {
+        long root = seed;
+        int tail = oddLength ? seed / 10 : seed;
+        while (tail > 0) {
+            root = root * 10 + tail % 10;
+            tail /= 10;
+        }
+        return root;
     }
 
     private boolean isPalindrome(long n) {

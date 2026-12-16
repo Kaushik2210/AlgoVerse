@@ -28,7 +28,7 @@ Checking every number in `[left, right]` for being a super-palindrome directly i
 
 A super-palindrome's root R must satisfy R*R <= right <= 10^18, so R itself is at most about 10^9 — and R has to be a palindrome. Palindromes are cheap to enumerate directly: pick a "seed" for the first half of the digits, then mirror it to build the full palindrome, rather than testing every number for the palindrome property one at a time.
 
-Mirror a seed to form a root. The even-length family mirrors every digit. The odd-length family leaves the middle digit out of the reflected half. Within either family, increasing the seed increases the root, so the Python solution can stop at the first root above the integer square root of `right`. Check both families independently.
+Mirror a seed to form a root. The even-length family mirrors every digit. The odd-length family leaves the middle digit out of the reflected half. Within either family, increasing the seed increases the root. Stop at the first root above the square-root bound, and check both families independently. Java and C++ check `root > right / root` before multiplying, so an oversized root cannot overflow a signed 64-bit square.
 
 Square each root in range. Count it when the square reaches `left` and its digits form a palindrome.
 
