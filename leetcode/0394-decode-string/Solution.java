@@ -3,7 +3,7 @@ import java.util.ArrayDeque;
 
 class Solution {
     public String decodeString(String s) {
-        Deque<String> stringStack = new ArrayDeque<>();
+        Deque<StringBuilder> stringStack = new ArrayDeque<>();
         Deque<Integer> numStack = new ArrayDeque<>();
         StringBuilder current = new StringBuilder();
         int currentNum = 0;
@@ -12,14 +12,13 @@ class Solution {
             if (Character.isDigit(ch)) {
                 currentNum = currentNum * 10 + (ch - '0');
             } else if (ch == '[') {
-                stringStack.push(current.toString());
+                stringStack.push(current);
                 numStack.push(currentNum);
                 current = new StringBuilder();
                 currentNum = 0;
             } else if (ch == ']') {
                 int num = numStack.pop();
-                String prev = stringStack.pop();
-                StringBuilder repeated = new StringBuilder(prev);
+                StringBuilder repeated = stringStack.pop();
                 for (int i = 0; i < num; i++) {
                     repeated.append(current);
                 }

@@ -32,6 +32,8 @@ Output: "abcabccdcdcdef"
 
 Use a stack of frames for open brackets. Each frame keeps a list of fragments for the containing level and the repeat count for the child. Append literals to the current list. On a closing bracket, join the child's fragments once, repeat the completed string, and append it to its parent. This avoids rebuilding a growing prefix on every literal.
 
+Java and C++ keep the unfinished parent buffer on the stack. When the closing bracket arrives, they continue appending to that buffer, avoiding a full copy of the prefix at each bracket.
+
 **Time complexity:** O(n + W) for input length n and W characters copied by joins and repeats, including intermediate expansions.
 **Space complexity:** O(n + W) as an upper bound on active frames and decoded fragments.
 

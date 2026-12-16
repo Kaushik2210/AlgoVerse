@@ -1,6 +1,6 @@
 #include <string>
 #include <stack>
-#include <cctype>
+#include <utility>
 using namespace std;
 
 class Solution {
@@ -11,20 +11,19 @@ public:
         int currentNum = 0;
 
         for (char ch : s) {
-            if (isdigit(ch)) {
+            if (ch >= '0' && ch <= '9') {
                 currentNum = currentNum * 10 + (ch - '0');
             } else if (ch == '[') {
-                st.push({current, currentNum});
-                current = "";
+                st.emplace(std::move(current), currentNum);
+                current.clear();
                 currentNum = 0;
             } else if (ch == ']') {
-                auto [prev, num] = st.top();
+                auto [prev, num] = std::move(st.top());
                 st.pop();
-                string repeated = prev;
                 for (int i = 0; i < num; i++) {
-                    repeated += current;
+                    prev += current;
                 }
-                current = repeated;
+                current = std::move(prev);
             } else {
                 current += ch;
             }
