@@ -1,28 +1,19 @@
-#include <vector>
 #include <deque>
-using namespace std;
+#include <vector>
 
 class Solution {
 public:
-    vector<int> maxSlidingWindow(vector<int>& nums, int k) {
-        deque<int> dq;  // stores indices, values decreasing left to right
-        vector<int> result;
-
-        for (int i = 0; i < (int)nums.size(); i++) {
-            while (!dq.empty() && nums[dq.back()] < nums[i]) {
-                dq.pop_back();
-            }
-            dq.push_back(i);
-
-            if (dq.front() <= i - k) {
-                dq.pop_front();
-            }
-
-            if (i >= k - 1) {
-                result.push_back(nums[dq.front()]);
-            }
+    std::vector<int> maxSlidingWindow(std::vector<int>& nums, int k) {
+        int n = static_cast<int>(nums.size());
+        std::vector<int> result;
+        result.reserve(n - k + 1);
+        std::deque<int> candidates;
+        for (int i = 0; i < n; i++) {
+            if (!candidates.empty() && candidates.front() <= i - k) candidates.pop_front();
+            while (!candidates.empty() && nums[candidates.back()] <= nums[i]) candidates.pop_back();
+            candidates.push_back(i);
+            if (i >= k - 1) result.push_back(nums[candidates.front()]);
         }
-
         return result;
     }
 };
