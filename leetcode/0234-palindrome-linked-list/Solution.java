@@ -20,24 +20,32 @@ class Solution {
             fast = fast.next.next;
         }
 
+        ListNode reversedHead = reverse(slow);
+
+        boolean palindrome = true;
+        ListNode left = head, right = reversedHead;
+        while (right != null) {
+            if (left.val != right.val) {
+                palindrome = false;
+                break;
+            }
+            left = left.next;
+            right = right.next;
+        }
+
+        reverse(reversedHead);
+        return palindrome;
+    }
+
+    private ListNode reverse(ListNode head) {
         ListNode prev = null;
-        ListNode curr = slow;
+        ListNode curr = head;
         while (curr != null) {
             ListNode nextNode = curr.next;
             curr.next = prev;
             prev = curr;
             curr = nextNode;
         }
-
-        ListNode left = head, right = prev;
-        while (right != null) {
-            if (left.val != right.val) {
-                return false;
-            }
-            left = left.next;
-            right = right.next;
-        }
-
-        return true;
+        return prev;
     }
 }
