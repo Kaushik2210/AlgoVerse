@@ -1,10 +1,10 @@
+#include <unordered_map>
+#include <utility>
 #include <vector>
 using namespace std;
 
 class Solution {
-    vector<int> parent, rankArr;
-
-    int find(int x) {
+    int find(vector<int>& parent, int x) {
         while (parent[x] != x) {
             parent[x] = parent[parent[x]];
             x = parent[x];
@@ -12,48 +12,47 @@ class Solution {
         return x;
     }
 
-    bool unite(int a, int b) {
-        int ra = find(a), rb = find(b);
+    bool unite(vector<int>& parent, vector<int>& size, int a, int b) {
+        int ra = find(parent, a), rb = find(parent, b);
         if (ra == rb) return false;
-        if (rankArr[ra] < rankArr[rb]) swap(ra, rb);
+        if (size[ra] < size[rb]) swap(ra, rb);
         parent[rb] = ra;
-        if (rankArr[ra] == rankArr[rb]) rankArr[ra]++;
+        size[ra] += size[rb];
         return true;
     }
 
 public:
     vector<int> numIslands2(int m, int n, vector<vector<int>>& positions) {
-        parent.resize(m * n);
-        rankArr.assign(m * n, 0);
-        for (int i = 0; i < m * n; i++) parent[i] = i;
-
-        vector<vector<bool>> isLand(m, vector<bool>(n, false));
-        int islandCount = 0;
+        unordered_map<long long, int> land;
+        land.reserve(positions.size());
+        vector<int> parent(positions.size()), size(positions.size());
+        int islands = 0;
         vector<int> result;
-        int directions[4][2] = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+        result.reserve(positions.size());
+        const int directions[] = {-1, 0, 1, 0, -1};
 
-        for (auto& pos : positions) {
-            int r = pos[0], c = pos[1];
-            if (isLand[r][c]) {
-                result.push_back(islandCount);
+        for (const auto& pos : positions) {
+            int row = pos[0], col = pos[1];
+            long long key = static_cast<long long>(row) * n + col;
+            int id = static_cast<int>(land.size());
+            if (!land.emplace(key, id).second) {
+                result.push_back(islands);
                 continue;
             }
 
-            isLand[r][c] = true;
-            islandCount++;
-
-            for (auto& d : directions) {
-                int nr = r + d[0], nc = c + d[1];
-                if (nr >= 0 && nr < m && nc >= 0 && nc < n && isLand[nr][nc]) {
-                    if (unite(r * n + c, nr * n + nc)) {
-                        islandCount--;
-                    }
+            parent[id] = id;
+            size[id] = 1;
+            ++islands;
+            for (int d = 0; d < 4; ++d) {
+                int r = row + directions[d], c = col + directions[d + 1];
+                if (r < 0 || r >= m || c < 0 || c >= n) continue;
+                auto neighbor = land.find(static_cast<long long>(r) * n + c);
+                if (neighbor != land.end() && unite(parent, size, id, neighbor->second)) {
+                    --islands;
                 }
             }
-
-            result.push_back(islandCount);
+            result.push_back(islands);
         }
-
         return result;
     }
 };

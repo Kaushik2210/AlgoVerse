@@ -1,10 +1,10 @@
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 class Solution {
-    private int[] parent, rank_;
-
-    private int find(int x) {
+    private int find(int[] parent, int x) {
         while (parent[x] != x) {
             parent[x] = parent[parent[x]];
             x = parent[x];
@@ -12,47 +12,47 @@ class Solution {
         return x;
     }
 
-    private boolean union(int a, int b) {
-        int ra = find(a), rb = find(b);
+    private boolean union(int[] parent, int[] size, int a, int b) {
+        int ra = find(parent, a), rb = find(parent, b);
         if (ra == rb) return false;
-        if (rank_[ra] < rank_[rb]) { int t = ra; ra = rb; rb = t; }
+        if (size[ra] < size[rb]) {
+            int temp = ra;
+            ra = rb;
+            rb = temp;
+        }
         parent[rb] = ra;
-        if (rank_[ra] == rank_[rb]) rank_[ra]++;
+        size[ra] += size[rb];
         return true;
     }
 
     public List<Integer> numIslands2(int m, int n, int[][] positions) {
-        parent = new int[m * n];
-        rank_ = new int[m * n];
-        for (int i = 0; i < m * n; i++) parent[i] = i;
-
-        boolean[][] isLand = new boolean[m][n];
-        int islandCount = 0;
-        List<Integer> result = new ArrayList<>();
-        int[][] directions = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+        Map<Long, Integer> land = new HashMap<>();
+        int[] parent = new int[positions.length];
+        int[] size = new int[positions.length];
+        int islands = 0;
+        List<Integer> result = new ArrayList<>(positions.length);
+        int[] directions = {-1, 0, 1, 0, -1};
 
         for (int[] pos : positions) {
-            int r = pos[0], c = pos[1];
-            if (isLand[r][c]) {
-                result.add(islandCount);
+            int row = pos[0], col = pos[1];
+            long key = (long) row * n + col;
+            int id = land.size();
+            if (land.putIfAbsent(key, id) != null) {
+                result.add(islands);
                 continue;
             }
 
-            isLand[r][c] = true;
-            islandCount++;
-
-            for (int[] d : directions) {
-                int nr = r + d[0], nc = c + d[1];
-                if (nr >= 0 && nr < m && nc >= 0 && nc < n && isLand[nr][nc]) {
-                    if (union(r * n + c, nr * n + nc)) {
-                        islandCount--;
-                    }
-                }
+            parent[id] = id;
+            size[id] = 1;
+            islands++;
+            for (int d = 0; d < 4; d++) {
+                int r = row + directions[d], c = col + directions[d + 1];
+                if (r < 0 || r >= m || c < 0 || c >= n) continue;
+                Integer neighbor = land.get((long) r * n + c);
+                if (neighbor != null && union(parent, size, id, neighbor)) islands--;
             }
-
-            result.add(islandCount);
+            result.add(islands);
         }
-
         return result;
     }
 }

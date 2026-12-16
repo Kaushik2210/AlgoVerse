@@ -28,20 +28,20 @@ Output: [1]
 
 Recomputing islands with a fresh BFS/DFS flood-fill after every single addition would be O(k * m * n) — way too slow. This screams union-find: land only ever gets *added*, never removed, so every addition is naturally an "incremental union" operation, exactly what a disjoint-set structure is built for.
 
-Use a union-find over all `m * n` grid cells (indexed as `row * n + col`), plus a boolean grid tracking which cells are currently land. For each incoming position `(r, c)`:
+Use a union-find to track which land cells are connected. Java and C++ map each added cell's key `row * n + col` to a compact union-find index. A missing key represents water, so no storage is needed for untouched cells. Python uses dense arrays for the grid and union-find. For each incoming position `(r, c)`:
 - If it's already land (a duplicate position appearing again in the input), nothing changes — just record the current island count again.
 - Otherwise, mark it land and optimistically assume it starts a brand-new island, incrementing the running island count.
 - Then check its up to 4 neighbors: for every neighbor that's already land, try to union the new cell with it. Each successful union (meaning the two cells weren't already in the same set) means two previously-separate islands just got merged into one — decrement the island count once per successful union.
 
-Because union-find's `find` uses path compression and `union` uses union-by-rank, each operation is nearly O(1) amortized (technically O(α(n)), the inverse Ackermann function, which is effectively constant for any realistic input size). Recording the island count after processing each position gives the full answer array directly.
+Because union-find's `find` uses path compression and `union` joins smaller trees to larger ones or uses union-by-rank, each operation is nearly O(1) amortized (technically O(α(n)), the inverse Ackermann function, which is effectively constant for any realistic input size). Recording the island count after processing each position gives the full answer array directly.
 
-**Time complexity:** O((m*n) + k * α(m*n)) where k is the number of positions — O(m*n) to initialize the union-find and land grid, then O(α(m*n)) amortized per position for its find/union calls.
+**Java and C++:** O(k * α(k)) expected time and O(k) auxiliary space for k additions. The hash map and union-find are sized by the number of additions, independent of the area of the grid.
 
-**Space complexity:** O(m*n) for the union-find parent/rank arrays and the land grid.
+**Python:** O(m * n + k * α(m * n)) time and O(m * n) auxiliary space for its dense arrays.
 
 ## Walkthrough
 
-Use a `1 x 3` grid and `positions = [[0, 0], [0, 2], [0, 1], [0, 1]]`. The two end cells get IDs 0 and 2 and produce counts 1 and 2. Adding the middle cell (ID 1) briefly raises the count to 3. Its union with ID 0 lowers the count to 2, and its union with ID 2 lowers it to 1. The repeated middle cell is already land, so the method appends 1 again and returns `[1, 2, 1, 1]`.
+Use a `1 x 3` grid and `positions = [[0, 0], [0, 2], [0, 1], [0, 1]]`. The two end cells have grid keys 0 and 2 and produce counts 1 and 2. Adding the middle cell (key 1) briefly raises the count to 3. Its union with key 0 lowers the count to 2, and its union with key 2 lowers it to 1. The repeated middle cell is already land, so the method appends 1 again and returns `[1, 2, 1, 1]`.
 
 ## Common mistakes
 
