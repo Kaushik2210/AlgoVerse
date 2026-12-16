@@ -29,6 +29,8 @@ Build a frequency counter `need` for `p`, and a frequency counter `window` for t
 
 Since anagram just means "same letter multiset," comparing frequency counters is exactly the right equality check — order inside the window doesn't matter.
 
+Java and C++ track how many letters have a nonzero difference between the window and target counts. Only the entering and leaving letters can change that total. A full window matches when the total is zero.
+
 **Time complexity:** O(n) where n = len(s) — each position enters and leaves the window once; counter comparisons are bounded by the 26-letter alphabet.
 
 **Python space complexity:** O(1) for the counters and prefix iterator, plus O(k) for the output indices. `islice` feeds the first window directly to the counter without copying a substring.
