@@ -1,4 +1,5 @@
 #include <unordered_map>
+#include <climits>
 using namespace std;
 
 class TwoSum {
@@ -11,10 +12,11 @@ public:
 
     bool find(int value) {
         for (auto& [k, cnt] : counts) {
-            int complement = value - k;
+            long long complement = static_cast<long long>(value) - k;
+            if (complement < INT_MIN || complement > INT_MAX) continue;
             if (complement == k) {
                 if (cnt > 1) return true;
-            } else if (counts.count(complement)) {
+            } else if (counts.count(static_cast<int>(complement))) {
                 return true;
             }
         }

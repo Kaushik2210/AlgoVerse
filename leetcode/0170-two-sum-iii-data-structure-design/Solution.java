@@ -14,10 +14,11 @@ class TwoSum {
     public boolean find(int value) {
         for (Map.Entry<Integer, Integer> entry : counts.entrySet()) {
             int k = entry.getKey();
-            int complement = value - k;
+            long complement = (long) value - k;
+            if (complement < Integer.MIN_VALUE || complement > Integer.MAX_VALUE) continue;
             if (complement == k) {
                 if (entry.getValue() > 1) return true;
-            } else if (counts.containsKey(complement)) {
+            } else if (counts.containsKey((int) complement)) {
                 return true;
             }
         }
