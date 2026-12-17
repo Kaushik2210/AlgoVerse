@@ -33,11 +33,11 @@ Explanation: The extra revisions in version2 are all 0, so they don't matter.
 
 The naive trap here is comparing the version strings lexicographically or comparing revisions as strings — that breaks immediately on something like `"1.2"` vs `"1.10"`, since `"2" > "10"` as strings but `2 < 10` as numbers. Revisions have to be compared as integers, and they need to line up positionally even when one version has more revisions than the other.
 
-Split each version on `.` to get a list of revision strings, then walk both lists side by side using an index that goes up to the longer of the two lengths. At each position, pull the revision from each list if it exists, converting it to an integer (which naturally strips leading zeros), or treat it as `0` if that version ran out of revisions. Compare the two integers: if they differ, the answer is immediate (`-1` or `1`). If every position ties, the versions are equal and the answer is `0`.
+Scan corresponding revisions without converting them to fixed-width integers. Skip leading zeros, then compare the number of remaining digits. If the lengths match, compare the digits from left to right. A missing revision behaves like zero.
 
-**Time complexity:** O(n + m) where n and m are the lengths of the two version strings — splitting and scanning are both linear.
+**Time complexity:** O(n + m), where n and m are the version string lengths.
 
-**Space complexity:** O(n + m) for the split revision lists.
+**Space complexity:** O(1) auxiliary space.
 
 ## Walkthrough
 
@@ -47,7 +47,7 @@ At index `2`, the first version has run out of parts and supplies zero. The seco
 
 ## Common mistakes
 
-- Convert each part to an integer before comparing so leading zeros have no effect.
+- Skip leading zeros before comparing digit counts and values. A revision can be too large for a fixed-width integer.
 - Iterate through the longer list of revisions and substitute zero for missing parts. A later nonzero part can decide the result.
 - Return as soon as a revision differs because later positions cannot override that decision.
 

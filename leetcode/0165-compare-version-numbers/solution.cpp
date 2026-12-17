@@ -1,33 +1,26 @@
 #include <string>
-#include <vector>
-#include <sstream>
 using namespace std;
 
 class Solution {
 public:
-    int compareVersion(string version1, string version2) {
-        vector<int> parts1 = split(version1);
-        vector<int> parts2 = split(version2);
-        int n = max(parts1.size(), parts2.size());
-
-        for (int i = 0; i < n; i++) {
-            int v1 = i < (int)parts1.size() ? parts1[i] : 0;
-            int v2 = i < (int)parts2.size() ? parts2[i] : 0;
-            if (v1 < v2) return -1;
-            if (v1 > v2) return 1;
+    int compareVersion(const string& version1, const string& version2) {
+        size_t i = 0, j = 0;
+        while (i < version1.size() || j < version2.size()) {
+            size_t end1 = i, end2 = j;
+            while (end1 < version1.size() && version1[end1] != '.') ++end1;
+            while (end2 < version2.size() && version2[end2] != '.') ++end2;
+            while (i < end1 && version1[i] == '0') ++i;
+            while (j < end2 && version2[j] == '0') ++j;
+            size_t length1 = end1 - i, length2 = end2 - j;
+            if (length1 != length2) return length1 < length2 ? -1 : 1;
+            for (size_t k = 0; k < length1; ++k) {
+                if (version1[i + k] != version2[j + k]) {
+                    return version1[i + k] < version2[j + k] ? -1 : 1;
+                }
+            }
+            i = end1 < version1.size() ? end1 + 1 : end1;
+            j = end2 < version2.size() ? end2 + 1 : end2;
         }
-
         return 0;
-    }
-
-private:
-    vector<int> split(const string& version) {
-        vector<int> result;
-        stringstream ss(version);
-        string token;
-        while (getline(ss, token, '.')) {
-            result.push_back(stoi(token));
-        }
-        return result;
     }
 };
