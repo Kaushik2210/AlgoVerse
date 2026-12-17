@@ -26,16 +26,17 @@ Explanation: [7,10] and [2,4] don't overlap, one room handles both
 
 ## Approach
 
-Process meetings by start time. Store the end time of the last meeting assigned to each room in a min-heap. If the earliest room finishes by the new meeting's start, reuse it by replacing its heap entry. Otherwise all rooms overlap the new meeting and one extra room is necessary.
+Sort the start times and end times independently. Scan the starts in order. Before a start, release every room whose meeting has ended. Allocate one room for the new meeting and keep the largest number occupied at once.
 
-The heap keeps one entry per allocated room even if it is free. Its final size is the minimum number of rooms.
+An end time equal to the next start releases its room first. This allows back-to-back meetings to share a room.
 
-**Time complexity:** O(n log n) worst case.
-**Space complexity:** O(n) for a sorted copy and O(R) for R allocated rooms.
+**Time complexity:** O(n log n) for sorting, followed by a linear scan.
+
+**Space complexity:** O(n) for the separate start and end arrays.
 
 ## Walkthrough
 
-For `[[0,30],[5,10],[15,20]]`, the first two meetings overlap and occupy two rooms. At time 15, the room whose meeting ended at 10 is available. Replace its end time with 20. The final room count is two.
+For `[[0,30],[5,10],[15,20]]`, the sorted starts are `[0,5,15]` and ends are `[10,20,30]`. The starts at 0 and 5 occupy two rooms. The meeting ending at 10 releases a room before the start at 15, so the peak remains two.
 
 ## Common mistakes
 
