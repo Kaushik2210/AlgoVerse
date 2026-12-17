@@ -29,6 +29,8 @@ Since only *unique value pairs* matter, not index pairs, the first move is to co
 - **k == 0**: a pair needs the *same* value twice, so it only counts if that value appears more than once in the array. Count how many distinct values have frequency > 1.
 - **k > 0**: for each distinct value `v`, check whether `v + k` is also present in the map. If so, `(v, v+k)` is a valid unique pair — no need to also check `v - k`, since that pair gets found when `v - k` itself is the one being iterated over.
 
+Java and C++ add in a wider type before checking whether the candidate fits in a 32-bit key. This prevents wraparound from creating a false pair at the signed integer boundary.
+
 Negative `k` can never produce a valid pair (an absolute difference can't be negative), so that's an immediate 0.
 
 Verified against `nums = [3,1,4,1,5], k = 2` -> 2, `nums = [1,2,3,4,5], k = 1` -> 4, and `nums = [1,3,1,5,4], k = 0` -> 1 (only the value 1 repeats).

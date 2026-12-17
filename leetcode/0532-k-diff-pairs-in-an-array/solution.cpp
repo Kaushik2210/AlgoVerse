@@ -1,4 +1,5 @@
 #include <vector>
+#include <climits>
 #include <unordered_map>
 using namespace std;
 
@@ -23,7 +24,8 @@ public:
             }
         } else {
             for (auto& [value, freq] : count) {
-                if (count.find(value + k) != count.end()) {
+                long long candidate = static_cast<long long>(value) + k;
+                if (candidate <= INT_MAX && count.find(static_cast<int>(candidate)) != count.end()) {
                     result++;
                 }
             }

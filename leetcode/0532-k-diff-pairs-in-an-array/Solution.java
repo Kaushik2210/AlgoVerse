@@ -21,7 +21,8 @@ class Solution {
             }
         } else {
             for (int value : count.keySet()) {
-                if (count.containsKey(value + k)) {
+                long candidate = (long) value + k;
+                if (candidate <= Integer.MAX_VALUE && count.containsKey((int) candidate)) {
                     result++;
                 }
             }
