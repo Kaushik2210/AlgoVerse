@@ -6,7 +6,7 @@ class Solution {
         Arrays.sort(pairs, Comparator.comparingInt(p -> p[1]));
 
         int count = 0;
-        int currentEnd = Integer.MIN_VALUE;
+        long currentEnd = Long.MIN_VALUE;
         for (int[] pair : pairs) {
             if (pair[0] > currentEnd) {
                 count++;

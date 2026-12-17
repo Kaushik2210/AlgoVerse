@@ -11,7 +11,7 @@ public:
         });
 
         int count = 0;
-        int currentEnd = INT_MIN;
+        long long currentEnd = LLONG_MIN;
         for (auto& pair : pairs) {
             if (pair[0] > currentEnd) {
                 count++;
