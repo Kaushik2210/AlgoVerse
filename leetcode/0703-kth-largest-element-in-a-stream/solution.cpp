@@ -11,9 +11,11 @@ public:
     }
 
     int add(int val) {
-        minHeap.push(val);
-        if ((int)minHeap.size() > k) {
+        if (minHeap.size() < static_cast<size_t>(k)) {
+            minHeap.push(val);
+        } else if (val > minHeap.top()) {
             minHeap.pop();
+            minHeap.push(val);
         }
         return minHeap.top();
     }

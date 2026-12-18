@@ -31,7 +31,7 @@ Re-sorting the whole stream on every `add` call would work but is wasteful — O
 The trick is to only ever keep the `k` largest elements seen so far, in a min-heap of size `k`. The smallest element among those top `k` — the heap's root — is by definition the `k`th largest overall, since each other retained value is at least as large, and each discarded value is at most as large. So:
 
 - Python heapifies only the first `k` initial values. It feeds any remaining initial values through the bounded heap one by one.
-- If the heap still has fewer than `k` entries, push the new value. Otherwise, keep the larger of that value and the heap's old minimum by pushing and popping together. The new root is the kth largest.
+- If the heap still has fewer than `k` entries, push the new value. Otherwise, replace the old minimum only when the incoming value is larger. A value equal to or below the root leaves the retained multiset unchanged. The new root is the kth largest.
 
 **Time complexity:** O(n log(k + 1)) worst-case initialization for n supplied values, and O(log(k + 1)) per addition.
 **Space complexity:** O(k) heap entries throughout initialization and subsequent additions.

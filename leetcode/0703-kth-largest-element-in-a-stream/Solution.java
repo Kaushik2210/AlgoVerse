@@ -13,9 +13,11 @@ class KthLargest {
     }
 
     public int add(int val) {
-        heap.offer(val);
-        if (heap.size() > k) {
+        if (heap.size() < k) {
+            heap.offer(val);
+        } else if (val > heap.peek()) {
             heap.poll();
+            heap.offer(val);
         }
         return heap.peek();
     }
