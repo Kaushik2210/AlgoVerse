@@ -1,3 +1,5 @@
+#include <climits>
+
 /**
  * // This is the ArrayReader's API interface.
  * // You should not implement it, or speculate about its implementation
@@ -10,12 +12,17 @@
 class Solution {
 public:
     int search(const ArrayReader& reader, int target) {
-        int bound = 1;
-        while (reader.get(bound) < target) {
+        if (target == INT_MAX) return -1;
+        int lo = 0, bound = 1;
+        while (true) {
+            int value = reader.get(bound);
+            if (value == target) return bound;
+            if (value > target) break;
+            lo = bound + 1;
             bound *= 2;
         }
 
-        int lo = bound / 2, hi = bound;
+        int hi = bound - 1;
         while (lo <= hi) {
             int mid = lo + (hi - lo) / 2;
             int val = reader.get(mid);
