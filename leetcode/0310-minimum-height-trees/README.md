@@ -26,9 +26,9 @@ Explanation: Both node 3 and node 4 give the minimum height of 2.
 
 ## Approach
 
-Checking every node as a candidate root and computing its height with a full BFS/DFS would be O(n^2), too slow for n up to 2*10^4. There's a much cleaner insight: the nodes that minimize the height are always the **centroid(s)** of the tree — the node(s) sitting right in the middle. A tree has at most 2 centroids (never 3+), and they can be found by repeatedly stripping away the outermost layer of leaves, like peeling an onion from the outside in.
+Checking every node as a candidate root and computing its height with a full BFS/DFS would be O(n^2), too slow for n up to 2*10^4. There's a much cleaner insight: the nodes that minimize the height are always the **center(s)** of the tree — the node(s) sitting right in the middle. A tree has at most 2 centers (never 3+), and they can be found by repeatedly stripping away the outermost layer of leaves, like peeling an onion from the outside in.
 
-Here's why that works intuitively: any leaf node can never be an optimal root, because rooting at its only neighbor instead would only shrink the height (you'd cut off one hop to the farthest point). So the leaves are always the worst choices, and removing them can only help. Repeat this stripping process — treat it as layers, like BFS from the "outside" — and whatever node(s) survive last, after every leaf has been trimmed away, are the tree's centroid(s), and rooting there gives the minimum possible height.
+Here's why that works intuitively: any leaf node can never be an optimal root, because rooting at its only neighbor instead would only shrink the height (you'd cut off one hop to the farthest point). So the leaves are always the worst choices, and removing them can only help. Repeat this stripping process — treat it as layers, like BFS from the "outside" — and whatever node(s) survive last, after every leaf has been trimmed away, are the tree's center(s), and rooting there gives the minimum possible height.
 
 Concretely: build an adjacency list and track each node's degree. Start with all current leaves (degree <= 1) in a queue. Repeatedly pop the current layer of leaves, "remove" them by decrementing their neighbors' degrees, and push any neighbor that becomes a new leaf (degree drops to 1) as the next layer. Keep peeling layers until 2 or fewer nodes remain — those are the answer. (Special-case `n == 1`: the single node is its own answer with no edges to process.)
 
@@ -50,6 +50,7 @@ Both remaining nodes are valid roots. From node 2 the farthest endpoint is 5 at 
 
 ## Common mistakes
 
+- A tree center minimizes the maximum distance to any node. A tree centroid minimizes the size of the largest component after removal, and can be a different node.
 - Record the current queue length before processing a layer. Newly exposed leaves belong to the next round.
 - Stop at one or two remaining nodes. Two adjacent centers can both minimize the height.
 
