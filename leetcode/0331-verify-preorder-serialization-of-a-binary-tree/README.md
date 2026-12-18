@@ -38,7 +38,7 @@ At the very end, a valid full binary tree must have used up every slot exactly â
 
 **Time complexity:** O(n) for a string of length `n`.
 
-**Python space complexity:** O(1) auxiliary space. Splitting the text into a list of tokens requires O(n) space.
+**Space complexity:** O(1) auxiliary space. Java and C++ also validate token syntax while scanning, rejecting empty tokens and incomplete numbers.
 
 ## Walkthrough
 
