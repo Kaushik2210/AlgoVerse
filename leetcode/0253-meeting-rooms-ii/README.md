@@ -26,13 +26,15 @@ Explanation: [7,10] and [2,4] don't overlap, one room handles both
 
 ## Approach
 
-Sort the start times and end times independently. Scan the starts in order. Before a start, release every room whose meeting has ended. Allocate one room for the new meeting and keep the largest number occupied at once.
+Java and C++ sort the start times and end times independently. Scan the starts in order. Before a start, release every room whose meeting has ended. Allocate one room for the new meeting and keep the largest number occupied at once.
+
+Python sorts meetings by start time and keeps a min-heap of room end times. When the earliest end is no later than the next start, it replaces that end with the new one. Otherwise, it adds a room. The heap retains one end time for each allocated room.
 
 An end time equal to the next start releases its room first. This allows back-to-back meetings to share a room.
 
-**Time complexity:** O(n log n) for sorting, followed by a linear scan.
+**Time complexity:** O(n log n). Java and C++ sort and then scan linearly. Python sorts and performs heap operations for each meeting.
 
-**Space complexity:** O(n) for the separate start and end arrays.
+**Space complexity:** O(n) for the sorted data and, in Python, the room heap.
 
 ## Walkthrough
 
@@ -45,6 +47,6 @@ For `[[0,30],[5,10],[15,20]]`, the sorted starts are `[0,5,15]` and ends are `[1
 
 ## Follow-ups
 
-- *Heap-free version:* sort the starts and the ends separately and walk both with two pointers. Every start before the earliest unfinished end needs a new room.
+- *Sorted endpoints:* walk starts and ends with two pointers. Every start before the earliest unfinished end needs a new room.
 - *Just checking for a conflict* (LeetCode 252): sort by start and compare each meeting with the previous one.
 - *Report which room each meeting uses:* store `(end, room id)` in the heap.
