@@ -29,7 +29,7 @@ Explanation: maxDepth = 3. 1 is at depth 1 (weight 3), 4 is at depth 2 (weight 2
 
 In Python, traverse the structure with one iterator per active list. The stack size gives the current depth. Whenever you encounter an integer, add it to the total, add its value times its depth to a second total, and update the deepest integer depth.
 
-After the traversal, multiply the unweighted total by the deepest integer depth plus one, then subtract the depth-weighted total. This applies the inverse weight to every integer in the sum. Empty branches never update the deepest integer depth.
+After the traversal, multiply the unweighted total by the deepest integer depth plus one, then subtract the depth-weighted total. This applies the inverse weight to every integer in the sum. Empty branches never update the deepest integer depth. Java and C++ first find the deepest integer, then compute inverse weights in a second traversal.
 
 **Time complexity:** O(n), where n is the total number of integers and list entries.
 

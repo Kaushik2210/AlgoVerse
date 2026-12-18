@@ -29,9 +29,11 @@ public:
 
 private:
     int maxDepth(const vector<NestedInteger>& items, int depth) {
-        int deepest = depth;
+        int deepest = 0;
         for (const auto& item : items) {
-            if (!item.isInteger()) {
+            if (item.isInteger()) {
+                deepest = max(deepest, depth);
+            } else {
                 deepest = max(deepest, maxDepth(item.getList(), depth + 1));
             }
         }

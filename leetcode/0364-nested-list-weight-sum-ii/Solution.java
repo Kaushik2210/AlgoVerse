@@ -24,9 +24,11 @@ class Solution {
     }
 
     private int maxDepth(List<NestedInteger> items, int depth) {
-        int deepest = depth;
+        int deepest = 0;
         for (NestedInteger item : items) {
-            if (!item.isInteger()) {
+            if (item.isInteger()) {
+                deepest = Math.max(deepest, depth);
+            } else {
                 deepest = Math.max(deepest, maxDepth(item.getList(), depth + 1));
             }
         }
