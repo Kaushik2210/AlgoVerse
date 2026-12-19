@@ -5,16 +5,17 @@ using namespace std;
 class Solution {
 public:
     vector<vector<int>> permuteUnique(vector<int>& nums) {
-        sort(nums.begin(), nums.end());
+        vector<int> sorted = nums;
+        sort(sorted.begin(), sorted.end());
         vector<bool> used(nums.size(), false);
         vector<vector<int>> result;
         vector<int> path;
-        backtrack(nums, used, path, result);
+        backtrack(sorted, used, path, result);
         return result;
     }
 
 private:
-    void backtrack(vector<int>& nums, vector<bool>& used, vector<int>& path,
+    void backtrack(const vector<int>& nums, vector<bool>& used, vector<int>& path,
                     vector<vector<int>>& result) {
         if (path.size() == nums.size()) {
             result.push_back(path);

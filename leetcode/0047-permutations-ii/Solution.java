@@ -9,8 +9,8 @@ class Solution {
     private List<Integer> path;
 
     public List<List<Integer>> permuteUnique(int[] nums) {
-        Arrays.sort(nums);
-        this.nums = nums;
+        this.nums = nums.clone();
+        Arrays.sort(this.nums);
         this.used = new boolean[nums.length];
         this.result = new ArrayList<>();
         this.path = new ArrayList<>();
