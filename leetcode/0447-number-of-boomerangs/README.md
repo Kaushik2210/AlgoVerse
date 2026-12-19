@@ -41,6 +41,7 @@ The distance-4 bucket contributes `2 * 1 = 2`, one for each ordering of the adja
 
 ## Common mistakes
 
+- Widen coordinate differences before squaring when adapting the calculation to larger coordinates.
 - Reset the distance counts for each pivot so each pair shares the same starting point.
 - Multiply the bucket size by one less than itself to count ordered pairs of distinct points.
 

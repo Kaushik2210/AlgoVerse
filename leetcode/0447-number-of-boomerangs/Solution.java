@@ -6,11 +6,11 @@ class Solution {
         int total = 0;
 
         for (int[] p0 : points) {
-            Map<Integer, Integer> distCount = new HashMap<>();
+            Map<Long, Integer> distCount = new HashMap<>();
             for (int[] p1 : points) {
-                int dx = p1[0] - p0[0];
-                int dy = p1[1] - p0[1];
-                int d = dx * dx + dy * dy;
+                long dx = (long) p1[0] - p0[0];
+                long dy = (long) p1[1] - p0[1];
+                long d = dx * dx + dy * dy;
                 distCount.merge(d, 1, Integer::sum);
             }
 
