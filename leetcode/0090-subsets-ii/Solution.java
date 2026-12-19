@@ -8,8 +8,8 @@ class Solution {
     private List<Integer> path;
 
     public List<List<Integer>> subsetsWithDup(int[] nums) {
-        Arrays.sort(nums);
-        this.nums = nums;
+        this.nums = nums.clone();
+        Arrays.sort(this.nums);
         this.result = new ArrayList<>();
         this.path = new ArrayList<>();
 

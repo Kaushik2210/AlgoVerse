@@ -26,9 +26,9 @@ This is Subsets (78) with duplicate values in the input, which would otherwise g
 
 Sort the array first so equal values are adjacent. Then, within a single call's loop over candidates to extend the current path with, skip a candidate if it equals the previous candidate considered at that same loop (`i > start and nums[i] == nums[i-1]`). This is the same trick used in Combination Sum II: it doesn't stop equal values from ever being used together (a subset like `[2,2]` is still built by using both at *different* recursion depths), it only stops the same value from being chosen twice as the "next pick" at one decision point, which is exactly what would otherwise generate the same subset twice.
 
-**Time complexity:** O(n · 2^n) worst case including copying subsets into the output. With distinct elements, each value appears in half the subsets. Python sorts a copy so the caller's list keeps its original order.
+**Time complexity:** O(n · 2^n) worst case including copying subsets into the output. With distinct elements, each value appears in half the subsets. Each implementation sorts a copy so the caller's list keeps its original order.
 
-**Space complexity:** O(n) for the recursion depth and path, on top of the O(n * 2^n) needed to store the output subsets.
+**Space complexity:** O(n) for the sorted copy, recursion depth, and path, on top of the O(n * 2^n) needed to store the output subsets.
 
 ## Walkthrough
 

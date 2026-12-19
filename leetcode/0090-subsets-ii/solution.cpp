@@ -5,15 +5,16 @@ using namespace std;
 class Solution {
 public:
     vector<vector<int>> subsetsWithDup(vector<int>& nums) {
-        sort(nums.begin(), nums.end());
+        vector<int> sorted = nums;
+        sort(sorted.begin(), sorted.end());
         vector<vector<int>> result;
         vector<int> path;
-        backtrack(nums, 0, path, result);
+        backtrack(sorted, 0, path, result);
         return result;
     }
 
 private:
-    void backtrack(vector<int>& nums, int start, vector<int>& path,
+    void backtrack(const vector<int>& nums, int start, vector<int>& path,
                     vector<vector<int>>& result) {
         result.push_back(path);
 
