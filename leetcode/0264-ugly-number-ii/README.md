@@ -47,6 +47,7 @@ Append 6 once and move both pointers that produced it. The first eight values ar
 
 ## Common mistakes
 
+- Widen each candidate product before taking the minimum. A candidate can exceed 32 bits even when the requested ugly number fits.
 - Advance every pointer that matches the chosen value. Using an `if / else if` chain leaves a duplicate candidate behind.
 - Start the sequence at 1. It is the first ugly number and supplies the initial candidates.
 
