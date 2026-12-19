@@ -1,0 +1,16 @@
+class Solution {
+    public boolean searchMatrix(int[][] matrix, int target) {
+        int rows = matrix.length, cols = matrix[0].length;
+        int left = 0, right = rows * cols;
+        while (left < right) {
+            int mid = left + (right - left) / 2;
+            int value = matrix[mid / cols][mid % cols];
+            if (value < target) {
+                left = mid + 1;
+            } else {
+                right = mid;
+            }
+        }
+        return left < rows * cols && matrix[left / cols][left % cols] == target;
+    }
+}
