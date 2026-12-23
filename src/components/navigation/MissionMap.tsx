@@ -46,7 +46,7 @@ export default function MissionMap() {
                 href={href}
                 aria-label={collapsed ? title : undefined}
                 aria-current={pathname === href ? "page" : undefined}
-                className="flex min-h-9 items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-text-muted transition-colors hover:bg-white/5 hover:text-foreground aria-[current=page]:bg-cyan/10 aria-[current=page]:text-cyan"
+                className="flex min-h-9 items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-text-muted transition-colors hover:bg-white/5 hover:text-foreground aria-[current=page]:bg-cyan/10 aria-[current=page]:text-cyan aria-[current=page]:shadow-[inset_3px_0_0_var(--color-cyan),0_0_18px_-8px_var(--color-cyan)]"
               >
                 <Icon size={16} aria-hidden className="mx-1 shrink-0" />
                 {!collapsed && <span className="truncate">{title}</span>}
@@ -112,7 +112,7 @@ function MapSection({
                 className={cn(
                   "relative z-10 flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm transition-colors",
                   active
-                    ? "bg-cyan/10 text-cyan"
+                    ? "bg-gradient-to-r from-cyan/20 to-violet/10 text-cyan shadow-[inset_3px_0_0_var(--color-cyan),0_0_18px_-8px_var(--color-cyan)]"
                     : "text-text-muted hover:bg-white/5 hover:text-foreground"
                 )}
               >
