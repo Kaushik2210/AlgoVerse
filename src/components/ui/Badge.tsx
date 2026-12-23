@@ -3,9 +3,9 @@ import { cn } from "@/lib/utils";
 type BadgeVariant = "cyan" | "violet" | "amber" | "neutral";
 
 const variantClasses: Record<BadgeVariant, string> = {
-  cyan: "text-cyan border-cyan/30 bg-cyan/10",
-  violet: "text-violet border-violet/30 bg-violet/10",
-  amber: "text-amber border-amber/30 bg-amber/10",
+  cyan: "text-cyan border-cyan/40 bg-cyan/10 shadow-[0_0_12px_-3px_var(--color-cyan)]",
+  violet: "text-violet border-violet/40 bg-violet/10 shadow-[0_0_12px_-3px_var(--color-violet)]",
+  amber: "text-amber border-amber/40 bg-amber/10 shadow-[0_0_12px_-3px_var(--color-amber)]",
   neutral: "text-text-muted border-glass-border-token bg-white/5",
 };
 
