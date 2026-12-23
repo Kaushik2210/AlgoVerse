@@ -52,7 +52,7 @@ export default function RoadmapView({
         </div>
         <div className="h-2 w-full overflow-hidden rounded-full bg-glass-border-token/60">
           <motion.div
-            className="h-full rounded-full bg-violet shadow-[0_0_10px_rgba(139,92,246,0.5)]"
+            className="h-full rounded-full bg-gradient-to-r from-cyan via-violet to-pink shadow-[0_0_12px_rgba(168,85,247,0.6)]"
             initial={{ width: 0 }}
             animate={{ width: `${percent}%` }}
             transition={{ duration: 0.6, ease: "easeOut" }}
