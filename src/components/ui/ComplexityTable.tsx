@@ -15,7 +15,7 @@ export default function ComplexityTable({ rows }: { rows: ComplexityRow[] }) {
       <div className="overflow-x-auto">
         <table className="w-full text-sm font-mono-data">
           <thead>
-            <tr className="border-b border-glass-border-token text-left text-text-muted text-xs uppercase tracking-wide">
+            <tr className="border-b border-glass-border-token text-left text-text-muted text-xs uppercase tracking-wide bg-gradient-to-r from-cyan/10 via-violet/10 to-pink/10">
               <th className="px-4 py-3 font-medium">Operation</th>
               <th className="px-4 py-3 font-medium">Best</th>
               <th className="px-4 py-3 font-medium">Average</th>
@@ -28,6 +28,7 @@ export default function ComplexityTable({ rows }: { rows: ComplexityRow[] }) {
               <tr
                 key={r.operation}
                 className={cn(
+                  "transition-colors hover:bg-violet/10",
                   i !== rows.length - 1 && "border-b border-glass-border-token/60"
                 )}
               >
