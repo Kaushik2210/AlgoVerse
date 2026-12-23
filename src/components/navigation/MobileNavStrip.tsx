@@ -16,7 +16,7 @@ export default function MobileNavStrip() {
   return (
     <nav
       aria-label="Topic navigation"
-      className="md:hidden flex gap-2 overflow-x-auto px-4 py-3 border-b border-glass-border-token"
+      className="md:hidden flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-4 py-3 border-b border-glass-border-token"
     >
       {items.map((item) => (
         <Link
