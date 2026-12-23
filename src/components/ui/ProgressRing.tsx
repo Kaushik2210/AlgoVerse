@@ -14,9 +14,9 @@ interface ProgressRingProps {
 }
 
 const colorHex: Record<NonNullable<ProgressRingProps["color"]>, string> = {
-  cyan: "#00f0ff",
-  violet: "#a855f7",
-  amber: "#ffb020",
+  cyan: "var(--color-cyan)",
+  violet: "var(--color-violet)",
+  amber: "var(--color-amber)",
 };
 
 export default function ProgressRing({
@@ -62,7 +62,7 @@ export default function ProgressRing({
           initial={{ strokeDashoffset: circumference }}
           animate={{ strokeDashoffset: offset }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          style={{ filter: `drop-shadow(0 0 4px ${colorHex[color]}88)` }}
+          style={{ filter: `drop-shadow(0 0 4px color-mix(in srgb, ${colorHex[color]} 55%, transparent))` }}
         />
       </svg>
       <span className="absolute inset-0 flex items-center justify-center font-mono-data text-xs font-semibold">
