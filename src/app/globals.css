@@ -84,9 +84,12 @@ html.light {
      dark mode. Same hues, deepened lightness/saturation so text stays
      legible (~4.6:1+ contrast on white) and accents read as "premium"
      rather than neon-on-paper. */
-  --color-cyan: #0089a8;
+  --color-cyan: #00718b;
   --color-violet: #7c3aed;
   --color-amber: #a15c00;
+
+  /* the dark-theme grey is too faint on paper; this one passes WCAG AA */
+  --color-text-muted: var(--color-text-muted-light);
 
   /* idle surfaces: a soft dark tint instead of a white overlay, which is
      invisible against a light background */
