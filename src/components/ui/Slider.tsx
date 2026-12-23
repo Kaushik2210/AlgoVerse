@@ -43,7 +43,7 @@ export default function Slider({
         aria-label={label ?? "slider"}
         className="w-full h-1.5 rounded-full appearance-none cursor-pointer outline-none accent-cyan"
         style={{
-          background: `linear-gradient(to right, var(--color-cyan) 0%, var(--color-cyan) ${percent}%, var(--color-glass-border) ${percent}%, var(--color-glass-border) 100%)`,
+          background: `linear-gradient(to right, var(--color-cyan) 0%, var(--color-violet) ${percent}%, var(--color-glass-border) ${percent}%, var(--color-glass-border) 100%)`,
         }}
       />
     </div>
