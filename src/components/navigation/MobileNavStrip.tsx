@@ -23,9 +23,9 @@ export default function MobileNavStrip() {
           key={item.slug}
           href={item.href}
           className={cn(
-            "shrink-0 rounded-full border px-3 py-1.5 text-xs font-mono-data whitespace-nowrap transition-colors",
+            "shrink-0 inline-flex min-h-11 items-center rounded-full border px-4 text-xs font-mono-data whitespace-nowrap transition-colors",
             pathname === item.href
-              ? "border-cyan/60 text-cyan bg-cyan/10"
+              ? "border-cyan/60 text-cyan bg-gradient-to-r from-cyan/20 to-violet/20 shadow-[0_0_14px_-4px_var(--color-cyan)]"
               : "border-glass-border-token text-text-muted"
           )}
         >
