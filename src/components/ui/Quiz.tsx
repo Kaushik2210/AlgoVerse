@@ -74,11 +74,11 @@ export default function Quiz({
                   onClick={() => select(qi, oi)}
                   disabled={submitted}
                   className={cn(
-                    "flex items-center justify-between rounded-lg border px-3 py-2 text-left text-sm transition-colors",
+                    "flex items-center justify-between rounded-lg border px-3 py-2 text-left text-sm transition-all",
                     !submitted &&
                       selected &&
                       "border-cyan/60 bg-cyan/10 text-cyan",
-                    !submitted && !selected && "border-glass-border-token hover:bg-white/5",
+                    !submitted && !selected && "border-glass-border-token hover:border-violet/60 hover:bg-violet/10 hover:translate-x-1",
                     submitted && isCorrect && "border-violet/60 bg-violet/10 text-violet",
                     submitted && selected && !isCorrect && "border-red-500/50 bg-red-500/10 text-red-400"
                   )}
