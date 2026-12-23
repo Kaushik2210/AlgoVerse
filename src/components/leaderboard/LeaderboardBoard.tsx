@@ -105,7 +105,9 @@ export default function LeaderboardBoard({ rows }: { rows: LeaderboardRow[] }) {
             onClick={() => setSortKey(key)}
             className={cn(
               "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-mono-data transition-colors",
-              sortKey === key ? "bg-cyan/15 text-cyan" : "text-text-muted hover:text-foreground"
+              sortKey === key
+                ? "bg-gradient-to-r from-cyan/25 to-violet/25 text-cyan shadow-[0_0_14px_-4px_var(--color-cyan)]"
+                : "text-text-muted hover:text-foreground"
             )}
           >
             <Icon size={13} />
