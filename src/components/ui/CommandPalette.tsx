@@ -134,7 +134,7 @@ export default function CommandPalette() {
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.18 }}
               onClick={(e) => e.stopPropagation()}
-              className="glass w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl"
+              className="glass w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl border-t-2 !border-t-violet"
             >
               <div className="flex items-center gap-2 border-b border-glass-border-token px-4 py-3">
                 <Search size={16} className="text-cyan" />
@@ -166,7 +166,9 @@ export default function CommandPalette() {
                       onMouseEnter={() => setActiveIndex(i)}
                       className={cn(
                         "w-full flex items-center gap-3 px-4 py-2.5 text-left transition-colors",
-                        i === activeIndex ? "bg-cyan/10" : "hover:bg-white/5"
+                        i === activeIndex
+                          ? "bg-gradient-to-r from-cyan/20 to-violet/10 shadow-[inset_3px_0_0_var(--color-cyan)]"
+                          : "hover:bg-white/5"
                       )}
                     >
                       <Icon
