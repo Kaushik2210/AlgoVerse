@@ -100,7 +100,7 @@ export default function ArraysPage() {
   const codeSamples = SORT_CODE_SAMPLES[algo];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[1fr_480px] gap-8 px-4 sm:px-6 py-8 max-w-[1400px] mx-auto">
+    <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-[1fr_480px] gap-8 px-4 sm:px-6 py-8 max-w-[1400px] mx-auto">
       {/* left: theory */}
       <div className="flex flex-col gap-10 min-w-0">
         <header>

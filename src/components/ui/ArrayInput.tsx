@@ -54,7 +54,7 @@ export default function ArrayInput({
           onKeyDown={(e) => e.key === "Enter" && apply()}
           aria-label="Custom array input, comma separated"
           placeholder="e.g. 8, 3, 5, 1, 9"
-          className="flex-1 glass rounded-lg px-3 py-2 text-sm font-mono-data outline-none focus:border-cyan/50"
+          className="flex-1 min-w-0 glass rounded-lg px-3 py-2 text-sm font-mono-data outline-none focus:border-cyan/50"
         />
         <Button variant="secondary" size="sm" onClick={apply}>
           Apply

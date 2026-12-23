@@ -80,7 +80,7 @@ export default function QueuesPage() {
   const codeSamples = QUEUE_CODE_SAMPLES[mode];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[1fr_480px] gap-8 px-4 sm:px-6 py-8 max-w-[1400px] mx-auto">
+    <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-[1fr_480px] gap-8 px-4 sm:px-6 py-8 max-w-[1400px] mx-auto">
       <div className="flex flex-col gap-10 min-w-0">
         <header>
           <div className="flex items-center gap-2 mb-2">
