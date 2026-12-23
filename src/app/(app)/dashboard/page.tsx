@@ -28,7 +28,7 @@ export default function DashboardPage() {
         <p className="font-mono-data text-xs uppercase tracking-wider text-cyan">
           Mission Control
         </p>
-        <h1 className="text-2xl sm:text-3xl font-bold mt-1">Dashboard</h1>
+        <h1 className="gradient-text w-fit text-2xl sm:text-3xl font-extrabold mt-1">Dashboard</h1>
         <p className="text-sm text-text-muted mt-1">
           Your operative record — level, streaks, badges, and daily activity.
         </p>
