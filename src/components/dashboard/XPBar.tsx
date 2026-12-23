@@ -79,7 +79,7 @@ export default function XPBar() {
         <div className="h-3 w-full rounded-full bg-white/5 overflow-hidden border border-glass-border-token">
           <div
             ref={fillRef}
-            className="h-full rounded-full bg-gradient-to-r from-violet to-cyan"
+            className="h-full rounded-full bg-gradient-to-r from-violet via-pink to-cyan shadow-[0_0_14px_rgba(168,85,247,0.7)]"
             style={{ width: 0, boxShadow: "0 0 10px rgba(168,85,247,0.5)" }}
           />
         </div>
