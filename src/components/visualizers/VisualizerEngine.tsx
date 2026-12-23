@@ -116,12 +116,12 @@ export default function VisualizerEngine<T>({
       aria-label="Algorithm visualizer"
     >
       {/* visual stage */}
-      <GlassCard className="min-h-[280px] flex items-center justify-center p-6">
+      <GlassCard className="hud-grid min-h-[280px] flex items-center justify-center p-6 border-t-2 !border-t-cyan/60">
         {children(step.state, index)}
       </GlassCard>
 
       {/* narration */}
-      <GlassCard className="!py-3 !px-4">
+      <GlassCard className="!py-3 !px-4 border-l-2 !border-l-violet">
         <p className="font-mono-data text-sm text-foreground/90" aria-live="polite">
           <span className="text-cyan mr-1.5">&gt;</span>
           {step.narration}
