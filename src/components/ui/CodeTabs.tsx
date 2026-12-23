@@ -49,7 +49,7 @@ export default function CodeTabs({
   return (
     <div
       className={cn(
-        "glass rounded-xl overflow-hidden font-mono-data text-[12.5px] leading-relaxed",
+        "glass rounded-xl overflow-hidden border-t-2 !border-t-violet/70 font-mono-data text-[12.5px] leading-relaxed",
         className
       )}
     >
@@ -75,7 +75,7 @@ export default function CodeTabs({
               {lang === l && (
                 <motion.span
                   layoutId="code-tabs-active-pill"
-                  className="absolute inset-0 rounded-md bg-cyan/90"
+                  className="absolute inset-0 rounded-md bg-gradient-to-r from-cyan to-violet"
                   transition={{ type: "spring", stiffness: 500, damping: 35 }}
                 />
               )}
